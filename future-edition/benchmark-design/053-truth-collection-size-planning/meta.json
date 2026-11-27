@@ -1,0 +1,9 @@
+{
+  "id": "053",
+  "slug": "053-truth-collection-size-planning",
+  "area": "benchmark-design",
+  "title": "Truth-collection planning: more cells or more specimens?",
+  "kind": "build",
+  "summary": "A closed-form variance and a ranking-reliability simulation show that adding cells from one specimen saturates while adding specimens keeps helping, for a fixed cell budget.",
+  "run": "python3 future-edition/benchmark-design/053-truth-collection-size-planning/tool.py --seed 7"
+}

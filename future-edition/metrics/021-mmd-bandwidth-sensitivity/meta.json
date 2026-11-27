@@ -1,0 +1,9 @@
+{
+  "id": "021",
+  "slug": "mmd-bandwidth-sensitivity",
+  "area": "metrics",
+  "title": "Which prediction is worse under MMD can depend on the Gaussian bandwidth",
+  "kind": "teach",
+  "summary": "Builds two predictions with different error types (fine-scale vs coarse) and sweeps the Gaussian MMD bandwidth to show where their ranking flips. Checks the large-bandwidth limit against its closed form. Illustrative reimplementation; check veckit for the official definition.",
+  "run": "python3 future-edition/metrics/021-mmd-bandwidth-sensitivity/tool.py --seed 7"
+}

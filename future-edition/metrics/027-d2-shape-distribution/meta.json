@@ -1,0 +1,9 @@
+{
+  "id": "027",
+  "slug": "d2-shape-distribution",
+  "area": "metrics",
+  "title": "The D2 shape distribution: what it is blind to by construction",
+  "kind": "teach",
+  "summary": "Measures the D2 pairwise-distance histogram's invariance to rotation, translation and mirroring, the effect of scale normalisation, and the replicate floor by cell count, and shows two non-congruent point sets with identical D2. Illustrative reimplementation; check veckit for the official definition.",
+  "run": "python3 future-edition/metrics/027-d2-shape-distribution/tool.py --seed 7"
+}

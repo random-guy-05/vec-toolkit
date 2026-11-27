@@ -1,0 +1,9 @@
+{
+  "id": "047",
+  "slug": "047-public-private-split-fraction",
+  "area": "benchmark-design",
+  "title": "Choosing the public/private split of a fixed truth budget",
+  "kind": "build",
+  "summary": "A fixed truth budget has to serve both public feedback and the final ranking. The simulation tabulates public optimism, selection regret and ranking reliability across public fractions.",
+  "run": "python3 future-edition/benchmark-design/047-public-private-split-fraction/tool.py --seed 7"
+}

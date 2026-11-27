@@ -1,0 +1,9 @@
+{
+  "id": "057",
+  "slug": "057-gene-panel-mismatch-policy",
+  "area": "benchmark-design",
+  "title": "Gene-panel mismatch policy: which rule for missing genes removes the incentive to omit?",
+  "kind": "build",
+  "summary": "Compares policies for genes missing from a submission (drop, zero-fill, floor-fill) by how much a participant gains from omitting hard genes, and shows the failure of matching columns by position.",
+  "run": "python3 future-edition/benchmark-design/057-gene-panel-mismatch-policy/tool.py --seed 7"
+}

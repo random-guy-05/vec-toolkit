@@ -1,0 +1,9 @@
+{
+  "id": "011",
+  "slug": "submission-slot-policy",
+  "area": "validation",
+  "title": "When to spend a scarce submission slot",
+  "kind": "build",
+  "summary": "Solves a small dynamic programme for when to spend a scarce submission slot, given a calibrated local estimate, the current best, rounds left and slots left. Compares it by simulation with greedy, save-for-last and first-slots policies.",
+  "run": "python3 future-edition/validation/011-submission-slot-policy/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "055",
+  "slug": "055-score-rounding-defence",
+  "area": "benchmark-design",
+  "title": "Score rounding as a defence: how many decimals, and why a floor clip is not enough",
+  "kind": "build",
+  "summary": "Tests rounding of returned scores against a least-squares recovery attack and measures its cost to honest ranking. Rounding gives little protection for a smooth metric, and a floor clip stops only far probes.",
+  "run": "python3 future-edition/benchmark-design/055-score-rounding-defence/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "029",
+  "slug": "radius-neighbourhood-composition",
+  "area": "metrics",
+  "title": "Radius-neighbourhood composition: what it sees and what density changes do to it",
+  "kind": "teach",
+  "summary": "Implements a radius-neighbourhood cell-type composition similarity on a banded toy tissue and shows it detects shuffled labels and rearranged bands but barely reacts to losing 70% of the cells. Illustrative reimplementation; check veckit for the official definition.",
+  "run": "python3 future-edition/metrics/029-radius-neighbourhood-composition/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "022",
+  "slug": "mmd-kernel-blind-spots",
+  "area": "metrics",
+  "title": "Which differences an MMD kernel can and cannot see",
+  "kind": "teach",
+  "summary": "Compares linear, degree-2 polynomial and Gaussian kernels on a mean shift, a variance change and a shape-only change with matched mean and covariance, using a moment-matched null for detection. Shows which kernels are blind to which error. Illustrative reimplementation; check veckit for the official definition.",
+  "run": "python3 future-edition/metrics/022-mmd-kernel-blind-spots/tool.py --seed 7"
+}

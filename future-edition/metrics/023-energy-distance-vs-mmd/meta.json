@@ -1,0 +1,9 @@
+{
+  "id": "023",
+  "slug": "energy-distance-vs-mmd",
+  "area": "metrics",
+  "title": "Energy distance versus Gaussian MMD: scale, bandwidth and saturation",
+  "kind": "teach",
+  "summary": "Shows that energy distance equals an MMD^2 with a distance kernel, is linear in the data scale and keeps growing for far-off predictions, while a fixed-bandwidth Gaussian MMD saturates. Illustrative reimplementation; check veckit for the official definition.",
+  "run": "python3 future-edition/metrics/023-energy-distance-vs-mmd/tool.py --seed 7"
+}

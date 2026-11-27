@@ -1,0 +1,9 @@
+{
+  "id": "025",
+  "slug": "sliced-wasserstein-point-clouds",
+  "area": "metrics",
+  "title": "Sliced Wasserstein distance between 3D point clouds, and what it needs from the coordinate frame",
+  "kind": "build",
+  "summary": "Implements a sliced Wasserstein distance for 3D cell coordinates, checks it against closed forms for translation, and shows its response to rotation, scale and unequal sample sizes relative to a replicate noise floor. A diagnostic, not an official metric; check veckit for the official definitions.",
+  "run": "python3 future-edition/metrics/025-sliced-wasserstein-point-clouds/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "038",
+  "slug": "variance-collapse",
+  "area": "metrics",
+  "title": "Variance collapse: the best per-cell guess is the worst population",
+  "kind": "teach",
+  "summary": "Shows in closed form and in numbers that predicting each cell as its centroid halves the matched per-cell squared error of a sampled cell while distribution metrics (MMD, energy) rank it last, because the spread collapses. MMD and energy are illustrative reimplementations; check veckit for the official definitions.",
+  "run": "python3 future-edition/metrics/038-variance-collapse/tool.py --seed 7"
+}

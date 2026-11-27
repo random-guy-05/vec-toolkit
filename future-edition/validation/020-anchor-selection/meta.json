@@ -1,0 +1,9 @@
+{
+  "id": "020",
+  "slug": "anchor-selection",
+  "area": "validation",
+  "title": "Which files to turn into calibration anchors",
+  "kind": "build",
+  "summary": "Selects which files to turn into calibration anchors by greedy I-optimal design with exchange passes, to minimise prediction variance at the intended finals. Also flags candidates outside the anchors' domain by leverage, with a minimum interval inflation.",
+  "run": "python3 future-edition/validation/020-anchor-selection/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "049",
+  "slug": "049-hackability-monotonicity-probes",
+  "area": "benchmark-design",
+  "title": "Monotonicity probes: degrading a prediction must not raise its score",
+  "kind": "build",
+  "summary": "Applies degrading transformations to a good prediction and reports, per scorer, whether the score rises (violation), stays (insensitive) or falls. The tolerance is derived from the score spread over fresh good predictions.",
+  "run": "python3 future-edition/benchmark-design/049-hackability-monotonicity-probes/tool.py --seed 7"
+}

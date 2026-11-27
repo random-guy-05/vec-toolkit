@@ -1,0 +1,9 @@
+{
+  "id": "030",
+  "slug": "de-direction-concordance",
+  "area": "metrics",
+  "title": "DE direction concordance: how zeros are scored, and the ceiling from finite cells",
+  "kind": "teach",
+  "summary": "Scores sign agreement on truth-DE genes under three conventions for zero predicted change, showing the same control copy at 0, 0.5 or undefined, and computes the expected ceiling for an unbiased estimate from finite cells. Illustrative reimplementation; check veckit for the official definition.",
+  "run": "python3 future-edition/metrics/030-de-direction-concordance/tool.py --seed 7"
+}

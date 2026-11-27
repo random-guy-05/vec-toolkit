@@ -1,0 +1,9 @@
+{
+  "id": "042",
+  "slug": "042-lattice-metric-ties-and-reveals",
+  "area": "benchmark-design",
+  "title": "Overlap metrics on a k/n lattice: ties, a decodable truth-set size, and one-flip probes",
+  "kind": "build",
+  "summary": "Overlap metrics of the form k/n produce exact ties, let a public board be decoded to the truth-set size, and let one-gene flips reveal membership. The tool decodes n from board values, measures ties, and contrasts a continuous alternative.",
+  "run": "python3 future-edition/benchmark-design/042-lattice-metric-ties-and-reveals/tool.py --seed 7"
+}

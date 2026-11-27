@@ -21,7 +21,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          all=$(ls -d tools/*/ guides/*/ web/*/ hpc/*/ | sed 's#/$##')
+          all=$(ls -d tools/*/ guides/*/ web/*/ hpc/*/ future-edition/*/ | sed 's#/$##')
           if [ "$EVENT" = workflow_dispatch ] || [ -z "$BASE" ] || ! git cat-file -e "$BASE" 2>/dev/null \
              || git diff --name-only "$BASE" HEAD | grep -q '^\.github/'; then
             changed="$all"
@@ -98,6 +98,18 @@ jobs:
       - run: python3 -m pip install -r requirements.txt
       - run: python3 -m unittest discover -s tests -v
       - run: python3 tools/experiments.py --all --out /tmp/results.json
+
+  future-edition:
+    needs: detect
+    if: contains(join(fromJSON(needs.detect.outputs.changed), ','), 'future-edition/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install -r future-edition/requirements.txt
+      - run: python3 future-edition/run_all.py
 
   reprobox:
     needs: detect

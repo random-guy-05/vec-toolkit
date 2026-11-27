@@ -1,0 +1,9 @@
+{
+  "id": "003",
+  "slug": "per-metric-calibration",
+  "area": "validation",
+  "title": "Calibrate each metric separately, then aggregate",
+  "kind": "teach",
+  "summary": "Shows that calibrating an aggregate proxy in one step fails when per-metric proxy slopes differ, because the proxy aggregate weights metrics differently from the board. Calibrating each metric first and then aggregating roughly halves the leave-one-out error in the simulation.",
+  "run": "python3 future-edition/validation/003-per-metric-calibration/tool.py --seed 7"
+}

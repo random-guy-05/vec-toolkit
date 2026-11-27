@@ -1,0 +1,9 @@
+{
+  "id": "016",
+  "slug": "rolling-origin-backtest",
+  "area": "validation",
+  "title": "A rolling-origin backtest for extrapolation: the origins you test on decide the winner",
+  "kind": "teach",
+  "summary": "Backtests extrapolation methods (copy, linear, damped) from rolling origins and shows that early origins favour trend-following while late origins favour damping, which matches the unseen target in the simulation. An all-origin average picks the worst method at the target.",
+  "run": "python3 future-edition/validation/016-rolling-origin-backtest/tool.py --seed 7"
+}

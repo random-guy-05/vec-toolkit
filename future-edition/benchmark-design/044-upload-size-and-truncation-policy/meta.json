@@ -1,0 +1,9 @@
+{
+  "id": "044",
+  "slug": "044-upload-size-and-truncation-policy",
+  "area": "benchmark-design",
+  "title": "Upload size changes plug-in scores, and head-truncation drops cell types",
+  "kind": "build",
+  "summary": "Plug-in scores depend on the number of uploaded cells, and truncating an over-limit file by row order can drop whole cell types. The demo compares biased, unbiased and fixed-size evaluation across upload sizes and shows the truncation failure.",
+  "run": "python3 future-edition/benchmark-design/044-upload-size-and-truncation-policy/tool.py --seed 7"
+}

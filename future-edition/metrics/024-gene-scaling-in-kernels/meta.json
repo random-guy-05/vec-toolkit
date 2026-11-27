@@ -1,0 +1,9 @@
+{
+  "id": "024",
+  "slug": "gene-scaling-in-kernels",
+  "area": "metrics",
+  "title": "Which genes a distance-based metric actually listens to",
+  "kind": "teach",
+  "summary": "Measures each gene's share of the distance budget under raw, log1p and z-scored expression and shows the transform reversing which of two predictions an MMD calls worse. Illustrative reimplementation; check veckit for the official definition.",
+  "run": "python3 future-edition/metrics/024-gene-scaling-in-kernels/tool.py --seed 7"
+}

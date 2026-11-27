@@ -1,0 +1,9 @@
+{
+  "id": "012",
+  "slug": "final-pick-portfolio",
+  "area": "validation",
+  "title": "Choosing K final files when their real scores are correlated",
+  "kind": "build",
+  "summary": "Chooses K final files to maximise the expected best real score when their scores are correlated, instead of taking the top K by expected score. Uses Clark's exact formula for two files and common-random-number Monte Carlo for larger sets.",
+  "run": "python3 future-edition/validation/012-final-pick-portfolio/tool.py --seed 7"
+}

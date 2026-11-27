@@ -1,0 +1,9 @@
+{
+  "id": "035",
+  "slug": "gene-covariation-distance",
+  "area": "metrics",
+  "title": "Gene-gene co-variation: what per-gene checks cannot see",
+  "kind": "teach",
+  "summary": "Shows that independently shuffling each gene's column keeps every per-gene distribution but destroys gene modules, scoring perfect on a marginal metric, while a correlation-matrix distance and a joint MMD detect it. MMD is an illustrative reimplementation; check veckit for the official definition.",
+  "run": "python3 future-edition/metrics/035-gene-covariation-distance/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "058",
+  "slug": "058-versioned-scorer-regression",
+  "area": "benchmark-design",
+  "title": "Versioned scorer releases with golden-fixture regression tests",
+  "kind": "build",
+  "summary": "A golden-fixture regression harness for scorer versions: seeded fixtures with edge cases, hashed records of scores, and a comparison that accepts changes only under a declared version bump.",
+  "run": "python3 future-edition/benchmark-design/058-versioned-scorer-regression/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "033",
+  "slug": "delta-vs-raw-correlation",
+  "area": "metrics",
+  "title": "Correlating perturbation changes, not raw profiles",
+  "kind": "teach",
+  "summary": "Shows that raw-profile correlation scores a no-change prediction at about 0.98 and barely separates good, wrong-sign and wrong-gene predictions, while correlation of the change relative to control separates them clearly. Illustrative reimplementation of the idea; check veckit for the official definitions.",
+  "run": "python3 future-edition/metrics/033-delta-vs-raw-correlation/tool.py --seed 7"
+}

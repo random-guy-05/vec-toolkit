@@ -1,0 +1,9 @@
+{
+  "id": "045",
+  "slug": "045-per-metric-reveal-leak",
+  "area": "benchmark-design",
+  "title": "Per-metric score reveals multiply what each submission leaks",
+  "kind": "build",
+  "summary": "When each metric depends on a block of the submission and is revealed separately, a handful of submissions can pin down hidden targets exactly. The demo shows exact recovery with per-metric reveals versus a total, for known quadratic metrics.",
+  "run": "python3 future-edition/benchmark-design/045-per-metric-reveal-leak/tool.py --seed 7"
+}

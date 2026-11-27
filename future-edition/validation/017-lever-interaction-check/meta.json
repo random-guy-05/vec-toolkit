@@ -1,0 +1,9 @@
+{
+  "id": "017",
+  "slug": "lever-interaction-check",
+  "area": "validation",
+  "title": "Do separately measured improvements add up? A factorial check",
+  "kind": "build",
+  "summary": "Runs a full factorial over on/off improvements on a local proxy to check whether separately measured gains add up. Reports the sum of single gains, the all-on gain, pairwise interactions and the best subset, with exact coefficients for a quadratic error model.",
+  "run": "python3 future-edition/validation/017-lever-interaction-check/tool.py --seed 7"
+}

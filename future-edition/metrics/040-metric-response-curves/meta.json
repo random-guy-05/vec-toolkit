@@ -1,0 +1,9 @@
+{
+  "id": "040",
+  "slug": "metric-response-curves",
+  "area": "metrics",
+  "title": "Metric response curves: which metric can see which error",
+  "kind": "build",
+  "summary": "Degrades a synthetic 3D embryo along four axes (expression noise, composition, spatial shuffle, coordinate scale) and records how six metrics respond in units of replicate noise, giving a map of which metric can see which error. Illustrative reimplementations; check veckit for the official definitions.",
+  "run": "python3 future-edition/metrics/040-metric-response-curves/tool.py --seed 7"
+}

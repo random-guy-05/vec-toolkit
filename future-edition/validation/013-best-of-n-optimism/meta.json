@@ -1,0 +1,9 @@
+{
+  "id": "013",
+  "slug": "best-of-n-optimism",
+  "area": "validation",
+  "title": "Winner's curse when picking the best of N variants on a noisy proxy",
+  "kind": "teach",
+  "summary": "Measures the upward bias of the best-of-N pick on a noisy proxy (winner's curse) and matches it to a closed form. Shows that empirical-Bayes shrinkage and an independent second proxy both remove most of the bias, while shrinkage does not change which file is picked.",
+  "run": "python3 future-edition/validation/013-best-of-n-optimism/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "009",
+  "slug": "calibration-drift",
+  "area": "validation",
+  "title": "Detecting calibration drift as new anchors arrive",
+  "kind": "build",
+  "summary": "Detects calibration drift as new anchors arrive, using standardized one-step prediction residuals and a CUSUM alarm. Compares a pooled refit with a refit that has a method-family term when a new family is over-rated by the proxy.",
+  "run": "python3 future-edition/validation/009-calibration-drift/tool.py --seed 7"
+}

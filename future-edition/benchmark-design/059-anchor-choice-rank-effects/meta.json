@@ -1,0 +1,9 @@
+{
+  "id": "059",
+  "slug": "059-anchor-choice-rank-effects",
+  "area": "benchmark-design",
+  "title": "Anchor choice sets each metric's effective weight and can flip winners",
+  "kind": "build",
+  "summary": "Shows that the choice of floor anchor sets each metric's effective weight in a summed skill and can reverse the winner. Reports weights and rank agreement under alternative anchors.",
+  "run": "python3 future-edition/benchmark-design/059-anchor-choice-rank-effects/tool.py --seed 7"
+}

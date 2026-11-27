@@ -6,6 +6,15 @@ Each folder was its own repository. They were merged here with full commit histo
 
 > Community resources only. The official challenge pages are the source of truth for rules, data and scoring.
 
+## Future Edition Toolkit
+
+[`future-edition`](future-edition/README.md) has 200 self-contained items for the next edition, 20 in each of ten areas: local validation, metric behaviour, benchmark design, leaderboard analytics, submission tooling, 3D geometry, baselines, statistics, agent-track reproducibility and onboarding. Every item has its own NumPy-only tool, tests of the mechanism it demonstrates, a write-up and its real seed-7 output. All data are synthetic.
+
+```bash
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/run_all.py   # every item: CLI + tests
+```
+
 ## Python tools
 
 | Project | What it does |

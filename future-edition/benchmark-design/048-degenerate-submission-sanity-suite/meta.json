@@ -1,0 +1,9 @@
+{
+  "id": "048",
+  "slug": "048-degenerate-submission-sanity-suite",
+  "area": "benchmark-design",
+  "title": "A sanity suite of degenerate submissions that a scorer must not reward",
+  "kind": "build",
+  "summary": "A runner for six degenerate submissions (truth copy, previous-stage copy, constant mean, gene-permuted, one repeated cell, noise) that checks any scorer against expected skill bands. The demo shows a mean-profile metric rewarding a constant file while an energy metric does not.",
+  "run": "python3 future-edition/benchmark-design/048-degenerate-submission-sanity-suite/tool.py --seed 7"
+}

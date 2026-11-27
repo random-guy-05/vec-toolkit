@@ -1,0 +1,9 @@
+{
+  "id": "060",
+  "slug": "060-robust-metric-aggregation",
+  "area": "benchmark-design",
+  "title": "Robust aggregation of per-metric skills: what each aggregator costs and what it resists",
+  "kind": "build",
+  "summary": "Compares sum, median, trimmed mean, minimum, geometric mean and rank-sum aggregation of per-metric skills for resistance to one gamed metric and for ranking accuracy on honest boards.",
+  "run": "python3 future-edition/benchmark-design/060-robust-metric-aggregation/tool.py --seed 7"
+}

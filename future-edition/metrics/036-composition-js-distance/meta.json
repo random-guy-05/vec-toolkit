@@ -1,0 +1,9 @@
+{
+  "id": "036",
+  "slug": "composition-js-distance",
+  "area": "metrics",
+  "title": "Cell-state composition distance (Jensen-Shannon) and its resolution floor",
+  "kind": "teach",
+  "summary": "Compares cell-state proportions with Jensen-Shannon divergence at several state resolutions K and shows the finite-sample floor rising with K, so the same composition shift is visible at K near the true state count and lost at coarse and fine K. Illustrative reimplementation; check veckit for the official definition.",
+  "run": "python3 future-edition/metrics/036-composition-js-distance/tool.py --seed 7"
+}

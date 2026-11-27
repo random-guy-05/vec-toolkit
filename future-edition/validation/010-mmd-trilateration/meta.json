@@ -1,0 +1,9 @@
+{
+  "id": "010",
+  "slug": "mmd-trilateration",
+  "area": "validation",
+  "title": "Estimating a new file's MMD to the hidden truth from anchors",
+  "kind": "build",
+  "summary": "Estimates a new file's MMD to the hidden truth from its local distances to anchors with known MMD, by trilateration in kernel mean-embedding space. Returns an exact value for files in the anchors' span and a rigorous bound otherwise.",
+  "run": "python3 future-edition/validation/010-mmd-trilateration/tool.py --seed 7"
+}

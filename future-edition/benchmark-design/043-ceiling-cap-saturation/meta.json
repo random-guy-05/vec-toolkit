@@ -1,0 +1,9 @@
+{
+  "id": "043",
+  "slug": "043-ceiling-cap-saturation",
+  "area": "benchmark-design",
+  "title": "A 100-point cap at a split-half ceiling saturates the top of the board",
+  "kind": "build",
+  "summary": "A skill anchored at a split-half ceiling lets a good prediction exceed 100, and capping at 100 then ties the best teams. The demo quantifies the roughly 4x gap between split-half and noise-matched ceilings and the resulting loss of rank resolution.",
+  "run": "python3 future-edition/benchmark-design/043-ceiling-cap-saturation/tool.py --seed 7"
+}

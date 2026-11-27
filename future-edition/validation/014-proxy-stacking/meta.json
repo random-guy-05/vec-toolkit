@@ -1,0 +1,9 @@
+{
+  "id": "014",
+  "slug": "proxy-stacking",
+  "area": "validation",
+  "title": "Combining several proxies: pseudo-BMA and stacking, with nested LOO",
+  "kind": "build",
+  "summary": "Combines several calibrated proxies by pseudo-Bayesian averaging and by stacking, and scores every rule by nested leave-one-out so the weight choice is not flattering itself. In the simulation, stacking beats equal weights, pseudo-BMA and the best single proxy.",
+  "run": "python3 future-edition/validation/014-proxy-stacking/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "015",
+  "slug": "interpolation-backtest-gap",
+  "area": "validation",
+  "title": "A held-out-stage backtest for interpolation, and why its gap must match the task",
+  "kind": "teach",
+  "summary": "Backtests linear and cubic interpolation by hiding observed stages, and shows that the backtest gap must match the task's gap: at a smaller gap measurement noise dominates and the backtest prefers the wrong method. Reports agreement with the real target at three gaps.",
+  "run": "python3 future-edition/validation/015-interpolation-backtest-gap/tool.py --seed 7"
+}

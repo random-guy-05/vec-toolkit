@@ -1,0 +1,9 @@
+{
+  "id": "037",
+  "slug": "scale-log-ratio-robustness",
+  "area": "metrics",
+  "title": "Scale log ratio: which size estimator, and how outliers move it",
+  "kind": "teach",
+  "summary": "Compares RMS radius, median radius, median pairwise distance and a trimmed RMS as the size estimator in a scale log ratio, showing all agree on a pure enlargement but the RMS radius is dominated by a few far cells. Illustrative reimplementation; check veckit for the official definition.",
+  "run": "python3 future-edition/metrics/037-scale-log-ratio-robustness/tool.py --seed 7"
+}

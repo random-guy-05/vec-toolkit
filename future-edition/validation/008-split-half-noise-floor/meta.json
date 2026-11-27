@@ -1,0 +1,9 @@
+{
+  "id": "008",
+  "slug": "split-half-noise-floor",
+  "area": "validation",
+  "title": "The sampling noise floor of a local proxy truth",
+  "kind": "build",
+  "summary": "Estimates the sampling noise of the difference between two candidates' scores on a finite proxy truth by splitting the truth into halves, and checks it against a closed form and a Monte Carlo. Also gives the truth size needed to resolve an observed difference.",
+  "run": "python3 future-edition/validation/008-split-half-noise-floor/tool.py --seed 7"
+}

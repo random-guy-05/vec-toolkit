@@ -1,0 +1,9 @@
+{
+  "id": "026",
+  "slug": "variogram-sill-and-range",
+  "area": "metrics",
+  "title": "Variogram distance: separating amplitude (sill) from spatial scale (range)",
+  "kind": "build",
+  "summary": "Computes empirical 3D semivariograms and shows that a raw variogram distance mixes amplitude with spatial scale, while dividing by the sample variance separates them. Tested on amplitude, shuffled and longer-range predictions. Illustrative reimplementation; check veckit for the official definition.",
+  "run": "python3 future-edition/metrics/026-variogram-sill-and-range/tool.py --seed 7"
+}

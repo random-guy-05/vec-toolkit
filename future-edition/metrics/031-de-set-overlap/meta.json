@@ -1,0 +1,9 @@
+{
+  "id": "031",
+  "slug": "de-set-overlap",
+  "area": "metrics",
+  "title": "DE gene-set overlap: ceiling, chance level and threshold flips",
+  "kind": "teach",
+  "summary": "Measures Jaccard, F1, precision and recall between thresholded DE gene sets for a perfect-replicate model, inflated and shrunk effects and a random guess, with the analytic chance level and a count of near-threshold genes that flip. Illustrative reimplementation; check veckit for the official definition.",
+  "run": "python3 future-edition/metrics/031-de-set-overlap/tool.py --seed 7"
+}

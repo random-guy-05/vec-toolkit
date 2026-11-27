@@ -1,0 +1,9 @@
+{
+  "id": "002",
+  "slug": "isotonic-calibration",
+  "area": "validation",
+  "title": "Isotonic versus linear calibration of a proxy, by number of anchors",
+  "kind": "teach",
+  "summary": "Compares isotonic (monotone) and linear calibration by leave-one-out error as the number of anchors grows, for a strongly and a mildly curved proxy. Shows that isotonic wins with enough anchors or strong curvature, and the line wins with few anchors on a nearly linear proxy.",
+  "run": "python3 future-edition/validation/002-isotonic-calibration/tool.py --seed 7"
+}

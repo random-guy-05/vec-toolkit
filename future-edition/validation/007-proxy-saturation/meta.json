@@ -1,0 +1,9 @@
+{
+  "id": "007",
+  "slug": "proxy-saturation",
+  "area": "validation",
+  "title": "Detecting where a proxy flattens near the top",
+  "kind": "build",
+  "summary": "Detects where a proxy flattens near the top of the score range by estimating its local gain from nearby anchors, and flags candidates in the flat region. Reports the implied real-score noise, which grows where the gain is large.",
+  "run": "python3 future-edition/validation/007-proxy-saturation/tool.py --seed 7"
+}

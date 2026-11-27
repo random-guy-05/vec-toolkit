@@ -1,0 +1,9 @@
+{
+  "id": "019",
+  "slug": "noisy-proxy-calibration",
+  "area": "validation",
+  "title": "Calibrating a proxy that changes with subsample or seed",
+  "kind": "build",
+  "summary": "Calibrates a proxy that changes with the subsample or seed: estimates replicate variance, shrinks predictions for candidates measured with fewer replicates than the anchors, and shows that de-attenuating the other way backfires with few anchors.",
+  "run": "python3 future-edition/validation/019-noisy-proxy-calibration/tool.py --seed 7"
+}

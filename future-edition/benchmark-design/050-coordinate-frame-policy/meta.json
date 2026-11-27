@@ -1,0 +1,9 @@
+{
+  "id": "050",
+  "slug": "050-coordinate-frame-policy",
+  "area": "benchmark-design",
+  "title": "Coordinate-frame policy for 3D spatial scoring: declare the frame, or align inside the scorer",
+  "kind": "build",
+  "summary": "Scores a synthetic 3D shape submitted in different frames, with and without scorer-side alignment restricted to proper rigid motions. Alignment removes translation and rotation guessing while mirror images and unit errors stay wrong.",
+  "run": "python3 future-edition/benchmark-design/050-coordinate-frame-policy/tool.py --seed 7"
+}

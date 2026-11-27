@@ -1,0 +1,9 @@
+{
+  "id": "028",
+  "slug": "occupancy-dice-voxel-size",
+  "area": "metrics",
+  "title": "Occupancy Dice depends on voxel size and grid origin",
+  "kind": "teach",
+  "summary": "Sweeps voxel size for an occupancy Dice between two 3D cell clouds, averaging over random grid origins, to show where the score can separate a right shape from a wrong one and how much the grid origin alone moves it. Illustrative reimplementation; check veckit for the official definition.",
+  "run": "python3 future-edition/metrics/028-occupancy-dice-voxel-size/tool.py --seed 7"
+}

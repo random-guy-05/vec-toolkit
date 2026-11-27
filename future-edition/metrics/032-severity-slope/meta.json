@@ -1,0 +1,9 @@
+{
+  "id": "032",
+  "slug": "severity-slope",
+  "area": "metrics",
+  "title": "Severity slope: why a perfect prediction can score below 1",
+  "kind": "teach",
+  "summary": "Shows that the slope of predicted on true per-gene change is biased below 1 by noise in the truth estimate and by gene selection, even for an exact prediction, and gives a first-order formula for the dilution. Illustrative reimplementation; check veckit for the official definition.",
+  "run": "python3 future-edition/metrics/032-severity-slope/tool.py --seed 7"
+}

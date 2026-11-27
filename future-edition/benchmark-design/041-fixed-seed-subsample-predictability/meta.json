@@ -1,0 +1,9 @@
+{
+  "id": "041",
+  "slug": "041-fixed-seed-subsample-predictability",
+  "area": "benchmark-design",
+  "title": "A fixed-seed row subsample tells everyone which rows are scored",
+  "kind": "build",
+  "summary": "A scorer that picks its evaluated rows with a fixed seed lets anyone compute which rows count and fill the rest with junk. The demo compares fixed-seed, salted-seed and all-rows scoring on a synthetic cell-level metric and gives a reproducible salted-seed recipe for organisers.",
+  "run": "python3 future-edition/benchmark-design/041-fixed-seed-subsample-predictability/tool.py --seed 7"
+}

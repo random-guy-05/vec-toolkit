@@ -1,0 +1,9 @@
+{
+  "id": "004",
+  "slug": "jackknife-plus-intervals",
+  "area": "validation",
+  "title": "Jackknife+ prediction intervals for a calibrated score",
+  "kind": "build",
+  "summary": "Builds jackknife+ prediction intervals for an anchor-calibrated score and compares their simulated coverage with a naive in-sample interval. Also writes a short, checkable validation claim with the anchor count, errors and interval.",
+  "run": "python3 future-edition/validation/004-jackknife-plus-intervals/tool.py --seed 7"
+}

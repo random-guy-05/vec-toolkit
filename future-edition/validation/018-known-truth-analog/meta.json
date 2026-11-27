@@ -1,0 +1,9 @@
+{
+  "id": "018",
+  "slug": "known-truth-analog",
+  "area": "validation",
+  "title": "Correcting a proxy truth's flattery with analog problems of known truth",
+  "kind": "build",
+  "summary": "Measures how much a proxy truth flatters each method on analog problems with known truth, and subtracts that per-method bias from the proxy scores on the real target. In simulation the correction raises the chance of picking the truly best method from 5% to 67.5%.",
+  "run": "python3 future-edition/validation/018-known-truth-analog/tool.py --seed 7"
+}

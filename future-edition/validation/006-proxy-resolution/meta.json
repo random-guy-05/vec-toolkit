@@ -1,0 +1,9 @@
+{
+  "id": "006",
+  "slug": "proxy-resolution",
+  "area": "validation",
+  "title": "How small a score gap can a local proxy still order correctly?",
+  "kind": "build",
+  "summary": "Estimates the smallest real-score gap that a local proxy orders correctly 90% of the time, from the proxy's slope and mismatch noise on anchors. Checks the closed form against concordance of pairs on a held-out pool of files.",
+  "run": "python3 future-edition/validation/006-proxy-resolution/tool.py --seed 7"
+}

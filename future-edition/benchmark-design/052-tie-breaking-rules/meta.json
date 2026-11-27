@@ -1,0 +1,9 @@
+{
+  "id": "052",
+  "slug": "052-tie-breaking-rules",
+  "area": "benchmark-design",
+  "title": "Tie-breaking rules for rounded leaderboard scores",
+  "kind": "build",
+  "summary": "Simulates boards with rounded scores and compares tie-breaking rules (unrounded score, fewest submissions, earliest timestamp, secondary metric) by how often they pick the truly better of two tied teams.",
+  "run": "python3 future-edition/benchmark-design/052-tie-breaking-rules/tool.py --seed 7"
+}

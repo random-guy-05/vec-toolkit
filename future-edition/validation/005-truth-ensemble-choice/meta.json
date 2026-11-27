@@ -1,0 +1,9 @@
+{
+  "id": "005",
+  "slug": "truth-ensemble-choice",
+  "area": "validation",
+  "title": "Choosing a candidate by expected score over plausible truths",
+  "kind": "teach",
+  "summary": "Chooses between candidate files by their expected score over an ensemble of plausible truths rather than their score on one proxy truth. A simulation over random worlds shows that the ensemble rule has about half the regret of choosing on a single truth.",
+  "run": "python3 future-edition/validation/005-truth-ensemble-choice/tool.py --seed 7"
+}

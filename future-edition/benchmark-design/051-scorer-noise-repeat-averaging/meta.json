@@ -1,0 +1,9 @@
+{
+  "id": "051",
+  "slug": "051-scorer-noise-repeat-averaging",
+  "area": "benchmark-design",
+  "title": "Scorer noise from random subsampling: how many repeats, and common random numbers",
+  "kind": "build",
+  "summary": "Measures how random-subsample evaluation noise falls with evaluation size m and repeat count K, how often close submissions swap order, and what a shared truth subsample does. Helps organisers choose m and K.",
+  "run": "python3 future-edition/benchmark-design/051-scorer-noise-repeat-averaging/tool.py --seed 7"
+}

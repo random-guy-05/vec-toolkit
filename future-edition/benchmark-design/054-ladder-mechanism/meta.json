@@ -1,0 +1,9 @@
+{
+  "id": "054",
+  "slug": "054-ladder-mechanism",
+  "area": "benchmark-design",
+  "title": "The Ladder mechanism as a leaderboard release rule",
+  "kind": "build",
+  "summary": "Implements the Ladder release rule and shows it blunts the boosting attack on a public board while still tracking an honest team whose improvements exceed the step eta.",
+  "run": "python3 future-edition/benchmark-design/054-ladder-mechanism/tool.py --seed 7"
+}

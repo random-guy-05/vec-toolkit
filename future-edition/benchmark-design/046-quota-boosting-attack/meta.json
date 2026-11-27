@@ -1,0 +1,9 @@
+{
+  "id": "046",
+  "slug": "046-quota-boosting-attack",
+  "area": "benchmark-design",
+  "title": "Submission quota versus leak: the boosting attack on a public score",
+  "kind": "build",
+  "summary": "Implements the boosting attack on a public score and shows how the public/private gap grows with the submission quota while private accuracy stays at chance. It gives organisers a way to read off a defensible quota.",
+  "run": "python3 future-edition/benchmark-design/046-quota-boosting-attack/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "001",
+  "slug": "anchor-linear-calibration",
+  "area": "validation",
+  "title": "Calibrating a local proxy score onto board scores with leave-one-out error",
+  "kind": "build",
+  "summary": "Fits a straight line per metric from a local proxy to exactly known board scores and reports the leave-one-out error, which is the honest estimate of the error on a new file. Includes the closed-form PRESS check and a simulation with four metrics and eight anchors.",
+  "run": "python3 future-edition/validation/001-anchor-linear-calibration/tool.py --seed 7"
+}

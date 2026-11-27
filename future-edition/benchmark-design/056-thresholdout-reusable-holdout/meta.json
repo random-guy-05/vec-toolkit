@@ -1,0 +1,9 @@
+{
+  "id": "056",
+  "slug": "056-thresholdout-reusable-holdout",
+  "area": "benchmark-design",
+  "title": "Thresholdout: a reusable holdout for a validation endpoint",
+  "kind": "build",
+  "summary": "Implements Thresholdout and runs the classic no-signal experiment, showing how a reusable holdout cuts the optimism of reported holdout accuracy from about 0.09 to about 0.02.",
+  "run": "python3 future-edition/benchmark-design/056-thresholdout-reusable-holdout/tool.py --seed 7"
+}

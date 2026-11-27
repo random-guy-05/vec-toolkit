@@ -1,0 +1,9 @@
+{
+  "id": "034",
+  "slug": "metric-invariance-suite",
+  "area": "metrics",
+  "title": "An invariance test suite for spatial-transcriptomics metrics",
+  "kind": "build",
+  "summary": "Applies ten controlled transformations (reorder, rotate, translate, mirror, scale, expression shift, gene permutation) to a prediction and reports which metric values stay fixed, with nine built-in metrics and a hook for your own. Built-ins are illustrative reimplementations; check veckit for the official definitions.",
+  "run": "python3 future-edition/metrics/034-metric-invariance-suite/tool.py --seed 7"
+}

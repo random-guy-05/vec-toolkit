@@ -1,0 +1,9 @@
+{
+  "id": "039",
+  "slug": "distribution-precision-recall",
+  "area": "metrics",
+  "title": "Precision and recall for generated cell populations",
+  "kind": "build",
+  "summary": "Implements k-nearest-neighbour precision and recall for cell populations and shows it separating missing cell types (low recall) from over-dispersed cells (low precision) and tight populations, where MMD gives one number or a weak signal. A diagnostic, not a challenge metric; MMD is illustrative, check veckit.",
+  "run": "python3 future-edition/metrics/039-distribution-precision-recall/tool.py --seed 7"
+}
