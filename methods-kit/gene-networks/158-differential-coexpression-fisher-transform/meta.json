@@ -1,0 +1,9 @@
+{
+  "id": "158",
+  "slug": "differential-coexpression-fisher-transform",
+  "area": "gene-networks",
+  "title": "Differential co-expression between two cell types",
+  "kind": "build",
+  "summary": "Test whether a feature pair’s Pearson association differs between groups. Compare Fisher-transformed correlations and adjust the full set of pairwise tests for multiplicity.",
+  "run": "python3 methods-kit/gene-networks/158-differential-coexpression-fisher-transform/tool.py --seed 7"
+}

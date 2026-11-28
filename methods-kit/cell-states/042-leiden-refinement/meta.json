@@ -1,0 +1,9 @@
+{
+  "id": "042",
+  "slug": "leiden-refinement",
+  "area": "cell-states",
+  "title": "Leiden refinement and disconnected communities",
+  "kind": "build",
+  "summary": "A local modularity move can leave the previous community disconnected. This example shows how the Leiden refinement stage rebuilds connected groups inside a provisional partition.",
+  "run": "python3 methods-kit/cell-states/042-leiden-refinement/tool.py --seed 7"
+}

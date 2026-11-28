@@ -1,0 +1,9 @@
+{
+  "id": "084",
+  "slug": "svg-kernel-covariance-test",
+  "area": "spatial-methods",
+  "title": "Spatially variable genes with a kernel covariance test",
+  "kind": "build",
+  "summary": "Find genes with spatial expression patterns using a kernel covariance statistic. The example compares several spatial scales and shows how accounting for sequencing depth changes the result.",
+  "run": "python3 methods-kit/spatial-methods/084-svg-kernel-covariance-test/tool.py --seed 7"
+}

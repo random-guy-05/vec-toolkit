@@ -1,0 +1,9 @@
+{
+  "id": "100",
+  "slug": "cell-type-assortativity",
+  "area": "spatial-methods",
+  "title": "Cell-type assortativity on a spatial graph",
+  "kind": "build",
+  "summary": "Measure whether cells of the same type share spatial edges more often than expected from the types found at edge ends. Compare local enrichment with shuffles that preserve how often each type occurs at each node degree.",
+  "run": "python3 methods-kit/spatial-methods/100-cell-type-assortativity/tool.py --seed 7"
+}

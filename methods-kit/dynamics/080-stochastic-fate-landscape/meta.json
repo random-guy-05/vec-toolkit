@@ -1,0 +1,9 @@
+{
+  "id": "080",
+  "slug": "stochastic-fate-landscape",
+  "area": "dynamics",
+  "title": "Waddington-style landscape from stochastic activities",
+  "kind": "teach",
+  "summary": "This example estimates a two-dimensional developmental landscape from the occupancy of a noisy two-activity model. Its known double well makes the inferred barrier directly testable.",
+  "run": "python3 methods-kit/dynamics/080-stochastic-fate-landscape/tool.py --seed 7"
+}

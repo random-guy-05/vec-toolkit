@@ -1,0 +1,9 @@
+{
+  "id": "120",
+  "slug": "denoising-score-matching",
+  "area": "generative",
+  "title": "Denoising score matching on a toy density",
+  "kind": "build",
+  "summary": "Learn the gradient of a smoothed, synthetic point density by predicting Gaussian noise. The density has a known analytic gradient, which lets you check the model before sampling.",
+  "run": "python3 methods-kit/generative/120-denoising-score-matching/tool.py --seed 7"
+}

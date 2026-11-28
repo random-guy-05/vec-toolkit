@@ -1,0 +1,9 @@
+{
+  "id": "053",
+  "slug": "hierarchical-annotation",
+  "area": "cell-states",
+  "title": "Hierarchical annotation with fallback to parent cell types",
+  "kind": "build",
+  "summary": "Hierarchical annotation represents cell identity at multiple levels of specificity. This example stops at a parent label when the posterior among its children is too diffuse.",
+  "run": "python3 methods-kit/cell-states/053-hierarchical-annotation/tool.py --seed 7"
+}

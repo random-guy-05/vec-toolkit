@@ -1,0 +1,9 @@
+{
+  "id": "055",
+  "slug": "significance-of-split",
+  "area": "cell-states",
+  "title": "Detecting over-clustering with a significance-of-split test",
+  "kind": "build",
+  "summary": "A significance-of-split test asks whether two-means finds a stronger partition than expected from one Gaussian population. This example contrasts spherical and covariance-aware null distributions.",
+  "run": "python3 methods-kit/cell-states/055-significance-of-split/tool.py --seed 7"
+}

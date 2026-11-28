@@ -1,0 +1,9 @@
+{
+  "id": "077",
+  "slug": "transcription-telegraph",
+  "area": "dynamics",
+  "title": "The telegraph model of bursty transcription",
+  "kind": "build",
+  "summary": "This example draws stationary expression counts for a two-state promoter model. It uses the sample mean and variance to recover switching rates when synthesis and decay are treated as known.",
+  "run": "python3 methods-kit/dynamics/077-transcription-telegraph/tool.py --seed 7"
+}

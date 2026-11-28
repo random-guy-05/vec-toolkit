@@ -1,0 +1,9 @@
+{
+  "id": "175",
+  "slug": "dose-versus-duration",
+  "area": "developmental-models",
+  "title": "Dose versus duration: temporal integration of morphogen signals",
+  "kind": "teach",
+  "summary": "Compare a short high cue and a prolonged weaker cue with equal total exposure. A saturating response with memory can distinguish their duration above a response threshold.",
+  "run": "python3 methods-kit/developmental-models/175-dose-versus-duration/tool.py --seed 7"
+}

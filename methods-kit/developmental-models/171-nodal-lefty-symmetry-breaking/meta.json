@@ -1,0 +1,9 @@
+{
+  "id": "171",
+  "slug": "nodal-lefty-symmetry-breaking",
+  "area": "developmental-models",
+  "title": "Nodal–Lefty reaction–diffusion and left–right symmetry breaking",
+  "kind": "teach",
+  "summary": "Test whether a transient lateral cue leaves an asymmetric response in a self-activating, self-inhibiting developmental circuit. The reflecting model also shows what happens with mirrored and symmetric inputs.",
+  "run": "python3 methods-kit/developmental-models/171-nodal-lefty-symmetry-breaking/tool.py --seed 7"
+}

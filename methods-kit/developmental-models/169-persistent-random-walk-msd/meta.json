@@ -1,0 +1,9 @@
+{
+  "id": "169",
+  "slug": "persistent-random-walk-msd",
+  "area": "developmental-models",
+  "title": "Persistent random walks and mean-squared displacement of migrating cells",
+  "kind": "build",
+  "summary": "Simulate fixed-speed tracks whose directions persist across steps. Compare motion over different time lags with the exact mean-squared displacement of the walk.",
+  "run": "python3 methods-kit/developmental-models/169-persistent-random-walk-msd/tool.py --seed 7"
+}

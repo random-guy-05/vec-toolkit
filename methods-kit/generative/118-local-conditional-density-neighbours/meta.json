@@ -1,0 +1,9 @@
+{
+  "id": "118",
+  "slug": "local-conditional-density-neighbours",
+  "area": "generative",
+  "title": "Conditional density by nearest neighbours in condition space",
+  "kind": "build",
+  "summary": "Estimate a local conditional distribution by fitting a Gaussian kernel density estimate to outcomes at nearby conditions. The density and interval capture uncertainty or multiple responses at the same condition.",
+  "run": "python3 methods-kit/generative/118-local-conditional-density-neighbours/tool.py --seed 7"
+}

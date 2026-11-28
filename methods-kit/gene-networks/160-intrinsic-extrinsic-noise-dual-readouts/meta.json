@@ -1,0 +1,9 @@
+{
+  "id": "160",
+  "slug": "intrinsic-extrinsic-noise-dual-readouts",
+  "area": "gene-networks",
+  "title": "Intrinsic versus extrinsic expression noise from dual reporters",
+  "kind": "teach",
+  "summary": "Decompose observed variance from paired readouts into shared and readout-specific components. A synthetic example shows how the decomposition behaves when both measurements share a cell-level effect.",
+  "run": "python3 methods-kit/gene-networks/160-intrinsic-extrinsic-noise-dual-readouts/tool.py --seed 7"
+}

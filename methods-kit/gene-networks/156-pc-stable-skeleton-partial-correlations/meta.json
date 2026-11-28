@@ -1,0 +1,9 @@
+{
+  "id": "156",
+  "slug": "pc-stable-skeleton-partial-correlations",
+  "area": "gene-networks",
+  "title": "The PC algorithm skeleton with partial-correlation tests",
+  "kind": "build",
+  "summary": "Infer an undirected dependency skeleton by deleting edges whose endpoints become conditionally independent. The synthetic example checks when a correlation disappears after accounting for a shared neighbour.",
+  "run": "python3 methods-kit/gene-networks/156-pc-stable-skeleton-partial-correlations/tool.py --seed 7"
+}

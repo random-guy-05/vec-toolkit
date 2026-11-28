@@ -1,0 +1,9 @@
+{
+  "id": "052",
+  "slug": "correlation-annotation-finetuning",
+  "area": "cell-states",
+  "title": "Correlation-to-reference annotation with fine-tuning",
+  "kind": "build",
+  "summary": "This example labels cells by Spearman correlation with reference profiles. Near-tied labels trigger additional rounds using genes that distinguish only the remaining candidate types.",
+  "run": "python3 methods-kit/cell-states/052-correlation-annotation-finetuning/tool.py --seed 7"
+}

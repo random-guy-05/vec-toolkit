@@ -1,0 +1,9 @@
+{
+  "id": "060",
+  "slug": "soft-assignment-entropy",
+  "area": "cell-states",
+  "title": "Soft assignments and entropy for annotation uncertainty",
+  "kind": "build",
+  "summary": "This example normalises centroid similarities into model-based class assignments. Entropy flags ambiguous assignments, and reference distance exposes a confidently assigned query far from every centroid.",
+  "run": "python3 methods-kit/cell-states/060-soft-assignment-entropy/tool.py --seed 7"
+}

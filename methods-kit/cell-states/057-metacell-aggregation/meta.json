@@ -1,0 +1,9 @@
+{
+  "id": "057",
+  "slug": "metacell-aggregation",
+  "area": "cell-states",
+  "title": "Metacells and the bias–variance trade-off",
+  "kind": "build",
+  "summary": "Metacells average comparable cell profiles to reduce sampling noise. This example separates noise variance from the signal distortion introduced when pooling across a state boundary.",
+  "run": "python3 methods-kit/cell-states/057-metacell-aggregation/tool.py --seed 7"
+}

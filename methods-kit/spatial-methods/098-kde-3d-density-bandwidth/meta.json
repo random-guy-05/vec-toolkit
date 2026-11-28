@@ -1,0 +1,9 @@
+{
+  "id": "098",
+  "slug": "kde-3d-density-bandwidth",
+  "area": "spatial-methods",
+  "title": "3D cell density by kernel estimation with bandwidth selection",
+  "kind": "build",
+  "summary": "Estimate three-dimensional cell density with Gaussian kernels and choose bandwidth by leave-one-out likelihood. The example checks whether smoothing keeps two tissue density peaks distinct.",
+  "run": "python3 methods-kit/spatial-methods/098-kde-3d-density-bandwidth/tool.py --seed 7"
+}

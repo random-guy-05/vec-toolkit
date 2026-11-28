@@ -1,0 +1,9 @@
+{
+  "id": "045",
+  "slug": "gmm-bic",
+  "area": "cell-states",
+  "title": "Gaussian mixture models for cell states with BIC",
+  "kind": "build",
+  "summary": "This example fits Gaussian mixtures with spherical, diagonal and full covariance. The BIC scan shows how the chosen number of components depends on covariance assumptions.",
+  "run": "python3 methods-kit/cell-states/045-gmm-bic/tool.py --seed 7"
+}

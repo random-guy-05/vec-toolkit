@@ -1,0 +1,9 @@
+{
+  "id": "192",
+  "slug": "gaussian-process-developmental-time",
+  "area": "generalization",
+  "title": "Gaussian-process regression over developmental time with honest uncertainty",
+  "kind": "build",
+  "summary": "Fit a Gaussian process to expression across developmental time and inspect uncertainty between and beyond measured stages. The example compares known and fitted covariance parameters.",
+  "run": "python3 methods-kit/generalization/192-gaussian-process-developmental-time/tool.py --seed 7"
+}

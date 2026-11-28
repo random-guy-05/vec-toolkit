@@ -1,0 +1,1 @@
+{"id": "063", "slug": "branch-points-knn-graph", "area": "dynamics", "title": "Detecting branch points on a kNN graph", "kind": "build", "summary": "Find tips and branch points of a tree-like cell cloud from geodesic distances on a kNN graph.", "run": "python3 methods-kit/dynamics/063-branch-points-knn-graph/tool.py --seed 7"}

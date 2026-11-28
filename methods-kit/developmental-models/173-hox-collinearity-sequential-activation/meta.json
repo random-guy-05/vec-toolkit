@@ -1,0 +1,9 @@
+{
+  "id": "173",
+  "slug": "hox-collinearity-sequential-activation",
+  "area": "developmental-models",
+  "title": "Hox-like collinearity: sequential activation becoming spatial order",
+  "kind": "teach",
+  "summary": "Place cells along a growing axis while recording which sequentially activated genes were already on when each cell left the growth zone. The model predicts how elongation rate and timing variability affect the spatial code.",
+  "run": "python3 methods-kit/developmental-models/173-hox-collinearity-sequential-activation/tool.py --seed 7"
+}

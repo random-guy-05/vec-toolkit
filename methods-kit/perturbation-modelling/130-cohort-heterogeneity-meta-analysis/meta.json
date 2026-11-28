@@ -1,0 +1,9 @@
+{
+  "id": "130",
+  "slug": "cohort-heterogeneity-meta-analysis",
+  "area": "perturbation-modelling",
+  "title": "Comparing fixed and random effects when cohorts disagree",
+  "kind": "build",
+  "summary": "Pool independent cohort effect estimates with common-effect and random-effects models. The example shows how disagreement changes weighting and uncertainty.",
+  "run": "python3 methods-kit/perturbation-modelling/130-cohort-heterogeneity-meta-analysis/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "059",
+  "slug": "gap-statistic",
+  "area": "cell-states",
+  "title": "Choosing the cluster count by the gap statistic",
+  "kind": "build",
+  "summary": "The gap statistic compares clustering dispersion with dispersion in a reference cloud. This example uses a uniform cloud aligned to the data’s principal axes and implements the one-standard-error rule.",
+  "run": "python3 methods-kit/cell-states/059-gap-statistic/tool.py --seed 7"
+}

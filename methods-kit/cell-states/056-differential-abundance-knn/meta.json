@@ -1,0 +1,9 @@
+{
+  "id": "056",
+  "slug": "differential-abundance-knn",
+  "area": "cell-states",
+  "title": "Differential abundance on kNN neighbourhoods",
+  "kind": "build",
+  "summary": "This example tests sample-level cell frequencies in overlapping neighbourhoods of a cell graph. It shows how changes localised to one end of a state can be diluted in whole-cluster comparisons.",
+  "run": "python3 methods-kit/cell-states/056-differential-abundance-knn/tool.py --seed 7"
+}

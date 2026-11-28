@@ -1,0 +1,9 @@
+{
+  "id": "041",
+  "slug": "louvain-from-scratch",
+  "area": "cell-states",
+  "title": "Louvain modularity optimisation from scratch",
+  "kind": "build",
+  "summary": "This example clusters a weighted cell graph by optimising modularity. A ring of cliques shows how changing the resolution can recover smaller connected groups.",
+  "run": "python3 methods-kit/cell-states/041-louvain-from-scratch/tool.py --seed 7"
+}

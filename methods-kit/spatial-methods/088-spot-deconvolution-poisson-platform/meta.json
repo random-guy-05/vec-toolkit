@@ -1,0 +1,9 @@
+{
+  "id": "088",
+  "slug": "spot-deconvolution-poisson-platform",
+  "area": "spatial-methods",
+  "title": "Spot deconvolution with a Poisson likelihood and platform effects",
+  "kind": "build",
+  "summary": "Estimate spot composition and gene-specific platform capture effects under a Poisson model. The example shows how differences in tissue composition make these effects easier to distinguish.",
+  "run": "python3 methods-kit/spatial-methods/088-spot-deconvolution-poisson-platform/tool.py --seed 7"
+}

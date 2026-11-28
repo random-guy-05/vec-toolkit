@@ -1,0 +1,9 @@
+{
+  "id": "174",
+  "slug": "vertex-model-epithelium",
+  "area": "developmental-models",
+  "title": "A 2D vertex model of an epithelium",
+  "kind": "teach",
+  "summary": "Represent a flat epithelial sheet as polygons with shared vertices and relax a simple mechanical energy. The demo compares the energy and force residual before and after moving a small patch of cells.",
+  "run": "python3 methods-kit/developmental-models/174-vertex-model-epithelium/tool.py --seed 7"
+}

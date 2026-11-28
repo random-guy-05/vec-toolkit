@@ -1,0 +1,9 @@
+{
+  "id": "133",
+  "slug": "within-batch-treatment-effects",
+  "area": "perturbation-modelling",
+  "title": "Estimating treatment effects with controls shared across batches",
+  "kind": "teach",
+  "summary": "Compare pooled and within-batch treatment effects when existing control and treatment observations are unevenly distributed. The example uses synthetic readouts with a known effect.",
+  "run": "python3 methods-kit/perturbation-modelling/133-within-batch-treatment-effects/tool.py --seed 7"
+}

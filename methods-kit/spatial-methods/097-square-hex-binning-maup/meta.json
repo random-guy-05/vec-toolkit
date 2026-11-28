@@ -1,0 +1,9 @@
+{
+  "id": "097",
+  "slug": "square-hex-binning-maup",
+  "area": "spatial-methods",
+  "title": "Square versus hexagonal binning and the modifiable areal unit problem",
+  "kind": "teach",
+  "summary": "Compare how square and hexagonal grids change spatial summaries of the same tissue cells. The example varies bin size and alignment while keeping the underlying measurements fixed.",
+  "run": "python3 methods-kit/spatial-methods/097-square-hex-binning-maup/tool.py --seed 7"
+}

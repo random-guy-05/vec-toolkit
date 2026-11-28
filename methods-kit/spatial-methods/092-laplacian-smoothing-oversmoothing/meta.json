@@ -1,0 +1,9 @@
+{
+  "id": "092",
+  "slug": "laplacian-smoothing-oversmoothing",
+  "area": "spatial-methods",
+  "title": "Graph-Laplacian smoothing of spatial expression and detecting over-smoothing",
+  "kind": "build",
+  "summary": "Smooth spatial expression by penalising differences between neighbouring observations. A planted boundary shows how denoising and preserving local contrast can favour different smoothing strengths.",
+  "run": "python3 methods-kit/spatial-methods/092-laplacian-smoothing-oversmoothing/tool.py --seed 7"
+}

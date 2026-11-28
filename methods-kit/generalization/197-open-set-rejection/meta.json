@@ -1,0 +1,9 @@
+{
+  "id": "197",
+  "slug": "open-set-rejection",
+  "area": "generalization",
+  "title": "Open-set rejection: refusing to label cells of an unseen type",
+  "kind": "build",
+  "summary": "Give an atlas annotator an explicit unknown-type outcome. Two novelty scores illustrate complementary failure modes when a query class lies between known types or beyond them.",
+  "run": "python3 methods-kit/generalization/197-open-set-rejection/tool.py --seed 7"
+}

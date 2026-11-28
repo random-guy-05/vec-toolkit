@@ -1,0 +1,9 @@
+{
+  "id": "013",
+  "slug": "empirical-bayes-location-scale-batch",
+  "area": "preprocessing",
+  "title": "Location/scale batch correction with empirical-Bayes shrinkage",
+  "kind": "build",
+  "summary": "Estimate batch-level location and scale shifts and stabilize small-batch estimates by pooling across genes. The synthetic example compares retaining a biological covariate in the correction to leaving it out.",
+  "run": "python3 methods-kit/preprocessing/013-empirical-bayes-location-scale-batch/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "177",
+  "slug": "fourier-period-counting",
+  "area": "developmental-models",
+  "title": "Counting periodic structures in a 1D expression profile by Fourier analysis",
+  "kind": "build",
+  "summary": "Estimate the spacing of recurring structures from an equally sampled expression profile. A Fourier peak identifies the strongest periodic component after a linear trend is removed.",
+  "run": "python3 methods-kit/developmental-models/177-fourier-period-counting/tool.py --seed 7"
+}

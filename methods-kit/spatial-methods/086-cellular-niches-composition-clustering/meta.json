@@ -1,0 +1,9 @@
+{
+  "id": "086",
+  "slug": "cellular-niches-composition-clustering",
+  "area": "spatial-methods",
+  "title": "Cellular niches: clustering neighbourhood-composition vectors",
+  "kind": "build",
+  "summary": "Describe spatial niches by clustering local cell-type compositions. The example examines how neighbour count and the composition transform change the recovered niches.",
+  "run": "python3 methods-kit/spatial-methods/086-cellular-niches-composition-clustering/tool.py --seed 7"
+}

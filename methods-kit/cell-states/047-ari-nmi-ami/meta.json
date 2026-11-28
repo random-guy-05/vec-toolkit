@@ -1,0 +1,9 @@
+{
+  "id": "047",
+  "slug": "ari-nmi-ami",
+  "area": "cell-states",
+  "title": "Comparing clusterings with ARI, NMI and AMI",
+  "kind": "teach",
+  "summary": "This example compares partitions of the same cells by pair agreement and mutual information. The simulations show how adjusting for chance changes the interpretation as the candidate partition gets finer.",
+  "run": "python3 methods-kit/cell-states/047-ari-nmi-ami/tool.py --seed 7"
+}

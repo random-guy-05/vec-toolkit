@@ -1,0 +1,9 @@
+{
+  "id": "040",
+  "slug": "geometric-sketching-rare-states",
+  "area": "representation",
+  "title": "Geometric sketching versus uniform subsampling for rare states",
+  "kind": "build",
+  "summary": "Subsample a low-dimensional cell representation by giving occupied regions an equal opportunity to contribute. Compare rare-state coverage with the same number of uniformly selected cells.",
+  "run": "python3 methods-kit/representation/040-geometric-sketching-rare-states/tool.py --seed 7"
+}

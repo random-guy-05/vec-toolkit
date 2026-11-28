@@ -1,0 +1,9 @@
+{
+  "id": "159",
+  "slug": "random-walk-with-restart",
+  "area": "gene-networks",
+  "title": "Random walk with restart for gene prioritisation",
+  "kind": "build",
+  "summary": "Rank nodes by stationary proximity to a supplied set of seed nodes in a developmental co-expression graph. A restart step keeps probability centred on the supplied seeds.",
+  "run": "python3 methods-kit/gene-networks/159-random-walk-with-restart/tool.py --seed 7"
+}

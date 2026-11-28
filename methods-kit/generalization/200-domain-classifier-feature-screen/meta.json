@@ -1,0 +1,9 @@
+{
+  "id": "200",
+  "slug": "domain-classifier-feature-screen",
+  "area": "generalization",
+  "title": "Removing features that identify the batch: a domain-classifier screen",
+  "kind": "build",
+  "summary": "Screen individual features for their ability to identify an acquisition batch. The example shows how filtering affects both batch prediction and cell-state information under balanced and confounded designs.",
+  "run": "python3 methods-kit/generalization/200-domain-classifier-feature-screen/tool.py --seed 7"
+}

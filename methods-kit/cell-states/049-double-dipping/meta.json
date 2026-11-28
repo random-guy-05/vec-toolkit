@@ -1,0 +1,9 @@
+{
+  "id": "049",
+  "slug": "double-dipping",
+  "area": "cell-states",
+  "title": "Double dipping in marker tests after clustering",
+  "kind": "teach",
+  "summary": "Clustering and marker tests on the same measurements can manufacture low p-values in a homogeneous population. This simulation contrasts data-derived labels with independent labels and a feature split.",
+  "run": "python3 methods-kit/cell-states/049-double-dipping/tool.py --seed 7"
+}

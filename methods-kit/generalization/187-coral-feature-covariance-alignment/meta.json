@@ -1,0 +1,9 @@
+{
+  "id": "187",
+  "slug": "coral-feature-covariance-alignment",
+  "area": "generalization",
+  "title": "CORAL: aligning feature covariances across domains",
+  "kind": "build",
+  "summary": "Align covariance across two expression datasets with CORAL. The example shows how a source-trained classifier responds to a simulated difference in feature covariance.",
+  "run": "python3 methods-kit/generalization/187-coral-feature-covariance-alignment/tool.py --seed 7"
+}

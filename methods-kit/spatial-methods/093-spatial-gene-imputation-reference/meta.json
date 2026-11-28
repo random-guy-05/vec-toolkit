@@ -1,0 +1,9 @@
+{
+  "id": "093",
+  "slug": "spatial-gene-imputation-reference",
+  "area": "spatial-methods",
+  "title": "Imputing unmeasured genes in spatial data from a single-cell reference",
+  "kind": "build",
+  "summary": "Predict unmeasured spatial genes from a transcriptomic reference linked by shared panel genes. The example uses masked measured genes to check how much the panel supports.",
+  "run": "python3 methods-kit/spatial-methods/093-spatial-gene-imputation-reference/tool.py --seed 7"
+}

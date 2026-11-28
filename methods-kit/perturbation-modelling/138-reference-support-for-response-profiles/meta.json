@@ -1,0 +1,9 @@
+{
+  "id": "138",
+  "slug": "reference-support-for-response-profiles",
+  "area": "perturbation-modelling",
+  "title": "Flagging predicted perturbation responses that leave the data manifold",
+  "kind": "build",
+  "summary": "Compare a candidate response profile with measured reference profiles along the reference subspace and off it. The example distinguishes novel directions from unusual positions in familiar directions.",
+  "run": "python3 methods-kit/perturbation-modelling/138-reference-support-for-response-profiles/tool.py --seed 7"
+}

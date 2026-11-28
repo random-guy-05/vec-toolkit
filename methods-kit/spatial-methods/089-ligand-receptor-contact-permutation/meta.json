@@ -1,0 +1,9 @@
+{
+  "id": "089",
+  "slug": "ligand-receptor-contact-permutation",
+  "area": "spatial-methods",
+  "title": "Ligand–receptor co-expression scores with a label-permutation null",
+  "kind": "build",
+  "summary": "Compare ligand and receptor co-expression along spatial contacts. The example contrasts expression and cell-type label permutations on synthetic tissue.",
+  "run": "python3 methods-kit/spatial-methods/089-ligand-receptor-contact-permutation/tool.py --seed 7"
+}

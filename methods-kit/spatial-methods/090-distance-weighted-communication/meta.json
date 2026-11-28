@@ -1,0 +1,9 @@
+{
+  "id": "090",
+  "slug": "distance-weighted-communication",
+  "area": "spatial-methods",
+  "title": "Distance-weighted cell–cell communication scores",
+  "kind": "build",
+  "summary": "Estimate spatial co-expression between a ligand in one cell type and a receptor in another using distance-decaying weights. A synthetic tissue illustrates how an independently measured response can inform the distance scale.",
+  "run": "python3 methods-kit/spatial-methods/090-distance-weighted-communication/tool.py --seed 7"
+}

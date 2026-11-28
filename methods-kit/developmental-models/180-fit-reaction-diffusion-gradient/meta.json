@@ -1,0 +1,9 @@
+{
+  "id": "180",
+  "slug": "fit-reaction-diffusion-gradient",
+  "area": "developmental-models",
+  "title": "Fitting a reaction–diffusion model's parameters to a measured gradient",
+  "kind": "build",
+  "summary": "Estimate the decay length of a steady one-dimensional diffusion–degradation gradient with a constant measurement background. With an independent diffusion estimate, the fitted length determines the corresponding decay rate.",
+  "run": "python3 methods-kit/developmental-models/180-fit-reaction-diffusion-gradient/tool.py --seed 7"
+}

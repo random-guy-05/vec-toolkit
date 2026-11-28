@@ -1,0 +1,9 @@
+{
+  "id": "154",
+  "slug": "transcription-factor-activity-prior-regression",
+  "area": "gene-networks",
+  "title": "Transcription-factor activity by regression on a prior network",
+  "kind": "build",
+  "summary": "Infer latent activity from normalized expression and a supplied signed target matrix. This example uses a ridge fit to handle overlap between regulator footprints.",
+  "run": "python3 methods-kit/gene-networks/154-transcription-factor-activity-prior-regression/tool.py --seed 7"
+}

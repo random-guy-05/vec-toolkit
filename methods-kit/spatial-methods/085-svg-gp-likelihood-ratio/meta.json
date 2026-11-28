@@ -1,0 +1,9 @@
+{
+  "id": "085",
+  "slug": "svg-gp-likelihood-ratio",
+  "area": "spatial-methods",
+  "title": "Spatially variable genes by Gaussian-process likelihood ratio",
+  "kind": "build",
+  "summary": "Use Gaussian-process likelihood ratios to find spatially structured expression and estimate the scale of each pattern. The example compares a simulated null with the boundary-mixture approximation.",
+  "run": "python3 methods-kit/spatial-methods/085-svg-gp-likelihood-ratio/tool.py --seed 7"
+}

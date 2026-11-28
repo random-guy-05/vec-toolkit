@@ -1,0 +1,9 @@
+{
+  "id": "009",
+  "slug": "cell-cycle-scoring-and-regression",
+  "area": "preprocessing",
+  "title": "Cell-cycle scoring and what regressing it out removes",
+  "kind": "build",
+  "summary": "Summarize cell-cycle expression with abundance-matched controls, then remove the measured linear association with those scores. The simulation exposes when cell-type differences also change.",
+  "run": "python3 methods-kit/preprocessing/009-cell-cycle-scoring-and-regression/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "185",
+  "slug": "conformal-sets-cell-type-annotation",
+  "area": "generalization",
+  "title": "Conformal prediction sets for cell-type annotation",
+  "kind": "build",
+  "summary": "Return sets of plausible cell types with split-conformal prediction. The example compares two score rules and shows why coverage and set size both matter.",
+  "run": "python3 methods-kit/generalization/185-conformal-sets-cell-type-annotation/tool.py --seed 7"
+}

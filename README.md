@@ -6,6 +6,15 @@ Each folder was its own repository. They were merged here with full commit histo
 
 > Community resources only. The official challenge pages are the source of truth for rules, data and scoring.
 
+## Open Methods Kit
+
+The [Open Methods Kit](methods-kit/README.md) contains 200 reusable NumPy examples for single-cell analysis, spatial statistics, developmental modelling and transferring models between datasets. Each method includes a synthetic example, tests and notes on applying it to your own data. See the [MIT license](methods-kit/LICENSE).
+
+```bash
+python3 -m pip install -r methods-kit/requirements.txt
+python3 methods-kit/run_all.py
+```
+
 ## Future Edition Toolkit
 
 [`future-edition`](future-edition/README.md) has 200 self-contained items for the next edition, 20 in each of ten areas: local validation, metric behaviour, benchmark design, leaderboard analytics, submission tooling, 3D geometry, baselines, statistics, agent-track reproducibility and onboarding. Every item has its own NumPy-only tool, tests of the mechanism it demonstrates, a write-up and its real seed-7 output. All data are synthetic.

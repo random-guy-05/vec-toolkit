@@ -1,0 +1,9 @@
+{
+  "id": "184",
+  "slug": "split-conformal-regression-intervals",
+  "area": "generalization",
+  "title": "Split-conformal prediction intervals for expression regression",
+  "kind": "build",
+  "summary": "Construct split-conformal intervals for a continuous expression prediction. The synthetic time course compares constant-width intervals with widths that adapt to changes in measurement variability.",
+  "run": "python3 methods-kit/generalization/184-split-conformal-regression-intervals/tool.py --seed 7"
+}

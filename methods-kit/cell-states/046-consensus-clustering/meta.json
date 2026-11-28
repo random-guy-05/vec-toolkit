@@ -1,0 +1,9 @@
+{
+  "id": "046",
+  "slug": "consensus-clustering",
+  "area": "cell-states",
+  "title": "Consensus clustering with a co-association matrix",
+  "kind": "build",
+  "summary": "A consensus matrix tracks how often a pair clusters together when both cells appear in a subsample. This example uses the matrix to spot ambiguous group assignments and obtain a final partition.",
+  "run": "python3 methods-kit/cell-states/046-consensus-clustering/tool.py --seed 7"
+}

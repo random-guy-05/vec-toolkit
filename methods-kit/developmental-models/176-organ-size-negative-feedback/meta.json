@@ -1,0 +1,9 @@
+{
+  "id": "176",
+  "slug": "organ-size-negative-feedback",
+  "area": "developmental-models",
+  "title": "Organ size control by negative feedback on proliferation",
+  "kind": "teach",
+  "summary": "Model a tissue population whose proliferation rate falls as it grows. The same feedback law moves differently sized initial populations toward a predictable equilibrium.",
+  "run": "python3 methods-kit/developmental-models/176-organ-size-negative-feedback/tool.py --seed 7"
+}

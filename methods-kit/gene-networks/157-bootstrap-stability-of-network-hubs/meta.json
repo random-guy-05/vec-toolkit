@@ -1,0 +1,9 @@
+{
+  "id": "157",
+  "slug": "bootstrap-stability-of-network-hubs",
+  "area": "gene-networks",
+  "title": "Hub genes: centrality measures and their bootstrap stability",
+  "kind": "build",
+  "summary": "Measure degree and eigenvector centrality and estimate how often each feature ranks as a hub after resampling observations. The example includes one planted highly connected feature.",
+  "run": "python3 methods-kit/gene-networks/157-bootstrap-stability-of-network-hubs/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "099",
+  "slug": "spatially-blocked-cross-validation",
+  "area": "spatial-methods",
+  "title": "Spatially blocked cross-validation against spatial autocorrelation leakage",
+  "kind": "build",
+  "summary": "Compare random cell folds with contiguous and buffered spatial folds. A synthetic expression field illustrates how nearby observations change estimates of out-of-region prediction error.",
+  "run": "python3 methods-kit/spatial-methods/099-spatially-blocked-cross-validation/tool.py --seed 7"
+}

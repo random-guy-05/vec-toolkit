@@ -1,0 +1,9 @@
+{
+  "id": "039",
+  "slug": "isomap-geodesics",
+  "area": "representation",
+  "title": "Isomap geodesics and short-circuit edges",
+  "kind": "build",
+  "summary": "Embed samples using shortest-path distances through a neighbour graph. A folded synthetic trajectory demonstrates how a graph shortcut can collapse the distance between different ends.",
+  "run": "python3 methods-kit/representation/039-isomap-geodesics/tool.py --seed 7"
+}

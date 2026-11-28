@@ -1,0 +1,9 @@
+{
+  "id": "094",
+  "slug": "entropic-transport-cell-placement",
+  "area": "spatial-methods",
+  "title": "Placing dissociated cells into a tissue with entropic transport on expression similarity",
+  "kind": "build",
+  "summary": "Place dissociated cells probabilistically into a tissue using shared expression and a capacity constraint. The coupling records how much cell mass is assigned to each candidate location.",
+  "run": "python3 methods-kit/spatial-methods/094-entropic-transport-cell-placement/tool.py --seed 7"
+}

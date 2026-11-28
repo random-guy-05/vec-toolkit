@@ -1,0 +1,9 @@
+{
+  "id": "170",
+  "slug": "keller-segel-chemotaxis",
+  "area": "developmental-models",
+  "title": "Chemotaxis toward a gradient: a Keller–Segel toy",
+  "kind": "teach",
+  "summary": "Simulate a cell density that diffuses and drifts up the gradient of a diffusible cue. A conservative face-flux update makes it possible to distinguish redistribution from a change in total cell number.",
+  "run": "python3 methods-kit/developmental-models/170-keller-segel-chemotaxis/tool.py --seed 7"
+}

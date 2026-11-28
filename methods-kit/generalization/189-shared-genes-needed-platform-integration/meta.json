@@ -1,0 +1,9 @@
+{
+  "id": "189",
+  "slug": "shared-genes-needed-platform-integration",
+  "area": "generalization",
+  "title": "How many shared genes do you need to integrate two platforms?",
+  "kind": "build",
+  "summary": "Measure how the size and composition of a shared gene panel affect cell-type transfer between platforms. Synthetic panels contrast random selection with ranking genes on the labelled reference.",
+  "run": "python3 methods-kit/generalization/189-shared-genes-needed-platform-integration/tool.py --seed 7"
+}

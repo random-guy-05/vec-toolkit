@@ -1,0 +1,9 @@
+{
+  "id": "032",
+  "slug": "phate-potential-distance",
+  "area": "representation",
+  "title": "Potential-distance embedding of a branching process (PHATE-style)",
+  "kind": "build",
+  "summary": "Build a diffusion representation from local distances, transform transition probabilities into potentials, and embed the resulting distances. Synthetic chain and branching examples show how diffusion time changes the geometry.",
+  "run": "python3 methods-kit/representation/032-phate-potential-distance/tool.py --seed 7"
+}

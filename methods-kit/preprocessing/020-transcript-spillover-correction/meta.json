@@ -1,0 +1,9 @@
+{
+  "id": "020",
+  "slug": "transcript-spillover-correction",
+  "area": "preprocessing",
+  "title": "Transcript spillover between neighbouring cells in imaging data: simulate and correct",
+  "kind": "build",
+  "summary": "Model transcript sharing across neighbouring segmented cells and estimate a global sharing rate from type-specific markers. Given that rate, undo the expected mixing through nonnegative least squares.",
+  "run": "python3 methods-kit/preprocessing/020-transcript-spillover-correction/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "044",
+  "slug": "spectral-eigengap",
+  "area": "cell-states",
+  "title": "Spectral clustering with eigengap selection",
+  "kind": "build",
+  "summary": "This example clusters a kNN graph in the coordinates of its smallest Laplacian eigenvectors. A gap in the eigenvalues suggests a plausible number of communities.",
+  "run": "python3 methods-kit/cell-states/044-spectral-eigengap/tool.py --seed 7"
+}

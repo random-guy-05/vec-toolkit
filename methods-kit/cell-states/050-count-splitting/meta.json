@@ -1,0 +1,9 @@
+{
+  "id": "050",
+  "slug": "count-splitting",
+  "area": "cell-states",
+  "title": "Count splitting for inference after clustering",
+  "kind": "build",
+  "summary": "This example divides a count matrix into one copy for clustering and one for inference. It compares binomial thinning with a negative-binomial-aware split under known dispersion.",
+  "run": "python3 methods-kit/cell-states/050-count-splitting/tool.py --seed 7"
+}

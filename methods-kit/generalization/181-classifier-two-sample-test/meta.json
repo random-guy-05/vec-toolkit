@@ -1,0 +1,9 @@
+{
+  "id": "181",
+  "slug": "classifier-two-sample-test",
+  "area": "generalization",
+  "title": "Classifier two-sample test for dataset shift",
+  "kind": "build",
+  "summary": "Test whether expression profiles from two datasets are distinguishable with held-out predictions. Mean and variance shifts show which patterns a linear or quadratic classifier can detect.",
+  "run": "python3 methods-kit/generalization/181-classifier-two-sample-test/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "051",
+  "slug": "knn-label-transfer",
+  "area": "cell-states",
+  "title": "kNN label transfer with confidence and rejection",
+  "kind": "build",
+  "summary": "A neighbour vote transfers cell labels from a reference embedding. This example compares rejection by vote share, reference distance and their combination.",
+  "run": "python3 methods-kit/cell-states/051-knn-label-transfer/tool.py --seed 7"
+}

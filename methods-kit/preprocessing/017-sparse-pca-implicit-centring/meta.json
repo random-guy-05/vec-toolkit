@@ -1,0 +1,9 @@
+{
+  "id": "017",
+  "slug": "sparse-pca-implicit-centring",
+  "area": "preprocessing",
+  "title": "PCA on sparse counts without densifying: implicit centring",
+  "kind": "build",
+  "summary": "Calculate centered principal components of a sparse cell-by-gene matrix by applying the centering correction inside matrix products. The example checks the leading singular values and subspace against a dense reference.",
+  "run": "python3 methods-kit/preprocessing/017-sparse-pca-implicit-centring/tool.py --seed 7"
+}

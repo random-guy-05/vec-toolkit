@@ -1,0 +1,9 @@
+{
+  "id": "058",
+  "slug": "hierarchical-linkage",
+  "area": "cell-states",
+  "title": "Hierarchical clustering by linkage and tree cuts",
+  "kind": "build",
+  "summary": "This example constructs agglomerative trees by single, complete and average linkage. A chain between two dense groups illustrates how linkage changes the cut.",
+  "run": "python3 methods-kit/cell-states/058-hierarchical-linkage/tool.py --seed 7"
+}

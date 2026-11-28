@@ -1,0 +1,9 @@
+{
+  "id": "117",
+  "slug": "gaussian-interpolation-continuous-condition",
+  "area": "generative",
+  "title": "Interpolating a generative model across a continuous condition",
+  "kind": "build",
+  "summary": "Interpolate the full mean and covariance of a Gaussian model between measured conditions using Gaussian optimal transport. The two endpoints describe distributions of synthetic cell measurements.",
+  "run": "python3 methods-kit/generative/117-gaussian-interpolation-continuous-condition/tool.py --seed 7"
+}

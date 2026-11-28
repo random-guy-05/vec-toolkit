@@ -1,0 +1,9 @@
+{
+  "id": "082",
+  "slug": "pair-correlation-colocalisation",
+  "area": "spatial-methods",
+  "title": "Pair correlation function for cell-type co-localisation",
+  "kind": "build",
+  "summary": "Estimate the distances at which two cell types co-localise or avoid each other. The example checks a kernel-smoothed pair correlation against spatial patterns with known answers.",
+  "run": "python3 methods-kit/spatial-methods/082-pair-correlation-colocalisation/tool.py --seed 7"
+}

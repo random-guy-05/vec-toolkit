@@ -1,0 +1,9 @@
+{
+  "id": "081",
+  "slug": "ripley-k-l-envelopes",
+  "area": "spatial-methods",
+  "title": "Ripley's K and L with edge correction and simulation envelopes",
+  "kind": "build",
+  "summary": "Measure whether cells cluster or disperse at different distances from each other. A rectangular edge correction and random-placement simulations provide a reference envelope.",
+  "run": "python3 methods-kit/spatial-methods/081-ripley-k-l-envelopes/tool.py --seed 7"
+}

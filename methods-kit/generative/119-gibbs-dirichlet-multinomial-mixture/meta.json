@@ -1,0 +1,9 @@
+{
+  "id": "119",
+  "slug": "gibbs-dirichlet-multinomial-mixture",
+  "area": "generative",
+  "title": "Gibbs sampling for a Dirichlet-multinomial composition model",
+  "kind": "build",
+  "summary": "Infer mixture membership of specimens with composition counts using a collapsed Gibbs sampler. Each component is a Dirichlet-multinomial distribution with fixed concentration parameters.",
+  "run": "python3 methods-kit/generative/119-gibbs-dirichlet-multinomial-mixture/tool.py --seed 7"
+}

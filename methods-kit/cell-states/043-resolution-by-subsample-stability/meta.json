@@ -1,0 +1,9 @@
+{
+  "id": "043",
+  "slug": "resolution-by-subsample-stability",
+  "area": "cell-states",
+  "title": "Choosing a clustering resolution by subsample stability",
+  "kind": "build",
+  "summary": "Repeated cell subsampling measures how sensitive a graph partition is to imperfect sampling. The example compares candidate resolutions on planted groups and a single smooth population.",
+  "run": "python3 methods-kit/cell-states/043-resolution-by-subsample-stability/tool.py --seed 7"
+}

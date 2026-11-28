@@ -1,0 +1,9 @@
+{
+  "id": "191",
+  "slug": "bootstrap-ensembles-uncertainty-under-shift",
+  "area": "generalization",
+  "title": "Bootstrap ensembles and uncertainty under shift",
+  "kind": "build",
+  "summary": "Use bootstrap model ensembles to compare predictive spread inside and outside the training range. Polynomial and radial-basis models illustrate how their extrapolation assumptions affect the spread.",
+  "run": "python3 methods-kit/generalization/191-bootstrap-ensembles-uncertainty-under-shift/tool.py --seed 7"
+}

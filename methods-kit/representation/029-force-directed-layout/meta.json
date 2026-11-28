@@ -1,0 +1,9 @@
+{
+  "id": "029",
+  "slug": "force-directed-layout",
+  "area": "representation",
+  "title": "Force-directed layout of a kNN graph",
+  "kind": "build",
+  "summary": "Draw a cell-neighbour graph with a force-directed layout and check the forces against an energy gradient. Diagnostics characterize local edge lengths and agreement with graph distances.",
+  "run": "python3 methods-kit/representation/029-force-directed-layout/tool.py --seed 7"
+}

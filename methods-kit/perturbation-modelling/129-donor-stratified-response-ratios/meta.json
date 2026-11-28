@@ -1,0 +1,9 @@
+{
+  "id": "129",
+  "slug": "donor-stratified-response-ratios",
+  "area": "perturbation-modelling",
+  "title": "Donor-stratified response ratios with uncertainty",
+  "kind": "build",
+  "summary": "Estimate the geometric mean of paired treatment-to-control response ratios across donors. Each donor contributes one effect, even when the number of measured cells varies.",
+  "run": "python3 methods-kit/perturbation-modelling/129-donor-stratified-response-ratios/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "038",
+  "slug": "intrinsic-dimension-mle-twonn",
+  "area": "representation",
+  "title": "Intrinsic dimension: maximum-likelihood and two-nearest-neighbour estimators",
+  "kind": "build",
+  "summary": "Estimate how many local coordinates describe a sampled manifold using nearest-neighbour distance ratios. Examples compare the effect of noise, neighbourhood size and finite sampling.",
+  "run": "python3 methods-kit/representation/038-intrinsic-dimension-mle-twonn/tool.py --seed 7"
+}

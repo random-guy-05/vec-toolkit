@@ -1,0 +1,9 @@
+{
+  "id": "195",
+  "slug": "controlled-shift-sweeps",
+  "area": "generalization",
+  "title": "Controlled shift sweeps for stress-testing your own model",
+  "kind": "build",
+  "summary": "Measure how a fixed cell-type classifier responds to controlled changes in expression data. Severity sweeps and reference comparisons reveal which shifts matter for an intended use.",
+  "run": "python3 methods-kit/generalization/195-controlled-shift-sweeps/tool.py --seed 7"
+}

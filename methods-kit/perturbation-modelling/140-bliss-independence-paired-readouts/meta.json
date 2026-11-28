@@ -1,0 +1,9 @@
+{
+  "id": "140",
+  "slug": "bliss-independence-paired-readouts",
+  "area": "perturbation-modelling",
+  "title": "Bliss independence and synergy for combination perturbations",
+  "kind": "build",
+  "summary": "Estimate departure from Bliss independence for two observed fractional responses. The example resamples paired replicates to retain shared variation across conditions.",
+  "run": "python3 methods-kit/perturbation-modelling/140-bliss-independence-paired-readouts/tool.py --seed 7"
+}

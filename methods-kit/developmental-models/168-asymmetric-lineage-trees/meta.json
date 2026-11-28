@@ -1,0 +1,9 @@
+{
+  "id": "168",
+  "slug": "asymmetric-lineage-trees",
+  "area": "developmental-models",
+  "title": "Lineage trees with asymmetric divisions and timed fate commitment",
+  "kind": "build",
+  "summary": "Simulate stem-cell lineage trees with symmetric and asymmetric divisions, then compare population summaries with branching-process calculations. A timed fate model relates between-clone composition variance to a commitment generation.",
+  "run": "python3 methods-kit/developmental-models/168-asymmetric-lineage-trees/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "196",
+  "slug": "few-shot-annotation-prototypes",
+  "area": "generalization",
+  "title": "Few-shot annotation with class prototypes",
+  "kind": "build",
+  "summary": "Annotate new cell types from a small labelled support set using class prototypes. The example tests whether whitening variation within established types improves annotation of held-out types.",
+  "run": "python3 methods-kit/generalization/196-few-shot-annotation-prototypes/tool.py --seed 7"
+}

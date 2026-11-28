@@ -1,0 +1,9 @@
+{
+  "id": "188",
+  "slug": "fine-tuning-toward-source-weights",
+  "area": "generalization",
+  "title": "Fine-tuning toward source weights with few target samples",
+  "kind": "build",
+  "summary": "Adapt a linear prediction model to a small labelled target dataset by shrinking coefficients toward source weights. Exact leave-one-out calculations select the strength of that shrinkage.",
+  "run": "python3 methods-kit/generalization/188-fine-tuning-toward-source-weights/tool.py --seed 7"
+}

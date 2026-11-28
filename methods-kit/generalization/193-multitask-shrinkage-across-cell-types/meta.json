@@ -1,0 +1,9 @@
+{
+  "id": "193",
+  "slug": "multitask-shrinkage-across-cell-types",
+  "area": "generalization",
+  "title": "Multi-task shrinkage across cell types",
+  "kind": "build",
+  "summary": "Fit separate cell-type regressions while shrinking coefficients toward a shared model. Synthetic rare and common populations show how partial pooling changes prediction error.",
+  "run": "python3 methods-kit/generalization/193-multitask-shrinkage-across-cell-types/tool.py --seed 7"
+}

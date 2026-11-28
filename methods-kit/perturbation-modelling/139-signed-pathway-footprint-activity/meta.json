@@ -1,0 +1,9 @@
+{
+  "id": "139",
+  "slug": "signed-pathway-footprint-activity",
+  "area": "perturbation-modelling",
+  "title": "Pathway-footprint activity scores for perturbations",
+  "kind": "build",
+  "summary": "Summarize observed response effects using a signed prior footprint and a stratified gene-label null. Positive and negative footprint weights represent expected directions of change.",
+  "run": "python3 methods-kit/perturbation-modelling/139-signed-pathway-footprint-activity/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "153",
+  "slug": "coexpression-modules-soft-threshold-tom",
+  "area": "gene-networks",
+  "title": "Co-expression modules with a soft threshold and topological overlap",
+  "kind": "build",
+  "summary": "Group co-expressed features using a soft-powered correlation graph and topological overlap. The example illustrates the sensitivity of module recovery to the graph power.",
+  "run": "python3 methods-kit/gene-networks/153-coexpression-modules-soft-threshold-tom/tool.py --seed 7"
+}

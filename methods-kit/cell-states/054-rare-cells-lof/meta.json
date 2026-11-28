@@ -1,0 +1,9 @@
+{
+  "id": "054",
+  "slug": "rare-cells-lof",
+  "area": "cell-states",
+  "title": "Finding rare cell states with local outlier scores",
+  "kind": "build",
+  "summary": "Local outlier factor compares a cell’s local density with the densities of its neighbours. This example shows how the choice of neighbourhood size changes sensitivity to a small, internally dense group.",
+  "run": "python3 methods-kit/cell-states/054-rare-cells-lof/tool.py --seed 7"
+}

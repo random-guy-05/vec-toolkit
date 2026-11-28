@@ -1,0 +1,9 @@
+{
+  "id": "182",
+  "slug": "importance-weighting-covariate-shift",
+  "area": "generalization",
+  "title": "Importance weighting for covariate shift with a logistic density ratio",
+  "kind": "build",
+  "summary": "Fit a model for a target dataset by weighting labelled source cells according to their density in the target. The example reports both target prediction error and the effective size of the weighted source sample.",
+  "run": "python3 methods-kit/generalization/182-importance-weighting-covariate-shift/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "048",
+  "slug": "marker-gene-ranking",
+  "area": "cell-states",
+  "title": "Ranking marker genes by AUROC, effect size and specificity",
+  "kind": "build",
+  "summary": "This example compares four marker-ranking criteria on genes with different detection profiles. The ranking differences help distinguish candidates for identity markers from candidates for strong differential expression.",
+  "run": "python3 methods-kit/cell-states/048-marker-gene-ranking/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "178",
+  "slug": "noise-propagation-cascades",
+  "area": "developmental-models",
+  "title": "Noise propagation in gene expression cascades",
+  "kind": "teach",
+  "summary": "Simulate fluctuations around the operating point of a two-stage expression cascade. The exact Gaussian transition makes it possible to separate the upstream noise that propagates downstream from fluctuations introduced in the second stage.",
+  "run": "python3 methods-kit/developmental-models/178-noise-propagation-cascades/tool.py --seed 7"
+}

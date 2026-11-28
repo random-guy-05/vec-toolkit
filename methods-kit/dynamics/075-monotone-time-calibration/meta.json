@@ -1,0 +1,9 @@
+{
+  "id": "075",
+  "slug": "monotone-time-calibration",
+  "area": "dynamics",
+  "title": "Mapping pseudotime to developmental time with monotone regression",
+  "kind": "build",
+  "summary": "This example uses the pool-adjacent-violators algorithm to fit a nondecreasing map from pseudotime to measured time. The synthetic case illustrates a nonlinear map and gives a check on held-out observations.",
+  "run": "python3 methods-kit/dynamics/075-monotone-time-calibration/tool.py --seed 7"
+}

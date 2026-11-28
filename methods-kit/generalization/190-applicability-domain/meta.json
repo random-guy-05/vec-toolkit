@@ -1,0 +1,9 @@
+{
+  "id": "190",
+  "slug": "applicability-domain",
+  "area": "generalization",
+  "title": "Applicability domain: flagging inputs outside the training data",
+  "kind": "build",
+  "summary": "Flag query cells outside the support of the reference used to train a model. The example contrasts per-gene ranges, linear leverage and neighbourhood distance when expression correlations change.",
+  "run": "python3 methods-kit/generalization/190-applicability-domain/tool.py --seed 7"
+}

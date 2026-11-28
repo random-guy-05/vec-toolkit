@@ -1,0 +1,9 @@
+{
+  "id": "115",
+  "slug": "conditional-mixture-density-regression",
+  "area": "generative",
+  "title": "Mixture density networks for conditional outputs with several modes",
+  "kind": "build",
+  "summary": "Fit two Gaussian regression components and learn how their probabilities vary with a continuous condition. The toy example recovers two responses at the same condition.",
+  "run": "python3 methods-kit/generative/115-conditional-mixture-density-regression/tool.py --seed 7"
+}

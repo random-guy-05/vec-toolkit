@@ -1,0 +1,9 @@
+{
+  "id": "116",
+  "slug": "hierarchical-specimen-simulation",
+  "area": "generative",
+  "title": "Hierarchical model of cells within specimens: generating specimen variation",
+  "kind": "build",
+  "summary": "Estimate between-specimen and within-specimen variance with a Gaussian random-intercept model. Then simulate specimens whose cells share the same specimen effect.",
+  "run": "python3 methods-kit/generative/116-hierarchical-specimen-simulation/tool.py --seed 7"
+}

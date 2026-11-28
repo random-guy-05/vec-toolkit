@@ -1,0 +1,9 @@
+{
+  "id": "071",
+  "slug": "lineage-neighbour-joining",
+  "area": "dynamics",
+  "title": "Reconstructing lineage trees from categorical readouts by neighbour joining",
+  "kind": "build",
+  "summary": "This example turns observed categorical readouts into pairwise dissimilarities and reconstructs an unrooted lineage tree. A synthetic clade matrix isolates the effect of missing observations on the recovered topology.",
+  "run": "python3 methods-kit/dynamics/071-lineage-neighbour-joining/tool.py --seed 7"
+}

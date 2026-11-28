@@ -1,0 +1,9 @@
+{
+  "id": "114",
+  "slug": "held-out-likelihood-count-models",
+  "area": "generative",
+  "title": "Held-out likelihood for comparing count models",
+  "kind": "build",
+  "summary": "Compare Poisson and negative-binomial mixtures by their log likelihood on cells set aside before fitting. The example reports paired differences for models evaluated on the same synthetic cells.",
+  "run": "python3 methods-kit/generative/114-held-out-likelihood-count-models/tool.py --seed 7"
+}

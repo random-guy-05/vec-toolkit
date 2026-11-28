@@ -1,0 +1,9 @@
+{
+  "id": "166",
+  "slug": "cellular-potts-cell-sorting",
+  "area": "developmental-models",
+  "title": "Cell sorting by differential adhesion in a cellular Potts model",
+  "kind": "teach",
+  "summary": "Simulate the sorting of mixed animal cells whose boundary sites can copy neighbouring cell identities. The contact penalty competes with a target-volume term, and the demo tracks interfaces between different types.",
+  "run": "python3 methods-kit/developmental-models/166-cellular-potts-cell-sorting/tool.py --seed 7"
+}

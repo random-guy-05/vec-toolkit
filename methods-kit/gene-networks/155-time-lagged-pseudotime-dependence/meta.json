@@ -1,0 +1,9 @@
+{
+  "id": "155",
+  "slug": "time-lagged-pseudotime-dependence",
+  "area": "gene-networks",
+  "title": "Time-lagged dependence along pseudotime for edge direction",
+  "kind": "build",
+  "summary": "Compare directional lagged prediction after conditioning on the past of the response itself. Ordered synthetic profiles show the difference between direction-sensitive prediction and simultaneous correlation.",
+  "run": "python3 methods-kit/gene-networks/155-time-lagged-pseudotime-dependence/tool.py --seed 7"
+}

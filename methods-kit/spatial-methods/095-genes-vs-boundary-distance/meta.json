@@ -1,0 +1,9 @@
+{
+  "id": "095",
+  "slug": "genes-vs-boundary-distance",
+  "area": "spatial-methods",
+  "title": "Genes that change with distance to a tissue boundary",
+  "kind": "build",
+  "summary": "Test for spatial expression trends toward or away from a segmented tissue boundary. The example fits within-specimen slopes and separates them from specimen-level shifts.",
+  "run": "python3 methods-kit/spatial-methods/095-genes-vs-boundary-distance/tool.py --seed 7"
+}

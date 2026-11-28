@@ -1,0 +1,9 @@
+{
+  "id": "078",
+  "slug": "pseudotime-population-balance",
+  "area": "dynamics",
+  "title": "Population balance on pseudotime with density, drift and birth–death",
+  "kind": "build",
+  "summary": "This example evolves a density along a synthetic developmental coordinate with prescribed drift and local growth or loss. It contrasts mass-conserving transport with changing population mass.",
+  "run": "python3 methods-kit/dynamics/078-pseudotime-population-balance/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "179",
+  "slug": "planar-cell-polarity-feedback",
+  "area": "developmental-models",
+  "title": "Planar cell polarity by local feedback alignment",
+  "kind": "teach",
+  "summary": "Model how local interactions align cell orientations in the plane of a tissue. A weak directional cue can align the resulting pattern to a shared axis.",
+  "run": "python3 methods-kit/developmental-models/179-planar-cell-polarity-feedback/tool.py --seed 7"
+}

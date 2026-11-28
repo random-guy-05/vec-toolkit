@@ -1,0 +1,9 @@
+{
+  "id": "194",
+  "slug": "invariant-causal-prediction",
+  "area": "generalization",
+  "title": "Invariant causal prediction: features whose relation holds across environments",
+  "kind": "build",
+  "summary": "Look for predictors whose outcome relationship holds across environments. In synthetic environments, a residual-invariance test separates the planted parents from correlated features.",
+  "run": "python3 methods-kit/generalization/194-invariant-causal-prediction/tool.py --seed 7"
+}

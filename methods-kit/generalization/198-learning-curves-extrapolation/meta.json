@@ -1,0 +1,9 @@
+{
+  "id": "198",
+  "slug": "learning-curves-extrapolation",
+  "area": "generalization",
+  "title": "Learning curves: fitting and extrapolating performance versus data size",
+  "kind": "build",
+  "summary": "Estimate how prediction error changes with the number of labelled observations. Two examples compare power-law fits with and without an irreducible error floor.",
+  "run": "python3 methods-kit/generalization/198-learning-curves-extrapolation/tool.py --seed 7"
+}

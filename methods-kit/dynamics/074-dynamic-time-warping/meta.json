@@ -1,0 +1,9 @@
+{
+  "id": "074",
+  "slug": "dynamic-time-warping",
+  "area": "dynamics",
+  "title": "Aligning two trajectories with dynamic time warping",
+  "kind": "build",
+  "summary": "Dynamic time warping aligns comparable trajectories sampled with different timing. This example exposes the monotone path so you can inspect how much each series was stretched.",
+  "run": "python3 methods-kit/dynamics/074-dynamic-time-warping/tool.py --seed 7"
+}

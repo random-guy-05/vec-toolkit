@@ -1,0 +1,9 @@
+{
+  "id": "199",
+  "slug": "target-like-validation-set",
+  "area": "generalization",
+  "title": "Picking a validation set that looks like the target domain",
+  "kind": "build",
+  "summary": "Use unlabelled target profiles to identify validation cells that resemble an intended application domain. The example compares random, whole-group and classifier-selected splits while exposing the loss of training coverage.",
+  "run": "python3 methods-kit/generalization/199-target-like-validation-set/tool.py --seed 7"
+}

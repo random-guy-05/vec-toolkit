@@ -1,0 +1,9 @@
+{
+  "id": "096",
+  "slug": "domain-interfaces",
+  "area": "spatial-methods",
+  "title": "Detecting the interfaces between spatial domains",
+  "kind": "build",
+  "summary": "Locate internal interfaces in a segmented tissue and measure physical contact lengths between region labels. An anisotropic grid shows why edge direction and spacing matter.",
+  "run": "python3 methods-kit/spatial-methods/096-domain-interfaces/tool.py --seed 7"
+}

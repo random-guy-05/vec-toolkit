@@ -1,0 +1,9 @@
+{
+  "id": "183",
+  "slug": "label-shift-em-priors",
+  "area": "generalization",
+  "title": "Label shift: re-estimating class priors in a new dataset with EM",
+  "kind": "build",
+  "summary": "Estimate changes in cell-type proportions from classifier outputs on unlabelled cells. The example compares EM prior adjustment with a confusion-matrix estimate.",
+  "run": "python3 methods-kit/generalization/183-label-shift-em-priors/tool.py --seed 7"
+}

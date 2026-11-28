@@ -1,0 +1,9 @@
+{
+  "id": "079",
+  "slug": "metastable-markov-macrostates",
+  "area": "dynamics",
+  "title": "Metastable macrostates from a cell-state Markov chain",
+  "kind": "build",
+  "summary": "This example uses slow modes of a reversible graph walk to identify two metastable sets. It measures how much stationary probability leaks out of either set in one step.",
+  "run": "python3 methods-kit/dynamics/079-metastable-markov-macrostates/tool.py --seed 7"
+}

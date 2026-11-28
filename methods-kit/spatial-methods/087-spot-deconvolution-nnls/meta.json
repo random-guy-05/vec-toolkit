@@ -1,0 +1,9 @@
+{
+  "id": "087",
+  "slug": "spot-deconvolution-nnls",
+  "area": "spatial-methods",
+  "title": "Spot deconvolution with non-negative least squares",
+  "kind": "build",
+  "summary": "Estimate cell-type mixtures in spatial spots using non-negative least squares and a single-cell reference. Synthetic spots demonstrate the effects of read depth and similar reference profiles.",
+  "run": "python3 methods-kit/spatial-methods/087-spot-deconvolution-nnls/tool.py --seed 7"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "091",
+  "slug": "potts-hmrf-spatial-domains",
+  "area": "spatial-methods",
+  "title": "Spatial domains with a Potts-model (HMRF) smoothing of labels",
+  "kind": "build",
+  "summary": "Segment noisy spatial observations into coherent regions with a Gaussian Potts hidden Markov random field. Compare how weak and strong neighbour agreement penalties affect domain recovery.",
+  "run": "python3 methods-kit/spatial-methods/091-potts-hmrf-spatial-domains/tool.py --seed 7"
+}

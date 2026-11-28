@@ -1,0 +1,9 @@
+{
+  "id": "186",
+  "slug": "class-conditional-mondrian-conformal",
+  "area": "generalization",
+  "title": "Class-conditional (Mondrian) conformal coverage",
+  "kind": "build",
+  "summary": "Calibrate conformal prediction sets separately for each cell type. A rare-class example shows how good average coverage can coexist with poor coverage of one type.",
+  "run": "python3 methods-kit/generalization/186-class-conditional-mondrian-conformal/tool.py --seed 7"
+}

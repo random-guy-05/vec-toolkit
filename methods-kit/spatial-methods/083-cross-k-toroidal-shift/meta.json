@@ -1,0 +1,9 @@
+{
+  "id": "083",
+  "slug": "cross-k-toroidal-shift",
+  "area": "spatial-methods",
+  "title": "Cross-type K function with a toroidal-shift null",
+  "kind": "build",
+  "summary": "Test whether two spatial cell types are independently distributed while preserving clustering within each type. The example compares a toroidal-shift null with a cell-label shuffle.",
+  "run": "python3 methods-kit/spatial-methods/083-cross-k-toroidal-shift/tool.py --seed 7"
+}
