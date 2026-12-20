@@ -108,6 +108,17 @@ pip install -e '.[dev]'
 pytest
 ```
 
+### Check all Python packages
+
+From the repository root in a fresh Python 3.13 virtual environment, run
+
+```bash
+python -m pip install pytest $(for file in tools/*/pyproject.toml; do dirname "$file"; done)
+python tools/check_packages.py
+```
+
+Each package runs in a separate process so identically named tests stay independent. Pass folder names to check a subset, for example `python tools/check_packages.py bootstrap profile`. The scorer packages use scikit-learn below 1.8 to retain the interface tested with veckit 0.1.2. If the operating system restricts process listing, the profiler can only count memory it has permission to observe.
+
 ## Licensing
 
 Every project keeps its own `LICENSE` file (all MIT). See each folder for the copyright line that applies.

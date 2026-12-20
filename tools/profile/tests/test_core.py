@@ -43,3 +43,14 @@ def test_summary():
 def test_empty_summary_rejected():
     with pytest.raises(ValueError):
         summarize([])
+
+
+def test_restricted_process_listing_keeps_parent_memory():
+    from unittest.mock import Mock
+
+    from vec_profile.core import process_tree_rss
+
+    process = Mock()
+    process.memory_info.return_value.rss = 1024
+    process.children.side_effect = PermissionError("restricted process listing")
+    assert process_tree_rss(process) == 1024

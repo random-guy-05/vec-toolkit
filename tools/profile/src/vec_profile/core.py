@@ -14,13 +14,13 @@ def process_tree_rss(process: psutil.Process) -> int:
     try:
         total += process.memory_info().rss
         children = process.children(recursive=True)
-    except (psutil.NoSuchProcess, psutil.AccessDenied):
+    except (psutil.NoSuchProcess, psutil.AccessDenied, PermissionError):
         return total
 
     for child in children:
         try:
             total += child.memory_info().rss
-        except (psutil.NoSuchProcess, psutil.AccessDenied):
+        except (psutil.NoSuchProcess, psutil.AccessDenied, PermissionError):
             continue
     return total
 
