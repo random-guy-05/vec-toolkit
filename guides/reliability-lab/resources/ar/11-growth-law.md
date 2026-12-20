@@ -11,8 +11,8 @@
 أنشئ بيئة جديدة، واستنسخ المستودع، وثبّت المكتبة المحددة. نفّذ الأمر من المجلد الرئيسي للمستودع. اقرأ النتيجة قبل تعديل الشيفرة. الأوامر ومفاتيح JSON معرّفات برمجية مشتركة بين النسخ، ولذلك تبقى كما هي.
 
 ```sh
-git clone https://github.com/random-guy-05/vec-reliability-lab.git
-cd vec-reliability-lab
+git clone https://github.com/random-guy-05/vec-toolkit.git
+cd vec-toolkit/guides/reliability-lab
 python3 -m venv .venv
 # macOS/Linux; Windows: .venv\Scripts\activate
 . .venv/bin/activate

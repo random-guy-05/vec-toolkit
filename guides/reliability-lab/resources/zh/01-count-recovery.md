@@ -11,8 +11,8 @@ CP10K 去掉每行总量。若正计数存在共同整数因子，最小正表�
 新建环境、克隆仓库并安装指定依赖。在仓库根目录执行命令。先阅读未修改代码的输出，再尝试扩展实验。命令和 JSON 键是各语言版本共用的代码标识符，不应翻译。
 
 ```sh
-git clone https://github.com/random-guy-05/vec-reliability-lab.git
-cd vec-reliability-lab
+git clone https://github.com/random-guy-05/vec-toolkit.git
+cd vec-toolkit/guides/reliability-lab
 python3 -m venv .venv
 # macOS/Linux; Windows: .venv\Scripts\activate
 . .venv/bin/activate

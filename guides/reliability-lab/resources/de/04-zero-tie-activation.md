@@ -11,8 +11,8 @@ Quantiltransport muss entscheiden, welche ranggleichen Nullwerte aktiviert werde
 Erstellen Sie eine neue Umgebung, klonen Sie das Repository und installieren Sie die angegebene Abhängigkeit. Führen Sie den Befehl im Hauptverzeichnis aus. Lesen Sie zuerst die unveränderte Ausgabe. Befehle und JSON-Schlüssel sind in allen Sprachausgaben dieselben Code-Bezeichner.
 
 ```sh
-git clone https://github.com/random-guy-05/vec-reliability-lab.git
-cd vec-reliability-lab
+git clone https://github.com/random-guy-05/vec-toolkit.git
+cd vec-toolkit/guides/reliability-lab
 python3 -m venv .venv
 # macOS/Linux; Windows: .venv\Scripts\activate
 . .venv/bin/activate

@@ -9,8 +9,8 @@ ReproBox packages the public local scorer and the standard scientific Python sta
 Requirements: Docker Desktop / Docker Engine.
 
 ```bash
-git clone <this-repository>
-cd vec-reprobox
+git clone https://github.com/random-guy-05/vec-toolkit.git
+cd vec-toolkit/tools/reprobox
 make smoke
 ```
 

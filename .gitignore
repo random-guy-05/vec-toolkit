@@ -7,3 +7,8 @@ __pycache__/
 build/
 dist/
 .DS_Store
+
+# Local configuration and generated files
+.env
+.env.*
+!.env.example

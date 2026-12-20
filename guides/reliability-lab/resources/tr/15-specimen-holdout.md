@@ -11,8 +11,8 @@ Rastgele hücre bölmesi aynı embriyodan hücreleri eğitim ve teste dağıtabi
 Yeni bir ortam oluşturun, depoyu klonlayın ve belirtilen bağımlılığı kurun. Komutu depo kökünde çalıştırın. Önce kodu değiştirmeden çıktıyı okuyun. Komutlar ve JSON anahtarları bütün dil sürümlerinde ortak kod tanımlayıcılarıdır.
 
 ```sh
-git clone https://github.com/random-guy-05/vec-reliability-lab.git
-cd vec-reliability-lab
+git clone https://github.com/random-guy-05/vec-toolkit.git
+cd vec-toolkit/guides/reliability-lab
 python3 -m venv .venv
 # macOS/Linux; Windows: .venv\Scripts\activate
 . .venv/bin/activate

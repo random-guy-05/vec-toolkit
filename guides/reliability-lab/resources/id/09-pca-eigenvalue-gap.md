@@ -11,8 +11,8 @@ Nilai eigen berulang tidak menentukan sumbu individual secara unik. Gangguan kov
 Buat lingkungan baru, klon repositori, dan pasang dependensi yang disebutkan. Jalankan perintah dari direktori utama repositori. Baca keluaran sebelum mengubah kode. Perintah dan kunci JSON adalah pengenal kode yang sama pada semua edisi.
 
 ```sh
-git clone https://github.com/random-guy-05/vec-reliability-lab.git
-cd vec-reliability-lab
+git clone https://github.com/random-guy-05/vec-toolkit.git
+cd vec-toolkit/guides/reliability-lab
 python3 -m venv .venv
 # macOS/Linux; Windows: .venv\Scripts\activate
 . .venv/bin/activate

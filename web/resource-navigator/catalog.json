@@ -255,7 +255,7 @@
       "General"
     ],
     "title": "VEC BatchRank — Batch Candidate Selection and Stability Ranking for Veckit",
-    "url": "https://github.com/random-guy-05/vec-batchrank",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/batchrank",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -267,7 +267,7 @@
       "T3"
     ],
     "title": "VEC Diff — Scorer-Aware Comparison of .h5ad Prediction Files",
-    "url": "https://github.com/random-guy-05/vec-diff",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/diff",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -277,7 +277,7 @@
       "General"
     ],
     "title": "VEC SampleCheck — Cell-Count Sensitivity Testing for Local Scoring",
-    "url": "https://github.com/random-guy-05/vec-samplecheck",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/samplecheck",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -287,7 +287,7 @@
       "General"
     ],
     "title": "VEC Score Delta — Direction-Aware Comparison of veckit results",
-    "url": "https://github.com/random-guy-05/vec-score-delta",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/score-delta",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -298,7 +298,7 @@
       "T3"
     ],
     "title": "VEC SpatialQC — Geometry Sanity Checks for T2/T3 predictions",
-    "url": "https://github.com/random-guy-05/vec-spatialqc",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/spatialqc",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -310,7 +310,7 @@
       "T3"
     ],
     "title": "VEC CollapseCheck — Pre-Submission Population-Collapse Detector",
-    "url": "https://github.com/random-guy-05/vec-collapsecheck",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/collapsecheck",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -322,7 +322,7 @@
       "T3"
     ],
     "title": "VEC Slim — Safely Remove Non-Scoring AnnData Baggage from Submissions",
-    "url": "https://github.com/random-guy-05/vec-slim",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/slim",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -335,7 +335,7 @@
       "Agent"
     ],
     "title": "VEC Multilingual Starter — Zero-to-First-Submission Guides in Nine Languages",
-    "url": "https://github.com/random-guy-05/vec-multilingual-starter",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/guides/multilingual-starter",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -440,7 +440,7 @@
       "General"
     ],
     "title": "VEC SplitForge — leakage-audited pseudo-validation split builder",
-    "url": "https://github.com/random-guy-05/vec-splitforge",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/splitforge",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -450,7 +450,7 @@
       "General"
     ],
     "title": "VEC ReproBox — tested Docker/devcontainer environment for the VEC scorer",
-    "url": "https://github.com/random-guy-05/vec-reprobox",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/reprobox",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -460,7 +460,7 @@
       "General"
     ],
     "title": "VEC Bootstrap — cell-sampling uncertainty for local VEC scores",
-    "url": "https://github.com/random-guy-05/vec-bootstrap",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/bootstrap",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -472,7 +472,7 @@
       "T3"
     ],
     "title": "VEC MetricLens — gene-level and spatial debugging for local VEC scores",
-    "url": "https://github.com/random-guy-05/vec-metriclens",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/metriclens",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -621,7 +621,7 @@
       "Agent"
     ],
     "title": "VEC Visual Cheatsheet Pack - twelve editable reference graphics for the Challenge",
-    "url": "https://github.com/random-guy-05/vec-visual-cheatsheets",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/guides/visual-cheatsheets",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -631,7 +631,7 @@
       "General"
     ],
     "title": "VEC P3 Survival Guide - illustrated final-phase guide for 20 October",
-    "url": "https://github.com/random-guy-05/vec-p3-survival-guide",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/guides/p3-survival-guide",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -643,7 +643,7 @@
       "T3"
     ],
     "title": "VEC Metric Cards - nine visual reference cards for the official scoring metrics",
-    "url": "https://github.com/random-guy-05/vec-metric-cards",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/guides/metric-cards",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -655,7 +655,7 @@
       "T3"
     ],
     "title": "VEC Failure Mode Gallery - visual atlas of common prediction failures and metric symptoms",
-    "url": "https://github.com/random-guy-05/vec-failure-gallery",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/guides/failure-gallery",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -665,7 +665,7 @@
       "T1"
     ],
     "title": "VEC LogCheck — heuristic warning for raw-count H5ADs",
-    "url": "https://github.com/random-guy-05/vec-logcheck",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/logcheck",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -677,7 +677,7 @@
       "T3"
     ],
     "title": "VEC PanelGuard — safely repair gene-order mismatches",
-    "url": "https://github.com/random-guy-05/vec-panelguard",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/panelguard",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -689,7 +689,7 @@
       "T3"
     ],
     "title": "VEC P3 Freeze — immutable bundles for final submissions",
-    "url": "https://github.com/random-guy-05/vec-p3-freeze",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/p3-freeze",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -699,7 +699,7 @@
       "General"
     ],
     "title": "VEC RunLog — append-only provenance for scoring runs",
-    "url": "https://github.com/random-guy-05/vec-runlog",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/runlog",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -709,7 +709,7 @@
       "General"
     ],
     "title": "VEC Determinism — scorer-aware exporter reproducibility",
-    "url": "https://github.com/random-guy-05/vec-determinism",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/determinism",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -719,7 +719,7 @@
       "General"
     ],
     "title": "VEC MethodCard — reproducibility record for methods and artifacts",
-    "url": "https://github.com/random-guy-05/vec-methodcard",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/methodcard",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -729,7 +729,7 @@
       "General"
     ],
     "title": "VEC Profile — runtime and memory profiler for local scoring",
-    "url": "https://github.com/random-guy-05/vec-profile",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/profile",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -739,7 +739,7 @@
       "General"
     ],
     "title": "VEC EnvCheck — quick diagnostics for local environments",
-    "url": "https://github.com/random-guy-05/vec-envcheck",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/envcheck",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -761,7 +761,7 @@
       "General"
     ],
     "title": "VEC R Data Tour — inspect Challenge H5ADs with Bioconductor",
-    "url": "https://github.com/random-guy-05/vec-r-data-tour",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/guides/r-data-tour",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -771,7 +771,7 @@
       "General"
     ],
     "title": "VEC Community Resource Navigator — searchable community directory",
-    "url": "https://random-guy-05.github.io/vec-resource-navigator/",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/web/resource-navigator/index.html",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -781,7 +781,7 @@
       "General"
     ],
     "title": "VEC Slurm Starter — cluster job templates for scoring and model runs",
-    "url": "https://github.com/random-guy-05/vec-slurm-starter",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/hpc/slurm-starter",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -791,7 +791,7 @@
       "General"
     ],
     "title": "VEC Peer Workshop Kit — facilitator-ready workshop for a reproducible first workflow",
-    "url": "https://github.com/random-guy-05/vec-workshop-kit",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/guides/workshop-kit",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -801,7 +801,7 @@
       "General"
     ],
     "title": "VEC Peer Workshop — reproducible first workflow (Español)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/first-workflow/es.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/first-workflow/es.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -811,7 +811,7 @@
       "General"
     ],
     "title": "VEC 同伴工作坊：可复现的起步流程（简体中文）",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/first-workflow/zh-CN.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/first-workflow/zh-CN.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -821,7 +821,7 @@
       "General"
     ],
     "title": "Atelier VEC entre pairs : flux reproductible (français)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/first-workflow/fr.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/first-workflow/fr.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -831,7 +831,7 @@
       "General"
     ],
     "title": "VEC सहकर्मी कार्यशाला: दोहराने योग्य कार्यप्रवाह (हिंदी)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/first-workflow/hi.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/first-workflow/hi.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -841,7 +841,7 @@
       "General"
     ],
     "title": "VEC ピアワークショップ：再現可能なワークフロー（日本語）",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/first-workflow/ja.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/first-workflow/ja.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -851,7 +851,7 @@
       "General"
     ],
     "title": "VEC 동료 워크숍: 재현 가능한 워크플로 (한국어)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/first-workflow/ko.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/first-workflow/ko.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -861,7 +861,7 @@
       "General"
     ],
     "title": "Oficina VEC entre pares: fluxo reproduzível (português do Brasil)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/first-workflow/pt-BR.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/first-workflow/pt-BR.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -871,7 +871,7 @@
       "General"
     ],
     "title": "ورشة VEC بين الزملاء: سير عمل قابل لإعادة الإنتاج (العربية)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/first-workflow/ar.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/first-workflow/ar.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -881,7 +881,7 @@
       "T2"
     ],
     "title": "Task 2 Workshop: Reasoning Across Space and Time (English)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t2-spatial/en.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t2-spatial/en.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -891,7 +891,7 @@
       "T2"
     ],
     "title": "Taller Task 2: razonar sobre espacio y tiempo (español)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t2-spatial/es.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t2-spatial/es.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -901,7 +901,7 @@
       "T2"
     ],
     "title": "Task 2 工作坊：理解时空预测（简体中文）",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t2-spatial/zh-CN.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t2-spatial/zh-CN.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -911,7 +911,7 @@
       "T2"
     ],
     "title": "Atelier Task 2 : espace, temps et coordonnées locales (français)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t2-spatial/fr.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t2-spatial/fr.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -921,7 +921,7 @@
       "T2"
     ],
     "title": "Task 2 ワークショップ：時空間予測を読み解く（日本語）",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t2-spatial/ja.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t2-spatial/ja.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -931,7 +931,7 @@
       "T2"
     ],
     "title": "Task 2 워크숍: 시공간 예측 이해하기 (한국어)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t2-spatial/ko.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t2-spatial/ko.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -941,7 +941,7 @@
       "T2"
     ],
     "title": "Oficina Task 2: raciocinar sobre espaço e tempo (português do Brasil)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t2-spatial/pt-BR.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t2-spatial/pt-BR.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -951,7 +951,7 @@
       "T3"
     ],
     "title": "Task 3 Workshop: Predict the Perturbation Response (English)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t3-perturbation/en.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t3-perturbation/en.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -961,7 +961,7 @@
       "T3"
     ],
     "title": "Taller Task 3: predecir la respuesta a una perturbación (español)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t3-perturbation/es.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t3-perturbation/es.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -971,7 +971,7 @@
       "T3"
     ],
     "title": "Task 3 工作坊：预测扰动响应（简体中文）",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t3-perturbation/zh-CN.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t3-perturbation/zh-CN.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -981,7 +981,7 @@
       "T3"
     ],
     "title": "Atelier Task 3 : réponse à une perturbation (français)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t3-perturbation/fr.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t3-perturbation/fr.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -991,7 +991,7 @@
       "T3"
     ],
     "title": "Task 3 ワークショップ：摂動応答を予測する（日本語）",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t3-perturbation/ja.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t3-perturbation/ja.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1001,7 +1001,7 @@
       "T3"
     ],
     "title": "Task 3 워크숍: perturbation 반응 예측하기 (한국어)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t3-perturbation/ko.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t3-perturbation/ko.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1011,7 +1011,7 @@
       "T3"
     ],
     "title": "Oficina Task 3: resposta à perturbação (português do Brasil)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t3-perturbation/pt-BR.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t3-perturbation/pt-BR.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1021,7 +1021,7 @@
       "General"
     ],
     "title": "VEC PBS + LSF Starter — research-cluster job templates beyond Slurm",
-    "url": "https://github.com/random-guy-05/vec-pbs-lsf-starter",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/hpc/pbs-lsf-starter",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1033,7 +1033,7 @@
       "T3"
     ],
     "title": "VEC Cohort Audit — metadata-only cell composition profiles across stages",
-    "url": "https://github.com/random-guy-05/vec-cohort-audit",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/cohort-audit",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1043,7 +1043,7 @@
       "General"
     ],
     "title": "VEC Resource Link Audit — conservative checker for shared community links",
-    "url": "https://github.com/random-guy-05/vec-resource-link-audit",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/resource-link-audit",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1053,7 +1053,7 @@
       "T3"
     ],
     "title": "VEC Replicate Range — paired Task 3 biological-replicate sensitivity report",
-    "url": "https://github.com/random-guy-05/vec-replicate-range",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/tools/replicate-range",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1063,7 +1063,7 @@
       "General"
     ],
     "title": "VEC Rule Scenario Trainer — 33 rule cases in English, Spanish, and Simplified Chinese",
-    "url": "https://random-guy-05.github.io/vec-rule-scenario-trainer/",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/web/rule-scenario-trainer/index.html",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1073,7 +1073,7 @@
       "General"
     ],
     "title": "VEC P3 Attempt Ledger — offline tracker for two scored submissions per board",
-    "url": "https://github.com/random-guy-05/vec-p3-attempt-ledger",
+    "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/web/p3-attempt-ledger",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1083,7 +1083,7 @@
       "T1"
     ],
     "title": "Task 1 Workshop: Forecasting a Changing Cell Population",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t1-temporal/en.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t1-temporal/en.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1093,7 +1093,7 @@
       "T1"
     ],
     "title": "Task-1-Workshop auf Deutsch: Eine sich verändernde Zellpopulation prognostizieren",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t1-temporal/de.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t1-temporal/de.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1103,7 +1103,7 @@
       "T1"
     ],
     "title": "Laboratorio Task 1 in italiano: prevedere una popolazione cellulare in cambiamento",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t1-temporal/it.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t1-temporal/it.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1113,7 +1113,7 @@
       "T1"
     ],
     "title": "Task 1 Atölyesi: Değişen bir hücre popülasyonunu tahmin etme",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t1-temporal/tr.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t1-temporal/tr.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1123,7 +1123,7 @@
       "T1"
     ],
     "title": "Taller Task 1: Pronosticar una población celular cambiante",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t1-temporal/es.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t1-temporal/es.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1133,7 +1133,7 @@
       "T1"
     ],
     "title": "Task 1 工作坊：预测不断变化的细胞群体",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t1-temporal/zh-CN.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t1-temporal/zh-CN.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1143,7 +1143,7 @@
       "T1"
     ],
     "title": "Atelier Task 1 : prévoir une population cellulaire en évolution",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t1-temporal/fr.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t1-temporal/fr.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1153,7 +1153,7 @@
       "T1"
     ],
     "title": "Task 1 ワークショップ：変化する細胞集団を予測する",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t1-temporal/ja.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t1-temporal/ja.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1163,7 +1163,7 @@
       "T1"
     ],
     "title": "Task 1 워크숍: 변화하는 세포 집단 예측하기",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t1-temporal/ko.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t1-temporal/ko.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1173,7 +1173,7 @@
       "T1"
     ],
     "title": "Oficina Task 1: prever uma população celular em transformação",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t1-temporal/pt-BR.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t1-temporal/pt-BR.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1183,7 +1183,7 @@
       "T1"
     ],
     "title": "Task 1 कार्यशाला: बदलती कोशिका आबादी का पूर्वानुमान",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t1-temporal/hi.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t1-temporal/hi.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1193,7 +1193,7 @@
       "T1"
     ],
     "title": "ورشة Task 1: التنبؤ بمجموعة خلوية متغيرة",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t1-temporal/ar.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t1-temporal/ar.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1203,7 +1203,7 @@
       "T2"
     ],
     "title": "Task-2-Workshop auf Deutsch: Räumliche und zeitliche Vorhersagen einordnen",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t2-spatial/de.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t2-spatial/de.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1213,7 +1213,7 @@
       "T2"
     ],
     "title": "Task 2 Workshop in italiano: ragionare tra spazio e tempo",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t2-spatial/it.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t2-spatial/it.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1223,7 +1223,7 @@
       "T2"
     ],
     "title": "Task 2 Atölyesi: Uzay ve zaman boyunca akıl yürütme",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t2-spatial/tr.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t2-spatial/tr.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1233,7 +1233,7 @@
       "T2"
     ],
     "title": "Task 2 कार्यशाला: स्थान और समय के साथ तर्क करना",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t2-spatial/hi.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t2-spatial/hi.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1243,7 +1243,7 @@
       "T2"
     ],
     "title": "ورشة Task 2: التفكير عبر المكان والزمن",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t2-spatial/ar.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t2-spatial/ar.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1253,7 +1253,7 @@
       "T3"
     ],
     "title": "Task-3-Workshop auf Deutsch: Die Antwort auf eine Perturbation vorhersagen",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t3-perturbation/de.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t3-perturbation/de.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1263,7 +1263,7 @@
       "T3"
     ],
     "title": "Laboratorio Task 3 in italiano: prevedere la risposta a una perturbazione",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t3-perturbation/it.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t3-perturbation/it.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1273,7 +1273,7 @@
       "T3"
     ],
     "title": "Task 3 Atölyesi: Perturbasyon yanıtını tahmin etme",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t3-perturbation/tr.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t3-perturbation/tr.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1283,7 +1283,7 @@
       "T3"
     ],
     "title": "Task 3 कार्यशाला: perturbation प्रतिक्रिया का पूर्वानुमान",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t3-perturbation/hi.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t3-perturbation/hi.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1293,7 +1293,7 @@
       "T3"
     ],
     "title": "ورشة Task 3: التنبؤ باستجابة الاضطراب",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t3-perturbation/ar.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t3-perturbation/ar.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1303,7 +1303,7 @@
       "General"
     ],
     "title": "VEC Peer-Workshop auf Deutsch: Einen reproduzierbaren Workflow starten",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/first-workflow/de.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/first-workflow/de.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1313,7 +1313,7 @@
       "General"
     ],
     "title": "Laboratorio VEC tra pari in italiano: avviare un flusso riproducibile",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/first-workflow/it.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/first-workflow/it.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1323,7 +1323,7 @@
       "General"
     ],
     "title": "VEC Akran Atölyesi: Tekrarlanabilir bir iş akışına başlama",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/first-workflow/tr.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/first-workflow/tr.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1336,7 +1336,7 @@
       "Agent"
     ],
     "title": "VEC Pathway Builder — multilingual guided routes to a useful next step",
-    "url": "https://random-guy-05.github.io/vec-pathway-builder/",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/web/pathway-builder/index.html",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1346,7 +1346,7 @@
       "General"
     ],
     "title": "Lokakarya VEC bersama rekan: Memulai Alur Kerja yang Dapat Direproduksi (Bahasa Indonesia)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/first-workflow/id.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/first-workflow/id.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1356,7 +1356,7 @@
       "General"
     ],
     "title": "Hội thảo VEC cùng đồng nghiệp: Bắt đầu với quy trình có thể tái lập (Tiếng Việt)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/first-workflow/vi.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/first-workflow/vi.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1366,7 +1366,7 @@
       "T1"
     ],
     "title": "Lokakarya Task 1: Memprediksi Populasi Sel yang Berubah (Bahasa Indonesia)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t1-temporal/id.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t1-temporal/id.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1376,7 +1376,7 @@
       "T1"
     ],
     "title": "Hội thảo Task 1: Dự đoán quần thể tế bào đang thay đổi (Tiếng Việt)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t1-temporal/vi.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t1-temporal/vi.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1386,7 +1386,7 @@
       "T2"
     ],
     "title": "Lokakarya Task 2: Menalar Ruang dan Waktu (Bahasa Indonesia)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t2-spatial/id.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t2-spatial/id.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1396,7 +1396,7 @@
       "T2"
     ],
     "title": "Hội thảo Task 2: Suy luận về không gian và thời gian (Tiếng Việt)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t2-spatial/vi.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t2-spatial/vi.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1406,7 +1406,7 @@
       "T3"
     ],
     "title": "Lokakarya Task 3: Memprediksi Respons Perturbasi (Bahasa Indonesia)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t3-perturbation/id.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t3-perturbation/id.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1416,7 +1416,7 @@
       "T3"
     ],
     "title": "Hội thảo Task 3: Dự đoán phản ứng với perturbation (Tiếng Việt)",
-    "url": "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/t3-perturbation/vi.md",
+    "url": "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/t3-perturbation/vi.md",
     "status": "Filed · not yet reviewed"
   },
   {
@@ -1429,7 +1429,7 @@
       "Agent"
     ],
     "title": "VEC Pathway Builder — Indonesian and Vietnamese interface expansion",
-    "url": "https://github.com/random-guy-05/vec-pathway-builder/commit/02addaa",
+    "url": "https://github.com/random-guy-05/vec-toolkit/commit/02addaa",
     "status": "Filed · not yet reviewed"
   }
 ]

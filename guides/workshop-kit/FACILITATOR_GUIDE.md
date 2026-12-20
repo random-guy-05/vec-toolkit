@@ -12,7 +12,7 @@ For first-time entrants, students, and collaborators who have not yet built a co
 ## Before the session
 
 - Review the current [Challenge overview](https://virtualembryo.ai/challenge), [tasks](https://virtualembryo.ai/challenge/tasks), [rules](https://virtualembryo.ai/challenge/rules), [evaluation](https://virtualembryo.ai/challenge/evaluation), and [live community resources](https://virtualembryo.ai/challenge/resources).
-- Open the [resource navigator](https://random-guy-05.github.io/vec-resource-navigator/) as an optional searchable view. The official resource page is authoritative for the current list and status.
+- Open the [resource navigator](../../web/resource-navigator/index.html) as an optional searchable view. The official resource page is authoritative for the current list and status.
 - Print or share one copy of `PARTICIPANT_WORKSHEET.md` per pair. Display `slides.html` locally; it has no external dependencies.
 - Tell participants not to bring private data, credentials, unpublished results, or hidden evaluation files. All exercises use fictional scenarios.
 - If you cannot verify a date, board rule, or metric detail live, mark it as a follow-up rather than guessing.

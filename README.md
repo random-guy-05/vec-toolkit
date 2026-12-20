@@ -2,7 +2,15 @@
 
 Community tools, guides and templates for the [Virtual Embryo Challenge](https://virtualembryo.ai/challenge) (NeurIPS 2026), collected in one place.
 
-Each folder was its own repository. They were merged here with full commit history, and the original `vec-*` repositories are archived (read-only) but still online, so existing links keep working.
+The 38 original projects now live here with their commit history. Use the links below instead of the retired repositories and Pages sites.
+
+| Goal | Start here |
+| --- | --- |
+| Check a prediction file | [Environment](tools/envcheck/) · [Sample validation](tools/samplecheck/) · [Spatial QC](tools/spatialqc/) |
+| Compare predictions | [Paired bootstrap](tools/bootstrap/) · [Score changes](tools/score-delta/) |
+| Teach a workshop | [Facilitator guide](guides/workshop-kit/FACILITATOR_GUIDE.md) · [Reliability lab](guides/reliability-lab/) |
+| Run interactive tools locally | [Browser apps](#browser-apps) |
+| Prepare cluster jobs | [Slurm](hpc/slurm-starter/) · [PBS and LSF](hpc/pbs-lsf-starter/) |
 
 > Community resources only. The official challenge pages are the source of truth for rules, data and scoring.
 
@@ -65,15 +73,23 @@ python3 future-edition/run_all.py   # every item: CLI + tests
 | [`workshop-kit`](guides/workshop-kit) | Facilitator-ready peer workshop for new Virtual Embryo Challenge participants |
 | [`workshop-series`](guides/workshop-series) | Three facilitator-ready Virtual Embryo Challenge workshops in multiple languages |
 
-## Browser apps (offline, single page)
+## Browser apps
+
+Run the following command from the repository root, then open the [local app directory](http://127.0.0.1:8000/web/). The directory links below show the source files on GitHub.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
 | Project | What it does |
 |---|---|
-| [`participation-workbench`](web/participation-workbench) | Offline-first planning tools to lower practical barriers to participating in the Virtual Embryo Challenge · [live app](https://random-guy-05.github.io/vec-participation-workbench/) |
-| [`pathway-builder`](web/pathway-builder) | Multilingual guided pathways through Virtual Embryo Challenge resources · [live app](https://random-guy-05.github.io/vec-pathway-builder/) |
-| [`rule-scenario-trainer`](web/rule-scenario-trainer) | Offline scenario quiz for VEC data eligibility, Agent Team, P3, and Generality Award rules · [live app](https://random-guy-05.github.io/vec-rule-scenario-trainer/) |
-| [`resource-navigator`](web/resource-navigator) | Searchable, curated index of public Virtual Embryo Challenge community resources · [live app](https://random-guy-05.github.io/vec-resource-navigator/) |
+| [`participation-workbench`](web/participation-workbench) | Offline-first planning tools to lower practical barriers to participating in the Virtual Embryo Challenge · [HTML source](web/participation-workbench/docs/index.html) |
+| [`pathway-builder`](web/pathway-builder) | Multilingual guided pathways through Virtual Embryo Challenge resources · [HTML source](web/pathway-builder/index.html) |
+| [`rule-scenario-trainer`](web/rule-scenario-trainer) | Offline scenario quiz for VEC data eligibility, Agent Team, P3, and Generality Award rules · [HTML source](web/rule-scenario-trainer/index.html) |
+| [`resource-navigator`](web/resource-navigator) | Searchable, curated index of public Virtual Embryo Challenge community resources · [HTML source](web/resource-navigator/index.html) |
 | [`p3-attempt-ledger`](web/p3-attempt-ledger) | Offline manual tracker for VEC P3 scored submissions and unlimited format checks |
+
+Run `python3 web/check_links.py` to validate local page and catalog links without a network connection.
 
 ## HPC job templates
 

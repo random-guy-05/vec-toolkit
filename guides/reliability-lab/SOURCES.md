@@ -15,8 +15,8 @@ Related public resources were checked before writing:
 
 - [Community directory](https://virtualembryo.ai/challenge/resources).
 - [Virtual Embryo Intuition Lab](https://github.com/i-habib/virtual-embryo-community/tree/main/intuition-lab) demonstrates scorer behavior. This collection instead isolates mathematical and observation-process assumptions with small invented arrays; it does not rerun the official scorer.
-- [VEC BatchRank](https://github.com/random-guy-05/vec-batchrank) selects among scored candidates. Lessons 14 and 16 explain limitations of surrogate ordering and correlated variants; they do not replace that tool.
-- [VEC SplitForge](https://github.com/random-guy-05/vec-splitforge) builds audited splits. Lesson 15 demonstrates why the biological grouping unit matters; it is not another split-generation tool.
+- [VEC BatchRank](https://github.com/random-guy-05/vec-toolkit/tree/main/tools/batchrank) selects among scored candidates. Lessons 14 and 16 explain limitations of surrogate ordering and correlated variants; they do not replace that tool.
+- [VEC SplitForge](https://github.com/random-guy-05/vec-toolkit/tree/main/tools/splitforge) builds audited splits. Lesson 15 demonstrates why the biological grouping unit matters; it is not another split-generation tool.
 
 The 300 language-specific reading resources share 20 experiments. Each is an adapted worked lesson with a question, command, output, interpretation, extension and limits. The content is machine-assisted. Translation quality has not been certified by native speakers; automated tests establish code behavior and structural completeness, not linguistic accuracy or biological correctness in an unseen dataset. No audience, uptake, organizer acceptance, affiliation or award commitment is claimed.
 

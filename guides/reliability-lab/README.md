@@ -6,7 +6,7 @@ Independent community teaching material. No official affiliation or endorsement.
 
 ## Start
 
-Python 3.10+ and NumPy are required. Clone this repository, create a virtual environment and install `requirements.txt`. Run `python3 tools/experiments.py --lesson 01 --seed 7`. Full setup instructions, a worked reference output and an interpretation appear in each edition.
+Python 3.10+ and NumPy are required. From the repository root, run `cd guides/reliability-lab`, create a virtual environment and install `requirements.txt`. Run `python3 tools/experiments.py --lesson 01 --seed 7`. Full setup instructions, a worked reference output and an interpretation appear in each edition.
 
 ## Editions
 

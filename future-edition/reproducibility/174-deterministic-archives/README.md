@@ -10,7 +10,7 @@ Submissions are .npz or .h5ad files, and bundles are often tar or gzip archives.
 ## What the tool does
 Effects measured with a simulated clock (`time.time` patched, no waiting) and a simulated Windows (`sys.platform` patched):
 - `np.savez`: bytes follow keyword order and depend on the writing operating system (zip 'made by' field), but not on the clock in current Python and NumPy.
-- `gzip.compress` writes the current time in its header; tar members carry mtime, numeric owner, and user and group names.
+- The example explicitly gives `gzip.compress` a different header timestamp for each build. Tar members carry mtime, numeric owner, and user and group names.
 
 Writers:
 - `deterministic_npz(path, arrays, compress=False)`: sorted members, fixed 1980-01-01 timestamp, `create_system=3`, fixed permissions, `.npy` payload written with `np.lib.format.write_array`.
@@ -52,7 +52,7 @@ Writers:
 ## Reading the result
 - `np.savez` is unchanged one hour later (`true`) but not when keyword order changes (`false`) and not between simulated Linux and Windows (`false`; 3 bytes differ).
 - `deterministic_npz` gives the same bytes under both changes and loads back with `np.load` (`true` for all three flags). Its SHA-256 prefix is `d190df500765c340`; this depends on the NumPy `.npy` format version, so yours can differ.
-- `gzip.compress` differs one hour later (`false`); the deterministic writer repeats and decompresses to the original payload.
+- Timestamped `gzip.compress` output differs one hour later (`false`); the deterministic writer repeats and decompresses to the original payload.
 - A naive tar differs after the file times are touched, records nonzero mtimes, and records the builder's user name; the deterministic tar is identical regardless of input order or times, with mtime 0, uid 0 and empty owner names. The user-name flag reflects the account that ran the demo, so it can be `false` on a machine with no user entry.
 
 ## Use it on your own predictions

@@ -132,7 +132,9 @@
         card.className = "card";
         const heading = document.createElement("h2");
         const link = document.createElement("a");
-        link.href = item.url;
+        // Open bundled apps locally when the catalog is served from the toolkit.
+        const webRoot = "https://github.com/random-guy-05/vec-toolkit/blob/main/web/";
+        link.href = item.url.startsWith(webRoot) ? "../" + item.url.slice(webRoot.length) : item.url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.textContent = item.title;
@@ -152,7 +154,7 @@
     document.querySelector("#filters").addEventListener("change", draw);
     document.querySelector("#filters").addEventListener("reset", () => setTimeout(draw, 0));
 
-    fetch("./catalog.json?version=2026-10-14-13", { cache: "no-store" })
+    fetch("./catalog.json?version=2026-12-20-1", { cache: "no-store" })
       .then(response => {
         if (!response.ok) throw new Error(`Catalog request returned ${response.status}`);
         return response.json();

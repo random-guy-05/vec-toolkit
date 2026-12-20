@@ -11,8 +11,8 @@
 नया परिवेश बनाएँ, रिपॉज़िटरी क्लोन करें और बताई गई निर्भरता स्थापित करें। आदेश रिपॉज़िटरी के मुख्य फ़ोल्डर से चलाएँ। पहले बिना बदलाव का परिणाम पढ़ें, फिर प्रयोग बदलें। आदेश और JSON कुंजियाँ सभी भाषा संस्करणों में समान कोड पहचानकर्ता हैं।
 
 ```sh
-git clone https://github.com/random-guy-05/vec-reliability-lab.git
-cd vec-reliability-lab
+git clone https://github.com/random-guy-05/vec-toolkit.git
+cd vec-toolkit/guides/reliability-lab
 python3 -m venv .venv
 # macOS/Linux; Windows: .venv\Scripts\activate
 . .venv/bin/activate

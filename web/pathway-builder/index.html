@@ -192,18 +192,18 @@
       rules:"https://virtualembryo.ai/challenge/rules"
     };
     const communityUrls = {
-      metricLens:"https://github.com/random-guy-05/vec-metriclens",
-      spatialQC:"https://github.com/random-guy-05/vec-spatialqc",
+      metricLens:"https://github.com/random-guy-05/vec-toolkit/tree/main/tools/metriclens",
+      spatialQC:"https://github.com/random-guy-05/vec-toolkit/tree/main/tools/spatialqc",
       perturbation:"https://github.com/ShaoliZhao/-VE-Perturbation-Specificity",
-      replicate:"https://github.com/random-guy-05/vec-replicate-range",
+      replicate:"https://github.com/random-guy-05/vec-toolkit/tree/main/tools/replicate-range",
       scoreLens:"https://github.com/cadentann/vec-scorelens",
-      batch:"https://github.com/random-guy-05/vec-batchrank",
+      batch:"https://github.com/random-guy-05/vec-toolkit/tree/main/tools/batchrank",
       harness:"https://github.com/i-habib/virtual-embryo-community/tree/main/agent-harness-lab",
       evidence:"https://github.com/HyunsikParker/vec-evidence-kit",
-      reprobox:"https://github.com/random-guy-05/vec-reprobox",
-      slurm:"https://github.com/random-guy-05/vec-slurm-starter",
-      pbs:"https://github.com/random-guy-05/vec-pbs-lsf-starter",
-      ruleTrainer:"https://random-guy-05.github.io/vec-rule-scenario-trainer/"
+      reprobox:"https://github.com/random-guy-05/vec-toolkit/tree/main/tools/reprobox",
+      slurm:"https://github.com/random-guy-05/vec-toolkit/tree/main/hpc/slurm-starter",
+      pbs:"https://github.com/random-guy-05/vec-toolkit/tree/main/hpc/pbs-lsf-starter",
+      ruleTrainer:"../rule-scenario-trainer/index.html"
     };
     const rulePracticeCopy = {
       en:{name:"VEC Rule Scenario Trainer · EN / ES / 简体中文",action:"Practice 33 concrete cases on data boundaries, Agent Team evidence, phase limits, score feedback, and the Generality Award. Spanish and Simplified Chinese are community first editions; the linked official rules remain authoritative."},
@@ -281,8 +281,8 @@
 
     function workshopUrl(kind, lang) {
       const safeLang = workshopLangs.includes(lang) ? lang : "en";
-      if (kind === "first" && safeLang === "en") return "https://github.com/random-guy-05/vec-workshop-kit";
-      return "https://github.com/random-guy-05/vec-workshop-series/blob/main/workshops/" + workshopSlugs[kind] + "/" + safeLang + ".md";
+      if (kind === "first" && safeLang === "en") return "https://github.com/random-guy-05/vec-toolkit/tree/main/guides/workshop-kit";
+      return "https://github.com/random-guy-05/vec-toolkit/blob/main/guides/workshop-series/workshops/" + workshopSlugs[kind] + "/" + safeLang + ".md";
     }
     function evaluationUrl(taskId, section) {
       const params = new URLSearchParams();

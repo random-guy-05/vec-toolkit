@@ -33,8 +33,8 @@ VEC Diff follows the current VEC submission semantics:
 ## Install
 
 ```bash
-git clone https://github.com/random-guy-05/vec-diff.git
-cd vec-diff
+git clone https://github.com/random-guy-05/vec-toolkit.git
+cd vec-toolkit/tools/diff
 python -m pip install -e .
 ```
 

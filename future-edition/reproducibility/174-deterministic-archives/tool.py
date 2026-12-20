@@ -4,8 +4,8 @@ Container formats embed metadata that can change between builds even when
 the data do not. With current Python and NumPy, ``numpy.savez`` is not
 time-dependent (zip entries get the 1980-01-01 default), but its bytes
 depend on keyword order and on the operating system that wrote the file
-(the zip "made by" field differs on Windows). ``gzip.compress`` writes the
-current time into its header, and ``tarfile`` records each file's mtime,
+(the zip "made by" field differs on Windows). Timestamped gzip builds
+record the specified time in the header, and ``tarfile`` records each file's mtime,
 owner ids and the user and group *names* of the person who built it. Each of
 these breaks a byte-identical rebuild check across machines or days, and the
 tar case also leaks a user name. This item measures each effect (simulated
@@ -111,10 +111,9 @@ def demo(seed: int = 7) -> dict:
                       "deterministic_sha256_prefix": sha(dz1)[:16]}
 
         payload = arrays["X"].tobytes()
-        with mock.patch("time.time", return_value=t1):
-            g1 = gzip.compress(payload)
-        with mock.patch("time.time", return_value=t2):
-            g2 = gzip.compress(payload)
+        # Model timestamped builds explicitly, regardless of the Python default.
+        g1 = gzip.compress(payload, mtime=int(t1))
+        g2 = gzip.compress(payload, mtime=int(t2))
         res["gzip"] = {"gzip.compress_same_bytes_one_hour_later": g1 == g2,
                        "deterministic_same_bytes": deterministic_gzip(payload) == deterministic_gzip(payload),
                        "deterministic_decompresses": gzip.decompress(deterministic_gzip(payload)) == payload}
