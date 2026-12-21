@@ -76,7 +76,7 @@ class Adam:
             p -= self.lr * mh / (np.sqrt(vh) + self.eps)
 
 
-# ---------------------------------------------------------------- toy cell population
+# toy cell population
 STATE_MEANS = np.array([[-2.0, 0.0], [2.0, 0.0], [0.0, 2.5]])
 STATE_WEIGHTS = np.array([0.5, 0.3, 0.2])
 STATE_SD = 0.35
@@ -88,7 +88,7 @@ def three_states(rng, n):
     return STATE_MEANS[k] + rng.normal(0, STATE_SD, (n, 2))
 
 
-# ---------------------------------------------------------------- flow matching
+# flow matching
 def features(x, t):
     """Network input: the position and the time, as one row per point."""
     return np.hstack([x, np.reshape(t, (-1, 1))])
@@ -157,7 +157,7 @@ def gaussian_optimal_velocity(x, t, mu, s):
     return mu + (t * s ** 2 - (1 - t)) / var * (x - t * mu)
 
 
-# ---------------------------------------------------------------- evaluation
+# evaluation
 def energy_distance(a, b):
     """Energy distance 2E|A-B| - E|A-A'| - E|B-B'| (V-statistic), >= 0, 0 iff same distribution."""
     def md(p, q):

@@ -25,7 +25,7 @@ def _r(x, d=4):
     return float(round(float(x), d))
 
 
-# ---------------------------------------------------------------- shifts
+# shifts
 def apply_shift(X, y, kind, severity, rng):
     """Return a shifted copy (X', y') of held-out cells. severity = 0 returns
     the input unchanged. The random draw is made in the same way at every
@@ -101,7 +101,7 @@ def degradation_area(severities, metric):
     return float(np.sum((gap[1:] + gap[:-1]) / 2 * np.diff(s)) / (s[-1] - s[0]))
 
 
-# ---------------------------------------------------------------- models
+# models
 def nearest_centroid(X, y, standardise=False):
     """Nearest-centroid cell-type classifier. With standardise=True, every
     data set (the training cells, and each batch passed to predict) is

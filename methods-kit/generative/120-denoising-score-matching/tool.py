@@ -76,7 +76,7 @@ class Adam:
             p -= self.lr * mh / (np.sqrt(vh) + self.eps)
 
 
-# ---------------------------------------------------------------- toy density with a known score
+# toy density with a known score
 MEANS = np.array([[-2.0, -1.0], [2.0, -1.0], [0.0, 2.0]])
 WEIGHTS = np.array([0.6, 0.3, 0.1])
 SDS = np.array([0.4, 0.3, 0.5])
@@ -102,7 +102,7 @@ def nearest_mode_fractions(x, means=MEANS):
     return np.bincount(k, minlength=len(means)) / len(x)
 
 
-# ---------------------------------------------------------------- score model
+# score model
 def noise_levels(sigma_max=3.0, sigma_min=0.05, L=10):
     """Geometric ladder of noise scales, largest first."""
     return np.geomspace(sigma_max, sigma_min, L)
@@ -180,7 +180,7 @@ def relative_score_error(score_fn, x_clean, sigma, rng):
     return float(np.sum((score_fn(xt, sigma) - true) ** 2) / np.sum(true ** 2))
 
 
-# ---------------------------------------------------------------- evaluation
+# evaluation
 def energy_distance(a, b):
     """Energy distance 2E|A-B| - E|A-A'| - E|B-B'| (V-statistic), >= 0, 0 iff same distribution."""
     def md(p, q):

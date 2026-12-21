@@ -27,7 +27,7 @@ def _r(x, d=4):
     return float(round(float(x), d))
 
 
-# --------------------------------------------------------------------------- state encoding
+# state encoding
 def to_bits(code, n):
     """Integer state -> array of n bits (gene 0 is the least significant bit)."""
     return (np.asarray(code)[..., None] >> np.arange(n)) & 1
@@ -61,7 +61,7 @@ class BooleanNetwork:
         return BooleanNetwork(self.names, rules)
 
 
-# --------------------------------------------------------------------------- synchronous
+# synchronous
 def synchronous_attractors(succ):
     """Attractors (cycles of the functional graph) and the basin label of every state.
 
@@ -90,7 +90,7 @@ def synchronous_attractors(succ):
     return cycles, label
 
 
-# --------------------------------------------------------------------------- asynchronous
+# asynchronous
 def asynchronous_graph(net):
     """Edges of the asynchronous state graph: state -> states differing in one updated gene."""
     m = 2 ** net.n
@@ -161,7 +161,7 @@ def fixed_points(succ):
     return [int(s) for s in np.nonzero(succ == np.arange(len(succ)))[0]]
 
 
-# --------------------------------------------------------------------------- demo circuit
+# demo circuit
 def demo_network():
     names = ["Sig", "Fa", "Fb", "Ma", "Mb", "Cy", "Dy"]
     rules = {

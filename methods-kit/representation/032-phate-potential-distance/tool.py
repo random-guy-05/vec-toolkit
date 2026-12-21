@@ -31,7 +31,7 @@ def sq_dists(X):
     return np.maximum(s[:, None] + s[None, :] - 2 * X @ X.T, 0.0)
 
 
-# ---------------------------------------------------------------- operator
+# operator
 
 def alpha_decay_kernel(X, knn=5, alpha=10.0):
     """K(x, y) = 0.5 exp(-(d/eps_k(x))^alpha) + 0.5 exp(-(d/eps_k(y))^alpha), eps_k(x) = distance from x to its
@@ -86,7 +86,7 @@ def diffusion_distance(P, t):
     return np.sqrt(sq_dists(np.linalg.matrix_power(P, t)))
 
 
-# ---------------------------------------------------------------- MDS
+# MDS
 
 def classical_mds(D, k=2):
     n = len(D)
@@ -125,7 +125,7 @@ def phate(X, knn=5, alpha=10.0, t=None, n_mds_iter=100):
     return Y, {"t": t, "potential_distance": Dp}
 
 
-# ---------------------------------------------------------------- simulated tree
+# simulated tree
 
 def make_tree(rng, n_per=100, d=50, noise=1.0, branch_len=1.0):
     """A root branch that splits into two daughter branches. Each branch is a random walk direction in gene space

@@ -28,7 +28,7 @@ def _r(x, d=4):
     return float(round(float(x), d))
 
 
-# ---------------------------------------------------------------- distances and classifiers
+# distances and classifiers
 def _sqdist(A, B):
     return np.maximum((A ** 2).sum(1)[:, None] - 2 * A @ B.T + (B ** 2).sum(1)[None, :], 0.0)
 
@@ -79,7 +79,7 @@ def spearman(a, b):
     return float(np.corrcoef(ra, rb)[0, 1])
 
 
-# ---------------------------------------------------------------- validation splits
+# validation splits
 def split_random(Xs, groups, Xt, frac, rng):
     return rng.permutation(len(Xs))[:int(round(frac * len(Xs)))]
 
@@ -108,7 +108,7 @@ def split_adversarial(Xs, groups, Xt, frac, rng):
 SPLITS = {"random": split_random, "group_mmd": split_group_mmd, "adversarial": split_adversarial}
 
 
-# ---------------------------------------------------------------- candidate models and the task
+# candidate models and the task
 def poly(X, degree):
     u = X[:, 0] / 3.0
     return np.c_[np.vander(u, degree + 1, increasing=True), X[:, 1:]]

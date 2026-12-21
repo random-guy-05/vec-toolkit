@@ -24,7 +24,7 @@ def _r(x, d=4):
     return float(round(float(x), d))
 
 
-# ---------------------------------------------------------------- kNN graph and neighbourhoods
+# kNN graph and neighbourhoods
 def sqdist(A, B):
     """Squared Euclidean distances between the rows of A and the rows of B."""
     d = (A * A).sum(1)[:, None] + (B * B).sum(1)[None, :] - 2.0 * A @ B.T
@@ -61,7 +61,7 @@ def neighbourhood_counts(nn, index_cells, sample_of_cell, n_samples):
     return C
 
 
-# ---------------------------------------------------------------- per-neighbourhood test
+# per-neighbourhood test
 def _betacf(a, b, x, max_iter=300, eps=1e-15):
     """Continued fraction for the regularised incomplete beta (modified Lentz)."""
     tiny = 1e-300
@@ -146,7 +146,7 @@ def milo_like(X, sample_of_cell, condition_of_sample, k=20, prop=0.1, rng=None):
             "nn": nn}
 
 
-# ---------------------------------------------------------------- synthetic experiment
+# synthetic experiment
 def simulate(rng, n_per_sample=250, n_rep=4, effect=2.0, sample_sd=0.15):
     """2-D embedding with three cell states (one elongated), 2 x n_rep samples.
     In condition 1 the cells in one end of the elongated state (x > 2) are `effect` times

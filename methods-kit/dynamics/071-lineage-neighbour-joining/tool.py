@@ -29,7 +29,7 @@ def categorical_distance(observations):
     return distance
 
 
-# --------------------------------------------------------------------------- neighbour joining
+# neighbour joining
 def neighbour_joining(D):
     """Saitou-Nei neighbour joining on a symmetric distance matrix D (n, n).
     Returns a list of joins (node_a, node_b, new_node, branch_a, branch_b); leaves are 0..n-1,

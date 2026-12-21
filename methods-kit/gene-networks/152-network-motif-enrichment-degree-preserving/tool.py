@@ -92,7 +92,7 @@ def enrichment(A, rng, n_random=100, null="degree"):
     return out
 
 
-# --------------------------------------------------------------------------- synthetic networks
+# synthetic networks
 def planted_ffl_network(n, m_background, n_ffl, rng):
     """Random background edges plus n_ffl planted feed-forward loops on random distinct triples."""
     A = erdos_renyi(n, m_background, rng)

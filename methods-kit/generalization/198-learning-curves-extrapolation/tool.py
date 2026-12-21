@@ -25,7 +25,7 @@ def _r(x, d=4):
     return float(round(float(x), d))
 
 
-# ---------------------------------------------------------------- fitting
+# fitting
 def _fit_ab(x, err, w, with_asymptote):
     """Weighted non-negative least squares for err ~ a + b x (x = n^-c)."""
     if with_asymptote:
@@ -77,7 +77,7 @@ def learning_curve(train_and_eval, sizes, reps, seed):
     return E.mean(1), E.std(1, ddof=1) / math.sqrt(reps)
 
 
-# ---------------------------------------------------------------- tasks with known answers
+# tasks with known answers
 def ols_expected_mse(n, d, sigma2):
     """Exact expected test MSE of OLS with an intercept on d standard-normal
     features and noise variance sigma2, for n > d + 2:

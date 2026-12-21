@@ -74,7 +74,7 @@ class Adam:
             p -= self.lr * mh / (np.sqrt(vh) + self.eps)
 
 
-# ---------------------------------------------------------------- toy cell population
+# toy cell population
 def branching_cells(rng, n, noise=0.12):
     """A 2D bifurcation: a progenitor stem (40%) splitting into two branches (30% each)."""
     u = rng.random(n)
@@ -90,7 +90,7 @@ def branch_fractions(x):
     return np.array([stem.mean(), (~stem & (x[:, 0] >= 0)).mean(), (~stem & (x[:, 0] < 0)).mean()])
 
 
-# ---------------------------------------------------------------- diffusion
+# diffusion
 class Schedule:
     """Linear beta schedule and the derived quantities used by DDPM."""
 
@@ -171,7 +171,7 @@ def gaussian_oracle_eps(mu, s, sched):
     return f
 
 
-# ---------------------------------------------------------------- evaluation
+# evaluation
 def energy_distance(a, b):
     """Energy distance 2E|A-B| - E|A-A'| - E|B-B'| (V-statistic), >= 0, 0 iff same distribution."""
     def md(p, q):

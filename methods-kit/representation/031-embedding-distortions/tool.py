@@ -23,7 +23,7 @@ def _r(x, d=3):
     return float(round(float(x), d))
 
 
-# ---------------------------------------------------------------- embeddings
+# embeddings
 
 def sq_dists(X):
     s = (X * X).sum(1)
@@ -77,7 +77,7 @@ def tsne(X, perplexity=30.0, n_iter=400, seed=0):
     return Y
 
 
-# ---------------------------------------------------------------- measures
+# measures
 
 def rms_radius(Z, lab):
     """Root-mean-square distance of each cluster's cells from the cluster centroid, per label (sorted)."""
@@ -95,7 +95,7 @@ def shepard_correlation(X, Y):
     return float(np.corrcoef(np.sqrt(sq_dists(X))[iu], np.sqrt(sq_dists(Y))[iu])[0, 1])
 
 
-# ---------------------------------------------------------------- planted configurations
+# planted configurations
 
 def spread_config(rng, per=60, d=10, sds=(0.5, 1.5, 4.5), sep=60.0):
     """Three equally sized clusters that differ only in spread, far apart from each other."""
