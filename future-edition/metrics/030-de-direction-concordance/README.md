@@ -6,16 +6,21 @@ A direction score asks, for genes the truth calls differentially expressed, whet
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.
 
-## Why it matters for the next edition
+## When to use it
 In the perturbation task, an "unchanged" or control-copy baseline predicts a zero change for every gene. Whether that scores 0, 0.5 or is excluded decides the floor of the direction metric and what a modest model has to beat. A participant tuning locally should know which convention their local scorer is using. Separately, a prediction made from a few cells has sign errors on small effects, which can be predicted in advance.
 
-## What the tool does
+## Method
 `direction_score(d_pred, d_true, de_mask, zero)` is the fraction of truth-DE genes where `sign(pred) == sign(truth)`, with three conventions for `pred == 0`: `wrong` (counts as a miss), `half` (0.5 credit), `exclude` (drop those genes; returns `None` if none remain). For an unbiased estimate with Gaussian error `se`, the expected score is `mean_g Phi(|delta_g| / se)` (`expected_direction`). The truth has 500 genes, 60 with an effect in 0.25 to 1.2.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/030-de-direction-concordance/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/030-de-direction-concordance/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -51,6 +56,8 @@ In the perturbation task, an "unchanged" or control-copy baseline predicts a zer
       },
       "note": "illustrative reimplementation; check veckit for the official definition"
     }
+
+</details>
 
 ## Reading the result
 - The all-zero control copy scores 0.0 under `wrong`, 0.5 under `half` and `null` under `exclude`. Three conventions put the same prediction at the floor, in the middle, and undefined.

@@ -14,14 +14,15 @@ Adapt an atlas to a new study where experts have labelled only a few examples of
 
 Estimate a regularised within-type covariance on base classes and whiten features. Build one prototype per new type by averaging its few labelled examples. Classify held-out query cells by their distance to these prototypes.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/196-few-shot-annotation-prototypes/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -69,6 +70,8 @@ python3 methods-kit/generalization/196-few-shot-annotation-prototypes/tool.py --
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 

@@ -1,22 +1,25 @@
 # Toolkit 012 — Choosing K final files when their real scores are correlated
 
-**Area:** Local validation and score prediction · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When a rule counts the best of K designated final files, the top K by expected score is not the best choice if they are near-duplicates: if one disappoints, so does the other. This item chooses the set that maximises the expected maximum, using a covariance built from shared method components.
 
-## Why it matters for the next edition
+## When to use it
 Some editions may let teams designate more than one final. Variants of one method share errors (the same tempo assumption, the same cell-type mix), so their real scores are highly correlated. The expected maximum rewards a second file that fails in a different way.
 
-## What the tool does
+## Method
 - Candidates have a mean `mu` and covariance `cov = L L' + diag(idio^2)` from loadings on three method-family components (invented numbers).
 - For `K = 2`, Clark's formula is exact for normals: `E[max(X1, X2)] = mu1 Phi(a) + mu2 Phi(-a) + theta phi(a)`, `theta = sqrt(s1^2 + s2^2 - 2 rho s1 s2)`, `a = (mu1 - mu2)/theta` (`clark_emax2`).
 - For any `K`, `best_subset` enumerates all subsets and estimates `E[max]` by Monte Carlo with the same standard normals for every subset (`emax_mc`).
 - The CLI compares the top K by mean with the best subset.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/012-final-pick-portfolio/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/012-final-pick-portfolio/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -73,6 +76,8 @@ Some editions may let teams designate more than one final. Variants of one metho
       },
       "single_best_mean": 74.0
     }
+
+</details>
 
 ## Reading the result
 - The six invented candidates have means 71.5 to 74.0 and standard deviations 1.8 to 2.6. The top two by mean are `A_v3` (74.0) and `A_v3_tweak` (73.9), with correlation 0.96.

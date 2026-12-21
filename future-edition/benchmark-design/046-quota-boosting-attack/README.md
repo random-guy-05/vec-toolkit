@@ -1,19 +1,22 @@
 # Toolkit 046 — Submission quota versus leak: the boosting attack on a public score
 
-**Area:** Benchmark robustness and scorer design for organisers · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A public leaderboard that returns a score on the same hidden items for every submission lets someone with enough submissions climb the public score without a model. This item implements the classic "boosting attack" (Blum and Hardt, 2015) on binary calls and shows how the public/private gap grows with the number of submissions allowed.
 
-## Why it matters for the next edition
+## When to use it
 Perturbation tasks include directional calls (up or down per gene), and several tasks show a public score during the open phase. The submission quota is a design parameter: it sets how many bits of the public truth any participant can extract. This item gives organisers a way to read off a defensible quota, and to see why a final private evaluation matters.
 
-## What the tool does
+## Method
 Truth `y` is n binary calls, split into public and private halves. `boosting_attack(y, public_mask, k, rng)`: submit k random call vectors, keep those with public accuracy above 0.5, and submit their majority vote. It returns public accuracy, private accuracy and the best single random public accuracy. `run_demo(seed)` averages over 30 repetitions with n = 1000 for quotas 1 to 500.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/benchmark-design/046-quota-boosting-attack/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/benchmark-design/046-quota-boosting-attack/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -72,6 +75,8 @@ Truth `y` is n binary calls, split into public and private halves. `boosting_att
       },
       "reading": "gap grows with quota; private stays ~0.5 because the attack has no model"
     }
+
+</details>
 
 ## Reading the result
 - Private accuracy stays at chance (0.4921 to 0.5053) for every quota: the attack has no model.

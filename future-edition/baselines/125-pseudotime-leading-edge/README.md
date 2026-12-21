@@ -4,10 +4,10 @@
 
 Cells collected at one stage are not equally mature, and a pseudotime can order them. A tempting extrapolation then copies the most advanced cells of the last stage as the prediction for the next stage. This item shows, with closed forms, what that does. For Gaussian cell types it is a mean shift along the drift direction in disguise: it moves the mean correctly whether or not the pseudotime measures real maturity, it collapses the spread along the drift, and how far it can reach is limited by how few cells you are willing to keep.
 
-## Why it matters for the next edition
+## When to use it
 For temporal scRNA extrapolation and for later 3D stages, "use the most mature cells we have" sounds biologically grounded and needs no trend model. On mean-based checks it looks as good as a trend. Distribution metrics computed on cells see the narrowed population. Pseudotime-based selection also cannot be validated by the mean alone: with zero true maturity spread, the selected cells are no more mature, yet the mean still moves by the right amount.
 
-## What the tool does
+## Method
 Cells at nominal stage t have maturity `tau = t + N(0, s_c^2)`; expression `x = mu_k(tau) + noise`, with noise covariance `Sigma_k` and linear drift `mu_k(t) = a_k + b_k t`.
 
 - **Pseudotime:** per type, drift `d_k = mean_k(t) - mean_k(t-1)` and GLS projection `pt = t + d^T S^-1 (x - m) / (d^T S^-1 d)`, with `S` the last stage's within-type covariance. With true parameters, `pt = tau + e` where `Var(e) = 1 / (b^T Sigma^-1 b)`. So `sd_pt^2 = s_c^2 + 1/(b^T Sigma^-1 b)`, and the correlation of pseudotime with maturity is `rho = s_c / sd_pt`.
@@ -21,10 +21,15 @@ Cells at nominal stage t have maturity `tau = t + N(0, s_c^2)`; expression `x = 
 
 Two scenarios: maturity spread `s_c = 0.4` and `s_c = 0`. Each uses 3000 cells per stage, 30 genes, 4 types, frozen composition, stages 3 and 4.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/125-pseudotime-leading-edge/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/125-pseudotime-leading-edge/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -310,6 +315,8 @@ Two scenarios: maturity spread `s_c = 0.4` and `s_c = 0`. Each uses 3000 cells p
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - **The ordering is real when maturity varies.** With `s_c = 0.4`, the Spearman correlation of pseudotime with true maturity is 0.7716 (closed-form Pearson 0.8137). With `s_c = 0` it is 0.0242, which is noise.

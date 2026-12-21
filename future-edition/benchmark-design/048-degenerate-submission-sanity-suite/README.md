@@ -1,19 +1,22 @@
 # Toolkit 048 — A sanity suite of degenerate submissions that a scorer must not reward
 
-**Area:** Benchmark robustness and scorer design for organisers · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Before a scorer goes live, run a fixed set of degenerate files through it and check that each lands in an expected skill band. This item provides six such files and a runner that works with any scorer function, and shows a metric that rewards a zero-spread constant file next to one that does not.
 
-## Why it matters for the next edition
+## When to use it
 Predictions at unseen stages and for perturbations are point clouds or profiles. A single metric that looks only at the mean, or only at precision, can score a degenerate file highly. A pre-release suite catches this class of problem for every task type and every edition, including after scorer changes.
 
-## What the tool does
+## Method
 `degenerates(truth, prev, rng)` makes six files: truth copy, previous-stage copy, constant truth mean (all cells equal to the mean profile), gene-permuted truth, one cell repeated, and unrelated noise. `run_suite(scorer, truth, prev, rng)` converts each to a skill `50 + 50 (floor - err) / (floor - ceil)`, where floor is the previous-stage copy and ceiling is a split-half of truth, and checks the skill against `EXPECTATIONS`, a list of `(name, low, high)` bands. The demo runs two scorers: mean-profile correlation and energy distance.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/benchmark-design/048-degenerate-submission-sanity-suite/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/benchmark-design/048-degenerate-submission-sanity-suite/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -68,6 +71,8 @@ Predictions at unseen stages and for perturbations are point clouds or profiles.
         "flagged": []
       }
     }
+
+</details>
 
 ## Reading the result
 - Mean-profile correlation gives the constant-mean file a skill of 102.74, the same as the truth copy, and is flagged (`flagged: ["constant_truth_mean"]`). Its other degenerate files get low skills (single repeated cell 23.85, gene-permuted -164.77, noise -126.46).

@@ -1,7 +1,5 @@
 # Methods Kit 167 — Neutral clonal drift and clone-size distributions
 
-**Area:** Developmental models · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When equipotent progenitors divide and are lost at balanced rates, labelled clones do not settle at a typical size: most disappear while the survivors keep growing, and their sizes follow a universal shape. This item simulates two toy models of that neutral drift exactly, a critical birth–death process of progenitors and a Moran process of stem cells on a ring (a crypt niche), and checks them against their closed forms.
 
 **Background:** Neutral drift of equipotent progenitors in clonal lineage tracing; Clayton et al., Nature 2007 (epidermis, single-progenitor model); Lopez-Garcia et al., Science 2010 and Snippert et al., Cell 2010 (intestinal crypt stem cells); reviewed by Klein & Simons, Development 2011. The Moran process is from Moran, Proceedings of the Cambridge Philosophical Society, 1958. This is a minimal NumPy implementation of the ideas, not of any published software.
@@ -19,14 +17,15 @@ The simulation is the exact Gillespie algorithm: a clone of size n waits `Exp(2 
 
 **Moran ring.** N stem cells sit on a ring with distinct labels. At each event one random cell is replaced by a copy of a random ring neighbour. The number of labels in a crypt can only fall, the expected fraction carrying any label stays constant (a martingale), so each label ends up fixed with probability 1/N.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/167-neutral-clonal-drift/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -134,6 +133,8 @@ python3 methods-kit/developmental-models/167-neutral-clonal-drift/tool.py --seed
         "theory_1_over_N": 0.125
       }
     }
+
+</details>
 
 ## Reading the result
 With 20,000 single-cell clones and r = 1, the surviving fraction follows 1/(1 + rt): 0.4993 at rt = 1 (theory 0.5), 0.0906 at rt = 10 (0.0909) and 0.0479 at rt = 20 (0.0476). The survivors grow linearly, with mean size 1.9988, 6.0171, 11.1065 and 21.882 against 2, 6, 11 and 21, while the mean over all clones stays near 1 (0.998 to 1.0481; at late times this average rests on the few large survivors, so it is noisier). The simulated size distribution differs from the closed form by at most 0.0032 in any size class. The coefficient of variation of survivor sizes rises from 0.7172 (theory 0.7071) towards 1, reaching 1.0314 at rt = 20 (theory 0.9759): the scaled sizes approach an exponential distribution. In 4,000 ring crypts of 8 stem cells the mean number of clones falls from 8 to 1.986 after 5 replacements per stem cell, 1.413 after 10 and 1.08 after 20; 59.7% of crypts are monoclonal after 10 and all are after 80. The winning labels are spread evenly (468 to 537 of 4,000 crypts each); label 0 wins in 0.117 of crypts (binomial SE 0.0051) against the neutral value 1/8 = 0.125, a gap of 1.6 standard errors. Its mean share moves from 0.125 to 0.1202, 0.1196 and 0.1171 at 5, 10 and 20 replacements, ending at the fixation fraction: the expected share is constant (a martingale) and these deviations are sampling noise of the same size.

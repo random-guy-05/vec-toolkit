@@ -4,10 +4,10 @@
 
 First-week questions tend to be the same every year: does cell order matter, does gene order matter, what about depth, why is a perfect model not at distance zero. Answers in a forum thread are easy to misremember. Here each answer comes with a small synthetic experiment whose numbers support it, and an `answer_holds` flag that tests the property the answer claims.
 
-## Why it matters for the next edition
+## When to use it
 These questions come up on every task type: count matrices for temporal and perturbation tasks, coordinate tables for 3D tasks, and local scoring for all of them. A runnable answer can be checked, rerun with another seed, and adapted to your own arrays. Questions about rules, deadlines, file formats, cell limits and quotas are deliberately not answered here. The organisers set those and can change them, so read the official site (virtualembryo.ai/challenge).
 
-## What the tool does
+## Method
 Eight entries, each with a question, a short answer, evidence and a property check:
 
 | ID | Question | What the check shows |
@@ -23,10 +23,15 @@ Eight entries, each with a question, a short answer, evidence and a property che
 
 The distances are toy distances, not the challenge's metrics (see veckit for those). `--question Q5` runs a single entry.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/200-faq-runnable-answers/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/200-faq-runnable-answers/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -193,6 +198,8 @@ The distances are toy distances, not the challenge's metrics (see veckit for tho
         "the official metric definitions (see veckit)"
       ]
     }
+
+</details>
 
 ## Reading the result
 - All eight answers hold (`all_answers_hold: true`).

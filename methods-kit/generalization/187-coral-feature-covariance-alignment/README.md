@@ -14,14 +14,15 @@ Try second-order alignment as a baseline when transferring a model across platfo
 
 Centre source features, whiten with the inverse square root of the regularised source covariance and recolour with the target covariance square root. Estimate the matrix powers by symmetric eigen-decomposition.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/187-coral-feature-covariance-alignment/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -37,6 +38,8 @@ python3 methods-kit/generalization/187-coral-feature-covariance-alignment/tool.p
       "target_accuracy_classifier_trained_on_target_labels": 0.9275,
       "identical_domains_max_change": 0.0
     }
+
+</details>
 
 ## Reading the result
 

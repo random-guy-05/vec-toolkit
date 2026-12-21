@@ -14,14 +14,15 @@ Audit connectivity of neighbourhood-graph clusters before classifying marker set
 
 Start the refinement with singletons inside each provisional community and allow within-parent merges that respect the connectivity conditions. Aggregate the refined graph and repeat the local moves. A component count checks connectivity directly.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/042-leiden-refinement/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -54,6 +55,8 @@ python3 methods-kit/cell-states/042-leiden-refinement/tool.py --seed 7
         "mean_Q_leiden": 0.4601
       }
     }
+
+</details>
 
 ## Reading the result
 

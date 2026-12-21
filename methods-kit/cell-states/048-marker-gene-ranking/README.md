@@ -14,14 +14,15 @@ Select markers for cluster interpretation, reference labelling, or a follow-up p
 
 AUROC estimates how often a target cell has higher expression than a comparison cell, with ties split equally. Welch t divides the mean difference by its standard error, log-fold change compares means, and detection specificity emphasizes expression restricted to the target group.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/048-marker-gene-ranking/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -66,6 +67,8 @@ python3 methods-kit/cell-states/048-marker-gene-ranking/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

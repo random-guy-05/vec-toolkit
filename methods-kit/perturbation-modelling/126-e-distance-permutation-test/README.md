@@ -1,7 +1,5 @@
 # Methods Kit 126 — E-distance between perturbed populations with a permutation test
 
-**Area:** Perturbation modelling · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Whether a perturbation changed the whole distribution of cells, not just a gene or the mean, is a question that needs a distance between populations and a way to say how large is large. The energy distance needs no cell pairing and responds to shifts and to changes in spread. A label permutation test turns it into a p-value.
 
 **Background:** energy distance (Szekely and Rizzo, 2004-2013) and its use as a perturbation-strength measure with a permutation test in scPerturb (Peidli et al., Nature Methods 2024); a minimal NumPy implementation of the statistic, not their package.
@@ -12,14 +10,15 @@ Ranking perturbations by how far they move cells, filtering out perturbations wi
 ## How it works
 E(X, Y) = 2 mean |x - y| - mean |x - x'| - mean |y - y'|, with Euclidean distances and the within-sample means taken over all ordered pairs (diagonal zeros included, the V-statistic, so E >= 0). The permutation test pools the cells, computes the pairwise distance matrix once, shuffles the labels and recomputes E using indicator vectors, so all permutations are one matrix product. p = (1 + number of permuted E at least the observed E) / (1 + number of permutations), which never returns 0. For one-dimensional normals the population value is closed form, E|N(delta, sx^2 + sy^2)| times 2 minus the two within terms.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/perturbation-modelling/126-e-distance-permutation-test/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -55,6 +54,8 @@ python3 methods-kit/perturbation-modelling/126-e-distance-permutation-test/tool.
         "closed_form": 0.1396
       }
     }
+
+</details>
 
 ## Reading the result
 With no effect, E = 0.0624 and p = 0.326. A shift of 0.3 in three of ten dimensions gives E = 0.1455 and 0.6 gives 0.3513, both at the smallest attainable p-value (0.002 with 499 permutations). Making all variances 1.5 times larger, with no mean change, gives E = 0.3474, also detected. The check against theory for a one-dimensional shift of 0.5 gives 0.1425 from 3000 cells per group against the closed form 0.1396.

@@ -1,21 +1,24 @@
 # Toolkit 051 — Scorer noise from random subsampling: how many repeats, and common random numbers
 
-**Area:** Benchmark robustness and scorer design for organisers · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 If a scorer evaluates m random cells per submission (for example because the subsample seed is kept secret, item 041), the score has evaluation noise. Two submissions with a small true gap can swap order from one evaluation to the next. This item measures the score SD against m and the number of averaged repeats K, the probability of an order swap, and what using the same truth subsample for all submissions does.
 
-## Why it matters for the next edition
+## When to use it
 Cell-level tasks have metrics that are expensive on full uploads, so subsampling is attractive. The noise it adds is a design parameter: organisers choose m and K, and decide whether to share the truth subsample across submissions in one evaluation round. A board where the top places are decided by evaluation noise is not a board.
 
-## What the tool does
+## Method
 - `energy_distance(x, y)`: plug-in energy distance (stand-in metric).
 - `evaluate(sub, truth, m, K, rng, truth_idx=None)`: mean of K independent evaluations, each on m random cells of the submission and m random truth cells (or fixed truth indices `truth_idx[k]`, the common-random-numbers option).
 - `run_demo(seed)`: two submissions with true shifts 0.10 (better) and 0.20 (worse); for m in (100, 300) and K in (1, 4, 16), 24 repetitions give the SD of one score, the SD of the score difference with independent truth subsamples and with shared ones, and the share of repetitions where the order swaps.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/benchmark-design/051-scorer-noise-repeat-averaging/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/benchmark-design/051-scorer-noise-repeat-averaging/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -69,6 +72,8 @@ Cell-level tasks have metrics that are expensive on full uploads, so subsampling
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - The full-data energies are 0.01009 (better) and 0.02144 (worse), a gap of about 0.011.

@@ -1,13 +1,11 @@
 # Toolkit 109 — Finding surface cells and cell depth without a mesh
 
-**Area:** geometry · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Many geometry questions need to know which cells are on the surface of an organ or embryo, and how deep the others are. A surface mesh is not available for a cell cloud, and the shortcut of "highest Mahalanobis radius" assumes an ellipsoid. This item scores each cell by the offset of its neighbours' centroid, derives a hop-count depth from it, and compares both with exact depth on an ellipsoid and a bent tube.
 
-## Why it matters for the next edition
+## When to use it
 Surface cells have different neighbourhoods from interior cells (half the neighbours are missing), and they matter for neighbourhood-style comparisons and for thinning, density and registration steps. Hearts are curved tubes and chambers, not ellipsoids, so a surface detector that fails off ellipsoids is a hidden hazard. The depth proxy also gives a way to stratify cells by position when only coordinates exist.
 
-## What the tool does
+## Method
 For each cell, find its `k` nearest neighbours (default 30), take the centroid of those neighbours, and compute `v = (centroid - cell) / r_k`, with `r_k` the distance to the k-th neighbour. The boundary score is `|v|`.
 
 - Deep in uniform tissue the offset is noise with `E|v|^2` about `3 / (5k)`.
@@ -16,10 +14,15 @@ For each cell, find its `k` nearest neighbours (default 30), take the centroid o
 - Truth is exact depth: the distance to the surface of an ellipsoid (found by bisection), and for the 270 degree bent tube the smaller of the wall distance and the arc distance to the end caps (approximate off the centre line). Boundary truth means depth below 1.5 mean nearest-neighbour spacings.
 - `top_m_f1` calls the `m` highest scores boundary, where `m` is the true count, and `mahalanobis_radius` is the shortcut baseline.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/109-boundary-cells/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/109-boundary-cells/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -75,6 +78,8 @@ For each cell, find its `k` nearest neighbours (default 30), take the centroid o
         "interior_theory_approx": 0.6
       }
     }
+
+</details>
 
 ## Reading the result
 - Closed forms: the inward offset on a flat surface is 0.3763 against 0.3792 predicted, and `k` times the mean squared interior offset is 0.579 against about 0.6.

@@ -4,10 +4,10 @@
 
 When two cell clouds have no shared cell identities, a rigid alignment has to come from nearest-neighbour matching, and plain ICP from the identity start can land half a turn away from the right answer. This item builds a trimmed point-to-point ICP with many starting rotations, and reports how close the second-best distinct pose comes, so a pose the data cannot pin down is flagged instead of silently returned.
 
-## Why it matters for the next edition
+## When to use it
 Predicted hearts and embryos are different samples of a shape, with no cell-to-cell correspondence, and a participant may need to register one to another before comparing geometry. Real data also contains debris and cropped fields of view. Without a trim fraction and an ambiguity check, a registration can look converged and still be wrong by a large angle. The demo uses synthetic organs only.
 
-## What the tool does
+## Method
 Point-to-point ICP alternates nearest-neighbour matching with a Kabsch fit that always returns a proper rotation. The pieces:
 
 1. `icp(src, dst, trim)`: each round keeps only the closest `trim` fraction of matches before the Kabsch fit. `trim=1.0` is standard ICP. The returned `rmse` is over kept matches, and `history` is the per-round RMSE.
@@ -17,10 +17,15 @@ Point-to-point ICP alternates nearest-neighbour matching with a Kabsch fit that 
 
 The demo builds an asymmetric organ (ellipsoid body, side lobe, tube) and registers an independent sample of it, rotated by about 151 degrees, to a noisy copy.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/102-trimmed-icp/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/102-trimmed-icp/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -57,6 +62,8 @@ The demo builds an asymmetric organ (ellipsoid body, side lobe, tube) and regist
         "runner_up_angle_deg": 43.1
       }
     }
+
+</details>
 
 ## Reading the result
 - The true rotation is 150.72 degrees. A single ICP run from the centroid-aligned identity start ends 177.76 degrees off in case A (and 169 to 180 degrees off in the other cases): it converges to a wrong basin. Multi-start brings case A to 3.58 degrees with RMSE 6.055 um; its runner-up pose (171.8 degrees away) has RMSE 1.5018 times higher, so the pose is clearly identified.

@@ -1,22 +1,25 @@
 # Toolkit 062 — How rare is an exact metric tie? Evidence bits and a birthday bound
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Two rows on a leaderboard that share the same value to four decimals in one metric can be a coincidence, and sharing several metrics is much less likely to be one. This item measures how much evidence a tie carries, and which columns can carry it at all. Teams here are invented.
 
-## Why it matters for the next edition
+## When to use it
 Boards print metrics to four decimals. Whether a tie means anything depends on the column: a lattice-valued metric (such as a score that is a count out of 46, divided and scaled) ties constantly, a capped metric piles up at its maximum, and only continuous columns tie rarely. A reviewer who looks at all columns together will see "many ties" that mean nothing. Matching rows can also come from a shared recipe or a shared account, and public data cannot tell which; a tie is evidence of relatedness, not proof.
 
-## What the tool does
+## Method
 - `classify(col)`: `lattice` (few distinct values), `capped` (mass at the maximum) or `continuous`.
 - `expected_tie_pairs(col)`: a birthday bound. The expected number of chance tie pairs is `C(N,2) * res * E[f(X)]`, where `res = 1e-4` is the printed resolution and `f` a leave-one-out histogram density. `poisson_sf` converts this to a p-value for the observed count (continuous columns only).
 - `pair_bits(vals, cols)`: a pair that shares a value `v` held by `mult` rows gains `log2(N / mult)` bits; bits add over metrics.
 - The synthetic board has 60 invented teams with 5 submissions each (300 rows), a planted full-row copy and a planted three-metric partial copy.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/062-exact-tie-rarity/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/062-exact-tie-rarity/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -152,6 +155,8 @@ Boards print metrics to four decimals. Whether a tie means anything depends on t
         ]
       ]
     }
+
+</details>
 
 ## Reading the result
 - `de` is `lattice` (distinct fraction 0.0667) with 3249 tie pairs, and `d2` is `capped` (7% of rows at the maximum) with 212. Both are excluded from the evidence calculation.

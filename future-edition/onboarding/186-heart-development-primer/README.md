@@ -4,12 +4,12 @@
 
 The mouse heart is built from two broad progenitor sources. First heart field (FHF) cells differentiate early and form much of the early heart tube and later the left ventricle. Second heart field (SHF) cells stay proliferative longer, outside the heart, and are added later at both poles, contributing to the outflow tract, right ventricle and parts of the atria. This item gives a short primer and a toy two-pool model that shows the consequence for prediction: the source mix of cardiomyocytes keeps changing with stage.
 
-## Why it matters for the next edition
+## When to use it
 3D heart tasks ask for the cells of a developing heart at a stage. If the composition shifts over time (more SHF-derived cells, a changing progenitor share), copying a nearby stage gets the composition wrong. And because SHF progenitors sit outside the heart in pharyngeal mesoderm, whether they appear in the sample depends on how the heart region was dissected or cropped. Check the data documentation for that.
 
 Rough timeline (approximate, varies between embryos): a cardiac crescent forms around E7.5, a linear heart tube around E8.0, looping begins around E8.5, and the chambers become distinct over roughly E9.5–E10.5.
 
-## What the tool does
+## Method
 Per quarter-day step, each pool updates as
 
     P <- P (1 + g - d),   CM += d P   (P taken before the update)
@@ -18,10 +18,15 @@ with invented rates: FHF grows slowly and differentiates fast (g = 0.05, d = 0.4
 
 It also lists common markers with their caveats: Nkx2-5 (progenitors and cardiomyocytes of both fields), Tbx5 (biased to FHF-derived left ventricle and atria), Hcn4 (early FHF, later conduction system), Isl1 (enriched in SHF progenitors, also outside the heart), Tnnt2 (cardiomyocyte sarcomere), Myl7 (early, later atrial, myocardium), Nppa (chamber myocardium). None is perfectly specific; use combinations.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/186-heart-development-primer/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/186-heart-development-primer/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -106,6 +111,8 @@ It also lists common markers with their caveats: Nkx2-5 (progenitors and cardiom
         "Nppa": "chamber (working) myocardium"
       }
     }
+
+</details>
 
 ## Reading the result
 - At E8.0 all 66.0 cardiomyocytes come from the FHF (SHF share 0.0).

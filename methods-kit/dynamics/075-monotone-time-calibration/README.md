@@ -14,14 +14,15 @@ Assign time units to an ordered axis on one lineage when pseudotime and measured
 
 Sort the pseudotime values and combine tied values with weighted means. Merge adjacent blocks while the left mean exceeds the right mean. Use the fitted block means as knot values and linearly interpolate between knots.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/075-monotone-time-calibration/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -31,6 +32,8 @@ python3 methods-kit/dynamics/075-monotone-time-calibration/tool.py --seed 7
       "holdout_rmse_monotone": 1.097,
       "holdout_rmse_linear": 3.856
     }
+
+</details>
 
 ## Reading the result
 

@@ -1,21 +1,24 @@
 # Toolkit 146 — How stable is a thresholded DE call? Bootstrap call frequencies
 
-**Area:** Statistics and experimental design · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A rule such as "BH q < 0.05 and |mean diff| ≥ 0.25" turns a continuous effect into a yes/no call. Genes whose true effect is near the threshold are called in some replicates and not in others, so two replicates of the same biology produce different DE sets. This item estimates per-gene call frequencies by resampling cells and measures how much DE-set agreement two replicates lose by chance.
 
-## Why it matters for the next edition
+## When to use it
 A prediction cannot be expected to match a truth DE set better than the truth matches another replicate of itself. If two replicates of the same simulated biology have Jaccard agreement of 0.82 on their call sets, then a perfect predictor of the underlying effects still scores below 1 on a gene-set overlap measure, and differences of a few points between submissions can be noise. Participants and organisers can use call frequencies to see which genes are borderline and to stop tuning against them.
 
-## What the tool does
+## Method
 `call_frequency(x, y, rng, n_boot=40)` resamples cells within each group (same cell indices for every gene so BH sees a realistic panel), recomputes the rule and returns the fraction of replicates in which each gene is called. `jaccard(a, b)` compares two call sets.
 
 `simulate` generates log-expression with 15% dropout for 150 genes whose true mean difference runs on a grid from 0 to 0.5 (so the truth is known exactly, with the threshold at 0.25). The demo bins genes by true delta, counts genes whose call frequency is between 0.1 and 0.9, and compares call sets from two independently simulated replicates of the same truth, with and without the genes within 0.05 of the threshold.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/146-threshold-call-stability/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/146-threshold-call-stability/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -35,6 +38,8 @@ A prediction cannot be expected to match a truth DE set better than the truth ma
       "jaccard_replicate_A_vs_B": 0.8205,
       "jaccard_excluding_genes_within_0.05_of_threshold": 0.9344
     }
+
+</details>
 
 ## Reading the result
 - Call frequency rises from 0.0067 for true delta 0 to 0.1, to 0.0617, 0.3975, 0.8667 and 0.9967 in the following bins. The step is spread over roughly 0.15 to 0.4, not a cliff at 0.25.

@@ -1,13 +1,11 @@
 # Toolkit 178 — Snapshots without git: a content-addressed store with diff, restore and verify
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Large prediction files and intermediate arrays rarely belong in git (size, LFS quotas), yet "which exact files did we have when we built candidate B?" is a common question at the end of a challenge. This item answers it with a store that needs nothing but Python and NumPy.
 
-## Why it matters for the next edition
+## When to use it
 During the build of a submission, working directories hold many candidate predictions, coordinate files and configs that change daily. A snapshot taken before each tuning step lets a team restore the exact state used for a disclosed file, see what changed between two states, and detect a silently corrupted array before it is used.
 
-## What the tool does
+## Method
 `SnapshotStore(root).snapshot(src, label="", parent=None)` walks `src`, stores each file once under `objects/<h[:2]>/<sha256>` (atomic write), and writes a record `snapshots/<id>.json` with each path's hash, size and mode. The id is the first 20 hex characters of the SHA-256 of `{files, parent}`; the label is outside the hashed body and the first label written for an id is kept.
 
 - `diff(a, b)`: added, removed, modified and renamed (a removed and an added path with the same hash), plus the unchanged count.
@@ -17,10 +15,15 @@ During the build of a submission, working directories hold many candidate predic
 
 The demo snapshots a four-file work directory (two candidates have identical content), re-snapshots it, changes the config, renames a file and adds a candidate, then flips one byte inside a stored object.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/178-snapshot-store/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/178-snapshot-store/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -60,6 +63,8 @@ The demo snapshots a four-file work directory (two candidates have identical con
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - The first snapshot has 4 files but only 3 new objects: the duplicate prediction is stored once.

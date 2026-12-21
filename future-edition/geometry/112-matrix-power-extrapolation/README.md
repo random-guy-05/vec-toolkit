@@ -1,13 +1,11 @@
 # Toolkit 112 — Extrapolating a shape past the last stage with a fractional matrix power
 
-**Area:** geometry · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Extending a shape past the last measured stage by continuing each cell along its last displacement works for a pure push and fails for a turn, where it inflates the rotation plane. This item fits a linear map between two stages and extrapolates with a fractional power of that map, which continues a rotation as a rotation and growth as growth, and flags the cases where the power is not a real deformation.
 
-## Why it matters for the next edition
+## When to use it
 The extrapolation tasks ask for a heart or embryo at a stage beyond the training stages. A participant has at most a few specimens, and the last-stage copy and straight-line continuation are the first baselines anyone tries. Both have large, predictable, geometry errors when the tissue rotates while growing. A principled shape extrapolation gives a stronger baseline for the geometry part of the task, before any expression is predicted.
 
-## What the tool does
+## Method
 1. `centred_linear_fit(X1, X2)` fits `A` in `x2 - c2 ~ A (x1 - c1)` by least squares on matched cells.
 2. Straight-line extrapolation `x3 = x2 + h (x2 - x1)` multiplies the radius in the rotation plane by `|(1 + h) e^{i theta} - h|`, which is `sqrt(5 - 4 cos theta)` at `h = 1`.
 3. `matrix_power(A, h)` computes `A^h = V diag(lambda^h) V^-1`, exact when the tissue deforms under a constant velocity gradient, `x(t) = expm(t G) x0`. It returns `ok = False` when an eigenvalue is real and non-positive (a reflection or half-turn) or the result is not real.
@@ -16,10 +14,15 @@ The extrapolation tasks ask for a heart or embryo at a stage beyond the training
 
 The demo motion per step has a 35 degree rotation about a tilted axis and anisotropic log growth of (0.25, 0.05, -0.10) plus drift, applied to 500 noisy cells (noise sd 3 um). The truth at `h` steps past the last stage comes from the same flow.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/112-matrix-power-extrapolation/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/112-matrix-power-extrapolation/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -99,6 +102,8 @@ The demo motion per step has a 35 degree rotation about a tilted axis and anisot
         "reflection_flagged_not_ok": true
       }
     }
+
+</details>
 
 ## Reading the result
 - One step ahead (`h_1`): copy-last has per-cell RMS error 58.65 um, straight-line 25.49 um, isotropic growth 40.88 um, and the matrix power 5.73 um with gyration error 0.017. At `h = 1` the polar and matrix powers are the same map, so their numbers are identical.

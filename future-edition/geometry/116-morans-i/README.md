@@ -1,13 +1,11 @@
 # Toolkit 116 — Moran's I per gene: exact null moments and a spatial-coherence check for predictions
 
-**Area:** geometry · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A predicted 3D embryo can have the right expression distribution for every gene and still put that expression in the wrong places. A cell-level distribution metric does not see this. Moran's I measures, per gene, how similar the values of spatially neighbouring cells are. This item implements it vectorised over genes, with the exact permutation-null mean and variance, a permutation test and a distance-band correlogram. It then uses the per-gene I profile to diagnose two common prediction failures.
 
-## Why it matters for the next edition
+## When to use it
 In 3D MERFISH tasks, predictions are often built by assigning expression to generated positions: copying cells onto a new geometry, sampling from a model, or smoothing over neighbours. Each of these can break or exaggerate spatial coherence. Comparing per-gene I between prediction and reference is a cheap check that needs no correspondence between cells and tells the two failures apart. Expression placed without regard to position gives I near 0. Over-smoothed expression gives I above the reference, even for genes that should be noise.
 
-## What the tool does
+## Method
 With symmetric weights w_ij (here 1 for pairs within r = 30 µm), S0 = sum_ij w_ij and z = x - mean(x):
 
     I = (n / S0) * sum_ij w_ij z_i z_j / sum_i z_i^2
@@ -20,10 +18,15 @@ With symmetric weights w_ij (here 1 for pairs within r = 30 µm), S0 = sum_ij w_
 
 Demo: 4000 cells in a toy organ and 30 genes. There are 6 each of smooth random fields with length scales 20, 40, 80 and 160 µm, and 6 noise genes. Counts are Poisson, transformed with log1p. Three predictions on an independent replicate cloud: a correct one (same fields), positions shuffled (rows permuted, so every marginal is perfect), and over-smoothed (two passes of neighbour averaging).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/116-morans-i/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/116-morans-i/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -110,6 +113,8 @@ Demo: 4000 cells in a toy organ and 30 genes. There are 6 each of smooth random 
         "120-240_um": -0.0277
       }
     }
+
+</details>
 
 ## Reading the result
 - In the truth, I rises with length scale: 0.38 (20 µm), 0.61 (40 µm), 0.71 (80 and 160 µm), and noise genes sit at 0.005. With a mean degree of 11 the null sd is only 0.0067, so even weak structure is detectable.

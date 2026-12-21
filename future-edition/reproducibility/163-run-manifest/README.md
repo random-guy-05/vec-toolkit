@@ -1,13 +1,11 @@
 # Toolkit 163 — Run manifest: hashes of every input and output, parameter hash and a verifier
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 "Which exact files went into this submission, and which came out?" is the first question an audit asks. Without a manifest, the answer is a folder listing that can drift. This item gives a small, portable manifest and a verifier that fails loudly when anything changed.
 
-## Why it matters for the next edition
+## When to use it
 Agent-track entries need evidence that the submission file was produced from the declared inputs with the declared parameters. A manifest stored next to the submission, with a digest that is the same for identical runs, can be compared byte-for-byte between the original run and an auditor's rebuild. Because paths are relative and no host data is stored, it is safe to publish.
 
-## What the tool does
+## Method
 `build_manifest(root, inputs, outputs, params, command, volatile=None)` creates a body of:
 - `command` (argument list) and `params`, plus `params_sha256` over the canonical JSON of `params` (sorted keys, compact separators, NaN rejected);
 - `inputs` and `outputs`: sorted entries `{path, bytes, sha256}` with POSIX-style paths relative to `root`.
@@ -18,10 +16,15 @@ Agent-track entries need evidence that the submission file was produced from the
 
 The demo builds a small normalisation pipeline in a temporary directory, writes the manifest, then flips one byte of an input, deletes an output and adds a stray file.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/163-run-manifest/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/163-run-manifest/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -53,6 +56,8 @@ The demo builds a small normalisation pipeline in a temporary directory, writes 
       },
       "edited_params_detected": true
     }
+
+</details>
 
 ## Reading the result
 - The clean verification returns `ok: true` with all four files `ok`.

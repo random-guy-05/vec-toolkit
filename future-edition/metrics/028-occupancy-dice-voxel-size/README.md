@@ -6,16 +6,21 @@ Occupancy Dice scores how much two cell clouds fill the same voxels. The answer 
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.
 
-## Why it matters for the next edition
+## When to use it
 Spatial overlap is an obvious metric for 3D MERFISH predictions, and voxel size is a free parameter. Too small and any prediction scores near 0 because it is a different sample of cells. Too large and any prediction scores near 1. The usable range, and how many cells you have, decide how much information the score carries. Organisers fixing a voxel size and participants tuning locally should check this curve for their cell counts.
 
-## What the tool does
+## Method
 `occupancy(x, voxel, origin)` returns the set of integer voxel indices holding at least one cell, and `dice(a, b) = 2|A n B| / (|A| + |B|)`. The truth is an ellipsoid (axes 2.0, 1.2, 1.0) with 1500 cells. Two predictions: another sample of the same shape, and a sample scaled by 1.15. Each voxel size is evaluated at 8 random grid origins and averaged; `gap` is the same-shape Dice minus the scaled Dice, and `origin_range_same_shape` is the max-min Dice over the origins.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/028-occupancy-dice-voxel-size/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/028-occupancy-dice-voxel-size/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -83,6 +88,8 @@ Spatial overlap is an obvious metric for 3D MERFISH predictions, and voxel size 
       "most_discriminating_voxel": 0.25,
       "note": "illustrative reimplementation; check veckit for the official definition"
     }
+
+</details>
 
 ## Reading the result
 - At a voxel of 0.01 the same-shape Dice is 0.0, and at 0.03 it is 0.0028: two samples of the same shape share almost no voxels. The scaled shape scores the same (0.0001 and 0.0032), so the gap is zero or slightly negative.

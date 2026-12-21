@@ -1,7 +1,5 @@
 # Methods Kit 146 — Scoring an inferred network against ground truth: AUPR and the random baseline
 
-**Area:** Gene regulatory networks · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Gene networks are sparse, so how a network inference method is summarised matters as much as the method. This item implements precision-recall curves with correct tie handling, average precision, AUROC and the exact expected average precision of a random ranking, and shows how these behave as the true edge density changes.
 
 **Background:** Precision-recall evaluation of network inference follows common practice in benchmark studies of network inference (for example Marbach et al., Nature Methods 2012) and the interpolation caveats of Davis & Goadrich, ICML 2006. The exact random-ranking expectation is given under How it works; this is a plain NumPy implementation.
@@ -14,14 +12,15 @@ Gene networks are sparse, so how a network inference method is summarised matter
 ## How it works
 Sort pairs by score. At each distinct score value, take all tied pairs together, then precision = TP / selected and recall = TP / all true. Average precision is AP = sum_k (R_k - R_{k-1}) P_k. AUROC is the rank statistic. For a uniformly random ranking of N pairs with P true, the exact expected AP is E[AP] = (1/N) [H_N + (P - 1)/(N - 1) (N - H_N)], where H_N is the N-th harmonic number. For large N this is close to P/N, the edge density, plus a small ln(N)/N term. A method that gives every pair the same score has AP = P/N exactly because all pairs enter at once. Quote AP together with the density and the baseline, or the ratio to it.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/146-aupr-network-evaluation-random-baseline/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -75,6 +74,8 @@ python3 methods-kit/gene-networks/146-aupr-network-evaluation-random-baseline/to
         "ap_when_all_scores_are_tied": 0.0221
       }
     }
+
+</details>
 
 ## Reading the result
 Every simulated method has the same quality (true edges score 2 noise standard deviations higher), on 100 genes and 9,900 directed pairs. AUROC stays between 0.9212 and 0.9474 across densities from 0.5 to 30 percent. Average precision does not: 0.2595 at 41 true edges, 0.4133 at 195, 0.679 at 993 and 0.8502 at 2,990. The random baseline is the density (0.005, 0.0206, 0.1011, 0.3026), so the AP-over-baseline ratio is 51.64, 20.09, 6.72 and 2.81. The same method looks weak or strong depending on how sparse the truth is, unless the baseline is shown. The trapezoid area is within 0.01 of AP in these runs.

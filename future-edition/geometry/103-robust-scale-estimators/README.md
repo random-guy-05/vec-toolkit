@@ -1,13 +1,11 @@
 # Toolkit 103 — Choosing a size estimator for a cell cloud: robustness to debris and outliers
 
-**Area:** geometry · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 "How big is this embryo?" has many answers: RMS radius, mean radius, bounding box, a quantile box, a covariance determinant. They agree on clean data and disagree sharply once a few debris cells are present. This item compares seven size summaries under three stresses (debris, one far cell, subsampling) and checks four of them against closed forms for a uniform ball.
 
-## Why it matters for the next edition
+## When to use it
 Scale-style geometry comparisons between a predicted and a reference embryo or heart depend on which size summary is used, and real MERFISH segmentations contain stray cells. A participant who picks a bounding-box size for a stage-to-stage growth model, or rescales a prediction with it, can be off by a factor of several from a handful of cells. The numbers here show which estimators to avoid and what the robust ones cost in noise.
 
-## What the tool does
+## Method
 All estimators are scale equivariant (multiplying coordinates by `c` multiplies the value by `c`). They are:
 
 - `rms_radius`: `sqrt(mean ||x - mean||^2)`
@@ -20,10 +18,15 @@ All estimators are scale equivariant (multiplying coordinates by `c` multiplies 
 
 `stress_table` reports the relative change `f(stressed) / f(clean) - 1` after replacing 1% or 5% of the cells by debris at 3 to 6 RMS radii, after moving one cell to 50 RMS radii, and the coefficient of variation over 40 random 10% subsamples. For a uniform unit ball the closed forms are `sqrt(3/5)` (RMS), `3/4` (mean), `0.5^(1/3)` (median) and `sqrt(1/5)` (`cov_det_root`).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/103-robust-scale-estimators/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/103-robust-scale-estimators/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -97,6 +100,8 @@ All estimators are scale equivariant (multiplying coordinates by `c` multiplies 
         "trimmed_rms_radius_90"
       ]
     }
+
+</details>
 
 ## Reading the result
 - 5% debris moves `rms_radius` by +0.4176 and `cov_det_root` by +0.5138, so a size read from either grows by about half. The bounding-box diagonal grows by a factor of 4.3 (+3.294) with only 1% debris (+3.2012), and a single far cell makes it 11.8 times larger (+10.7855).

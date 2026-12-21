@@ -23,14 +23,15 @@ The rho_j are the canonical correlations; the variates Xa_j and Yb_j have unit v
 
 **Component support.** Without whitening, a strong programme present in only one dataset can still produce a large singular value, because the other dataset always has some noise variance along any gene direction. For each component j, form the gene loading w_j proportional to Z1^T u_j + Z2^T v_j and measure var(Z1 w_j) and var(Z2 w_j) in units of the average per-gene variance (1 after standardising). Real shared structure is well above 1 in both datasets; a one-sided programme sits near 1 in the dataset that lacks it. `select_shared_components` keeps components above a threshold (3 here) in both.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/036-cca-integration/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -142,6 +143,8 @@ python3 methods-kit/representation/036-cca-integration/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 **Paired views.** 2000 cells measured in two views (10 and 8 features). Each view has a strong private factor (sd 4 loadings) and a weaker 2D factor shared with the other view. The sample canonical correlations (0.882, 0.498, 0.095) sit close to the exact population values (0.885, 0.471, 0.0); the third is pure sampling noise around zero. The SVD solver and the eigenvalue reference agree to 4e-16, and the variates have unit variance to 7e-15. The first two canonical variates explain 0.817 and 0.635 of the variance of the two shared latent factors, while the top two PCs of the pooled 18 features explain 0.018 and 0.007: PCA follows the large private factors, CCA follows what the views share.

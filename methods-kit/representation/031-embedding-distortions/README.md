@@ -1,7 +1,5 @@
 # Methods Kit 031 — What a 2D embedding distorts: global distances and cluster sizes
 
-**Area:** representation · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 It is tempting to read a t-SNE (or UMAP) picture of cells like a map: a big blob is a heterogeneous population, two blobs far apart are very different. Neighbour-based embeddings are not built to support those readings. This item plants three configurations with known answers, embeds them with PCA and with a small exact t-SNE, and puts the data, PCA and t-SNE values side by side so the distortions can be measured rather than argued about.
 
 **Background:** t-SNE; van der Maaten & Hinton, Journal of Machine Learning Research 2008. The pitfalls shown here are discussed in Wattenberg, Viégas & Johnson, Distill 2016 ("How to use t-SNE effectively") and, for single-cell data, in Chari & Pachter, PLoS Computational Biology 2023. This item is a minimal NumPy demonstration of those points, not a reproduction of either paper's analyses.
@@ -20,14 +18,15 @@ It is tempting to read a t-SNE (or UMAP) picture of cells like a map: a big blob
 - PCA is a linear projection. When the structure lies near a plane it keeps distance and spread ratios; when the data are exactly planar it is an isometry (tested).
 - t-SNE matches each cell's neighbour distribution, with a Gaussian whose width is set per cell so that every cell has the same effective number of neighbours (the perplexity). Two consequences follow directly: a dense, tight cluster and a loose one get the same number of neighbours and so a similar footprint, and once clusters are far beyond each other's neighbourhoods their separation in the data no longer enters the objective. The map area a cluster takes grows with its number of cells.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/031-embedding-distortions/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -136,6 +135,8 @@ python3 methods-kit/representation/031-embedding-distortions/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 1. Spread. In the data the widest cluster has 10.26 times the RMS radius of the tightest; PCA keeps this (11.02). t-SNE gives 1.07, 1.01 and 1.01 at perplexities 5, 30 and 55: the three clusters look the same size whatever their real spread.

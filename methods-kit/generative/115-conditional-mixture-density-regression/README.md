@@ -14,14 +14,15 @@ Use a conditional density when a single stage, dose or position admits several d
 
 A logistic gate gives the probability of each component, and each component has its own regression line and residual variance. Alternate posterior responsibilities with weighted least squares and a logistic update using the soft labels.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/115-conditional-mixture-density-regression/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -39,6 +40,8 @@ python3 methods-kit/generative/115-conditional-mixture-density-regression/tool.p
       "initial_log_likelihood": -1.703,
       "final_log_likelihood": -0.691
     }
+
+</details>
 
 ## Reading the result
 

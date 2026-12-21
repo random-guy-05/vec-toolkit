@@ -14,14 +14,15 @@ Use this when several independent cohorts report the same cell-level contrast af
 
 First pool effects with inverse-variance weights. Cochran Q measures their weighted spread. The DerSimonian–Laird estimator converts excess spread into an estimated between-cohort variance, which is added to each sampling variance before pooling again.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/perturbation-modelling/130-cohort-heterogeneity-meta-analysis/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -45,6 +46,8 @@ python3 methods-kit/perturbation-modelling/130-cohort-heterogeneity-meta-analysi
         "i_squared": 0.9209
       }
     }
+
+</details>
 
 ## Reading the result
 

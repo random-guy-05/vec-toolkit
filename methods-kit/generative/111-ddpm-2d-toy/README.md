@@ -18,14 +18,15 @@ A denoising diffusion model generates data by learning to undo a gradual noising
 - Sampling (ancestral): start from x_T ~ N(0, I) and for t = T..1 set x_{t-1} = (x_t - beta_t / sqrt(1 - abar_t) eps_theta(x_t, t)) / sqrt(alpha_t) + sigma_t z, with sigma_t^2 = beta_t (the posterior variance beta_tilde_t is the other standard choice) and no noise at the last step.
 - Check: for data N(mu, s^2 I) the best noise predictor is E[eps | x_t] = sqrt(1 - abar_t)(x_t - sqrt(abar_t) mu) / (abar_t s^2 + 1 - abar_t). Plugging it into the sampler must return N(mu, s^2).
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/111-ddpm-2d-toy/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -71,6 +72,8 @@ python3 methods-kit/generative/111-ddpm-2d-toy/tool.py --seed 7
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 The population is a bifurcation in 2D: a progenitor stem (40% of cells) that splits into a right and a left branch (30% each), with noise sd 0.12. 2000 cells train the model, 800 fresh cells are held out.

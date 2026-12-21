@@ -1,23 +1,26 @@
 # Toolkit 042 — Overlap metrics on a k/n lattice: ties, a decodable truth-set size, and one-flip probes
 
-**Area:** Benchmark robustness and scorer design for organisers · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A gene-overlap metric of the form `|called ∩ truth| / |truth|` only takes values k/n. A public board of such scores reveals n, produces many exact ties, and lets a participant learn one gene's membership per submission. This item demonstrates all three and shows what a continuous replacement does and does not fix.
 
-## Why it matters for the next edition
+## When to use it
 Perturbation tasks often score a differential-expression overlap, and per-metric skills are shown on a public board. A lattice score has coarse resolution at the top of the board (ties between teams) and leaks structure about the hidden set. This is a general design class; the item does not say anything about the live scorer.
 
-## What the tool does
+## Method
 - `lattice_score(called, truth_set)`: recall of the truth set, a multiple of 1/n.
 - `weighted_score(called, truth_set, weights)`: continuous alternative, effect-size-weighted recall.
 - `decode_lattice_n(scores, decimals, n_max=1000)`: smallest n such that every reported score is within rounding of some k/n. This is the "board decode".
 - `tie_fraction(scores)`: share of team pairs with identical scores.
 - `run_demo(seed)`: 30 synthetic teams with a random hit rate of 20–70% plus 150 false calls each, board values rounded to 4 decimals; then a one-flip probe: add a known member or non-member gene to a base call set and read the score change.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/benchmark-design/042-lattice-metric-ties-and-reveals/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/benchmark-design/042-lattice-metric-ties-and-reveals/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -37,6 +40,8 @@ Perturbation tasks often score a differential-expression overlap, and per-metric
       },
       "note": "a continuous metric removes ties but a one-flip probe still reveals membership (and now effect size); limit reveals to stop probing"
     }
+
+</details>
 
 ## Reading the result
 - `decoded_truth_set_size_from_board` is 115, equal to the true size, using only the 30 rounded board values.

@@ -6,20 +6,25 @@ A Gaussian-kernel MMD needs a bandwidth, and the ranking of two imperfect predic
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.
 
-## Why it matters for the next edition
+## When to use it
 The challenge scores each metric on a skill scale where 50 is the floor and 100 is the split-half ceiling. If a distribution metric such as MMD is used on cell expression for the temporal scRNA task, or on 3D MERFISH point sets, a participant who tunes against a local copy needs to know whether their local ranking depends on a bandwidth that the organisers may set differently. Organisers writing the next edition's metric spec can use the same sweep to see how much the bandwidth choice matters before fixing it.
 
-## What the tool does
+## Method
 Unbiased MMD^2 with a Gaussian kernel `k(a,b) = exp(-|a-b|^2 / (2 sigma^2))`:
 
 `MMD2_u = (sum_{i!=j} Kxx)/(n(n-1)) + (sum_{i!=j} Kyy)/(m(m-1)) - 2 mean(Kxy)`
 
 The truth is a 50/50 two-cluster mixture in 20 dimensions. Prediction A has the right proportions but within-cluster spread x1.35 (fine-scale error). Prediction B has the right spread but 70/30 proportions (coarse error). A same-distribution replicate is included as a noise reference. Sigma is swept as a multiple of the median pairwise distance of the truth. For large sigma, `sigma^2 * MMD2_u` tends to `|mean_x - mean_y|^2` plus a small finite-sample variance term, and the tool compares that closed form with the numerical value at `sigma = 1000 * median`.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/021-mmd-bandwidth-sensitivity/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/021-mmd-bandwidth-sensitivity/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -97,6 +102,8 @@ The truth is a 50/50 two-cluster mixture in 20 dimensions. Prediction A has the 
       },
       "note": "illustrative reimplementation; check veckit for the official definition"
     }
+
+</details>
 
 ## Reading the result
 - At sigma = 0.2x and 0.3x the median, prediction A is worse (MMD^2 0.001782 vs 0.000344, and 0.013392 vs 0.004803). From 0.5x upward B is worse (0.022941 vs 0.02115 at 0.5x, and 0.026164 vs 0.006006 at 1.0x). `ranking_flips_at_sigma_over_median` is `[0.5]`.

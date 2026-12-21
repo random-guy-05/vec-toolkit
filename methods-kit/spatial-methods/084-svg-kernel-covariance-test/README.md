@@ -1,7 +1,5 @@
 # Methods Kit 084 — Spatially variable genes with a kernel covariance test
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A spatially variable gene is one whose expression is more similar at nearby locations than at distant ones. This item tests that for every gene at once with a variance-component score test: no model fitting per gene, one eigen-decomposition per kernel, p-values from Imhof's inversion, several length scales combined by the Cauchy rule, and covariates (such as sequencing depth) regressed out so that technical gradients are not mistaken for biology.
 
 **Background:** Kernel variance-component score test, as in SKAT (Wu et al., American Journal of Human Genetics 2011) and applied to spatial genes in SPARK (Sun, Zhu & Zhou, Nature Methods 2020); weighted chi-square tail by Imhof, Biometrika 1961; Cauchy combination, Liu & Xie, JASA 2020. A minimal NumPy implementation of the idea in SPARK, with Gaussian (not count) noise.
@@ -21,14 +19,15 @@ Under H0 (treating sigma_hat^2 as known) Q is distributed as sum_i lambda_i z_i^
 
 The x-free parts of the integrand are cached per spectrum, so all genes cost one matrix product. A Gaussian kernel exp(−d^2 / 2 l^2) is sensitive to patterns near scale l, so several l are tested and their p-values combined with the Cauchy rule T = sum_k w_k tan((0.5 − p_k) pi), p = 1/2 − arctan(T)/pi, which stays valid under the strong dependence between kernels. p-values are floored at 1e-8 (numerical accuracy of the integral).
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/084-svg-kernel-covariance-test/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -106,6 +105,8 @@ python3 methods-kit/spatial-methods/084-svg-kernel-covariance-test/tool.py --see
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - **150 null genes (with the depth covariate):** rejection rates at 0.05 are 0.033, 0.033 and 0.053 for the three kernels and 0.027 after combination, with mean combined p 0.519; the test is calibrated (slightly conservative after combination).

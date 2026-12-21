@@ -1,7 +1,5 @@
 # Methods Kit 028 — Exact t-SNE in NumPy and the effect of perplexity
 
-**Area:** representation · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 t-SNE is the standard way to draw cells in 2D, and its main user-facing setting, perplexity, changes what the picture shows. This item implements the exact O(n^2) algorithm from scratch: perplexity calibration by bisection, symmetrised affinities, the analytic gradient (verified against finite differences), momentum with adaptive gains and early exaggeration. It then runs the same data at four perplexities and reports local and global measures.
 
 **Background:** t-SNE; van der Maaten & Hinton, Journal of Machine Learning Research 2008. Learning-rate guidance of n / exaggeration: Belkina et al., Nature Communications 2019. A minimal NumPy implementation of the idea in the first paper, without the Barnes-Hut or FFT approximations.
@@ -18,14 +16,15 @@ t-SNE is the standard way to draw cells in 2D, and its main user-facing setting,
 - Optimisation: PCA start, momentum 0.5 then 0.8, per-coordinate gains, and for the first 100 iterations P is multiplied by 12 (early exaggeration), which pulls clusters tight so they can move past each other.
 - The learning rate is max(n / 12, 50).
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/028-exact-tsne-perplexity/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -102,6 +101,8 @@ python3 methods-kit/representation/028-exact-tsne-perplexity/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 The data are four clusters of 60 cells in 15 dimensions: two pairs, centres 5 apart within a pair (noise sd 1 per dimension, so the two clusters of a pair largely overlap) and 25 apart between pairs. Calibration gives a perplexity of 30.0 for every cell and the gradient agrees with finite differences to 2e-11. Perplexity changes the picture. At 2 the map breaks into 7 connected pieces of its 5-nearest-neighbour graph and the global distance correlation with the data is 0.56; at 10 there are 3 pieces and 0.82; at 30 and 80 there are 2 pieces (the two well-separated groups) and the correlation reaches 0.98 and 0.99. Local neighbour overlap is highest at 30 (0.48 of the 10 nearest neighbours kept) and drops at 80 (0.39), so a larger perplexity buys global structure at the expense of local detail. Final KL values (0.82, 0.84, 0.52, 0.11) are not comparable across perplexities because the target distribution P changes with it.

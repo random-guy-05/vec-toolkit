@@ -1,13 +1,11 @@
 # Toolkit 176 — Held-out identifier scanner: find stages, specimens and barcodes in code, logs and arrays
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Before a bundle is shared, check that nothing in it mentions an identifier the run was not allowed to see: a held-out stage label, a validation specimen id, cell barcodes from a held-out sample. `grep E8.25` misses `e8_25` and `E8p25` and also matches the unrelated `E8.250`.
 
-## Why it matters for the next edition
+## When to use it
 Prompts, logs, scripts, file names and cell-name arrays all carry strings, and an agent will happily write the name of a file or stage it should not have used into any of them. A scanner that understands spelling variants and boundaries lets a team clean a bundle (or an organiser check one) without false alarms on neighbouring stages.
 
-## What the tool does
+## Method
 `variant_regex(identifier)` splits an identifier into alphabetic and numeric tokens and joins them with an optional separator (`.`, `_`, `-` or whitespace). Between two numbers a `p` is also allowed (`E8p25`). Matching is case-insensitive and requires non-alphanumeric boundaries, so `E8.250`, `E18.25` and `XE8.25` do not match.
 
 `scan_tree(root, identifiers)` takes `{category: [ids]}` and scans every path:
@@ -21,10 +19,15 @@ Each finding gives location, line or array index, category, identifier and the m
 
 The demo plants five leaks in a synthetic project (a variable in code, a log line, a file name, a barcode in a cell-name array, a specimen id in a binary blob) next to text that must not match.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/176-heldout-identifier-scanner/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/176-heldout-identifier-scanner/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -59,6 +62,8 @@ The demo plants five leaks in a synthetic project (a variable in code, a log lin
       ],
       "false_friend_controls_matched": []
     }
+
+</details>
 
 ## Reading the result
 - All five planted leaks are found (`planted_found` lists five locations) and nothing else is flagged (`unexpected_locations: []`).

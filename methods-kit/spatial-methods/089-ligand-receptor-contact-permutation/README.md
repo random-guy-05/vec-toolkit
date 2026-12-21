@@ -1,7 +1,5 @@
 # Methods Kit 089 — Ligand–receptor co-expression scores with a label-permutation null
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Cell–cell communication analyses score a ligand in one cell type against its receptor in another and ask whether the score is higher than chance. This item scores ligand x receptor only over cells that are in contact, tests it with the classic cell-type label permutation, and shows the failure mode of that null in tissue where types occupy separate regions, together with an expression-permutation null that keeps the contact structure fixed. All ligand and receptor names are invented.
 
 **Background:** Ligand–receptor scoring with a cell-type label permutation, CellPhoneDB (Vento-Tormo et al., Nature 2018; Efremova et al., Nature Protocols 2020), also available in squidpy (Palla et al., Nature Methods 2022); restricting scores to spatial neighbours as in Giotto (Dries et al., Genome Biology 2021). A minimal NumPy implementation of these ideas, without a curated interaction database.
@@ -20,14 +18,15 @@ Two nulls, each giving p = (1 + #{null >= observed}) / (n_perm + 1):
 - **Label permutation** (CellPhoneDB style): shuffle type labels over cells; expression and graph fixed. It assumes labels are exchangeable over the graph. When types occupy separate regions, shuffled labels create many more a-b contacts than exist, so the null mean is averaged over more edges, its spread is too narrow and the test rejects too often.
 - **Expression permutation:** shuffle each cell's (L, R) profile over cells; types and graph fixed, so every permutation has exactly the observed number of a-b contacts. It asks whether these contacts carry unusually high L x R given the tissue layout.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/089-ligand-receptor-contact-permutation/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -73,6 +72,8 @@ python3 methods-kit/spatial-methods/089-ligand-receptor-contact-permutation/tool
         "smallest_possible_p": 0.005
       }
     }
+
+</details>
 
 ## Reading the result
 The tissue has four types in vertical strips (type 0 leftmost, type 3 rightmost), 1,500 cells and 17,084 directed contacts.

@@ -1,21 +1,24 @@
 # Toolkit 099 — Catching string problems that make identical-looking names unequal
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Two names can print the same and compare unequal: a trailing space, a non-breaking space, a zero-width character, an NFD-composed accent, a Unicode hyphen, or `str(b"Gata4")` giving `"b'Gata4'"`. NumPy fixed-width string arrays also silently truncate. This item audits a list or array of names, cleans conservatively, and assigns safely.
 
-## Why it matters for the next edition
+## When to use it
 Gene names, cell ids and cell-type labels are the join keys between a prediction and the reference. A name that has been damaged in this way fails to match, and the gene or label is then dropped or treated as missing, with no message. Truncation is worse: `Nkx2-5` written into a `<U5` array becomes `Nkx2-`, which may collide with another name.
 
-## What the tool does
+## Method
 - `audit_strings(values)` returns `{issue: [indices]}` for `bytes`, `str_of_bytes`, `outer_whitespace`, `odd_space`, `invisible`, `not_nfc`, `odd_dash`, `other_non_ascii`, and, for NumPy `<U` arrays, `at_width_limit` (the value is exactly as long as the dtype allows, so it may have been truncated). It adds `mixed_length_numeric_ids` when numeric ids have different lengths and some start with 0 (lost leading zeros).
 - `clean_string(s)` decodes bytes, undoes `str(bytes)`, NFC-normalises, drops invisible characters, maps odd spaces to a space and odd dashes to `-`, then strips and collapses spaces.
 - `safe_set(arr, i, value)` widens a `<U` array before assigning, instead of truncating.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/099-string-column-hygiene/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/099-string-column-hygiene/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -78,6 +81,8 @@ Gene names, cell ids and cell-type labels are the join keys between a prediction
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - Seven defects were injected into 42 synthetic names (a trailing space, a leading no-break space, a leading BOM, an NFD accent, a Unicode hyphen, a `bytes` value and a `str(bytes)` value). The audit finds each at its injected index.

@@ -1,7 +1,5 @@
 # Methods Kit 015 — Iterative soft-cluster batch integration
 
-**Area:** preprocessing · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When batches have different cell-type compositions, one shift per batch cannot be right for every type, and estimating it from batch means mixes composition into the correction. The Harmony approach estimates batch effects inside soft clusters of a PC embedding, and nudges clustering towards clusters that contain every batch. This item implements the two alternating steps, checks the regression step against its closed form, and shows both what the diversity penalty buys and where it starts to mix cell types.
 
 **Background:** Harmony, Korsunsky et al., Nature Methods 2019. This is a minimal NumPy implementation of the idea, not the published software (no convergence on the full objective, no per-batch sigma or theta, simpler initialisation).
@@ -24,14 +22,15 @@ With one cluster the ridge solution has a closed form: `beta_b = N_b (m_b - a) /
 
 The demo has four types in three batches with compositions from 5% to 55%, and a batch shift that is part shared, part type-specific. `type_batch_gap` is the mean distance between a type's centroids in different batches; `knn_batch_entropy` is the batch entropy of each cell's 15 nearest neighbours relative to its type's own batch mix (1 = fully mixed).
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/015-iterative-soft-cluster-integration/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -77,6 +76,8 @@ python3 methods-kit/preprocessing/015-iterative-soft-cluster-integration/tool.py
         }
       }
     }
+
+</details>
 
 ## Reading the result
 Without batch effects the type-wise batch gap would be 0.349 (sampling noise only). With the moderate effect it is 6.794 and neighbourhoods are almost single-batch (entropy 0.001). Moving each batch to the overall mean leaves a gap of 3.046: the batch means differ partly because the compositions differ, so the shift is wrong for every type. Soft-cluster integration without the diversity penalty (theta 0) brings the gap to 1.925 with entropy 0.73; with theta 2 the gap is 1.286 and entropy 0.869, with kNN type purity still 0.992. When the batch effect is large (gap 10.859 before correction), clusters start out batch-specific; the penalty forces batches together, the gap halves to 5.293, but type purity drops to 0.884, meaning some cells were pulled into the wrong type. Check type purity (or marker consistency) after integration, not only batch mixing.

@@ -14,14 +14,15 @@ Use class-specific coverage when a reference atlas contains rare populations lik
 
 For every class, calculate one-minus-probability scores restricted to calibration cells with that true label. Take a finite-sample conformal quantile in each class and compare every candidate against its own threshold.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/186-class-conditional-mondrian-conformal/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -62,6 +63,8 @@ python3 methods-kit/generalization/186-class-conditional-mondrian-conformal/tool
         "needs_at_least_calibration_cells": 9
       }
     }
+
+</details>
 
 ## Reading the result
 

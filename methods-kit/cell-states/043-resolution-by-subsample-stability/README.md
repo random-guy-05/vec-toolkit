@@ -14,14 +14,15 @@ Compare candidate resolutions when subpopulation names must replicate across an 
 
 Subsample rows, rebuild each kNN graph, and cluster across resolutions. Compare labels only on cells present in both draws using the adjusted Rand index. Select a stable resolution with multiple groups.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/043-resolution-by-subsample-stability/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -96,6 +97,8 @@ python3 methods-kit/cell-states/043-resolution-by-subsample-stability/tool.py --
         "chosen_resolution_with_2plus_clusters": null
       }
     }
+
+</details>
 
 ## Reading the result
 

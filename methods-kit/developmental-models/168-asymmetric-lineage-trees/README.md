@@ -1,7 +1,5 @@
 # Methods Kit 168 — Lineage trees with asymmetric divisions and timed fate commitment
 
-**Area:** Developmental models · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Simulate stem-cell lineage trees with symmetric and asymmetric divisions, then compare population summaries with branching-process calculations. A timed fate model relates between-clone composition variance to a commitment generation.
 
 **Background** Galton–Watson branching process calculations follow Harris, The Theory of Branching Processes (Springer, 1963). Developmental lineage interpretation follows Kretzschmar & Watt, Cell (2012).
@@ -14,14 +12,15 @@ Use the growth and extinction model to interpret clone-size and fate distributio
 
 A stem cell leaves two, one or zero stem descendants with probabilities pₛₛ, pₐₛ and p_dd. The growth factor is 2pₛₛ+pₐₛ. The extinction probability iterates the offspring generating function. If descendants commit independently at generation c, clone fate fractions have variance p(1−p)/2ᶜ.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/168-asymmetric-lineage-trees/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -135,6 +134,8 @@ python3 methods-kit/developmental-models/168-asymmetric-lineage-trees/tool.py --
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

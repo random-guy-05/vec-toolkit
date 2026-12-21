@@ -4,10 +4,10 @@
 
 Seven small checks cover most avoidable file problems: array validity, gene panel order, expression state, coordinate unit, row alignment, duplicates and size. This item runs them together on your arrays and returns a pass, warn or fail row for each. Nothing is uploaded anywhere.
 
-## Why it matters for the next edition
+## When to use it
 A checklist is only used if it takes one call. This wires together items 081, 082, 089, 090, 091, 093 and 098, so a participant can run it on every candidate file before upload and compare runs. It runs locally, on arrays, with no network.
 
-## What the tool does
+## Method
 `run_checklist(X, genes, cells, coords, panel, *, max_cells=None, byte_budget=None, expected_states=None, expected_unit="um", dup_warn_frac=0.01, root=None)` returns a list of `{"check", "status", "detail"}` rows:
 
 | check | uses | fails when |
@@ -22,10 +22,15 @@ A checklist is only used if it takes one call. This wires together items 081, 08
 
 `overall(rows)` is `fail` if any row fails, `warn` for warnings, unavailable or skipped checks, otherwise `pass`. Sibling items are located by id prefix; a missing one gives `unavailable` rather than an error.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/100-submission-checklist/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/100-submission-checklist/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -126,6 +131,8 @@ A checklist is only used if it takes one call. This wires together items 081, 08
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - The clean synthetic file (1500 cells, 40 genes) passes all seven checks: identical gene order, `raw_counts`, unit `um` with median NN 9.307, neighbour ratio 0.488, no duplicates, and 0.3 MiB against a 50 MiB budget.

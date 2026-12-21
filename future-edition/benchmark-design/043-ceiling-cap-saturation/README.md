@@ -1,23 +1,26 @@
 # Toolkit 043 — A 100-point cap at a split-half ceiling saturates the top of the board
 
-**Area:** Benchmark robustness and scorer design for organisers · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A skill score anchored between a naive floor (50) and a "ceiling" (100) needs a ceiling that a good prediction can actually reach. A ceiling built by comparing two noisy halves of the truth is itself noisy twice over, so a prediction of the underlying population beats it comfortably. If scores are then capped at 100, the best teams tie. This item quantifies that for a mean-profile metric.
 
-## Why it matters for the next edition
+## When to use it
 Per-metric skills with a 50 anchor and a 100 anchor are easy to read, but the anchors define the dynamic range. When the ceiling is too easy, the leaderboard's top has no resolution at the point where prizes are decided. This applies to any task type with a replicate or split-half ceiling.
 
-## What the tool does
+## Method
 With truth cells = population mean `mu` + unit noise, `n` cells, `d` genes:
 - Split-half ceiling error: `||mean(A) - mean(B)||^2` for two disjoint halves. Its expectation is `4 d / n`.
 - Noise-matched ceiling: `trace(Sigma)/n`, an unbiased estimate of `E||mu - mean(truth)||^2`, the error of a perfect population prediction against one full-size truth. Expectation `d / n`, so the split-half ceiling is about 4 times higher.
 - `skill(err, floor_err, ceil_err, cap=None) = 50 + 50 (floor - err) / (floor - ceil)`, optionally capped.
 - `run_demo(seed)`: 25 teams with predicted mean offset of squared norm `b` in [0, 1]; the truth order is `-b`. Compares capped, uncapped and noise-matched versions by Kendall tau.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/benchmark-design/043-ceiling-cap-saturation/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/benchmark-design/043-ceiling-cap-saturation/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -50,6 +53,8 @@ With truth cells = population mean `mu` + unit noise, `n` cells, `d` genes:
         103.57
       ]
     }
+
+</details>
 
 ## Reading the result
 - Over 200 repetitions the split-half ceiling error is 4.066 times the noise-matched one, close to the theoretical 4.

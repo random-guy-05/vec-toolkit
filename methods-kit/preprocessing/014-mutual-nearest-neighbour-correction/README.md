@@ -1,7 +1,5 @@
 # Methods Kit 014 — Mutual-nearest-neighbour batch correction
 
-**Area:** preprocessing · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Two batches that contain the same kinds of cells rarely contain them in the same proportions. Subtracting the batch means then removes the composition difference along with the batch effect. Mutual-nearest-neighbour (MNN) correction instead estimates the batch vector locally, from pairs of cells that look like the same state in both batches. This item implements pair finding, per-cell averaging and Gaussian smoothing of the correction, and measures it against known batch-free positions.
 
 **Background:** MNN correction, Haghverdi, Lun, Morgan & Marioni, Nature Biotechnology 2018 (implemented in the batchelor package as `mnnCorrect`/`fastMNN`). This is a minimal NumPy implementation of the idea, not the published software (no PCA-space projection, orthogonalisation or multi-batch merge order).
@@ -20,14 +18,15 @@ Choices that matter: k (more pairs, less noise, but pairs can start joining diff
 
 The simulation has three shared types with compositions (0.6, 0.3, 0.1) in batch 1 and about (0.1, 0.25, 0.5) in batch 2, plus a type found only in batch 2. The batch effect is `b(x) = b0 + W x`, a shift that differs between types.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/014-mutual-nearest-neighbour-correction/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -64,6 +63,8 @@ python3 methods-kit/preprocessing/014-mutual-nearest-neighbour-correction/tool.p
         "50": 0.913
       }
     }
+
+</details>
 
 ## Reading the result
 With k = 20 there are 1705 MNN pairs; all of them join cells of the same type and none touches the 104 cells of the batch-2-only type. The mean distance between a corrected batch-2 cell and its true batch-free position falls from 6.647 (uncorrected) to 1.259 for shared types. Subtracting the global batch means makes it worse, 8.551, because the batch means differ by the composition term `(p1 - p2) · centres`, whose norm here is 8.45 and which swamps the batch shift. The batch-specific type gets a borrowed correction (error 2.741, larger because its batch vector is extrapolated from type-2 pairs) but it is not merged into a shared type: its mean stays 18.88 units from the nearest shared type centre. In the constant-shift case the mean correction recovers 71.2%, 82.6% and 91.3% of the true shift for k = 5, 20 and 50: the facing-surface bias of MNN pairs, shrinking as k grows.

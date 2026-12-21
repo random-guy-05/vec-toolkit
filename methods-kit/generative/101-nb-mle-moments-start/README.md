@@ -19,14 +19,15 @@ Model: x_i ~ NB(mu_i = s_i m, theta), Var = mu + mu^2 / theta.
 - For theta: dl/dtheta = sum [psi(x + theta) - psi(theta) + log theta + 1 - log(theta + mu) - (x + theta)/(theta + mu)], with the second derivative from trigamma. The step is taken on log theta, damped, and halved until the likelihood does not decrease.
 - Weights are supported, so the same fitter is the M-step of a zero-inflated model (item 102).
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/101-nb-mle-moments-start/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -96,6 +97,8 @@ python3 methods-kit/generative/101-nb-mle-moments-start/tool.py --seed 7
         "loglik_gain_over_poisson": 0.09
       }
     }
+
+</details>
 
 ## Reading the result
 Three estimates of the size theta are compared over 20 simulated genes per row: the maximum-likelihood fit, the moments start (which already uses the size factors), and the textbook mean/variance formula that ignores them. The table lists the median absolute error on the log scale.

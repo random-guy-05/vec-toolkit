@@ -4,20 +4,25 @@
 
 A file with more cells than the cap has to be cut down. Uniform random subsampling is the default, and it loses rare cell types and thins dense regions by chance. This item does a two-level stratified cut: cell types first, then spatial voxels, then random cells inside each voxel.
 
-## Why it matters for the next edition
+## When to use it
 Spatial tasks score composition-sensitive and geometry-sensitive quantities, and the participant's file usually has to fit under a cell limit. A rare cell type that has 59 cells out of 20,000 can be cut to 4 by a uniform draw, or kept at 7 by a stratified one. The exact limit differs by task; check the official rules page.
 
-## What the tool does
+## Method
 1. `apportion(counts, total, min_per_group)` splits the cap across groups by largest-remainder (Hamilton) rounding. With no minimum, every allocation is the floor or ceiling of `total * count / N`.
 2. Within each cell type, cells are put into cubic voxels (`voxel_ids`), and the type's quota is apportioned across voxels by the same rule.
 3. Inside each voxel, cells are drawn at random without replacement.
 
 `stratified_cap(labels, cap, coords=None, *, voxel=None, min_per_group=1, rng=None)` returns sorted row indices. The default voxel edge is `2 * (bounding_volume / cap) ** (1/3)`. The CLI compares it with uniform sampling over 20 repeats using `composition_l1` (L1 distance of type proportions) and `density_l1` (L1 distance of voxel occupancy).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/085-stratified-cell-cap/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/085-stratified-cell-cap/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -46,6 +51,8 @@ Spatial tasks score composition-sensitive and geometry-sensitive quantities, and
       "density_l1_ratio_same_grid": 0.147024,
       "density_l1_ratio_shifted_grid": 0.888841
     }
+
+</details>
 
 ## Reading the result
 - Composition: the mean L1 error is 0.0008 for stratified and 0.02758 for uniform, a ratio of 0.029. The stratified draw is limited only by rounding.

@@ -1,13 +1,11 @@
 # Toolkit 131 — Transfer a mosaic knockout as a mixture of responders, not as a mean shift
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Conditional knockouts are often mosaic: only a fraction rho of cells recombine and lose the gene. The usual effect estimate, KO mean minus control mean, equals `rho x delta`. Adding it to every target cell gives the right pseudobulk but moves every cell partway, so the result is full of "half-knocked-out" cells that exist in neither population. This item estimates rho and the full per-type effect from the training KO and transfers the KO as a mixture.
 
-## Why it matters for the next edition
+## When to use it
 Perturbation tasks score predicted cell populations with distribution-level and DE-style metrics, not only with means. When the training KO is mosaic, a mean-shift transfer can match pseudobulk DE well and still be wrong cell by cell. The KO gene's own expression usually shows the mosaicism directly, because it is bimodal in the KO sample.
 
-## What the tool does
+## Method
 Simulation: `devsim.py` control cells. Each cell is a responder with probability rho and then gets the full devsim KO effect `delta_k(t)`; other cells are unchanged. The KO composition shift is left out here.
 
 Estimation (`estimate_mosaic`), on the KO gene's residual `r = x_j - mean_control_k,j`:
@@ -20,10 +18,15 @@ Transfers to the target stage's control cells:
 
 Both have the same expected mean. Distribution diagnostics: energy distance (V-statistic, illustrative) on all genes and on KO-affected genes, and the fraction of cells whose KO-gene residual lies between 25% and 75% of the full self effect ("halfway" cells). A rho = 1 run checks that the two transfers coincide when there is no mosaicism.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/131-mosaic-ko-transfer/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/131-mosaic-ko-transfer/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -97,6 +100,8 @@ Both have the same expected mean. Distribution diagnostics: energy distance (V-s
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - `rho_hat` recovers rho = 0.6. The self effect (-3) is about 6-7 within-type standard deviations, so the two components separate cleanly.

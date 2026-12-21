@@ -4,20 +4,25 @@
 
 Organisers post a baseline file (for example "copy the nearest training stage"). A team shows its best of k submissions. Is that best really above the baseline, or just the maximum of k noisy draws? This item compares three tests and controls the family-wise error across teams with Holm's step-down. Teams are invented.
 
-## Why it matters for the next edition
+## When to use it
 "Beats the baseline" is a natural line for recognition or inclusion in a report. A naive z-test of each team's best against the baseline's scorer noise ignores that the best of 40 submissions is a maximum, and declares nearly every team above baseline. A test that accounts for selection and for the baseline's noise being estimated from a few replicates gives an honest count.
 
-## What the tool does
+## Method
 Rescoring the baseline file `r` times with different scorer seeds gives replicates `b_1..b_r`, hence mean and sd. For a team with best score `x` among `k` submissions, three p-values for H0 "team equals baseline quality":
 - `naive`: `1 - Phi(z)`, `z = (x - mean(b)) / sd(b)`; ignores selection.
 - `plug_in`: `1 - Phi(z)^k`; accounts for the maximum, ignores that `sd(b)` is estimated.
 - `pivot`: `T = (best - mean(b)) / sd(b)` is location-scale invariant, so under H0 its law depends only on `(k, r)`. `PivotNull` simulates it (20,000 draws per k), giving a Monte-Carlo-exact p-value.
 `holm(p)` applies Holm's step-down at alpha 0.05. `familywise_error` simulates boards where no team is above the baseline and counts how often each test declares at least one.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/074-above-baseline-test/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/074-above-baseline-test/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -216,6 +221,8 @@ Rescoring the baseline file `r` times with different scorer seeds gives replicat
       },
       "fwe_n_sim": 300
     }
+
+</details>
 
 ## Reading the result
 - Baseline replicates: mean 59.9019, scorer sd 0.6624 from 12 replicates. 5 of the 16 invented teams are truly above baseline (`truly_above`), 11 are equal to it.

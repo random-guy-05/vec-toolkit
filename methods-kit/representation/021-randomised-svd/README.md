@@ -1,7 +1,5 @@
 # Methods Kit 021 — Randomised SVD with an accuracy check against exact SVD
 
-**Area:** representation · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A truncated SVD or PCA of a large cell-by-gene matrix only needs the top few singular triplets, yet an exact SVD costs the full matrix. Randomised SVD multiplies the matrix by a random test matrix to sketch its range, optionally sharpens the sketch with power iterations, and runs an exact SVD on the small projected matrix. This item implements the recipe and measures it against the exact SVD and against the best possible rank-k error.
 
 **Background:** randomised range finder and randomised SVD; Halko, Martinsson & Tropp, SIAM Review 2011. A minimal NumPy implementation of the idea in that paper.
@@ -19,14 +17,15 @@ A truncated SVD or PCA of a large cell-by-gene matrix only needs the top few sin
 
 With q = 0 the error is controlled by the tail of the spectrum: E ||A - QQ^T A||_F <= sqrt(1 + k/(p-1)) * sqrt(sum_{j>k} s_j^2). When the spectrum decays slowly, as it does for expression data, each power iteration raises the tail to a higher power and shrinks the effective noise. The floor for any rank-k approximation is s_{k+1} (spectral norm) by the Eckart-Young theorem.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/021-randomised-svd/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -72,6 +71,8 @@ python3 methods-kit/representation/021-randomised-svd/tool.py --seed 7
         "oversample_20": 1.0001
       }
     }
+
+</details>
 
 ## Reading the result
 The matrix is 2000 x 300 with a slowly decaying spectrum, so s_11 = 22.12 is the best possible spectral error at k = 10. With no power iterations the spectral error is 1.44 times optimal and the weakest leading direction has cosine 0.27 with its exact counterpart: the sketch is not good enough. One power iteration brings the error to 1.004 times optimal, two to 1.002, four to 1.000 with a minimum subspace cosine of 0.997. Oversampling matters in the same way: with p = 0 the error is 1.43 times optimal, with p = 10 it is 1.004. Error in the singular values themselves falls from 17% to under 0.1%.

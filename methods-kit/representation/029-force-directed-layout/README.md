@@ -14,14 +14,15 @@ Visualize clusters or transitions in an existing neighbour graph from cellular e
 
 Links attract with force wd²/k and pairs repel with k²/d. The vector update sums all forces per node and a cooling schedule caps displacement. This minimizes a potential with cubic attraction and logarithmic repulsion heuristically.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/029-force-directed-layout/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -52,6 +53,8 @@ python3 methods-kit/representation/029-force-directed-layout/tool.py --seed 7
         "iterations_400": 0.598
       }
     }
+
+</details>
 
 ## Reading the result
 

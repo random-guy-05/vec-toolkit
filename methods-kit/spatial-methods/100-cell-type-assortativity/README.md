@@ -14,14 +14,15 @@ Summarise like-type clustering in a segmented tissue graph before inspecting the
 
 Count each undirected edge in both directions and normalise the mixing matrix to sum to one. The baseline for identical types is the squared norm of the edge-end frequencies. Divide observed excess agreement by the possible excess. Shuffle labels only among cells with the same number of neighbours for a one-sided test that holds the edge-end frequencies fixed.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/100-cell-type-assortativity/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -46,6 +47,8 @@ python3 methods-kit/spatial-methods/100-cell-type-assortativity/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

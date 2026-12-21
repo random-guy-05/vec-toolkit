@@ -1,23 +1,26 @@
 # Toolkit 082 — Aligning prediction gene columns to the required panel by name
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 If a prediction's gene columns are in a different order from the required panel and nothing aligns them by name, every gene is compared with the wrong gene. This item aligns by name, reports missing, extra, duplicate and near-miss names, and makes dropping or filling a missing gene an explicit, recorded choice.
 
-## Why it matters for the next edition
+## When to use it
 Per-gene metrics treat column j as one gene. A prediction written in alphabetical order, or from a model that sorted its genes, is scored against a different gene at every position unless someone aligns it. The damage is silent: the file has the right shape. Case changes and stray whitespace in names (`RIPO4` vs `Ripo4`) are the usual reason a gene goes missing after an export.
 
-## What the tool does
+## Method
 `align_to_panel(X, genes, panel, on_missing="error", fill_value=None)` builds an index `idx[k] = position of panel[k] in genes` and returns `X[:, idx]`.
 
 - Duplicate names on either side raise `PanelError` (alignment would be ambiguous).
 - Missing panel genes raise `PanelError` by default. `on_missing="drop"` returns only the present genes, in panel order. `on_missing="fill"` needs an explicit `fill_value` and lists the filled genes in the report.
 - `near_miss` maps each missing panel gene to extra input names that match after `strip().casefold()`. The tool reports these but never merges them silently.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/082-gene-panel-align/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/082-gene-panel-align/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -57,6 +60,8 @@ Per-gene metrics treat column j as one gene. A prediction written in alphabetica
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - A synthetic prediction (truth plus noise) is written in alphabetical gene order. Compared by position, the mean per-gene correlation with truth is 0.0233. After name alignment it is 0.864437, and the aligned matrix equals the original order exactly (`aligned_equals_truth_order: true`).

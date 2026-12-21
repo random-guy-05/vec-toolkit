@@ -1,13 +1,11 @@
 # Toolkit 137 — Sampling count cells from predicted means: Poisson vs a moment-fitted negative binomial
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When a baseline predicts mean counts per type and gene, it still has to draw integer counts for each output cell. Drawing them as Poisson around the mean is the obvious choice and it is wrong for single-cell data: real counts are overdispersed, so Poisson gives too few zeros and too little variance. This item fits a per-type, per-gene negative binomial dispersion by the method of moments on training counts and shows that it restores the zero fraction and variance.
 
-## Why it matters for the next edition
+## When to use it
 Several metric families respond to zeros and spread: detection-rate-sensitive distances, gene-gene co-variation, differential-expression tests on a knockout prediction, and any kernel distance on counts or log counts. If a temporal or perturbation baseline outputs counts, the count model is part of the prediction. Getting the means right and the zeros wrong is a common, silent loss.
 
-## What the tool does
+## Method
 - **Truth:** simulator cells are Poisson around a lognormal rate, `y ~ Poisson(exp(x))`, `x ~ N(mu_k, Sigma_k)`. For one gene this gives mean `m = exp(mu + s^2/2)` and variance `m + m^2 (e^{s^2} - 1)`, i.e. a negative-binomial-like dispersion `theta = 1/(e^{s^2} - 1)`.
 - **Moment fit:** for each type and gene in the training stage, `theta_hat = mean^2 / (var - mean)`, set to a large value (Poisson) when `var <= mean`.
 - **Sampling:** NB as a gamma-Poisson mixture, `lambda ~ Gamma(theta, m/theta)`, `y ~ Poisson(lambda)`. Closed-form zero probability `P(0) = (theta/(theta+m))^theta`, vs `e^{-m}` for Poisson.
@@ -15,10 +13,15 @@ Several metric families respond to zeros and spread: detection-rate-sensitive di
 
 These are illustrative checks on synthetic counts, not challenge metrics.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/137-nb-dropout-sampler/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/137-nb-dropout-sampler/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -79,6 +82,8 @@ These are illustrative checks on synthetic counts, not challenge metrics.
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - Poisson sampling has a negative signed zero-fraction error (too few zeros) and a median log variance ratio around -0.3 (variance about 30% too low).

@@ -12,14 +12,15 @@ High-MOI Perturb-seq and CRISPRi/a screens with several guides per cell; any des
 ## How it works
 Per gene, y = b0 + sum_g b_g c_g + gamma^T w + e, where c_g is 1 when the cell carries guide g and w holds covariates such as library size. Least squares gives the coefficient vector (X^T X)^-1 X^T y, residual variance s^2 = RSS / (n - p), and standard errors from the diagonal of s^2 (X^T X)^-1. The naive contrast mean(y | c_g = 1) - mean(y | c_g = 0) equals the regression coefficient only when the guide indicators are uncorrelated. With ridge > 0 the guide coefficients are shrunk (the intercept is not), which helps when two guides are almost always together.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/perturbation-modelling/122-multi-guide-linear-model/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -46,6 +47,8 @@ python3 methods-kit/perturbation-modelling/122-multi-guide-linear-model/tool.py 
         "regression": 0.036
       }
     }
+
+</details>
 
 ## Reading the result
 Guide 1 is carried by 67% of the cells that carry guide 0 and by 5% of the others, and guide 0 truly lowers genes 0-4 by 1. The naive contrast for guide 1 on genes 0-4 is -0.626 although its true effect there is zero; the regression gives 0.002. On genes 5-9, which guide 1 really lowers by 1, the regression gives -1.038. The mean absolute error over all guide-gene effects is 0.0433 for the regression and 0.0745 for the naive contrast. For truly null guide-gene pairs the regression z-scores exceed 1.96 in 3.6% of cases, close to the nominal 5%; the naive effects, divided by the same standard errors, do so in 12%.

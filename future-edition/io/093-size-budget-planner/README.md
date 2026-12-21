@@ -4,20 +4,25 @@
 
 A size limit on the upload makes the number of cells a function of gene count, density, dtype and storage layout. This item gives exact byte formulas for dense and CSR storage, the dense/CSR break-even density, a measured zlib compression ratio on a sample of your own matrix, and the largest cell count under a budget.
 
-## Why it matters for the next edition
+## When to use it
 Gene panels differ by task (hundreds of genes for spatial panels, tens of thousands for scRNA), so the same cell count is a trivial file in one task and several gigabytes dense in another. Knowing the size before writing saves failed uploads and tells you whether sparse storage or float16 is needed. The 500 MiB budget in the demo is only illustrative; get the real limit from the official rules page.
 
-## What the tool does
+## Method
 - `bytes_dense(n, g, vb) = n*g*vb`; `bytes_csr(n, nnz, vb, ib, pb) = nnz*(vb+ib) + (n+1)*pb` (value, column index and row-pointer widths in bytes).
 - `breakeven_density(n, g, vb, ib, pb)`: the density where CSR equals dense, about 0.5 for float32 values and int32 indices.
 - `other_bytes(...)`: coordinates, cell ids and gene names (rough averages).
 - `max_cells(budget, g, density, storage, vb, ratio=1.0)`: the largest n such that `ratio * (X + coords + names) <= budget`, found by bisection, since every term is affine in n.
 - `zlib_ratio(sample)`: compressed over raw size on a sample (default level 4).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/093-size-budget-planner/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/093-size-budget-planner/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -135,6 +140,8 @@ Gene panels differ by task (hundreds of genes for spatial panels, tens of thousa
       ],
       "note": "compressed sizes are estimates from zlib on a sample; HDF5 chunking/filters differ"
     }
+
+</details>
 
 ## Reading the result
 - Break-even density is 0.499969 for the 30,000 x 32,000 scenario and 0.498 for the 500-gene panel: below about half density, CSR is smaller than dense.

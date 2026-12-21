@@ -14,14 +14,15 @@ Use a fixed, curated expression graph to explore neighbours of markers for an an
 
 Normalize adjacency rows to transition probabilities. Update p ← (1 − r)Pᵀp + r p0, with p0 the supplied distribution on seed nodes. Isolated nodes retain probability visited there.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/159-random-walk-with-restart/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -46,6 +47,8 @@ python3 methods-kit/gene-networks/159-random-walk-with-restart/tool.py --seed 7
       ],
       "total_mass": 1.0
     }
+
+</details>
 
 ## Reading the result
 

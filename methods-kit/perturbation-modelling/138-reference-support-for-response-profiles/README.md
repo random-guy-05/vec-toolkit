@@ -14,14 +14,15 @@ Use these distances to inspect modelled or measured animal-cell response vectors
 
 Fit a principal subspace on reference responses. Compute Euclidean distance to the nearest reference in that subspace and the size of the perpendicular residual. Inspect both alongside distances from independently collected reference observations.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/perturbation-modelling/138-reference-support-for-response-profiles/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -39,6 +40,8 @@ python3 methods-kit/perturbation-modelling/138-reference-support-for-response-pr
         "orthogonal_residual": 3.0
       }
     }
+
+</details>
 
 ## Reading the result
 

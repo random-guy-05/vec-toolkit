@@ -1,7 +1,5 @@
 # Methods Kit 137 — Shared latent-shift counterfactuals and when they fail
 
-**Area:** Perturbation modelling · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Latent vector arithmetic predicts a perturbation's effect in a cell type where it was never measured: learn a latent space, take the average latent shift between perturbed and control cells of the measured types, add it to the new type's control cells and decode. This item implements the idea with a linear (PCA) encoder so that every step is exact, and runs it on synthetic data built to show the two ways it fails: type-specific responses and responses outside the learned latent space.
 
 **Background:** latent-space vector arithmetic for perturbation response, as introduced by scGen (Lotfollahi, Wolf & Theis, Nature Methods 2019), which uses a variational autoencoder. This is a minimal NumPy version with a PCA encoder, not scGen.
@@ -22,14 +20,15 @@ For a linear encoder the predicted change is exactly P^T P times the average gen
 
 The data have 4 cell types, 60 genes and a 6-dimensional cell-state space. The response of type t is shared + gamma * specific_t, each part of norm 2 times its weight. Each type is held out in turn; the error is ||predicted perturbed mean - true perturbed mean|| / ||true change||, so predicting no change scores 1.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/perturbation-modelling/137-latent-shift-counterfactuals/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -90,6 +89,8 @@ python3 methods-kit/perturbation-modelling/137-latent-shift-counterfactuals/tool
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 With a shared response the latent shift recovers the held-out type's response to a relative error of 0.1, about the same as adding the average gene-level shift (0.104). As the response becomes type-specific the error rises to 0.359 (gamma 0.5) and 0.639 (gamma 1.5), identically for both methods: no amount of latent arithmetic recovers what differs between types. When the response uses genes that do not vary among controls, a latent space learned from all cells still works (0.112), but one learned from controls only gives 0.987, almost the same as predicting no change, while the plain gene-space shift stays at 0.104.

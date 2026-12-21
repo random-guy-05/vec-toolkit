@@ -4,10 +4,10 @@
 
 Looking at a prediction is the fastest sanity check there is. A mirrored embryo, a collapsed organ or a missing cell type is often obvious in a picture and invisible in a table. This item is a small SVG writer that projects a 3D cell cloud onto two axes, colours cells by category and writes a file any browser opens, using only NumPy and the standard library.
 
-## Why it matters for the next edition
+## When to use it
 3D tasks ask for cell clouds with coordinates, and remote or locked-down environments do not always have plotting libraries. A deterministic, dependency-free picture of the prediction next to the training stages catches gross errors before a metric is computed, and the SVG hash gives a cheap regression check between runs.
 
-## What the tool does
+## Method
 `write_svg(xyz, labels, view="xy", max_points=None, seed=0)`:
 - orthographic projection onto two axes (`xy`, `xz` or `yz`), keeping the aspect ratio;
 - y flipped so that +v points up;
@@ -17,10 +17,15 @@ Looking at a prediction is the fastest sanity check there is. A mirrored embryo,
 
 `run` draws a toy embryo (an ellipsoid with posterior, ventral, heart-like and other regions) and reports what it wrote. `--out file.svg` saves the picture.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/196-svg-embryo-projection/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/196-svg-embryo-projection/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -38,6 +43,8 @@ Looking at a prediction is the fastest sanity check there is. A mirrored embryo,
       "svg_sha256_16": "1d7b9ff8031af5ee",
       "written_to": null
     }
+
+</details>
 
 ## Reading the result
 - 2500 cells, 2000 circles drawn after deterministic subsampling.

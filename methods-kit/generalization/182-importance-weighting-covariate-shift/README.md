@@ -14,14 +14,15 @@ Use labelled reference cells and unlabelled query cells to model a target with a
 
 Fit a source-versus-target logistic classifier. Convert its target-to-source odds to a density ratio by adjusting for sample sizes. Normalise the weights to mean one and fit weighted ridge regression. Effective sample size is (sum of weights)² divided by the sum of squared weights.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/182-importance-weighting-covariate-shift/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -45,6 +46,8 @@ python3 methods-kit/generalization/182-importance-weighting-covariate-shift/tool
       "linear_fit_target_mse_weighted": 0.1577,
       "no_shift_weight_sd": 0.0869
     }
+
+</details>
 
 ## Reading the result
 

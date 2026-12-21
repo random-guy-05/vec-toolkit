@@ -1,21 +1,24 @@
 # Toolkit 044 — Upload size changes plug-in scores, and head-truncation drops cell types
 
-**Area:** Benchmark robustness and scorer design for organisers · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When a metric is a plug-in estimate computed on whatever number of cells a participant uploads, the expected score depends on the upload size. Separately, a cell limit enforced by silently keeping the first L rows can remove entire cell types if the file is sorted. This item demonstrates both and tests three scoring policies.
 
-## Why it matters for the next edition
+## When to use it
 Cell-level tasks accept uploads of different sizes, and an annual benchmark has a cell-count limit. Both the size effect and the truncation effect are properties of the scoring policy, not of the model's quality. A participant can gain by choosing n, or lose by file order, without changing the prediction.
 
-## What the tool does
+## Method
 - `mmd2(x, y, bw, unbiased=False)`: Gaussian-kernel MMD^2, plug-in (V-statistic) or unbiased. The plug-in version has a positive bias of order 1/n even when the two distributions are identical.
 - `fixed_m_score(sub, truth, bw, m, rng)`: draw exactly m rows from the upload and score those; rejects uploads with fewer than m rows.
 - `run_demo(seed)`: same generator at upload sizes 250 to 2000 (8 repeats each), then a 2000-row type-sorted file cut to 1200 rows by head-truncation versus a random subsample.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/benchmark-design/044-upload-size-and-truncation-policy/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/benchmark-design/044-upload-size-and-truncation-policy/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -64,6 +67,8 @@ Cell-level tasks accept uploads of different sizes, and an annual benchmark has 
         "mmd2_random_subsample": 0.002511
       }
     }
+
+</details>
 
 ## Reading the result
 - Plug-in (biased) MMD^2 falls from 0.005891 at 250 cells to 0.002128 at 2000, with the same generator. A bigger upload scores better for free.

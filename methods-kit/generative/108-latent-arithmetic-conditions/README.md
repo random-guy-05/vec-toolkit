@@ -19,14 +19,15 @@ Latent arithmetic predicts what a condition does to a cell by encoding a control
 - Baselines: no shift at all, and an oracle type-specific delta that uses the held-out treated type-1 cells (not available in practice; it shows that the latent space itself is fine).
 - Score: mean squared error between the predicted and true mean expression profile of held-out treated type-1 cells, averaged over 3 runs.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/108-latent-arithmetic-conditions/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -47,6 +48,8 @@ python3 methods-kit/generative/108-latent-arithmetic-conditions/tool.py --seed 7
       },
       "note": "mean squared error over genes of the predicted against the true mean profile; averaged over 3 runs"
     }
+
+</details>
 
 ## Reading the result
 Mean squared error of the predicted mean profile of held-out treated type-1 cells, averaged over three runs:

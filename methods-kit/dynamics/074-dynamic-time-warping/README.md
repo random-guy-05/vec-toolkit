@@ -14,14 +14,15 @@ Compare ordered developmental profiles across blocks with uneven sampling rates 
 
 Add the squared feature distance at each grid pair to the best predecessor among diagonal, left, and up moves. Record back-pointers and trace the cheapest path from the final pair. An optional index window constrains how far points can move.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/074-dynamic-time-warping/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -32,6 +33,8 @@ python3 methods-kit/dynamics/074-dynamic-time-warping/tool.py --seed 7
       "path_length": 102,
       "largest_index_displacement": 19
     }
+
+</details>
 
 ## Reading the result
 

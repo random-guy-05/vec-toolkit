@@ -14,14 +14,15 @@ Check whether a split inside an elongated embedding warrants treating its two si
 
 Use within-cluster sum of squares divided by total sum of squares as the cluster index. Fit a covariance spectrum, simulate one-Gaussian null datasets, and recluster each with the same procedure. Use the lower tail of the simulated index.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/055-significance-of-split/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -56,6 +57,8 @@ python3 methods-kit/cell-states/055-significance-of-split/tool.py --seed 7
       },
       "closed_form_1d_gaussian_CI": 0.3634
     }
+
+</details>
 
 ## Reading the result
 

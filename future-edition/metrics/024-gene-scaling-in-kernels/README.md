@@ -6,16 +6,21 @@ Squared Euclidean distance between cells is a sum of per-gene terms, so a gene's
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.
 
-## Why it matters for the next edition
+## When to use it
 Expression spans orders of magnitude. If a metric works on raw or lightly transformed values, a few high-count genes can own the score and marker genes that define cell types can count for almost nothing. A prediction that gets cell-type structure wrong could then look fine, and one that is only slightly off on a few abundant genes could look bad. Participants choosing a local preprocessing, and organisers choosing a feature space, can check this before trusting a ranking.
 
-## What the tool does
+## Method
 Per-gene share of the mean pairwise squared distance equals `var_j / sum(var)` (`variance_shares`), and `effective_genes = 1 / sum(share^2)` counts how many genes the metric effectively uses. Three transforms are compared: `raw`, `log1p`, and `z` (log1p then standardise using the truth's mean and SD). The simulation has 30 genes with mean counts from 0.3 to 316, six low-expressed marker genes that define two cell types, and three high genes. Prediction A loses the marker structure; prediction B has the three highest genes scaled by +10%. Each is scored by an unbiased Gaussian MMD^2 with the median pooled squared distance as bandwidth.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/024-gene-scaling-in-kernels/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/024-gene-scaling-in-kernels/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -50,6 +55,8 @@ Per-gene share of the mean pairwise squared distance equals `var_j / sum(var)` (
       },
       "note": "illustrative reimplementation; check veckit for the official definition"
     }
+
+</details>
 
 ## Reading the result
 - On raw counts the top three genes carry 0.7527 of the distance budget and the six marker genes 0.0009. The effective number of genes is 4.35 of 30.

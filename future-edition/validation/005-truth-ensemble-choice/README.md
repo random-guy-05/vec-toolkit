@@ -1,23 +1,26 @@
 # Toolkit 005 — Choosing a candidate by expected score over plausible truths
 
-**Area:** Local validation and score prediction · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 The hidden truth is uncertain: its tempo, composition and geometry are all unknown. A single local proxy truth is one guess, and a candidate that commits to that guess scores best on it and loses when the guess is off. This item scores every candidate against several plausible truths and picks by expected score.
 
-## Why it matters for the next edition
+## When to use it
 Extrapolation and unseen-stage tasks have no released truth to check against. Teams must build a local stand-in, and different stand-ins disagree. Choosing between candidate files by their score over a set of stand-ins is a cheap hedge against any one of them being wrong.
 
-## What the tool does
+## Method
 - `skill`: illustrative skill, `100 - 50 * ||c - t||^2 / ||floor - t||^2`. It is 100 at the truth and 50 at the floor file.
 - `score_matrix`: `S[j, k]` for candidate `j` against truth `k`. `ensemble_summary`: mean, sd, worst and 10th percentile per candidate.
 - `choose(S, rule)`: `"mean"` (highest expected score), `"worst"` (best worst case) or `"single"` (best on truth 0 only).
 - `World`: truth = centre + `s` * tempo direction + noise, with `s ~ U(-1, 1)` unknown; candidates sit at tempo positions -0.8 to 0.8; the floor is off-axis.
 - `regret_simulation`: 300 random worlds, regret = best real score minus the real score of the chosen file.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/005-truth-ensemble-choice/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/005-truth-ensemble-choice/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -70,6 +73,8 @@ Extrapolation and unseen-stage tasks have no released truth to check against. Te
         "single": 6.0823
       }
     }
+
+</details>
 
 ## Reading the result
 - Against truth 0 alone, the candidate at tempo +0.8 is best (98.28) and the central one is third (91.56). Averaged over 8 plausible truths the central candidate is best (93.07) and the +0.8 one is the worst (82.60).

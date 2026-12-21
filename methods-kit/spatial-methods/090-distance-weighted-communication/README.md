@@ -1,7 +1,5 @@
 # Methods Kit 090 — Distance-weighted cell–cell communication scores
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Estimate spatial co-expression between a ligand in one cell type and a receptor in another using distance-decaying weights. A synthetic tissue illustrates how an independently measured response can inform the distance scale.
 
 **Background:** Spatial proximity in transcript-based communication analysis, Dries et al., Genome Biology 2021, and Cang et al., Nature Methods 2023. This example uses an exponential weighting rule and profile least squares.
@@ -14,14 +12,15 @@ An imaging experiment can provide coordinates and expression for two cell groups
 
 For distance d, weight each sender by exp(−d/ℓ), with zero weight on the same cell. Sum weighted ligand expression across the chosen senders, multiply by each receiver's receptor expression and average within receiver type. The range fit regresses the synthetic response on that weighted exposure for each candidate ℓ and chooses the best explained variance.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/090-distance-weighted-communication/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -89,6 +88,8 @@ python3 methods-kit/spatial-methods/090-distance-weighted-communication/tool.py 
       "unstructured_pairs_fraction_p_below_0.05": 0.074,
       "n_permutations": 199
     }
+
+</details>
 
 ## Reading the result
 

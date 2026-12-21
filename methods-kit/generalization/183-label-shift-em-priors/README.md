@@ -14,14 +14,15 @@ Re-estimate the cell-type composition of a specimen when type frequencies differ
 
 Reweight each source classifier probability by the current target-to-source prior ratio, renormalise each cell and average the new probabilities. Iterate these EM steps. The alternative estimates target priors from the source validation confusion matrix and target predicted frequencies.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/183-label-shift-em-priors/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -65,6 +66,8 @@ python3 methods-kit/generalization/183-label-shift-em-priors/tool.py --seed 7
       "accuracy_source_posteriors": 0.701,
       "accuracy_after_prior_adjustment": 0.7522
     }
+
+</details>
 
 ## Reading the result
 

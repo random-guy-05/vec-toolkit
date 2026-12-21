@@ -14,14 +14,15 @@ Compare relative activity across annotated sample groups when curated regulator-
 
 Treat the genes of each expression profile as observations and the signed target columns as explanatory variables. The activity estimate solves (WᵀW + λI)a = Wᵀy for each sample.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/154-transcription-factor-activity-prior-regression/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -33,6 +34,8 @@ python3 methods-kit/gene-networks/154-transcription-factor-activity-prior-regres
       ],
       "rmse": 0.1103
     }
+
+</details>
 
 ## Reading the result
 

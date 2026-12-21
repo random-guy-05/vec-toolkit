@@ -1,7 +1,5 @@
 # Methods Kit 145 — Mutual-information networks with data-processing-inequality pruning
 
-**Area:** Gene regulatory networks · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A relevance network links every gene pair whose mutual information (MI) is above a cut-off, which includes many indirect links along cascades. This item implements two MI estimators and the ARACNE pruning step, which removes the weakest edge of every triangle, and checks it against a brute-force version on planted gene cascades.
 
 **Background:** ARACNE, Margolin et al., BMC Bioinformatics 2006 (relevance networks: Butte & Kohane, Pacific Symposium on Biocomputing 2000). This is a minimal NumPy implementation of the idea with simpler MI estimators than the original kernel estimator.
@@ -18,14 +16,15 @@ A relevance network links every gene pair whose mutual information (MI) is above
 
 The DPI argument holds for a Markov chain, so pruning is right for cascades and wrong when a gene is truly regulated by two parents that are strongly correlated with each other.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/145-mutual-information-network-dpi/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -71,6 +70,8 @@ python3 methods-kit/gene-networks/145-mutual-information-network-dpi/tool.py --s
         }
       }
     }
+
+</details>
 
 ## Reading the result
 The data are 5 linear cascades of 6 genes (25 true edges) plus 4 unconnected genes, with 500 cells. For a Gaussian pair with rho = 0.6, the closed form is 0.2231 nats; the Gaussian-copula estimate is 0.2206 and the binned estimate 0.1984 (binning loses some information). For y = x^2 plus noise, the binned MI is 1.1232 nats while the Gaussian-copula value is 0.0001: only the binned estimator sees a non-monotone dependence.

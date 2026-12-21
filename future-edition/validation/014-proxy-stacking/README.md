@@ -1,13 +1,11 @@
 # Toolkit 014 — Combining several proxies: pseudo-BMA and stacking, with nested LOO
 
-**Area:** Local validation and score prediction · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A team usually has more than one local proxy. Choosing the best one on LOO error is itself a fit, and averaging them equally lets weak or duplicate proxies drag the result. This item compares four ways to combine proxies, scored by nested leave-one-out so the weights are chosen without the held-out anchor.
 
-## Why it matters for the next edition
+## When to use it
 Gene-level, composition-level and geometry-level proxies each capture part of what the board scores. Proxies built from the same local truth share errors. Stacking weights handle duplicates better than likelihood weights, and nested LOO shows whether combining actually beats the best single proxy.
 
-## What the tool does
+## Method
 Each proxy `j` is calibrated by a line `real ~ a_j + b_j proxy_j`; `loo_matrix` gives each anchor's LOO prediction from each proxy (closed-form PRESS).
 
 - `pseudo_bma_weights`: `w_j ~ exp(ll_j)` from the LOO Gaussian log-likelihood.
@@ -15,10 +13,15 @@ Each proxy `j` is calibrated by a line `real ~ a_j + b_j proxy_j`; `loo_matrix` 
 - `nested_loo`: for each held-out anchor, recompute the LOO matrix and the weights on the remaining anchors, then predict. Rules: best single proxy by inner LOO, equal weights, pseudo-BMA, stacking.
 - Synthetic: 12 anchors, 4 proxies: p1 good but with an error shared with p4, p2 noisy but independent, p3 nearly noise, p4 a near-copy of p1. 60 repetitions.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/014-proxy-stacking/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/014-proxy-stacking/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -57,6 +60,8 @@ Each proxy `j` is calibrated by a line `real ~ a_j + b_j proxy_j`; `loo_matrix` 
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - Nested LOO MAE: stacking 1.66, pseudo-BMA 1.82, best single by inner LOO 1.98, equal weights 2.26. Stacking is best.

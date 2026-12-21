@@ -1,19 +1,22 @@
 # Toolkit 056 — Thresholdout: a reusable holdout for a validation endpoint
 
-**Area:** Benchmark robustness and scorer design for organisers · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 If analysts can query a holdout many times and use the answers to choose what to do next, the holdout stops being a fair test. Thresholdout (Dwork et al., 2015) answers with the training value unless training and holdout disagree by more than a noisy threshold, and adds noise when it does reveal holdout information. This item implements it and runs the classic no-signal experiment.
 
-## Why it matters for the next edition
+## When to use it
 Any validation endpoint, public board or "check my file" service lets participants adapt to the held-out set. The no-signal experiment is the cleanest way to see how large the resulting optimism is and whether a candidate mechanism removes it, before the mechanism is used on real data.
 
-## What the tool does
+## Method
 `Thresholdout(train, holdout, threshold, sigma, rng).query(phi)` takes a function `phi` that maps a data matrix to per-row values and returns an estimate of its mean on the holdout. It computes the training mean `a` and holdout mean `b`. If `|a - b|` exceeds a noisy threshold, it returns `b` plus Laplace noise and redraws the threshold; otherwise it returns `a`. `experiment(...)` uses random labels and 1000 noise features, selects the 100 features whose correlation sign agrees between training and the (answered) holdout, and reports the accuracy of the resulting classifier on training, the reported holdout, and a fresh sample.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/benchmark-design/056-thresholdout-reusable-holdout/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/benchmark-design/056-thresholdout-reusable-holdout/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -39,6 +42,8 @@ Any validation endpoint, public board or "check my file" service lets participan
         "true_signal": "none (labels random)"
       }
     }
+
+</details>
 
 ## Reading the result
 - There is no signal (random labels), so fresh-data accuracy is about 0.5 in both cases (0.504 and 0.4996).

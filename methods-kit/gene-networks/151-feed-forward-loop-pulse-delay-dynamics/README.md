@@ -16,14 +16,15 @@ Each gene obeys dG/dt = beta - alpha G, with production beta set by logic: a reg
 
 Key closed forms (Y starts at 0): Y crosses K at t_K = ln(1 / (1 - K alpha_y/beta_y)) / alpha_y. In the C1-AND loop Z starts at t_K, so its on half-time is t_K + ln2/alpha_z; on switch-off X shuts Z down at once. The OR loop mirrors this: Z waits for Y to decay below K before falling. In the I1 loop Z peaks at (beta_z/alpha_z)(1 - exp(-alpha_z t_K)) and settles at leak·beta_z/alpha_z. For a pulse of random length d ~ Exponential(mean m), simple Z exceeds a threshold c when d > -ln(1 - c), so the responding fraction is exp(ln(1 - c)/m); the AND loop needs d > t_K - ln(1 - c), giving exp(-(t_K - ln(1 - c))/m).
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/151-feed-forward-loop-pulse-delay-dynamics/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -101,6 +102,8 @@ python3 methods-kit/gene-networks/151-feed-forward-loop-pulse-delay-dynamics/too
         "expected_c1_and": 0.101
       }
     }
+
+</details>
 
 ## Reading the result
 With all rates 1 and threshold 0.5, Y takes 0.6931 (= ln 2) to cross the threshold. Simple regulation has on and off half-times of 0.694. The coherent AND loop delays only the switch-on (1.387, against the closed form 1.386) and switches off as fast as simple regulation (0.694). The OR loop is the mirror image: on 0.694, off 1.387. The incoherent loop reaches half its final value in 0.105, against 0.693 for simple regulation with the same steady state, because it starts with full production and is cut back later; it peaks at 0.5 (closed form 0.5) and settles at 0.2.

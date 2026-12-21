@@ -1,23 +1,26 @@
 # Toolkit 018 — Correcting a proxy truth's flattery with analog problems of known truth
 
-**Area:** Local validation and score prediction · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A cheap proxy truth for an unobserved stage is usually built with a modelling assumption, for example the average of the neighbouring stages from another specimen. A method that makes the same assumption agrees with that proxy and is over-rated. If the problem can be recreated at observed stages, where the truth is known, the over-rating can be measured per method and subtracted.
 
-## Why it matters for the next edition
+## When to use it
 Interpolation and extrapolation tasks have no released truth, so teams build local ones, and methods that share the builder's assumptions look best. Hiding observed stages the same way as the target gives analog problems on which both the proxy error and the true error are computable.
 
-## What the tool does
+## Method
 - `Atlas`: sigmoid gene programmes, specimens A and B observed at every 0.25 stage, target stage 2.25 missing in both. A third specimen C (standing in for the organisers' truth) is used only to score the target.
 - Methods predict the target from A: `linear` midpoint, `cubic` midpoint, `copy_previous`. The proxy truth is the linear midpoint of B's neighbours.
 - `analog_bias`: for every observed stage `s` with full neighbours, hide it and compute `bias_m = mean(proxy_error_m - true_error_m)`, where the true error uses B's observed profile at `s`.
 - `corrected_m(target) = proxy_error_m(target) - bias_m`.
 - `simulate`: 40 random atlases, comparing which method each rule picks against the method that is truly best on C.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/018-known-truth-analog/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/018-known-truth-analog/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -53,6 +56,8 @@ Interpolation and extrapolation tasks have no released truth, so teams build loc
         "mae_corrected_vs_real_error": 0.0084
       }
     }
+
+</details>
 
 ## Reading the result
 - In the example (6 analog stages) the proxy error ranks linear (0.0627) ahead of cubic (0.0639), but the real error ranks cubic (0.0696) ahead of linear (0.0767). The analog bias is largest for linear (-0.0203), then cubic (-0.0097) and copy (-0.0066). After correction cubic (0.0736) is ahead of linear (0.0830), as in the real errors.

@@ -1,23 +1,26 @@
 # Toolkit 054 — The Ladder mechanism as a leaderboard release rule
 
-**Area:** Benchmark robustness and scorer design for organisers · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 The Ladder (Blum and Hardt, 2015) releases a new public score only when it beats the best released score by more than a step eta, and otherwise repeats the old one. This item implements the rule and shows that it blunts the boosting attack of item 046 while still tracking an honest team whose real improvements exceed eta.
 
-## Why it matters for the next edition
+## When to use it
 A public board during the open phase tells participants about the hidden truth with every submission. A release rule limits how much each submission can leak without removing feedback for real progress. It is cheap to implement on the server side, and it can be combined with a submission quota.
 
-## What the tool does
+## Method
 - `Ladder(eta).release(score)`: if `score > best + eta`, set `best = round(score / eta) * eta`; always return `best`.
 - `Naive().release(score)`: returns the raw score.
 - `boosting_attack(y, k, rng, board)`: k random call vectors, keeping those that raise the released score, then a majority vote.
 - `honest_sequence(y, accs, rng, board)`: a team whose true accuracies increase over time.
 - `run_demo(seed)`: holdout 2000 binary items, k = 500, eta = 0.01, 20 repetitions.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/benchmark-design/054-ladder-mechanism/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/benchmark-design/054-ladder-mechanism/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -53,6 +56,8 @@ A public board during the open phase tells participants about the hidden truth w
       "holdout_size": 2000,
       "attack_submissions": 500
     }
+
+</details>
 
 ## Reading the result
 - With a naive board the attack, which has true accuracy 0.5, reaches 0.6135 on the holdout.

@@ -1,13 +1,11 @@
 # Toolkit 169 — Floating-point summation order: how far a float32 sum moves and when it flips a decision
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Parallel code, a different BLAS, a different chunk size or shuffled rows change the order in which numbers are added. In float32 that moves the last bits of a sum, which is harmless for a score but not for a hard decision on near-tied values. This item measures both sides: how small the sum drift is, and when it matters.
 
-## Why it matters for the next edition
+## When to use it
 Rebuilds on a different machine use a different summation order. Hard decisions taken on aggregated expression values, such as top-k gene selection, thresholds or cell-type argmax calls, can flip between machines although every summary statistic agrees to five digits. Knowing the size of the drift helps decide whether to compare outputs with a tolerance, and where an order-independent sum or an explicit tie-break is needed.
 
-## What the tool does
+## Method
 For 200,000 float32 values with heavy tails and mixed signs:
 - `order_variants(x, rng)` sums them in 15 ways: NumPy pairwise, reversed, sequential left-to-right and right-to-left, six shuffles, and chunked sums with 1, 2, 3, 4 and 8 workers.
 - `exact_sum(x)` is `math.fsum` of the float64 values: correctly rounded and independent of order.
@@ -15,10 +13,15 @@ For 200,000 float32 values with heavy tails and mixed signs:
 
 Decision flip: 120 genes come in 60 exactly tied pairs (the second gene of a pair is a row-permutation of the first). The top 31 genes by mean are chosen after 8 random row orders, once with float32 means and `argsort`, and once with exact sums and `top_k(values, names, k)`, which breaks ties by gene name. Because 31 is odd, the cut falls inside a tied pair.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/169-summation-order-drift/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/169-summation-order-drift/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -39,6 +42,8 @@ Decision flip: 120 genes come in 60 exactly tied pairs (the second gene of a pai
         "distinct_sets_exact_sum_with_name_tiebreak": 1
       }
     }
+
+</details>
 
 ## Reading the result
 - The 15 addition orders give only 4 distinct float32 results; the relative spread (max - min) / |sum| is about 1.14e-5.

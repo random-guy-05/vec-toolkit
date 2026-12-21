@@ -1,7 +1,5 @@
 # Methods Kit 192 — Gaussian-process regression over developmental time with honest uncertainty
 
-**Area:** generalization · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Fit a Gaussian process to expression across developmental time and inspect uncertainty between and beyond measured stages. The example compares known and fitted covariance parameters.
 
 **Background:** Gaussian-process regression, Rasmussen & Williams, Gaussian Processes for Machine Learning, MIT Press 2006. This example implements exact Gaussian conditioning with a squared-exponential kernel.
@@ -14,14 +12,15 @@ Model a continuous trajectory across a few developmental stages, and make the un
 
 Combine an RBF time covariance with independent noise. Use a Cholesky factor to compute the conditional mean and variance of the latent curve. Estimate the length scale, signal scale and noise scale by maximising marginal likelihood.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/192-gaussian-process-developmental-time/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -54,6 +53,8 @@ python3 methods-kit/generalization/192-gaussian-process-developmental-time/tool.
         1.0
       ]
     }
+
+</details>
 
 ## Reading the result
 

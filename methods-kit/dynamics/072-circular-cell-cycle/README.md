@@ -14,14 +14,15 @@ Represent cycling cells continuously so neighbouring phases remain close across 
 
 Subtract reference centres and divide by reference scales for the two programme scores. Compute atan2 of the second coordinate and the first, wrapping the result into [0, 2π). Angular differences take the shorter way around the circle.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/072-circular-cell-cycle/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -38,6 +39,8 @@ python3 methods-kit/dynamics/072-circular-cell-cycle/tool.py --seed 7
       "median_radius": 1.017,
       "distance_between_0.1_and_6.2": 0.183
     }
+
+</details>
 
 ## Reading the result
 

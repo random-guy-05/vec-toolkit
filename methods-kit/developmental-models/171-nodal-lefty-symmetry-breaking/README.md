@@ -14,14 +14,15 @@ Use this toy as a starting point for interpreting left and right profiles in dev
 
 An activator induces itself through a saturating quadratic response and induces a diffusible inhibitor. The inhibitor suppresses activator proportionally to their product and diffuses faster on the grid. A cue enters the activator equation temporarily, then the two fields evolve on their own.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/171-nodal-lefty-symmetry-breaking/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -46,6 +47,8 @@ python3 methods-kit/developmental-models/171-nodal-lefty-symmetry-breaking/tool.
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

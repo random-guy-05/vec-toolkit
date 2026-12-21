@@ -14,14 +14,15 @@ Use a regional marker or embedding to label sections with a known number of tiss
 
 The objective adds each cell's negative log-likelihood to a penalty of λ per edge with unlike labels. Start from the cheapest independent labels and update one cell at a time when its local energy strictly decreases. The example uses class means supplied by the simulation.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/091-potts-hmrf-spatial-domains/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -55,6 +56,8 @@ python3 methods-kit/spatial-methods/091-potts-hmrf-spatial-domains/tool.py --see
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

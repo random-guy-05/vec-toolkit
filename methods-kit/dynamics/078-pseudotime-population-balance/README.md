@@ -14,14 +14,15 @@ Compare how a state distribution could change under movement alone and under spa
 
 Use dρ/dt = -d(vρ)/dx + gρ. At each internal edge take flux from its upstream bin, set boundary fluxes to zero, and update each bin by flux divergence. Then multiply by 1 + dt g. Check the outgoing flux step size for nonnegative results.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/078-pseudotime-population-balance/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -33,6 +34,8 @@ python3 methods-kit/dynamics/078-pseudotime-population-balance/tool.py --seed 7
       "mean_position_initial": 0.2002,
       "mean_position_transport_only": 0.5502
     }
+
+</details>
 
 ## Reading the result
 

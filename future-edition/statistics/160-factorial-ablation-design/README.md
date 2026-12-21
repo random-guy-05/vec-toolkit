@@ -1,23 +1,26 @@
 # Toolkit 160 — Factorial ablations: test method choices together, not one at a time
 
-**Area:** Statistics and experimental design · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 With several on/off choices in a pipeline, the common habit is one-at-a-time: switch each choice on from a baseline and keep it if the score rises. That cannot see interactions, so it can reject two choices that only help together. A 2^k full factorial with the same number of runs estimates every main effect from all of the runs and also estimates the interactions. This item compares the two designs on a four-factor problem where the truth is known.
 
-## Why it matters for the next edition
+## When to use it
 Method components in this challenge interact: a smoothing step may only help once the depth is matched, and a re-weighting step may only help after a geometry fix. With a small number of scored or locally evaluated runs, a design that spreads runs across all combinations finds which components are worth keeping and whether they depend on each other. One-at-a-time ablation reports each component's effect only against one baseline.
 
-## What the tool does
+## Method
 Factors A, B, C and D are coded -1 (off) and +1 (on). The true response is `mu + sum_j beta_j x_j + beta_AB x_A x_B`, with `beta` = 0.15, 0.15, 0.10 and -0.20 for A to D, `beta_AB` = 0.30 and noise sd 0.6. On its own, switching A on from the all-off baseline changes the score by `2 (beta_A - beta_AB) = -0.3`, because B is off.
 
 - `full_factorial(k)` gives the `2^k` design; `model_matrix(design, order=2)` builds the intercept, main effects and two-way interactions; `fit_coefficients` fits them by least squares. The design is orthogonal, so each coefficient has standard error `sigma / sqrt(N)` = 0.15 with 16 runs (the high-versus-low effect `2 beta` has `2 sigma / sqrt(N)`).
 - `factorial_choice` picks the configuration with the best fitted main-effects-plus-two-way model.
 - `oat_choice(rng, k, reps, sigma)` runs one-at-a-time: the baseline and each single switch, averaged over `reps` runs, keeping each switch that beats the baseline. `compare` pits 16 factorial runs against 5 configurations x 3 reps = 15 OAT runs over 500 simulations.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/160-factorial-ablation-design/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/160-factorial-ablation-design/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -63,6 +66,8 @@ Factors A, B, C and D are coded -1 (off) and +1 (on). The true response is `mu +
         "ab_interaction_estimate_sd": 0.1455
       }
     }
+
+</details>
 
 ## Reading the result
 - The truly best configuration is `+++-` (A, B, C on and D off), 0.8 above the all-off baseline.

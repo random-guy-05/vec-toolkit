@@ -1,13 +1,11 @@
 # Toolkit 128 — Transfer a knockout effect to a new stage type by type, with composition in log-odds
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A perturbation task gives a knockout (KO) and its control at one stage and asks for the KO at another stage where only control cells exist. The quickest transfer, one pooled pseudobulk log shift added to every target cell, mixes the expression effect with the KO's composition change and applies one average shift to every cell type. This item builds the per-type alternative: a log shift for each type plus a composition shift added in log-odds space, and shows when it is exact.
 
-## Why it matters for the next edition
+## When to use it
 Perturbation tasks ask for a KO at a stage that differs from the training KO's stage. Cell-type composition differs between stages and the KO itself can deplete or enrich types. A transfer has to keep the expression part and the composition part apart, and it has to produce valid proportions at the target stage. Adding a raw proportion difference can give negative proportions when a type is rare at the target stage.
 
-## What the tool does
+## Method
 Simulator (`devsim.py`, copied into the folder): K types with log-space means `mu_k(t)`, composition `softmax(alpha + beta t)`, and a KO whose effect on type k is `delta_k(t) = -s r_k dose_k(t) w_g` on the KO gene's module plus a self effect. The KO also adds a logit shift to the composition.
 
 Four predictions of the target KO population, all built from target control cells:
@@ -20,10 +18,15 @@ The noiseless version (`population_transfer`) is exact when the KO effect and it
 
 Metrics are illustrative: composition-weighted type-mean RMSE, composition L1, pseudobulk RMSE and a V-statistic energy distance. They are not the challenge's metrics.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/128-typewise-ko-transfer/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/128-typewise-ko-transfer/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -90,6 +93,8 @@ Metrics are illustrative: composition-weighted type-mean RMSE, composition L1, p
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - Both transfers beat "no effect" by a wide margin. The type-wise transfer beats the pooled shift on type-mean RMSE and energy, because the true effect differs between types (`r_k dose_k`) while the pooled shift gives each type the same average.

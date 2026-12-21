@@ -1,13 +1,11 @@
 # Toolkit 168 — Content-addressed result cache keyed by code, config and input bytes
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Caching an OT solve or a large kNN graph saves hours, but a cache keyed only by function name and arguments returns the old result after the code or an input file changes, and the stale array then flows into a submission. This item keys the cache on everything that determines the answer.
 
-## Why it matters for the next edition
+## When to use it
 Interpolation, extrapolation and perturbation pipelines repeat the same expensive step with small changes in code, config and data. With a content-addressed cache, a rebuild is faster and a changed input or edited function cannot silently reuse an old result, which is the failure that makes a rebuild not match the submission.
 
-## What the tool does
+## Method
 The key is the SHA-256 of a JSON record with three parts:
 - `function_digest(fn)`: qualified name plus the bytecode, names and constants of the function, recursively through nested code objects (frozenset constants are sorted);
 - the canonical config JSON (sorted keys, NaN rejected);
@@ -17,10 +15,15 @@ The key is the SHA-256 of a JSON record with three parts:
 
 The demo runs a neighbour-smoothing step through six events, including an edited function that keeps the same name.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/168-content-addressed-cache/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/168-content-addressed-cache/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -68,6 +71,8 @@ The demo runs a neighbour-smoothing step through six events, including an edited
       },
       "function_digests_differ": true
     }
+
+</details>
 
 ## Reading the result
 - The content cache is correct at every step (`content_cache_correct: true` six times).

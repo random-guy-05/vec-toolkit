@@ -1,13 +1,11 @@
 # Toolkit 113 — Estimate a local strain field from matched cell positions
 
-**Area:** geometry · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Growth between two stages is rarely uniform: one chamber can expand while another barely changes. A single global affine fit between matched positions averages that away. This item estimates the deformation gradient around every cell, splits it into rotation, principal stretches and volume change, and flags places where a displacement field folds over itself.
 
-## Why it matters for the next edition
+## When to use it
 Interpolation and extrapolation of 3D hearts and embryos usually go through some correspondence between stages: OT matching, a displacement model, or landmarks. The local strain field implied by that correspondence is a plausibility check you can run before scoring anything. Does the region that should grow actually grow? Is growth anisotropic in the right direction? Does the map turn tissue inside out (J <= 0)? It also gives you a per-region growth rate that can be extrapolated, which a global similarity or affine fit cannot.
 
-## What the tool does
+## Method
 For each cell i with k nearest neighbours j in the source cloud X, with Gaussian weights w_ij (bandwidth = the cell's median neighbour distance):
 
     F_i = (sum_j w_ij dy_ij dx_ij^T) (sum_j w_ij dx_ij dx_ij^T)^-1,   dx_ij = X_j - X_i, dy_ij = Y_j - Y_i
@@ -19,10 +17,15 @@ For an affine map Y = A X + t every F_i equals A exactly. From F (`strain_summar
 
 The demo uses a toy organ (ellipsoid, 2500 cells). The x > 0 half (a "ventricle") stretches by 1.45 / 1.10 / 1.10 along the three axes, the other half does not grow, and a 15 µm sigmoid joins them. A random global rotation, a translation and 2 µm position noise are added. The analytic F is known. The demo also sweeps k and mirrors the matches inside a 60 µm ball to create a fold.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/113-local-strain-field/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/113-local-strain-field/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -85,6 +88,8 @@ The demo uses a toy organ (ellipsoid, 2500 cells). The x > 0 half (a "ventricle"
         "clean_field_frac_J_le_0": 0.0
       }
     }
+
+</details>
 
 ## Reading the result
 - The global affine fit reports log J = 0.29, roughly the average of the true ventricle (0.564) and other-half (-0.003) values. It describes neither region. The local field recovers both: 0.562 and -0.002, correlation 0.978 with the true per-cell log J, and median error 0.033.

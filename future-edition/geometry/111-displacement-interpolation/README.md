@@ -1,13 +1,11 @@
 # Toolkit 111 — Interpolating a 3D shape between stages without shrinking it
 
-**Area:** geometry · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 The textbook way to interpolate a 3D shape between two stages is to move every cell on a straight line to its match. When the tissue also rotates, as a looping heart tube or a turning embryo does, straight lines cut the corner and the midpoint shape comes out too small. This item compares straight-line interpolation with a rotation-aware (polar) interpolant, and with pooling cells from both stages, on a synthetic organ that grows, rotates, bends and drifts.
 
-## Why it matters for the next edition
+## When to use it
 Interpolation tasks ask for a predicted embryo or heart at a stage between two measured ones. Specimens at the two stages are different animals with no cell correspondence, so a participant has to build matches first and then move cells. A move that shrinks the midpoint by a predictable factor, or pooling that doubles the shape, can cost geometry scores in a way that has nothing to do with expression. The tool shows how large the effect is and how a similarity fit avoids it.
 
-## What the tool does
+## Method
 - Straight line: `x_t = (1 - t) x_A + t x_C`. For a pure rotation by `theta` in a plane, the midpoint is shrunk by `cos(theta / 2)`.
 - Polar (`polar_interp`): fit a similarity `(s, R, t)` by Umeyama between matched clouds, then move along `x_t = c(t) + s^t R^t (x - c_A) + t d`, where `R^t` is the rotation by `t * theta` about the same axis, `c(t)` is the interpolated centroid and `d` is the residual displacement of each cell from the similarity. It is exact at `t = 0` and `1`.
 - Mixture (`mixture_interp`): a `(1 - t)` share of A cells pooled with a `t` share of C cells.
@@ -16,10 +14,15 @@ Interpolation tasks ask for a predicted embryo or heart at a stage between two m
 
 The synthetic organ (ellipsoid body, side lobe, tube) grows by a factor of 1.3 between A and C, rotates by 70 degrees about a fixed axis, bends and drifts; the target is the midpoint t = 0.5.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/111-displacement-interpolation/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/111-displacement-interpolation/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -85,6 +88,8 @@ The synthetic organ (ellipsoid body, side lobe, tube) grows by a factor of 1.3 b
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - Theory for a 70 degree turn gives a shrink factor of 0.8192 for straight lines in the rotation plane. In the tracked case the straight-line midpoint has a radius-of-gyration ratio of 0.8691 against the truth (a bit larger than 0.8192 because growth, bending and the axis direction are also present), a gyration error of 0.3009 and a per-cell error of 14.54 um.

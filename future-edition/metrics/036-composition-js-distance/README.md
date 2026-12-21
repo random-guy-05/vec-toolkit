@@ -6,16 +6,21 @@ Comparing predicted and true cell-state proportions with a Jensen-Shannon (JS) d
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition of any composition metric.
 
-## Why it matters for the next edition
+## When to use it
 For temporal scRNA and 3D MERFISH tasks, cell-type composition at the target stage is something a prediction can get right or wrong. A composition score on fine cell-state labels can look worse for a perfect model just from sampling, and a coarse one can miss a real change in a rare population. The choice of K and the cell count decide the sensitivity, and a score should be read against its floor.
 
-## What the tool does
+## Method
 Fit k-means (k-means++ seeding) on the truth cells, assign every cell of each sample to the nearest centroid, and compare proportions with JS in bits: `JS(p, q) = 0.5 KL(p||m) + 0.5 KL(q||m)`, `m = (p + q)/2`, bounded in [0, 1]. For two independent n-cell samples with the same composition, the expected JS is approximately `(K-1) / (4 n ln 2)` (`js_floor_bits`). The truth has 8 true states (unequal proportions 0.25 down to 0.04) with 600 cells. The "shifted" sample moves 8 percentage points of mass from the largest state to the smallest.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/036-composition-js-distance/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/036-composition-js-distance/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -62,6 +67,8 @@ Fit k-means (k-means++ seeding) on the truth cells, assign every cell of each sa
       ],
       "note": "illustrative reimplementation; check veckit for the official definition of any composition metric"
     }
+
+</details>
 
 ## Reading the result
 - The replicate's JS grows with K: 0.0 at K=2, 0.00123 at K=4, 0.0047 at K=8, 0.00762 at K=16 and 0.01911 at K=32. The approximate floor grows the same way (0.0006, 0.0018, 0.00421, 0.00902, 0.01863), and it is close to the measured replicate JS at K=8 and K=32.

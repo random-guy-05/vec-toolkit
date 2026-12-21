@@ -1,7 +1,5 @@
 # Methods Kit 034 — FastICA for gene programmes
 
-**Area:** representation · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Independent component analysis (ICA) separates a genes x cells matrix into a few gene programmes whose gene weights are statistically independent and non-Gaussian: each programme has a small set of genes with large weights and many near zero. PCA finds the same subspace but returns an arbitrary rotation of it, so its components blend programmes. This item implements whitening and the FastICA fixed-point algorithm from scratch, recovers planted programmes and their per-cell activities, and shows the one case where ICA cannot work.
 
 **Background:** FastICA; Hyvärinen, IEEE Transactions on Neural Networks 1999 (fixed-point algorithm and the log-cosh contrast); Hyvärinen & Oja, Neural Networks 2000 (review). ICA of expression data with genes as samples: Lee & Batzoglou, Genome Biology 2003. A minimal NumPy implementation of the idea in these papers.
@@ -19,14 +17,15 @@ Independent component analysis (ICA) separates a genes x cells matrix into a few
 - Signs and order are not identifiable. The code flips each component so its long tail is positive (member genes up) and matches components to planted ones by brute force over permutations.
 - Identifiability needs non-Gaussian programmes: a rotation of independent Gaussians is again independent Gaussians, so there is nothing to choose between rotations.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/034-fastica-gene-programmes/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -95,6 +94,8 @@ python3 methods-kit/representation/034-fastica-gene-programmes/tool.py --seed 7
         "max": 0.379
       }
     }
+
+</details>
 
 ## Reading the result
 Whitening leaves an identity covariance to rounding error (1e-15), and FastICA converges in 9 iterations. The planted programmes are strongly non-Gaussian (excess kurtosis 38 to 46). ICA recovers all four with |correlation| 0.998 to 0.999 and an Amari index of 0.01 (0 is perfect); 0.848 to 0.91 of the top genes of each component are planted members (the misses are members with small weights that sit inside the background). The cell activities are recovered with |correlation| 0.999 to 1.0.

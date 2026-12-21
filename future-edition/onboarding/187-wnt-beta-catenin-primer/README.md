@@ -4,10 +4,10 @@
 
 Canonical Wnt signalling is one of the main pathways patterning the early embryo, including mesoderm and heart development. Without Wnt ligand, a destruction complex (Axin, APC, GSK3, CK1) marks β-catenin for degradation. Wnt binding to Frizzled and LRP5/6 receptors inhibits that complex, β-catenin accumulates, enters the nucleus and, with TCF/LEF factors, activates target genes. Axin2 is a widely used target readout, and because Axin2 is itself part of the destruction complex, it also feeds back negatively. This item turns that logic into a two-variable toy model.
 
-## Why it matters for the next edition
+## When to use it
 Perturbation tasks ask how expression changes when a gene is knocked out. Pathway genes are typical knockout targets, so a mental model of a pathway helps you predict the response's direction and rough size. The toy shows three useful facts: target output saturates, negative feedback compresses the response to signal, and removing β-catenin removes target output even under strong Wnt. Which perturbations the challenge uses is on the official site.
 
-## What the tool does
+## Method
 β-catenin level B and target level T (toy units):
 
     dB/dt = s - kd0 (1 + a T) / (1 + W / Kw) * B
@@ -15,10 +15,15 @@ Perturbation tasks ask how expression changes when a gene is knocked out. Pathwa
 
 W is the Wnt level, `a` the feedback strength (0 = none). Without feedback the steady state is `B* = s (1 + W/Kw) / kd0` (checked in the output). Steady states come from explicit Euler integration. A knockout sets production `s = 0`. The seed changes `kd0` and `Kb` slightly so you can see the shapes are robust.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/187-wnt-beta-catenin-primer/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/187-wnt-beta-catenin-primer/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -80,6 +85,8 @@ W is the Wnt level, `a` the feedback strength (0 = none). Without feedback the s
         "T": 0.0
       }
     }
+
+</details>
 
 ## Reading the result
 - Without feedback, β-catenin rises linearly with Wnt: 0.9999 at W = 0 to 5.9993 at W = 5 (a 6.0-fold change), matching the closed form 5.9993.

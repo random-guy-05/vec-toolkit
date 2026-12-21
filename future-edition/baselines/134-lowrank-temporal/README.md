@@ -1,13 +1,11 @@
 # Toolkit 134 — Low-rank temporal model: when shared programmes beat per-gene trends
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Per-gene trend extrapolation has to choose between a straight line (biased when expression curves) and a per-gene polynomial (one noisy curvature per gene, which explodes when extrapolated). If many genes follow a few shared temporal programmes, you can fit the flexible time course once per programme instead. This item builds that low-rank model, shows where it wins, and shows the two cases where it is identical to per-gene fitting.
 
-## Why it matters for the next edition
+## When to use it
 Extrapolating a later scRNA stage from a handful of earlier stages means fitting time courses from 4–8 points per gene. Quadratic or saturating per-gene fits overfit at that sample size. Developmental expression is dominated by a few coordinated programmes, so a low-rank temporal model is a natural way to allow curvature without paying for it gene by gene.
 
-## What the tool does
+## Method
 1. Build `M` (S stages x K*G type-gene coordinates) from per-type stage means; estimate each column's stage-mean noise sd from within-type variance / cell count and divide by it (whitening).
 2. SVD of the centred, whitened matrix: `(M - mbar)/sd = U diag(s) V^T`.
 3. Rank: keep components with `s_j^2 > 2 * D (1 + sqrt(S/D))^2`, twice the largest singular value expected from pure noise in a whitened S x D matrix.
@@ -20,10 +18,15 @@ Three synthetic worlds (6 stages, 100 cells per stage):
 
 Two exact identities explain the null results: with all components kept, low-rank equals the per-gene fit of the same degree; and with linear scores, the rank-1 direction is essentially the per-gene slope vector re-estimated from the same data, so there is nothing to denoise.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/134-lowrank-temporal/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/134-lowrank-temporal/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -114,6 +117,8 @@ Two exact identities explain the null results: with all components kept, low-ran
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - `noiseless`: the shared-programme world has one non-zero singular value and the independent-curvature world two; the matching low-rank quadratic model reproduces the truth at t=8 to machine precision.

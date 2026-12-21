@@ -23,14 +23,15 @@ Equations on [0, L]:
 - Numerics: n = 80 intervals, backward Euler in diffusion and decay for each species, with the coupling terms (degradation rate, production) taken from the latest values. Each linear step is unconditionally stable, so dt = 0.5 is chosen for speed; the run stops when the change per unit time in M (and relative change in E) falls below 1e-7.
 - A steep repression (h = 32) stands in for a sharp threshold. With a soft Hill function M(L) settles further from θ and scaling is less exact.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/172-expansion-repression-scaling/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -125,6 +126,8 @@ python3 methods-kit/developmental-models/172-expansion-repression-scaling/tool.p
         "max_abs_difference_in_final_M": 1e-09
       }
     }
+
+</details>
 
 ## Reading the result
 The read-out threshold θ_r = 0.3 should sit at 0.3282 of the tissue length under perfect scaling. With the expander it sits at 0.3445, 0.3383, 0.3335 and 0.3281 of L for L = 5, 10, 20 and 40, a range of 0.0163 over an eightfold change in size. Without the expander the same threshold sits at a fixed distance (about 1.2 decay lengths), so its fraction falls from 0.2409 to 0.0304 (range 0.2105). The mechanism is visible in the other columns: the expander level rises with L (mean E from 1.016 to 116.693), the effective decay length grows from 1.42 to 10.849, staying near 0.27–0.28 of L, and the far end of the gradient is held at 1.181 to 1.002 times θ. The small residual drift comes from the soft edge of the repression and the finite expander lifetime. Making the expander leakier breaks scaling: the difference in read-out fraction between L = 10 and L = 40 grows from −0.0102 (δ_E = 3e-4) to −0.0464 (3e-3) and −0.171 (3e-2). Starting the L = 20 run from three different expander levels gives the same final gradient to within 1e-9, as expected for a single stable steady state. Scaling can only start above L = 3.688, where the expander level needed is zero.

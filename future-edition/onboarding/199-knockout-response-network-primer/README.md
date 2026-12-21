@@ -4,10 +4,10 @@
 
 A perturbation task can ask you to predict the effect of one knockout from data on another. Whether that can work depends on how much the two genes' downstream networks overlap. This item uses a toy linear gene-regulatory network to show the exact facts behind that intuition: genes not downstream of the knocked-out gene do not move, and the similarity of two knockout responses grows with their regulatory overlap.
 
-## Why it matters for the next edition
+## When to use it
 "Transfer the response of knockout A to knockout B" is a natural first baseline for perturbation tasks. The toy shows when it is reasonable (strongly shared targets) and how badly it fails otherwise (targets unique to each gene). It also gives a clean check for any network-based model: genes outside the knocked-out gene's descendants should not change.
 
-## What the tool does
+## Method
 Steady state of a linear network with `W[i, j]` = effect of gene j on gene i and basal production `b`:
 
     x = W x + b   ->   x* = (I - W)^-1 b
@@ -16,10 +16,15 @@ Steady state of a linear network with `W[i, j]` = effect of gene j on gene i and
 
 The network has two regulators, A and B. A regulates 10 shared genes and 10 A-only genes; B regulates 10 B-only genes and the shared genes with relative strength `s` (same sign as A). Modules have short feed-forward chains, and a background block feeds into the shared module. Responses are compared by cosine similarity (excluding the two knocked-out genes) and by the relative error of using A's response as the prediction for B's.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/199-knockout-response-network-primer/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/199-knockout-response-network-primer/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -55,6 +60,8 @@ The network has two regulators, A and B. A regulates 10 shared genes and 10 A-on
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - The linear solve and the iteration agree, and the knocked-out gene changes by exactly minus its control level.

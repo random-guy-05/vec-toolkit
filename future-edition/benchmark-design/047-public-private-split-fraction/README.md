@@ -1,22 +1,25 @@
 # Toolkit 047 — Choosing the public/private split of a fixed truth budget
 
-**Area:** Benchmark robustness and scorer design for organisers · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When a limited truth set has to serve both for public feedback and for the final ranking, the split fraction trades two things: feedback quality for participants and ranking reliability at the end. This item simulates teams that pick the best of several variants on the public part and tabulates the trade-off.
 
-## Why it matters for the next edition
+## When to use it
 Truth sets for stages, perturbations and 3D sections are small and costly to produce. Organisers decide how much of that truth is used for public scores. A large public part reduces optimism and the cost of choosing among variants, but it leaves less for the private ranking.
 
-## What the tool does
+## Method
 `simulate(rng, n_units, n_teams, n_variants, fracs)`: teams of true accuracy 0.62 to 0.66, each with 10 variants (small random accuracy offsets), all scored on `n_units` = 2000 truth units. For each public fraction f the team picks the variant with the best public score, and three quantities are measured:
 - `public_optimism`: public score of the pick minus its true accuracy.
 - `selection_regret`: best variant's true accuracy minus the pick's.
 - `private_rank_tau`: Kendall tau between private scores of the picks and true accuracies of the picks.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/benchmark-design/047-public-private-split-fraction/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/benchmark-design/047-public-private-split-fraction/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -58,6 +61,8 @@ Truth sets for stages, perturbations and 3D sections are small and costly to pro
       },
       "example_choice_tau_minus_50x_regret": 0.3
     }
+
+</details>
 
 ## Reading the result
 - Public optimism falls from 0.05073 at a 10% public share to 0.01384 at 90%. Selection regret falls from 0.01075 to 0.00559.

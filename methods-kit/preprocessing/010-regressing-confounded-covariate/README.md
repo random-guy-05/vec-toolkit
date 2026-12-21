@@ -24,14 +24,15 @@ The fix is to fit `y ~ 1 + c + t` and subtract only `b_hat c`. This is the same 
 
 The demo has 800 cells (40% type 1) and three gene groups: type effect only (`a = 1`), covariate effect only (`b = 0.8`), and both. The covariate is shifted by 0 to 4 SD in type 1.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/010-regressing-confounded-covariate/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -114,6 +115,8 @@ python3 methods-kit/preprocessing/010-regressing-confounded-covariate/tool.py --
       ],
       "covariate_equal_to_type": "not identifiable: design is rank deficient: the covariate is a function of the other columns"
     }
+
+</details>
 
 ## Reading the result
 With no shift, `R^2` is 0.001 and the type gap is kept (1.005). As the shift grows, the naive regression keeps 0.967, 0.844, 0.548 and 0.224 of the gap, against predicted `1 - R^2` values of 0.962, 0.839, 0.545 and 0.223; the small differences are noise. With the type in the design the kept fraction stays at 1.003 to 1.006 throughout, and the covariate coefficient is estimated at 0.805 (true 0.8) while the naive fit inflates it to as much as 0.923. Genes that have no covariate effect at all get a spurious covariate slope of up to 0.237 under the naive fit, which is the biology being attributed to the covariate. When the covariate is an exact function of the type, the joint fit refuses with a rank-deficiency error.

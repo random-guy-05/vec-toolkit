@@ -1,23 +1,26 @@
 # Toolkit 006 — How small a score gap can a local proxy still order correctly?
 
-**Area:** Local validation and score prediction · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When two of your candidate files differ by one point on the local proxy, is the better one really better on the board? That depends on the proxy's noise relative to its slope. This item estimates, from anchors, the smallest real-score gap that the proxy orders correctly 90% of the time.
 
-## Why it matters for the next edition
+## When to use it
 Late in a challenge, candidates are close and scored submissions are limited. A team that knows its proxy cannot separate files closer than about 3 points will not waste a submission on a 1-point tweak, and will not trust a local ranking inside that band.
 
-## What the tool does
+## Method
 Model: `proxy = a + b * real + e`, with file-specific mismatch `e ~ N(0, s^2)`. Two files whose real scores differ by `g` are ordered correctly with probability `Phi(|b| g / (s sqrt 2))` (`model_concordance`). The gap where this reaches `p` is
 
     Delta_p = z_p * sqrt(2) * s / |b|        (z_0.9 = 1.2816)
 
 `estimate_from_anchors` fits `b` and `s` (residual sd, ddof 2) from anchors and returns `Delta_p`. `concordance_by_gap` checks the model on a pool of 300 other files by binning all pairs by real gap and counting correctly ordered pairs.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/006-proxy-resolution/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/006-proxy-resolution/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -83,6 +86,8 @@ Model: `proxy = a + b * real + e`, with file-specific mismatch `e ~ N(0, s^2)`. 
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - True values: slope 0.6, noise sd 1.2, so `true_delta90` is 3.62 points.

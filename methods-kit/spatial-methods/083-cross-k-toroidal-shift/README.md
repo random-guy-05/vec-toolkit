@@ -22,14 +22,15 @@ Under independence of the two patterns E[K_AB(r)] = pi r^2. On a torus no edge c
 
 The toroidal shift assumes the pattern is roughly stationary, so wrapping does not create seams; it is most natural for a rectangular crop well inside a tissue.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/083-cross-k-toroidal-shift/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -69,6 +70,8 @@ python3 methods-kit/spatial-methods/083-cross-k-toroidal-shift/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 Each scenario is repeated 14 times with 39 null draws per test, at nominal level 0.05.

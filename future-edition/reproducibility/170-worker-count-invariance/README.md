@@ -1,13 +1,11 @@
 # Toolkit 170 — Results that do not depend on the number of workers: fixed chunks, per-chunk seed streams, ordered reduction
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A generator that splits work one part per worker and seeds each with `seed + worker_id` gives a different file on a 4-core laptop and a 16-core cloud machine, even with a fixed seed. The files are statistically equivalent but not byte-identical, so an auditor on another machine cannot reproduce the submission. This item shows the problem and the three rules that remove it.
 
-## Why it matters for the next edition
+## When to use it
 Simulating cells or sampling spatial points for a heart or embryo prediction is easy to parallelise, and agent-written code often does it by default. If the number of workers is not an input to the result, rebuilds on any machine give the same predictions, and `n_workers` can safely stay out of the config hash (item 167).
 
-## What the tool does
+## Method
 Three rules:
 1. Split the work into chunks of a fixed size (`chunk_size=128` cells) that does not depend on the worker count.
 2. Give chunk i its own stream, `default_rng(SeedSequence(seed, spawn_key=(i,)))`: a pure function of the root seed and the chunk index (`chunk_streams`).
@@ -15,10 +13,15 @@ Three rules:
 
 `naive_parallel` splits `np.array_split(n_cells, workers)` and seeds worker w with `seed + w`. The demo generates 3,000 cells of 20 genes with Poisson counts and depth jitter on a thread pool with 1, 2, 3, 4 and 8 workers, with both designs.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/170-worker-count-invariance/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/170-worker-count-invariance/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -64,6 +67,8 @@ Three rules:
         "note": "the naive outputs are statistically equivalent but not byte-identical"
       }
     }
+
+</details>
 
 ## Reading the result
 - The naive design has 5 distinct outputs for 5 worker counts. Compared with the 1-worker result, a fraction 1.0 of cells change for 2, 3, 4 and 8 workers: not a few cells, every cell, because the streams are different.

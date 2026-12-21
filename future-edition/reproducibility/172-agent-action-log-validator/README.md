@@ -1,23 +1,26 @@
 # Toolkit 172 — Agent action log: a minimal schema and a validator for audits
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 If an agent produced a submission, the action log is the evidence of what it did. A log is only useful to an auditor if it is complete and consistent: a dropped result, a read of a file nobody declared or an unexplained hand edit of the final file each undermine it. This item defines a small schema and checks these properties mechanically.
 
-## Why it matters for the next edition
+## When to use it
 Agent-track entries may be audited. A validated log lets an auditor check quickly that the run began with the locked prompt, that only declared inputs were read, that every tool call was answered, and that the submission hash equals the last file written. A hand edit after the agent finished is not forbidden by this tool, but it is flagged so that it can be disclosed.
 
-## What the tool does
+## Method
 Every event has `seq`, `t` (non-decreasing), `actor` (`agent`, `human` or `system`) and `kind`, plus kind-specific fields (for example `sha256` for the prompt, `call_id` and `tool` for a tool call, `path` and `sha256` for file events). `validate(events, locked_prompt_sha256=None, declared_inputs=None)` returns `ok`, `errors` and `disclosures_required`.
 
 Checks include: `bad_field`, `unknown_kind`, `unknown_actor`, `seq_not_contiguous`, `time_goes_backwards`, `first_event_not_prompt`, `prompt_not_locked_version`, `duplicate_call_id`, `result_without_call`, `call_without_result`, `read_of_undeclared_file`, `read_hash_differs_from_last_write`, `final_hash_not_last_write` and `no_final_artifact`. A human `file_write` creates a `human_file_write` disclosure, not an error.
 
 `synthetic_log(seed)` builds a 16-event log; `mutations(ev, seed)` derives six corrupted variants.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/172-agent-action-log-validator/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/172-agent-action-log-validator/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -71,6 +74,8 @@ Checks include: `bad_field`, `unknown_kind`, `unknown_actor`, `seq_not_contiguou
         "disclosures": []
       }
     }
+
+</details>
 
 ## Reading the result
 - The clean log is `ok` with no errors and no disclosures.

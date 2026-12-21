@@ -1,7 +1,5 @@
 # Methods Kit 088 — Spot deconvolution with a Poisson likelihood and platform effects
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A spatial assay and a single-cell reference do not capture each gene equally well, so a reference profile is off by a gene-specific factor in the spatial data. Ignoring that factor biases the proportions toward types whose markers happen to be over-captured. This item fits cell-type proportions, spot depths and per-gene platform effects jointly under a Poisson model with EM and closed-form updates, and shows when the platform effects can and cannot be separated from composition.
 
 **Background:** Poisson spot model with a per-gene platform effect, the idea behind RCTD (Cable et al., Nature Biotechnology 2022; RCTD also models lognormal overdispersion and restricts the types per spot) and related to cell2location (Kleshchevnikov et al., Nature Biotechnology 2022); EM for mixture weights, Dempster, Laird & Rubin, JRSS-B 1977. A minimal NumPy implementation of the idea.
@@ -24,14 +22,15 @@ With r = 0 each step maximises the Poisson likelihood in its block, so the likel
 
 **Identifiability.** gamma is learned from how genes vary across spots with different compositions. If every spot had the same mixture, any change of pi could be absorbed by gamma, so composition diversity across spots is what makes the platform effects estimable.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/088-spot-deconvolution-poisson-platform/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -85,6 +84,8 @@ python3 methods-kit/spatial-methods/088-spot-deconvolution-poisson-platform/tool
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - **No platform effect:** all three fits give RMSE 0.0158, so estimating gamma costs nothing when it is not needed.

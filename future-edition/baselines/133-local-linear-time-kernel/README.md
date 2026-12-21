@@ -1,13 +1,11 @@
 # Toolkit 133 — Weighting training stages by time: Nadaraya-Watson vs local-linear
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A natural baseline for an unseen stage is a kernel-weighted average of the training stages, with weights falling off with distance in time. That average (Nadaraya-Watson) is biased whenever the target is not at the weighted centre of the stages, and it cannot extrapolate. A local-linear fit with the same kernel removes that bias. This item gives both as explicit stage weights with their bias formulas and shows the bandwidth trade-off.
 
-## Why it matters for the next edition
+## When to use it
 Interpolation tasks (a MERFISH stage between two measured ones) and extrapolation tasks (a later scRNA stage) are often attacked by mixing nearby stages. The weights you pick decide the bias: a kernel average at the edge of the training range is pulled back toward the interior, and beyond the range it converges to copy-last. Writing the predictor as stage weights `l_s(t*)` makes this visible and lets you reuse the same weights for type means, compositions or gene-level summaries.
 
-## What the tool does
+## Method
 Stage means `M_s` (per-type mean expression at training stage `t_s`), Gaussian kernel `k_s = exp(-(t_s - t*)^2 / (2 bw^2))`, normalised `p_s = k_s / sum k`.
 
 - **Nadaraya-Watson:** `l_s = p_s`. For a linear drift `mu = a + b t` the bias is exactly `b (sum_s p_s t_s - t*)`.
@@ -16,10 +14,15 @@ Stage means `M_s` (per-type mean expression at training stage `t_s`), Gaussian k
 
 The run uses six training stages (0–5), 60 cells per stage (so stage means are noisy), targets 2.5 (centre), 4.6 (near the edge) and 7.0 (two stages beyond), on a linear world and a curved world (`curvature=0.04`). Error is a composition-weighted type-mean RMSE (illustrative, not a challenge metric).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/133-local-linear-time-kernel/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/133-local-linear-time-kernel/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -308,6 +311,8 @@ The run uses six training stages (0–5), 60 cells per stage (so stage means are
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - At the symmetric centre (t*=2.5) the two estimators coincide; the best bandwidth there is set by noise vs curvature.

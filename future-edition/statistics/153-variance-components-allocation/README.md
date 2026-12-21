@@ -1,13 +1,11 @@
 # Toolkit 153 — Where does score variance come from? Truth versus seed components and how to spend a run budget
 
-**Area:** Statistics and experimental design · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A method's score varies because the truth it is scored on varies (which specimen, which held-out stage) and because the method itself is stochastic (the seed). Repeating seeds only averages out the second source. This item separates the two with a one-way random-effects ANOVA on a small pilot grid of truths by seeds, gives the standard error of a mean over any design, and finds the split of a fixed budget of runs between truths and seeds that minimises it.
 
-## Why it matters for the next edition
+## When to use it
 Participants often spend their compute budget on more seeds of the same split, because seeds are cheap. If the score spread is mostly between truths (held-out stages, specimens, or crops), extra seeds cannot narrow the uncertainty about how the method does on a new truth. Whether to add seeds or truths depends on two variance components that a small pilot can estimate, with the caveat that the truth component is estimated from few truths and is itself imprecise.
 
-## What the tool does
+## Method
 Model: `y_ts = mu + a_t + e_ts`, with truth effect variance `sigma_t^2` and seed (residual) variance `sigma_s^2`. From a `T x S` grid, `variance_components` computes the between-truth mean square `MSB = S * Var(truth means)` and the within-truth mean square `MSW`, and estimates
 
     sigma_s^2 = MSW,    sigma_t^2 = max(0, (MSB - MSW) / S),    icc = sigma_t^2 / (sigma_t^2 + sigma_s^2)
@@ -18,10 +16,15 @@ The standard error of the mean of a `T x S` design is
 
 `best_allocation(budget, sig_t2, sig_s2, truth_cost)` searches integer `(T, S)` with `T * (truth_cost + S) <= budget` for the lowest SE. The continuous optimum number of seeds per truth is `S* = sqrt(truth_cost * sigma_s^2 / sigma_t^2)`.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/153-variance-components-allocation/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/153-variance-components-allocation/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -93,6 +96,8 @@ The standard error of the mean of a `T x S` design is
         "continuous_optimum_seeds": 2.2361
       }
     }
+
+</details>
 
 ## Reading the result
 - The true setting has `sigma_truth` 1.5 and `sigma_seed` 0.5, so 90% of score variance is between truths.

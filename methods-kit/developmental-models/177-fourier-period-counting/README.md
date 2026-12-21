@@ -14,14 +14,15 @@ Estimate repeat spacing along a one-dimensional tissue axis, such as a profile a
 
 After removing the best linear fit, optionally taper the profile before taking the squared magnitude of its real Fourier transform. Bin k corresponds to k cycles across the transform window and has wavelength nΔx/k. Remove the zero-frequency bin before finding the peak.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/177-fourier-period-counting/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -32,6 +33,8 @@ python3 methods-kit/developmental-models/177-fourier-period-counting/tool.py --s
       "period_in_coordinate_units": 42.6667,
       "peak_fraction_of_power": 0.5589
     }
+
+</details>
 
 ## Reading the result
 

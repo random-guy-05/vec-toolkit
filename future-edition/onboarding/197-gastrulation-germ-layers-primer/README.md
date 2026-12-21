@@ -4,10 +4,10 @@
 
 In the mouse, gastrulation begins around E6.5, when the primitive streak forms at the posterior side of the epiblast. Epiblast cells ingress through the streak and leave it as mesoderm or definitive endoderm; epiblast cells that do not ingress become ectoderm (neural and surface). Over roughly the next two days the three germ layers are laid down and early organ primordia, such as the cardiac crescent and the first somites, appear. This item gives a short primer and a toy Markov model of that flow.
 
-## Why it matters for the next edition
+## When to use it
 Temporal tasks around these stages see cell-type composition change fast and non-linearly: some states rise and fall (the streak), others keep accumulating. A linear interpolation of type fractions between two stages misses that curvature, and a cell type can be absent at one training stage and common at the next. The lineage graph also tells you which types can plausibly appear between two observed stages.
 
-## What the tool does
+## Method
 Five states: epiblast, primitive streak, mesoderm, definitive endoderm, ectoderm. Per quarter day (invented rates): epiblast → streak 0.18, epiblast → ectoderm 0.10, streak → mesoderm 0.55, streak → endoderm 0.15; mesoderm, endoderm and ectoderm are absorbing. The expected composition after t steps is
 
     p_t = p_0 P^t
@@ -16,10 +16,15 @@ Sampled cells (2000, each following the chain) match it up to multinomial noise.
 
 Markers listed (general, none perfectly specific): Pou5f1 and Sox2 (epiblast), T/Brachyury and Mixl1 (streak), Mesp1 (early mesoderm, including cardiac), Foxa2 and Sox17 (definitive endoderm; Sox17 also in visceral endoderm and endothelium), Sox2 and Sox1 (neuroectoderm).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/197-gastrulation-germ-layers-primer/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/197-gastrulation-germ-layers-primer/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -88,6 +93,8 @@ Markers listed (general, none perfectly specific): Pou5f1 and Sox2 (epiblast), T
         "ectoderm": "Sox2, Sox1 (neuroectoderm); surface ectoderm has no single clean marker this early"
       }
     }
+
+</details>
 
 ## Reading the result
 - At E7.0 the toy is 0.518 epiblast, 0.184 streak, 0.099 mesoderm, 0.027 endoderm and 0.172 ectoderm. By E8.5 it is 0.072 epiblast, 0.031 streak, 0.444 mesoderm, 0.121 endoderm and 0.331 ectoderm.

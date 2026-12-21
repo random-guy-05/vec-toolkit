@@ -14,14 +14,15 @@ Explore whether differences in target area or boundary tension could explain sha
 
 Each cell contributes Kₐ(A−A₀)²/2 + Kₚ(P−P₀)²/2. The area derivative comes from the shoelace formula and the perimeter derivative from consecutive edge unit vectors. Gradients add at shared vertices. A backtracking step accepts an update when the total energy decreases or stays level.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/174-vertex-model-epithelium/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -35,6 +36,8 @@ python3 methods-kit/developmental-models/174-vertex-model-epithelium/tool.py --s
       ],
       "final_force_norm": 0.0058023
     }
+
+</details>
 
 ## Reading the result
 

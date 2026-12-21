@@ -1,7 +1,5 @@
 # Methods Kit 194 — Invariant causal prediction: features whose relation holds across environments
 
-**Area:** generalization · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Look for predictors whose outcome relationship holds across environments. In synthetic environments, a residual-invariance test separates the planted parents from correlated features.
 
 **Background:** Invariant causal prediction, Peters, Bühlmann & Meinshausen, Journal of the Royal Statistical Society B 2016. This minimal example searches small feature sets under a linear residual model.
@@ -14,14 +12,15 @@ Compare candidate predictors across independently collected developmental datase
 
 Fit pooled regressions across subsets of predictors. Compare residual means and variances between each environment and the rest and adjust for the multiple comparisons within a subset. Intersect the feature sets that pass the residual checks.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/194-invariant-causal-prediction/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -78,6 +77,8 @@ python3 methods-kit/generalization/194-invariant-causal-prediction/tool.py --see
       "fraction_estimate_equals_true_parents": 0.975,
       "fraction_nonempty_when_environments_are_identical": 0.0
     }
+
+</details>
 
 ## Reading the result
 

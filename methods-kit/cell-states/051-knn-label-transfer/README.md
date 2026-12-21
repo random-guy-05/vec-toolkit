@@ -14,14 +14,15 @@ Transfer reference annotations while surfacing query cells that lack nearby supp
 
 Find k reference neighbours per query, assign their weighted majority label, and retain the winning label only when vote share and distance meet the chosen thresholds. Estimate the reference distance threshold by excluding self-neighbours.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/051-knn-label-transfer/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -64,6 +65,8 @@ python3 methods-kit/cell-states/051-knn-label-transfer/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

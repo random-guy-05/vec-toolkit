@@ -4,20 +4,25 @@
 
 If account B keeps starting a submission session a few minutes after account A, in that order and on many occasions, the timing is unlikely to be chance. This item tests every ordered pair of accounts with an exact binomial null, with a Bonferroni correction over all pairs. Accounts here are synthetic.
 
-## Why it matters for the next edition
+## When to use it
 Timestamps are public on some boards. Close, ordered timing is a plausible sign of coordination, but it is also what a team does when one person submits a file and a colleague follows with another, and public timing cannot show whether two accounts share a person, a shared recipe, or only a time zone. Flags are evidence for a human review, not proof.
 
-## What the tool does
+## Method
 - `session_starts(t, gap=90)`: groups an account's submissions into sessions; a new session starts after a gap of 90 minutes or more.
 - `session_test(ta, tb, w)`: counts the sessions of B that start within `w` minutes after some submission of A. Under the null, B's sessions land independently and uniformly, so each lands in A's follow windows with probability `q = |union of A's windows| / T`, and the count is `Binomial(n_sessions_B, q)`. Tiny p-values are exact, which a Bonferroni threshold over hundreds of pairs needs.
 - `scan(events, w)`: all ordered pairs, sorted by p, with `significant = p * m <= 0.05`, and the median lag.
 - `exact_shift_null`: the exact distribution under a single circular shift of B's whole timeline, for comparison. Its smallest p-value is about `w/T`, so it can never pass the Bonferroni threshold.
 - The synthetic board has 27 accounts over 30 days; three of them (`G1`, `G2`, `G3`) submit in that order in 8 bursts, 2 to 6 minutes apart.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/064-submission-cadence/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/064-submission-cadence/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -114,6 +119,8 @@ Timestamps are public on some boards. Close, ordered timing is a plausible sign 
         "G3"
       ]
     }
+
+</details>
 
 ## Reading the result
 - 702 ordered pairs are tested, so the Bonferroni threshold is 7.12e-05.

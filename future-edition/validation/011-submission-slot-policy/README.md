@@ -4,10 +4,10 @@
 
 If a challenge allows only a few scored submissions, each slot is an option. Spending it on the first decent file wastes it; saving every slot for the last day wastes the information it would have given. This item solves a small dynamic programme for the submit rule and compares it with simple policies by simulation.
 
-## Why it matters for the next edition
+## When to use it
 Boards in this kind of challenge limit uploads per phase. A team that produces a better candidate each week has to decide, without seeing the real score, which candidates are worth a slot. A rule that depends on the calibrated local estimate, the current best, the rounds left and the slots left is easy to follow and easy to audit.
 
-## What the tool does
+## Method
 Setting: one new candidate per round for `T` rounds, at most `Q` submissions; a submission reveals that file's real score `X` exactly, and the result is the best revealed score (best-of-submissions rule, an assumption). The prior for round `t` is `X ~ N(m_t, tau^2)` with `m_t` rising by a fixed drift. You see only a calibrated estimate `E = X + N(0, s^2)`. The posterior is normal: mean `m + k (E - m)`, `k = tau^2/(tau^2 + s^2)`, sd `sqrt(k) s`.
 
 - One-shot expected improvement over the current best `b`: `EI = (mu - b) Phi(z) + sd phi(z)`, `z = (mu - b)/sd`.
@@ -15,10 +15,15 @@ Setting: one new candidate per round for `T` rounds, at most `Q` submissions; a 
 - `threshold(t, q, b)`: the smallest estimate `E` at which the programme submits.
 - Policies compared by Monte Carlo with common random numbers: `dp`, `greedy` (submit if posterior mean exceeds the best), `save_for_last`, `first_q`.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/011-submission-slot-policy/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/011-submission-slot-policy/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -68,6 +73,8 @@ Setting: one new candidate per round for `T` rounds, at most `Q` submissions; a 
         "first_q": 70.4973
       }
     }
+
+</details>
 
 ## Reading the result
 - Setup: 8 rounds, 2 slots, current best 70, prior mean 68 rising 0.8 per round, tau 2.0, estimate error 1.5. The programme's expected final best is 74.58.

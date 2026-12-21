@@ -14,14 +14,15 @@ Improve discrimination among related subtypes after choosing a shared set of gen
 
 Select genes with the largest pairwise reference-profile differences. Score candidates by rank correlation, drop types well below the best score, and recompute the feature set over the remaining candidates until it stabilises.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/052-correlation-annotation-finetuning/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -61,6 +62,8 @@ python3 methods-kit/cell-states/052-correlation-annotation-finetuning/tool.py --
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

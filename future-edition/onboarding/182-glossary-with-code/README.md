@@ -4,10 +4,10 @@
 
 Newcomers meet a lot of vocabulary at once: library size, gene panel, pseudobulk, split-half ceiling, conditional knockout. A definition alone is easy to misread. This glossary gives each of 14 terms a plain definition, a few lines of NumPy that show it on synthetic data, and a check of the property the definition claims.
 
-## Why it matters for the next edition
+## When to use it
 The challenge spans scRNA counts, 3D spatial cell tables and perturbations, so participants come from different fields and use the same words differently. A shared, executable glossary removes some of that ambiguity. Where the official site or veckit defines a term, that definition wins.
 
-## What the tool does
+## Method
 `GLOSSARY` is a list of `(term, definition, demo, check)`. `run(seed)` runs every demo on its own seeded generator and reports whether its property holds. Examples:
 - **library size**: total counts per cell; the demo shows the max/min spread across cells.
 - **normalisation (CPM, log1p)**: `cpm = 1e6 * x / sum(x)`, then `log(1 + cpm)`; checks rows sum to 1e6 and zeros stay zero.
@@ -17,10 +17,15 @@ The challenge spans scRNA counts, 3D spatial cell tables and perturbations, so p
 - **kNN neighbourhood**: same-type neighbours in space versus after shuffling labels.
 - **conditional knockout**: recombination only inside the Cre lineage.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/182-glossary-with-code/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/182-glossary-with-code/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -195,6 +200,8 @@ The challenge spans scRNA counts, 3D spatial cell tables and perturbations, so p
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - All 14 properties hold (`all_properties_hold: true`).

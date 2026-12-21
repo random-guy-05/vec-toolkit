@@ -1,21 +1,24 @@
 # Toolkit 088 — Checking the structure of a CSR sparse matrix before it is written to an h5ad
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Expression matrices in h5ad files are often stored sparse as three arrays (`data`, `indices`, `indptr`) plus a shape. Unsorted indices, duplicate entries, explicit zeros, a CSC matrix read as CSR, or int32 overflow can sit in a file without any error, and then a downstream reader disagrees about what the matrix is. This item is a small CSR implementation and a structural validator that names each defect.
 
-## Why it matters for the next edition
+## When to use it
 Prediction files of tens of thousands of cells by hundreds of genes are written sparse to save space. A file whose sparse structure is odd (duplicates summed by one reader and ignored by another, or a transposed layout) can load as a different matrix in different tools. Checking the three arrays directly removes that ambiguity. See also the official rules page for the formats the upload accepts.
 
-## What the tool does
+## Method
 - `check_csr(data, indices, indptr, shape)` returns a list of issues (empty means valid and canonical). Errors: `indptr_length` (with a hint when the length equals `n_cols + 1`, the CSC-read-as-CSR signature), `indptr_start`, `indptr_decreasing`, `nnz_mismatch`, `index_out_of_range`, `nonfinite_data`, `index_dtype_overflow`. Warnings: `unsorted_indices`, `duplicate_entries`, `explicit_zeros`.
 - `canonicalise(...)` sorts indices, sums duplicates and drops explicit zeros.
 - `csr_from_dense`, `csr_to_dense` (duplicates summed), `csr_row_sums`, `csr_matvec` and `index_dtype_needed(nnz, n_cols)` support the checks. Each of these is a small reference version; use scipy.sparse for production work.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/088-csr-structure-check/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/088-csr-structure-check/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -82,6 +85,8 @@ Prediction files of tens of thousands of cells by hundreds of genes are written 
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - A 300 x 120 count matrix with density 0.0934 (3362 stored values) round-trips exactly, with matching row sums and matrix-vector product, and `clean_issues` is empty. CSR takes 28,100 bytes against 144,000 dense.

@@ -1,13 +1,11 @@
 # Toolkit 010 — Estimating a new file's MMD to the hidden truth from anchors
 
-**Area:** Local validation and score prediction · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 MMD is a squared distance between kernel mean embeddings. If a few anchors have known MMD to the hidden truth, the geometry fixes much of what a new file's MMD must be, because you can compute every distance between the new file and the anchors locally. This item turns that into an estimate and a rigorous bound.
 
-## Why it matters for the next edition
+## When to use it
 Distribution-distance metrics (the MMD-style ones in the 3D MERFISH and scRNA tasks) respond to composition and geometry in ways that a gene-level proxy does not capture. A participant with several scored anchors can predict a new file's MMD far better than by guessing from its nearest anchor, and can tell when the prediction is only loosely constrained.
 
-## What the tool does
+## Method
 With `mmd2(P, T) = ||mu_P - mu_T||^2` and anchors `A_k` with known `r_k = MMD^2(A_k, T)`:
 
 1. Write the candidate embedding as `p = sum_k w_k mu_k` (affine, `sum w = 1`) plus an orthogonal remainder `q`; solve for `w` from the local Gram matrix.
@@ -16,10 +14,15 @@ With `mmd2(P, T) = ||mu_P - mu_T||^2` and anchors `A_k` with known `r_k = MMD^2(
 
 Kernel: Gaussian with bandwidth 1.5 on 5-dimensional synthetic cells (illustrative reimplementation; check veckit for the official MMD definition, kernel and bandwidth). The estimate is exact when the candidate lies in the anchors' affine span.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/010-mmd-trilateration/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/010-mmd-trilateration/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -66,6 +69,8 @@ Kernel: Gaussian with bandwidth 1.5 on 5-dimensional synthetic cells (illustrati
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - `mixture_of_anchors_0_1` is the two anchors pooled. It is in the span, so the remainder is 0, the estimate equals the hidden value (0.03456) and the bound has zero width. The nearest-anchor guess is 0.03858.

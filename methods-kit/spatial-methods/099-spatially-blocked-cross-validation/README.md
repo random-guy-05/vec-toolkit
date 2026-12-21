@@ -14,14 +14,15 @@ Evaluate whether a model can predict into an unobserved tissue region. Choose he
 
 Assign cells to folds with coordinate slabs or user-defined regions. In buffered folds, discard training positions that are within a specified distance of any test point. Compare the same k-nearest-neighbour predictor under each split.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/099-spatially-blocked-cross-validation/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -42,6 +43,8 @@ python3 methods-kit/spatial-methods/099-spatially-blocked-cross-validation/tool.
         "median_nearest_training_distance": 0.1338
       }
     }
+
+</details>
 
 ## Reading the result
 

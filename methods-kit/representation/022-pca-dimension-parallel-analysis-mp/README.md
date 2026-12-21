@@ -1,7 +1,5 @@
 # Methods Kit 022 — How many principal components: parallel analysis versus the Marchenko–Pastur edge
 
-**Area:** representation · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Choosing the number of PCs by eye from an elbow plot is a common source of unstable downstream clusters and embeddings. This item implements two data-driven rules side by side: Horn's parallel analysis, which uses column-permuted copies of the data as the noise reference, and the Marchenko–Pastur (MP) upper edge from random matrix theory, with an estimate of the noise variance. It shows where each is right and where each is misled.
 
 **Background:** parallel analysis, Horn, Psychometrika 1965; Marchenko–Pastur law, Marchenko & Pastur, Mathematics of the USSR-Sbornik 1967; spiked-covariance detection threshold, Baik, Ben Arous & Péché, Annals of Probability 2005. A minimal NumPy implementation of these ideas.
@@ -18,14 +16,15 @@ Choosing the number of PCs by eye from an elbow plot is a common source of unsta
 - Parallel analysis shuffles each gene independently across cells, recomputes the eigenvalues many times, and keeps the leading components whose eigenvalue exceeds the 95th percentile of the same-rank null eigenvalue.
 - MP assumes one noise variance for all genes. With gene-specific noise, scale genes to unit variance first; then both rules behave.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/022-pca-dimension-parallel-analysis-mp/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -66,6 +65,8 @@ python3 methods-kit/representation/022-pca-dimension-parallel-analysis-mp/tool.p
         "k_parallel_analysis_after_unit_variance_scaling": 5
       }
     }
+
+</details>
 
 ## Reading the result
 Six factors are planted with variances 4, 3, 2, 1.5, 1.2 and 0.3 in noise units; with n = 500 and p = 200 the detectability threshold is 0.632, so five are detectable. On pure noise the top eigenvalue is 2.57 against an MP edge of 2.66, and parallel analysis returns 0. With equal noise variance of 6.25 for every gene, the estimated variance is 6.16 and the MP rule returns 5. Assuming sigma^2 = 1 instead would call 156 components. Parallel analysis returns 6 here: it is slightly liberal, because it compares the first noise eigenvalue after the real ones with the sixth null eigenvalue, which is lower than the top null eigenvalue. With gene-specific noise variances spanning 0.09 to 6.6, a single-sigma^2 MP edge calls 57 components and parallel analysis 25, because the noisiest genes form their own large eigenvalues. After scaling each gene to unit variance both rules return 5.

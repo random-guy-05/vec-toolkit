@@ -14,14 +14,15 @@ Estimate how many genes from an existing atlas might support annotation in a tar
 
 Simulate shared gene programs with platform-specific offsets and gains. Measure held-out transfer accuracy as random or source-ranked panels grow, optionally z-scoring each platform. Fit an empirical saturating curve to the random-panel result.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/189-shared-genes-needed-platform-integration/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -81,6 +82,8 @@ python3 methods-kit/generalization/189-shared-genes-needed-platform-integration/
         "m95": 40.875
       }
     }
+
+</details>
 
 ## Reading the result
 

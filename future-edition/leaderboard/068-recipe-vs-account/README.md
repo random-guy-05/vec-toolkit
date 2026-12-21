@@ -1,13 +1,11 @@
 # Toolkit 068 — Shared recipe or shared account? What public rows can and cannot tell
 
-**Area:** Leaderboard analytics and integrity · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Two board rows can be related in four ways: independent recipes, the same recipe with a different random seed, the same recipe with a fixed seed, or one output file uploaded from two accounts. This item simulates all four on a synthetic board and shows what the public numbers look like in each. Two of the four are indistinguishable. Teams here are invented.
 
-## Why it matters for the next edition
+## When to use it
 Exact ties are strong evidence that two rows came from the same output. They are not evidence about who uploaded it. A published recipe or notebook with a fixed seed will give every user the same row, and that is a design decision organisers can see coming (fixed seeds, public baselines, shared starter code). Any integrity review has to say this out loud, or it turns a property of the benchmark into an accusation.
 
-## What the tool does
+## Method
 `recipe_output(recipe, seed)` is deterministic: the same `(recipe, seed)` gives the same row, as a seeded pipeline would. For each scenario pair, `observables(a, b, board)` reports what a board shows:
 - `exact_ties`: how many of six metrics match to four decimals;
 - `tie_bits`: the evidence from those ties, `sum log2(N / multiplicity)`;
@@ -15,10 +13,15 @@ Exact ties are strong evidence that two rows came from the same output. They are
 - `max_abs_diff`.
 A second experiment draws 200 independent pairs and 200 same-recipe pairs and compares their profile cosines.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/068-recipe-vs-account/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/068-recipe-vs-account/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -58,6 +61,8 @@ A second experiment draws 200 independent pairs and 200 same-recipe pairs and co
         "recipe_new_seed_q05": 0.886
       }
     }
+
+</details>
 
 ## Reading the result
 - Independent recipes: 0 ties, cosine 0.0071, largest difference 12.05.

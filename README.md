@@ -1,77 +1,66 @@
 # VEC Toolkit
 
-Community tools, guides and templates for the [Virtual Embryo Challenge](https://virtualembryo.ai/challenge) (NeurIPS 2026), collected in one place.
+Check a [Virtual Embryo Challenge](https://virtualembryo.ai/challenge) prediction before uploading it, or try a method on synthetic data. These are independent community tools. The challenge organisers publish the rules and official scores.
 
-The 38 original projects now live here with their commit history. Use the links below instead of the retired repositories and Pages sites.
-
-| Goal | Start here |
+| Task | Tools |
 | --- | --- |
-| Check a prediction file | [Environment](tools/envcheck/) · [Sample validation](tools/samplecheck/) · [Spatial QC](tools/spatialqc/) |
-| Compare predictions | [Paired bootstrap](tools/bootstrap/) · [Score changes](tools/score-delta/) |
-| Teach a workshop | [Facilitator guide](guides/workshop-kit/FACILITATOR_GUIDE.md) · [Reliability lab](guides/reliability-lab/) |
-| Run interactive tools locally | [Browser apps](#browser-apps) |
-| Prepare cluster jobs | [Slurm](hpc/slurm-starter/) · [PBS and LSF](hpc/pbs-lsf-starter/) |
+| Inspect an H5AD file in R | [Data tour](guides/r-data-tour/) · [Inspector](guides/r-data-tour/scripts/inspect_h5ad.R) |
+| Check a submission | [Gene order](tools/panelguard/) · [Normalization](tools/logcheck/) · [Spatial coordinates](tools/spatialqc/) |
+| Compare two predictions | [File differences](tools/diff/) · [Score changes](tools/score-delta/) · [Paired bootstrap](tools/bootstrap/) |
+| Find a guide | [Nine languages](guides/multilingual-starter/) · [Workshops](#guides-cheat-sheets-and-workshops) · [Browser apps](#browser-apps) |
+| Submit a cluster job | [Slurm](hpc/slurm-starter/) · [PBS and LSF](hpc/pbs-lsf-starter/) |
 
-> Community resources only. The official challenge pages are the source of truth for rules, data and scoring.
+## NumPy examples
 
-## Open Methods Kit
+The [Open Methods Kit](methods-kit/) covers single-cell analysis, spatial statistics and development. The [Future Edition Toolkit](future-edition/) covers benchmark design, validation and scoring. Each collection has 200 examples with synthetic inputs and tests.
 
-The [Open Methods Kit](methods-kit/README.md) contains 200 reusable NumPy examples for single-cell analysis, spatial statistics, developmental modelling and transferring models between datasets. Each method includes a synthetic example, tests and notes on applying it to your own data. See the [MIT license](methods-kit/LICENSE).
+To compare three ways of normalizing cell counts, run these commands from the repository root with Python 3.10 or later.
 
-```bash
+```sh
 python3 -m pip install -r methods-kit/requirements.txt
-python3 methods-kit/run_all.py
-```
-
-## Future Edition Toolkit
-
-[`future-edition`](future-edition/README.md) has 200 self-contained items for the next edition, 20 in each of ten areas: local validation, metric behaviour, benchmark design, leaderboard analytics, submission tooling, 3D geometry, baselines, statistics, agent-track reproducibility and onboarding. Every item has its own NumPy-only tool, tests of the mechanism it demonstrates, a write-up and its real seed-7 output. All data are synthetic.
-
-```bash
-python3 -m pip install -r future-edition/requirements.txt
-python3 future-edition/run_all.py   # every item: CLI + tests
+python3 methods-kit/preprocessing/001-size-factors-compared/tool.py --seed 7
 ```
 
 ## Python tools
 
 | Project | What it does |
 |---|---|
-| [`metriclens`](tools/metriclens) | Metric attribution and debugging toolkit for Virtual Embryo Challenge scores |
-| [`bootstrap`](tools/bootstrap) | Bootstrap uncertainty analysis for Virtual Embryo Challenge local scoring |
-| [`splitforge`](tools/splitforge) | Leakage-audited pseudo-validation split generator for the Virtual Embryo Challenge |
-| [`spatialqc`](tools/spatialqc) | Spatial quality control for Virtual Embryo Challenge T2 and T3 predictions. |
-| [`slim`](tools/slim) | Scorer-aware H5AD minimizer for Virtual Embryo Challenge submissions. |
-| [`collapsecheck`](tools/collapsecheck) | Detect mode collapse and repeated-cell failure modes in VEC generative predictions. |
-| [`determinism`](tools/determinism) | Detect nondeterministic and scorer-relevant changes across repeated VEC prediction exports. |
-| [`envcheck`](tools/envcheck) | One-command environment and dependency diagnostic for Virtual Embryo Challenge participants. |
-| [`profile`](tools/profile) | Profile runtime and peak memory of Virtual Embryo Challenge scoring workflows. |
-| [`methodcard`](tools/methodcard) | Reproducibility, provenance, and disclosure method cards for Virtual Embryo Challenge entries. |
-| [`score-delta`](tools/score-delta) | Compare VEC scorer outputs and explain metric-level improvements and regressions. |
-| [`runlog`](tools/runlog) | Append-only experiment and submission provenance ledger for the Virtual Embryo Challenge. |
-| [`samplecheck`](tools/samplecheck) | Measure Virtual Embryo Challenge score stability across prediction cell counts. |
-| [`p3-freeze`](tools/p3-freeze) | Freeze, hash, and manage final-phase VEC submission artifacts and scarce P3 slots. |
-| [`panelguard`](tools/panelguard) | Audit and safely repair VEC gene-panel membership and ordering. |
-| [`logcheck`](tools/logcheck) | Detect likely raw-count or improperly normalized VEC prediction files before submission. |
-| [`diff`](tools/diff) | Scorer-aware semantic comparison of Virtual Embryo Challenge prediction files. |
-| [`batchrank`](tools/batchrank) | Batch model-selection and stability analysis for Virtual Embryo Challenge predictions. |
-| [`replicate-range`](tools/replicate-range) | Offline Python CLI for descriptive score sensitivity across VEC Task 3 biological replicates |
-| [`cohort-audit`](tools/cohort-audit) | Offline metadata-only cell composition and cohort coverage reports for local Virtual Embryo Challenge AnnData files |
-| [`resource-link-audit`](tools/resource-link-audit) | Polite, conservative checker for public community resource links in JSON catalogs |
-| [`reprobox`](tools/reprobox) | Reproducible Docker and devcontainer environment for Virtual Embryo Challenge workflows |
+| [`metriclens`](tools/metriclens) | Break down a score by metric |
+| [`bootstrap`](tools/bootstrap) | Estimate uncertainty in local scores |
+| [`splitforge`](tools/splitforge) | Build validation splits and check for leakage |
+| [`spatialqc`](tools/spatialqc) | Check spatial predictions for T2 and T3 |
+| [`slim`](tools/slim) | Reduce H5AD size while retaining scorer inputs |
+| [`collapsecheck`](tools/collapsecheck) | Detect repeated cells and mode collapse |
+| [`determinism`](tools/determinism) | Compare repeated exports of the same predictions |
+| [`envcheck`](tools/envcheck) | Check installed packages and environment settings |
+| [`profile`](tools/profile) | Measure scoring time and peak memory |
+| [`methodcard`](tools/methodcard) | Document methods, data provenance and disclosures |
+| [`score-delta`](tools/score-delta) | Compare scores by metric |
+| [`runlog`](tools/runlog) | Keep an append-only log of runs and submissions |
+| [`samplecheck`](tools/samplecheck) | Check how scores change with the number of predicted cells |
+| [`p3-freeze`](tools/p3-freeze) | Hash final submissions and track P3 slots |
+| [`panelguard`](tools/panelguard) | Check gene membership and order before making repairs |
+| [`logcheck`](tools/logcheck) | Flag raw counts and possible normalization errors |
+| [`diff`](tools/diff) | Compare prediction files using the scorer’s conventions |
+| [`batchrank`](tools/batchrank) | Rank model runs and compare their stability |
+| [`replicate-range`](tools/replicate-range) | Measure variation across T3 replicates |
+| [`cohort-audit`](tools/cohort-audit) | Summarize cell composition and cohort coverage from AnnData metadata |
+| [`resource-link-audit`](tools/resource-link-audit) | Check public links in JSON catalogs |
+| [`reprobox`](tools/reprobox) | Run the tools in Docker or a dev container |
 
 ## Guides, cheat sheets and workshops
 
 | Project | What it does |
 |---|---|
-| [`multilingual-starter`](guides/multilingual-starter) | Multilingual beginner guides for the Virtual Embryo Challenge (NeurIPS 2026). |
-| [`visual-cheatsheets`](guides/visual-cheatsheets) | Visual reference pack for the Virtual Embryo Challenge: tasks, splits, metrics, submissions, and phase transitions |
-| [`metric-cards`](guides/metric-cards) | Portable visual reference cards explaining every official Virtual Embryo Challenge metric |
-| [`failure-gallery`](guides/failure-gallery) | Visual atlas of common Virtual Embryo Challenge model and submission failure modes |
-| [`p3-survival-guide`](guides/p3-survival-guide) | Illustrated P3 transition and final-submission guide for the Virtual Embryo Challenge |
-| [`r-data-tour`](guides/r-data-tour) | R and Bioconductor guide plus read-only H5AD inspector for Virtual Embryo Challenge data |
-| [`reliability-lab`](guides/reliability-lab) | Twenty runnable synthetic single-cell and spatial reliability lessons, with 300 adapted reading resources in 15 languages. Machine-assisted translations; no native review claimed. |
-| [`workshop-kit`](guides/workshop-kit) | Facilitator-ready peer workshop for new Virtual Embryo Challenge participants |
-| [`workshop-series`](guides/workshop-series) | Three facilitator-ready Virtual Embryo Challenge workshops in multiple languages |
+| [`multilingual-starter`](guides/multilingual-starter) | Follow a first submission in one of nine languages |
+| [`visual-cheatsheets`](guides/visual-cheatsheets) | Look up tasks, splits, metrics and deadlines |
+| [`metric-cards`](guides/metric-cards) | Check a metric definition |
+| [`failure-gallery`](guides/failure-gallery) | Identify common model and submission errors |
+| [`p3-survival-guide`](guides/p3-survival-guide) | Prepare a final submission |
+| [`r-data-tour`](guides/r-data-tour) | Inspect H5AD files with R and Bioconductor |
+| [`reliability-lab`](guides/reliability-lab) | Run 20 synthetic examples in 15 languages. Translations are machine-assisted and lack native-speaker review. |
+| [`workshop-kit`](guides/workshop-kit) | Lead an introductory workshop |
+| [`workshop-series`](guides/workshop-series) | Teach three workshops in multiple languages |
 
 ## Browser apps
 
@@ -83,11 +72,11 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 | Project | What it does |
 |---|---|
-| [`participation-workbench`](web/participation-workbench) | Offline-first planning tools to lower practical barriers to participating in the Virtual Embryo Challenge · [HTML source](web/participation-workbench/docs/index.html) |
-| [`pathway-builder`](web/pathway-builder) | Multilingual guided pathways through Virtual Embryo Challenge resources · [HTML source](web/pathway-builder/index.html) |
-| [`rule-scenario-trainer`](web/rule-scenario-trainer) | Offline scenario quiz for VEC data eligibility, Agent Team, P3, and Generality Award rules · [HTML source](web/rule-scenario-trainer/index.html) |
-| [`resource-navigator`](web/resource-navigator) | Searchable, curated index of public Virtual Embryo Challenge community resources · [HTML source](web/resource-navigator/index.html) |
-| [`p3-attempt-ledger`](web/p3-attempt-ledger) | Offline manual tracker for VEC P3 scored submissions and unlimited format checks |
+| [`participation-workbench`](web/participation-workbench) | Plan a submission offline · [HTML source](web/participation-workbench/docs/index.html) |
+| [`pathway-builder`](web/pathway-builder) | Find resources by task and language · [HTML source](web/pathway-builder/index.html) |
+| [`rule-scenario-trainer`](web/rule-scenario-trainer) | Practice applying eligibility and submission rules · [HTML source](web/rule-scenario-trainer/index.html) |
+| [`resource-navigator`](web/resource-navigator) | Search community resources · [HTML source](web/resource-navigator/index.html) |
+| [`p3-attempt-ledger`](web/p3-attempt-ledger) | Track scored P3 submissions separately from format checks |
 
 Run `python3 web/check_links.py` to validate local page and catalog links without a network connection.
 
@@ -95,8 +84,8 @@ Run `python3 web/check_links.py` to validate local page and catalog links withou
 
 | Project | What it does |
 |---|---|
-| [`slurm-starter`](hpc/slurm-starter) | Editable Slurm job templates and cluster guidance for VEC participants |
-| [`pbs-lsf-starter`](hpc/pbs-lsf-starter) | PBS Professional and IBM Spectrum LSF job templates for Virtual Embryo Challenge scoring and model runs |
+| [`slurm-starter`](hpc/slurm-starter) | Schedule jobs with Slurm |
+| [`pbs-lsf-starter`](hpc/pbs-lsf-starter) | Schedule jobs with PBS Professional or IBM Spectrum LSF |
 
 ## Using a tool
 

@@ -14,14 +14,15 @@ Use this to inspect a continuous cell trait near a stage, tissue coordinate or s
 
 Find k nearest rows in condition space. Use their observed scalar outcomes as equally weighted centres of Gaussian kernels. The conditional density integrates to one, and interval estimates come from draws of the same mixture.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/118-local-conditional-density-neighbours/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -48,6 +49,8 @@ python3 methods-kit/generative/118-local-conditional-density-neighbours/tool.py 
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 

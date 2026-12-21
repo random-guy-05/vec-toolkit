@@ -4,10 +4,10 @@
 
 To predict a stage that falls between measured stages, the usual baseline is the straight line between the two bracketing stages. That line is biased wherever expression curves, and a higher-order stencil (quadratic or cubic through more stages) removes the bias but amplifies the sampling noise of every stage mean it uses. Both effects have closed forms. This item computes them and chooses a stencil per gene from the data.
 
-## Why it matters for the next edition
+## When to use it
 Interpolation tasks (a held-out temporal scRNA stage, a missing 3D MERFISH stage between two measured ones) are usually built on per-type mean expression at the neighbouring stages. Whether to use two neighbours or four depends on how many cells a stage has and how strongly genes curve. With few cells per type the linear stencil usually wins; with many cells and curved genes the quadratic or cubic does. A participant can check which regime they are in before building on one.
 
-## What the tool does
+## Method
 - **Stencils as weights.** Each stencil is a set of Lagrange weights `l_i` over the stage means `M_i`, so the prediction is `sum_i l_i M_i`. Linear uses the two bracketing stages, quadratic the three nearest, cubic the four nearest. A stencil of degree d satisfies `sum_i l_i s_i^p = t^p` for `p <= d`, so it is exact for polynomials up to degree d.
 - **Bias.** For a gene with `mu(t) = a + b t + c t^2`, the chord between `t0` and `t1` misses by `c (t - t0)(t1 - t)` (0.25 c at the midpoint of unit-spaced stages). For any stencil, `bias = c (sum_i l_i s_i^2 - t^2)`; quadratic and cubic stencils have zero bias here.
 - **Variance.** With independent stage-mean noise of variance `v_i`, the prediction variance is `sum_i l_i^2 v_i`. `sum l_i^2` is the noise amplification: 0.5 for the linear midpoint, about 0.72 for the quadratic and 0.64 for the cubic at t = 1.5.
@@ -16,10 +16,15 @@ Interpolation tasks (a held-out temporal scRNA stage, a missing 3D MERFISH stage
 
 The run uses stages 0, 1, 2, 3, target 1.5, three curvature levels (0, 0.05, 0.15) and 80 or 1500 cells per stage, with 40 replicates each.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/122-interp-stencils/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/122-interp-stencils/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -186,6 +191,8 @@ The run uses stages 0, 1, 2, 3, target 1.5, three curvature levels (0, 0.05, 0.1
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - `noiseless_max_abs_error`: the linear stencil misses by 0.0406 at curvature 0.05 and 0.1219 at curvature 0.15 (0.25 times the largest curvature coefficient), while quadratic and cubic are exact (0.0) because the simulator is quadratic in time.

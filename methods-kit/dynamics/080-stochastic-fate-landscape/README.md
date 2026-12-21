@@ -14,14 +14,15 @@ Interpret density patterns as an illustrative landscape for two measured program
 
 In difference and total coordinates d and s, use potential (d² - 1)²/4 + s²/2. Simulate overdamped gradient dynamics with Gaussian increments of variance 2D dt. At equilibrium density is proportional to exp(-U/D). Bin the samples and estimate U up to a constant from -D log density.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/080-stochastic-fate-landscape/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -32,6 +33,8 @@ python3 methods-kit/dynamics/080-stochastic-fate-landscape/tool.py --seed 7
       "known_barrier": 0.25,
       "estimated_barrier": 0.274
     }
+
+</details>
 
 ## Reading the result
 

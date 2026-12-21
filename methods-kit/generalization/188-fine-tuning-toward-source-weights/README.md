@@ -14,14 +14,15 @@ Reuse a source atlas regression in a new tissue or assay where some labelled exa
 
 Subtract the source prediction from target outcomes and fit a ridge correction with an unpenalised intercept. The hat matrix gives exact leave-one-out residuals at each candidate strength without one refit per cell.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/188-fine-tuning-toward-source-weights/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -69,6 +70,8 @@ python3 methods-kit/generalization/188-fine-tuning-toward-source-weights/tool.py
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

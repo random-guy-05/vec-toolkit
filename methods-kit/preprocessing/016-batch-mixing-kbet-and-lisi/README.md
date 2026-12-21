@@ -1,7 +1,5 @@
 # Methods Kit 016 — Measuring batch mixing: a kBET-style test and the local inverse Simpson index
 
-**Area:** preprocessing · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 After batch correction you need a number for "are the batches mixed?", and a second number for "are the cell types still apart?". Both kBET and LISI look at each cell's nearest neighbours: kBET asks whether the batch counts there match the global batch frequencies, LISI counts the effective number of batches (or cell types) in the neighbourhood. This item implements both, including the chi-square tail probability, and shows how they respond to a growing batch shift and to a cell type that only one batch contains.
 
 **Background:** kBET, Büttner, Miao, Wolf, Teichmann & Theis, Nature Methods 2019; LISI (iLISI/cLISI), Korsunsky et al., Nature Methods 2019 (the Harmony paper). Minimal NumPy implementations of the ideas, not the published packages (kBET's automatic choice of k and its subsampling defaults are not reproduced).
@@ -17,14 +15,15 @@ Neighbours are the k nearest cells in the embedding, the cell itself excluded.
 
 The demo has two batches of 500 cells and three types; batch 2 is shifted by `delta` within-type standard deviations. A second scenario has no batch effect but a fourth type that only batch 2 contains.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/016-batch-mixing-kbet-and-lisi/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -74,6 +73,8 @@ python3 methods-kit/preprocessing/016-batch-mixing-kbet-and-lisi/tool.py --seed 
         }
       }
     }
+
+</details>
 
 ## Reading the result
 With no shift the kBET rejection rate is 0.04 and with randomly permuted labels it averages 0.036, close to the nominal 0.05 (slightly below, because the chi-square approximation is conservative for small counts and neighbours are drawn without replacement). As the shift grows to 0.5, 1, 2 and 4 standard deviations the rejection rate rises to 0.065, 0.182, 0.54 and 0.95, while mean iLISI falls from 1.89 to 1.875, 1.809, 1.577 and 1.12. iLISI stays below 2 even with perfect mixing because a finite neighbourhood rarely has an exact 50/50 split. cLISI is 1.0 throughout: the types never mix. In the second scenario there is no batch effect at all, yet kBET over all cells rejects 0.191 of cells, and 0.082 even among shared-type cells, because the batch-only type makes the global batch fractions wrong for every neighbourhood; iLISI is 1.0 for the batch-only type, as it should be. Running kBET within each shared type gives 0.054, 0.038 and 0.05, back at alpha.

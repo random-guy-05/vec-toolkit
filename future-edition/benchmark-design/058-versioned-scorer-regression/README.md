@@ -1,23 +1,26 @@
 # Toolkit 058 — Versioned scorer releases with golden-fixture regression tests
 
-**Area:** Benchmark robustness and scorer design for organisers · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A scorer that changes between editions, or in the middle of one, can silently reorder a board. This item shows a small regression harness: seeded fixtures with edge cases, a golden record of fixture hashes and scores for each released scorer version, and a comparison that only lets a change through when a version bump declares it.
 
-## Why it matters for the next edition
+## When to use it
 The scorer is code and will be refactored between annual editions. A pure refactor must not move any score; an intended change must be announced and versioned. Without fixtures, a one-line change (for example a different degrees-of-freedom convention in a standardisation) can alter every score without anyone noticing.
 
-## What the tool does
+## Method
 - `fixture_set(seed)`: seven seeded (submission, truth) pairs, including a constant gene, duplicated cells, and a tiny n.
 - `array_hash(*arrays)`: sha256 over shape and float64 bytes, to check that the fixture itself did not change.
 - `golden_record(scorer, version, fixtures)`: version, hashes and scores.
 - `compare(golden, scorer, new_version, fixtures, rtol, atol)`: returns `PASS` (no change), `PASS_DECLARED_CHANGE` (changed, and major or minor version differs), or `FAIL` (changed under a patch bump, or a fixture hash differs).
 - Three example scorer versions: a summation-order change, a silent ddof change, and the same ddof change declared as 1.1.0.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/benchmark-design/058-versioned-scorer-regression/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/benchmark-design/058-versioned-scorer-regression/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -67,6 +70,8 @@ The scorer is code and will be refactored between annual editions. A pure refact
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - Re-running 1.0.0 on the golden record gives `PASS` with 0 changed fixtures.

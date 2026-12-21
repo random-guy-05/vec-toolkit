@@ -19,14 +19,15 @@ For a symmetric weight matrix W with degrees D, the Laplacian is L = D - W. The 
 
 which is the generalised eigenproblem L y = lambda D y. It is solved here through the symmetric matrix I - D^-1/2 W D^-1/2 and y = D^-1/2 v. The smallest eigenvalue is 0 with a constant eigenvector (one per connected component) and is dropped. For a cycle graph on n nodes the normalised eigenvalues are 1 - cos(2 pi j / n), each double; for a path they are 1 - cos(pi j / (n - 1)). The tests check both.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/026-laplacian-eigenmaps/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -85,6 +86,8 @@ python3 methods-kit/representation/026-laplacian-eigenmaps/tool.py --seed 7
         "zero_eigenvalues_when_the_populations_are_far_apart": 2
       }
     }
+
+</details>
 
 ## Reading the result
 The computed spectra of the 40-node cycle and path graphs match their closed forms to six decimals; the cycle's eigenvalues come in equal pairs (0.012312, 0.012312, 0.048943, ...), which is why a ring needs two coordinates. A noisy closed trajectory of 300 cells in 8 dimensions gives two near-equal small eigenvalues (0.0035 and 0.00395), a radius coefficient of variation of 0.057 in the first two coordinates, and angles that agree with the true phase to a resultant length of 0.996 (1 would be perfect, up to rotation and reflection). Two communities of 100 cells joined by 76 kNN edges have one small eigenvalue (0.034) followed by a gap to 0.168, and the sign of the Fiedler vector assigns 96.5% of cells to the right community. If the two populations are moved apart, the graph has exactly 2 zero eigenvalues.

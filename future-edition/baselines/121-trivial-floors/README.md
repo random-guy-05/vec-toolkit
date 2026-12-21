@@ -1,13 +1,11 @@
 # Toolkit 121 — Copy-last-stage and pooled-train-mean floors, with their exact bias
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Any temporal prediction (a later scRNA stage, an interpolated MERFISH stage) should be reported next to the two cheapest floors: copy the last training stage, or pool every training stage. This item builds both on a synthetic developmental simulator and gives their exact type-mean bias, so you can see how far a floor should be from the truth before you trust a "gain" over it.
 
-## Why it matters for the next edition
+## When to use it
 Extrapolation tasks (predict a later stage from earlier scRNA stages) and interpolation tasks (predict a stage between two measured MERFISH stages) both have a free floor. Copy-last is often surprisingly strong at short horizons and the pooled mean is often strong in the middle of the training range. A method that does not beat the right floor for the task type is not yet a method.
 
-## What the tool does
+## Method
 Simulator (`devsim.py`, copied into the folder): K cell types with log-space type means `mu_k(t) = a_k + b_k t` and composition `p(t) = softmax(alpha + beta t)`; cells add correlated within-type noise.
 
 - **Copy-last** at horizon h: type-mean bias is exactly `b_k h`, so its RMSE grows linearly in h.
@@ -17,10 +15,15 @@ Simulator (`devsim.py`, copied into the folder): K cell types with log-space typ
 
 Metrics are simple and illustrative: composition-weighted type-mean RMSE, composition L1, and a V-statistic energy distance between cell sets. They are not the challenge's metrics.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/121-trivial-floors/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/121-trivial-floors/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -117,6 +120,8 @@ Metrics are simple and illustrative: composition-weighted type-mean RMSE, compos
       },
       "error_growth_ratio_h3_over_h1": 2.971
     }
+
+</details>
 
 ## Reading the result
 - Copy-last measured type-mean RMSE matches the closed form `b h` to within sampling noise, and the h=3/h=1 ratio is close to 3: the floor's error is linear in horizon.

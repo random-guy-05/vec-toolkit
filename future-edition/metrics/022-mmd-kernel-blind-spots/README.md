@@ -6,10 +6,10 @@ An MMD score is only as informative as its kernel. This item builds three predic
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.
 
-## Why it matters for the next edition
+## When to use it
 A submission can match per-gene means and covariances and still have the wrong cell-state structure, for example bimodal where the truth is unimodal. Whether the metric registers that depends on the kernel. Participants comparing local scorers, and organisers writing a metric spec for temporal scRNA or perturbation tasks, should know what a given kernel can and cannot distinguish.
 
-## What the tool does
+## Method
 Biased (V-statistic) MMD^2: `mean Kxx + mean Kyy - 2 mean Kxy`, with four kernels:
 - linear `a.b`: exactly `|mean_x - mean_y|^2`;
 - degree-2 polynomial `(a.b + 1)^2`: sees means and covariances only;
@@ -17,10 +17,15 @@ Biased (V-statistic) MMD^2: `mean Kxx + mean Kyy - 2 mean Kxy`, with four kernel
 
 `match_moments` affinely maps a sample so its empirical mean and covariance equal a reference. The "shape-only" prediction is a three-gene bimodal sample moment-matched to the truth. The detection threshold for each kernel is mean + 4 SD of MMD^2 over 20 null replicates, which are Gaussian samples moment-matched to the truth, so the threshold reflects only noise beyond second moments.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/022-mmd-kernel-blind-spots/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/022-mmd-kernel-blind-spots/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -95,6 +100,8 @@ Biased (V-statistic) MMD^2: `mean Kxx + mean Kyy - 2 mean Kxy`, with four kernel
       },
       "note": "illustrative reimplementation; check veckit for the official definition"
     }
+
+</details>
 
 ## Reading the result
 - Linear MMD^2 for the mean shift is 0.531253 and equals the squared mean difference (0.53125324 both ways). For the variance change it is 0.0 (same empirical mean), and for the shape-only case also 0.0. Both are undetected.

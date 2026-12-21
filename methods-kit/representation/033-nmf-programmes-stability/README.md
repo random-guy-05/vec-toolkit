@@ -1,7 +1,5 @@
 # Methods Kit 033 — Non-negative matrix factorisation for gene programmes, with k chosen by stability
 
-**Area:** representation · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 NMF factorises a non-negative cells x genes count matrix into gene programmes (non-negative gene weightings) and per-cell programme usages, so that a cell is an additive mix of programmes. Unlike PCA components, programmes have no negative weights and often read as a cell type or an activity such as proliferation. This item implements Poisson NMF with multiplicative updates from scratch, shows that it recovers planted programmes, and chooses the number of programmes k by how reproducibly they come back from different random starts.
 
 **Background:** NMF with multiplicative updates; Lee & Seung, Nature 1999 and NeurIPS 2001. Choosing k by consensus over restarts: Brunet et al., PNAS 2004; dispersion coefficient: Kim & Park, Bioinformatics 2007; clustering programmes across restarts for stability: Kotliar et al., eLife 2019 (cNMF). A minimal NumPy implementation of these ideas, not the published software.
@@ -18,14 +16,15 @@ NMF factorises a non-negative cells x genes count matrix into gene programmes (n
 - Scale: W H is unchanged if a column of W is multiplied and the matching row of H divided by the same number. The code rescales each programme to sum to 1 over genes, so it reads as a distribution over genes.
 - Choosing k: NMF is non-convex and its fit always improves with k, so the objective cannot choose k. Instead fit 8 random starts per k. For each pair of runs, match programmes one-to-one (brute force over permutations) by cosine similarity and take the worst matched pair; report the median over pairs. When k is right, every programme comes back. When k is too small, runs merge different pairs of programmes; when k is too large, they split a programme in different ways. The consensus dispersion (Brunet et al. consensus matrix of dominant-programme assignments, summarised as mean 4 (C - 1/2)^2) is reported alongside.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/033-nmf-programmes-stability/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -78,6 +77,8 @@ python3 methods-kit/representation/033-nmf-programmes-stability/tool.py --seed 7
       },
       "k_with_highest_stability": 4
     }
+
+</details>
 
 ## Reading the result
 The KL objective falls from 62058.6 after the first update to 5812.0 after 300, and it never rises between iterations (largest increase 0.0), as the Lee-Seung argument guarantees. At k = 4 all four fitted programmes match the planted ones with cosine 0.999 to 1.0, and 0.975 of cells get the same dominant programme as their planted usage (the rest are cells whose usage is close to an even mix).

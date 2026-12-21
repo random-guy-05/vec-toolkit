@@ -14,14 +14,15 @@ Offer a short list for ambiguous cells in an annotated atlas, and retain confide
 
 Fit the classifier before calibration. For each labelled calibration cell, calculate the score for its observed type and estimate a finite-sample quantile. For a query cell, include each candidate whose score meets that threshold. One rule uses one minus class probability, and the other accumulates sorted probabilities through the candidate class.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/185-conformal-sets-cell-type-annotation/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -64,6 +65,8 @@ python3 methods-kit/generalization/185-conformal-sets-cell-type-annotation/tool.
         "frac_empty": 0.0
       }
     }
+
+</details>
 
 ## Reading the result
 

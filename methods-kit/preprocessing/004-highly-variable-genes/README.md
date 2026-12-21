@@ -1,7 +1,5 @@
 # Methods Kit 004 — Highly variable genes: binned dispersion versus residual variance, scored on planted genes
 
-**Area:** preprocessing · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Selecting highly variable genes (HVGs) before PCA or clustering is a bet on which genes carry structure. Count variance rises with the mean, so a score that ignores this mostly ranks genes by how highly they are expressed. This item implements variance/mean, dispersion z-scored within bins of mean expression, and the variance of Pearson residuals, and scores them on planted variable genes and on a no-structure control.
 
 **Background:** Mean-binned normalised dispersion, as in Satija et al., Nature Biotechnology 2015 (Seurat); variance of analytic Pearson residuals, Lause, Berens & Kobak, Genome Biology 2021. Minimal NumPy implementations of the ideas, not the published software.
@@ -16,14 +14,15 @@ Binned dispersion: compute `log(var / mean)` per gene, split genes into 20 equal
 
 Residual variance: compute Pearson residuals `(x - mu) / sqrt(mu + mu^2 / theta)` with `mu = n_c g_g / N`, clip at `sqrt(n_cells)` and take the variance per gene. Genes without structure have variance near 1 at any mean if `theta` is right; a `theta` that is too large leaves a mean trend, as the output shows.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/004-highly-variable-genes/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -73,6 +72,8 @@ python3 methods-kit/preprocessing/004-highly-variable-genes/tool.py --seed 7
         "spearman_with_mean_on_null_data": 0.0
       }
     }
+
+</details>
 
 ## Reading the result
 There are 120 planted genes among 1500 (each 3-fold up in one of three subpopulations). Overall AUC is 0.933 for variance/mean, 0.967 for binned dispersion and 0.960 for residual variance with theta = 100 (0.974 with the true theta = 50). Precision among the top 120 genes is 0.667, 0.808, 0.792 (0.875 with true theta). All three do well for mid and high expression (AUC 0.996 to 1.0) and worst for the lowest third (0.872, 0.873, 0.903) where counts carry little information. On a separate no-structure dataset the Spearman correlation of the score with mean expression is 0.489 for variance/mean, 0.016 for binned dispersion, 0.382 for residual variance with the wrong theta and 0.0 with the right one. A score that tracks expression on null data will pull in high-expression genes whether or not they vary.

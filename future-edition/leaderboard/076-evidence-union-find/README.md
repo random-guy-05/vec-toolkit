@@ -4,20 +4,25 @@
 
 Evidence that two accounts are linked comes from several sources: exact ties on continuous metrics, submission cadence, name templates. This item sums the evidence in bits for each account pair, links accounts with union-find when a pair reaches a threshold, and reports how strong each cluster really is, including when a cluster is a chain. Accounts here are invented.
 
-## Why it matters for the next edition
+## When to use it
 A decision to review a group of accounts should rest on stated evidence, with a threshold chosen in advance and a record of how clusters change as it moves. Single-link clustering chains: A is linked to B, B to C, and A to C by nothing at all. Reporting the weakest link and the share of directly supported pairs keeps a chain from looking like a clique. Public data cannot distinguish a shared recipe from a shared account, and a cluster is a pattern to review, not a finding.
 
-## What the tool does
+## Method
 - `account_evidence(acct, vals, external)`: for every pair of rows from different accounts that share a value in a continuous metric, add `log2(N / multiplicity)` bits to that account pair. External edges (such as bits from cadence or name templates) are added as given.
 - `cluster(accounts, ev, T)`: union-find over pairs with `bits >= T`.
 - `describe(group, ev, T)`: the weakest link of the maximum spanning tree (`weakest_link_bits`), the share of member pairs with direct evidence of at least `T` (`direct_pair_share`), and `chained` when that share is below 1.
 - A sweep over `T` shows that clusters refine as the threshold rises.
 The synthetic board has 47 accounts and 282 rows: a copy chain `A1`-`A2`-`A3`, a partial pair `B1`-`B2`, and an external cadence edge `C1`-`C2` of 12 bits.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/076-evidence-union-find/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/076-evidence-union-find/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -161,6 +166,8 @@ The synthetic board has 47 accounts and 282 rows: a copy chain `A1`-`A2`-`A3`, a
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - One chance tie in a continuous column is worth `log2(282/2)` = 7.14 bits here.

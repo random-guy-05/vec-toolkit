@@ -1,21 +1,24 @@
 # Toolkit 087 — What float32 and float16 storage do to expression values and 3D coordinates
 
-**Area:** Submission tooling and data hygiene · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Narrow float storage saves bytes and is often needed to fit a file size limit. It also overflows, loses integer exactness and, for uncentred coordinates, moves cells. This item measures those effects on synthetic expression and coordinate arrays.
 
-## Why it matters for the next edition
+## When to use it
 A float16 count matrix overflows above 65504 and stops representing integers exactly above 2048. Spatial coordinates written in raw stage units (thousands of micrometres) lose most of their resolution in float16, so nearest-neighbour structure changes, and neighbourhood metrics move. Float16 can be fine for log-normalised expression. Whether it is fine for coordinates depends on centring. Check the official rules page for which dtypes the upload accepts.
 
-## What the tool does
+## Method
 - `downcast_report(a, dtype)`: converts a float64 array to `dtype` and counts overflow to inf, flush to zero, subnormals, integers no longer exact, the median and max relative error, and the bytes.
 - `coord_report(C, dtype, nn_ref)`: for coordinates, the representable spacing at the largest |coordinate|, the max absolute error, the fraction of cells whose nearest neighbour changes, and the number of distinct points left.
 - The demo has raw counts with two very high-count genes (means 3e4 and 7e4), a log1p CP10k version, and 3D coordinates with a large offset (about 12000, 8000, 3000) versus the same coordinates centred.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/087-precision-downcast/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/087-precision-downcast/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -109,6 +112,8 @@ A float16 count matrix overflows above 65504 and stops representing integers exa
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - Raw counts, float16: 1500 values overflow to inf (every cell of the 7e4-mean gene) and 1412 integers are no longer exact (exact limit is 2048). Float32 loses nothing (exact up to 16,777,216).

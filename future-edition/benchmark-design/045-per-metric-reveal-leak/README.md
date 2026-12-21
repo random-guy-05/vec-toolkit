@@ -1,23 +1,26 @@
 # Toolkit 045 — Per-metric score reveals multiply what each submission leaks
 
-**Area:** Benchmark robustness and scorer design for organisers · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Each score that comes back to a participant is information about the hidden truth. When a scorer reveals several metrics per submission, and each metric depends on a different block of the file, the information per submission is much larger than from a single total. This item shows an exact-recovery argument for known quadratic metrics.
 
-## Why it matters for the next edition
+## When to use it
 The public board shows per-metric skills. If any metric is (or is close to) a smooth, known-form function of a block of the upload, a few submissions per block can pin that block down. The number of submissions needed depends on whether metrics are revealed separately. This is a general design class; the item makes no statement about the live scorer's metrics.
 
-## What the tool does
+## Method
 Each metric is `s_j(x) = a - b ||x_j - t_j||^2`, with hidden `t_j`. Rearranged, `s_j + b||x_j||^2 = 2b x_j·t_j + c_j`, which is linear in `(t_j, c_j)`. So `q+1` random probes suffice for a block of q dimensions.
 - `metric_scores(x, t, n_metrics)`: the M revealed scores.
 - `recover_block(X, s)`: least-squares solve for `t` from k probes of one block.
 - `attack(t, n_metrics, k, rng, mode)`: `per_metric` solves each block separately; `aggregate` uses only the sum.
 - `run_demo(seed)`: 4 metrics with 5 dims each, k = 6, 12, 21 probes.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/benchmark-design/045-per-metric-reveal-leak/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/benchmark-design/045-per-metric-reveal-leak/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -45,6 +48,8 @@ Each metric is `s_j(x) = a - b ||x_j - t_j||^2`, with hidden `t_j`. Rearranged, 
         "final_only_reveal": null
       }
     }
+
+</details>
 
 ## Reading the result
 - With per-metric reveal, 6 probes (q+1) recover all 20 hidden values (RMSE 0.0, against a no-information RMSE of 0.8245).

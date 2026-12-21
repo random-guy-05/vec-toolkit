@@ -4,10 +4,10 @@
 
 Cell-type fractions change over development, and an extrapolated stage needs a composition as well as expression. A straight line through the raw fractions is the obvious baseline. It sums to one but goes negative a few stages out. A line through log-ratios stays on the simplex but needs a pseudocount wherever a type has zero cells, and that pseudocount pulls rare types up. A multinomial-logit trend fitted by maximum likelihood on the counts needs neither. This item compares the three, with closed-form checks.
 
-## Why it matters for the next edition
+## When to use it
 Composition drives several metric families: population-level distribution metrics, cell-state composition distances, neighbourhood composition in 3D, and every pseudobulk mean (see the Simpson-composition lesson in the main repo). Rare and emerging types are where these baselines differ most, and they are often the biologically interesting part of a later stage. Extrapolation horizons in the challenge can be several training-stage spacings, which is where a raw line breaks.
 
-## What the tool does
+## Method
 Training stages t = 0..4, six types whose true fractions are `softmax(alpha + beta t)`, `n` cells per stage drawn multinomially; targets t = 5, 7, 10 (horizons 1, 3, 6).
 
 - `copy_last`: last-stage fractions.
@@ -17,10 +17,15 @@ Training stages t = 0..4, six types whose true fractions are `softmax(alpha + be
 
 Error is the L1 distance between predicted and true fractions, averaged over 60 replicate count tables. Two regimes: 400 and 40 cells per stage. A noiseless check uses the exact fractions as counts.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/124-composition-extrap/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/124-composition-extrap/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -221,6 +226,8 @@ Error is the L1 distance between predicted and true fractions, averaged over 60 
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - `noiseless_max_l1`: with exact fractions the multinomial fit is exact (3.6e-14) and the log-ratio line nearly so (1.4e-9, the residue of the pseudocount). The raw line is off by 0.17 in L1 even without noise, because a softmax trend is not linear.

@@ -1,7 +1,5 @@
 # Methods Kit 143 — Graphical lasso from scratch by coordinate descent
 
-**Area:** Gene regulatory networks · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 The graphical lasso estimates a sparse precision matrix, so that zeros mean "no direct link given all other genes". This item implements the block coordinate descent algorithm with a plain lasso inner loop, checks the optimality conditions numerically, and recovers a planted network over a lambda path.
 
 **Background:** Friedman, Hastie & Tibshirani, "Sparse inverse covariance estimation with the graphical lasso", Biostatistics 2008; the penalised Gaussian likelihood formulation also appears in Banerjee, El Ghaoui & d'Aspremont (2008). A minimal NumPy implementation of the idea, not of the published glasso software.
@@ -18,14 +16,15 @@ Maximise log det Theta - trace(S Theta) - lambda sum|Theta_ij|. Let W be the cur
 
 Repeat sweeps until W stops moving. Then Theta_jj = 1 / (W_jj - w12' b) and Theta_ij = -b_i Theta_jj. At the optimum, W is the inverse of Theta, W_jj = S_jj + lambda, and off-diagonal entries satisfy W_ij - S_ij = lambda sign(Theta_ij) where Theta_ij is non-zero, and |W_ij - S_ij| <= lambda where it is zero. `kkt_violation` checks all of these. Work on the correlation matrix so one lambda is comparable across genes.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/143-graphical-lasso-coordinate-descent/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -76,6 +75,8 @@ python3 methods-kit/gene-networks/143-graphical-lasso-coordinate-descent/tool.py
       "path_auc_edge_recovery": 0.9606,
       "plain_inverse_auc": 0.8445
     }
+
+</details>
 
 ## Reading the result
 With 24 genes, 50 cells and 20 true edges, a tiny penalty (lambda = 1e-9) reproduces the plain inverse of the correlation matrix to within 1e-06, as it should. As lambda grows the network thins out: 194 edges at lambda = 0.05 (all 20 true edges found, 174 false), 54 edges at 0.20 (19 true, 35 false), 18 at 0.30 (12 true, 6 false), and none at 0.50. The largest violation of the optimality conditions is 1e-09 or smaller at every lambda, and each solve takes 2 to 6 sweeps. Ranking edges by the largest lambda at which they survive gives an AUC of 0.9606, against 0.8445 for ranking by the absolute plain inverse, which is unstable with 50 cells for 24 genes.

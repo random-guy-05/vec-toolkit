@@ -19,14 +19,15 @@ log mu_ij = log s_i + a_j + sum_k U_ik V_jk; l = sum (x eta - exp eta) - (lambda
 - Each block step is halved until the penalised objective does not decrease, so the objective is monotone. The ridge lambda removes the scale ambiguity between U and V.
 - After fitting, the centred product U V^T is orthogonalised by an SVD so the factors are uncorrelated and ordered.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/105-glm-pca-poisson/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -56,6 +57,8 @@ python3 methods-kit/generative/105-glm-pca-poisson/tool.py --seed 7
         "pca_of_raw_counts": 0.258
       }
     }
+
+</details>
 
 ## Reading the result
 The data have 300 cells, 80 genes, 52.7% zeros, and library sizes from 4 to 1181 counts, with two planted latent factors.

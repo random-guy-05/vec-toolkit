@@ -17,14 +17,15 @@ Any scRNA-seq or imaging-panel analysis that looks for small populations: primor
 
 The sweep uses 2,000 cells, 800 genes, three abundant types and a rare sub-type of 5, 10, 20 or 40 cells. For each preparation it reports the mean fraction of each rare cell's 5 nearest neighbours in 10-PC space that are rare (`rare_neighbour_purity`), how much of the unit "all markers up" direction lies inside the top 10 PCs (`marker_direction_capture`), and the mean variance of the marker genes in the matrix fed to PCA.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/018-scaling-and-clipping-before-pca/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -149,6 +150,8 @@ python3 methods-kit/preprocessing/018-scaling-and-clipping-before-pca/tool.py --
         }
       }
     }
+
+</details>
 
 ## Reading the result
 With centring only, the rare type never shows up: the four markers have variance 0.01 to 0.055, the top 10 PCs contain essentially none of the marker direction (capture at most 0.007), and the rare cells' nearest neighbours are almost all parent-type cells (purity 0.0 to 0.035), even at 40 cells. Scaling fixes this at every size: marker variance 1, capture 0.675 to 0.823, purity 0.98 to 1.0.

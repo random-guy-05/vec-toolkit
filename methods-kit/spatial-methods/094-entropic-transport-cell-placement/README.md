@@ -14,14 +14,15 @@ Use a targeted tissue panel to make a first probabilistic map of dissociated cel
 
 Construct a squared-distance cost between cell and location profiles. Minimise total transport cost minus a multiple of the coupling's Shannon entropy under prescribed row and column sums. Log-domain Sinkhorn updates alternate enforcing the two margins.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/094-entropic-transport-cell-placement/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -34,6 +35,8 @@ python3 methods-kit/spatial-methods/094-entropic-transport-cell-placement/tool.p
       "locations_used_by_nearest": 67,
       "maximum_target_mass_error": 0.0
     }
+
+</details>
 
 ## Reading the result
 

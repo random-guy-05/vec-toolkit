@@ -14,14 +14,15 @@ Use measured cell polarity angles to ask whether the main signature is local coo
 
 Each pair contributes a sine torque proportional to the difference in orientation. A global cue adds a sine term pointing toward the preferred direction. Alignment is the magnitude of the complex mean of unit direction vectors, with neighbour alignment measured by mean cosine of adjacent differences.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/179-planar-cell-polarity-feedback/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -45,6 +46,8 @@ python3 methods-kit/developmental-models/179-planar-cell-polarity-feedback/tool.
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

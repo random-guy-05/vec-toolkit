@@ -1,13 +1,11 @@
 # Toolkit 086 — Subsampling cells by hashing their ids so the choice survives reordering
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 `rng.choice(n, k)` picks row positions, so the chosen cells change when rows are sorted, filtered or appended to. This item picks cells by a hash of their ids, so the same cell gets the same random number in every run and every row order.
 
-## Why it matters for the next edition
+## When to use it
 Participants routinely cut a large prediction down to a cap, rerun a pipeline after reordering rows by cell type, or grow the file with new cells. With position-based sampling, each of these silently changes which cells are in the file, and two "identical" runs differ. With a hash, a smaller cap is a subset of a larger one and old selections barely change when cells are added. This helps when comparing versions of a file and when reproducing a submission.
 
-## What the tool does
+## Method
 `hash_uniform(ids, salt)` gives `u(id) = blake2b(salt + id) / 2^64`, one pseudo-uniform number per id.
 
 - `hash_top_k(ids, k, salt)` keeps the k cells with the smallest `u` (exact count, ties by id string) and returns sorted indices.
@@ -16,10 +14,15 @@ Participants routinely cut a large prediction down to a cap, rerun a pipeline af
 
 The CLI compares it with a position-based draw using the same seed on two row orders.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/086-hash-stable-subsample/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/086-hash-stable-subsample/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -41,6 +44,8 @@ The CLI compares it with a position-based draw using the same seed on two row or
         0.181818
       ]
     }
+
+</details>
 
 ## Reading the result
 - After re-sorting the rows by cell type, the position-based draw keeps 0.207 of its original cells (the overlap of two random draws is about k/n = 0.2). The hash draw keeps 1.0.

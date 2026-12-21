@@ -1,23 +1,26 @@
 # Toolkit 057 — Gene-panel mismatch policy: which rule for missing genes removes the incentive to omit?
 
-**Area:** Benchmark robustness and scorer design for organisers · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When the total skill is an average over an official gene panel, what the scorer does with a gene that is absent from a submission is a design choice with consequences. This item compares three policies, and shows what matching columns by position rather than by name does to a shuffled file.
 
-## Why it matters for the next edition
+## When to use it
 Different stages and platforms (scRNA, MERFISH) have different measured panels, and participants may submit a subset. A policy that averages over present genes only rewards dropping the genes a participant expects to do badly on. A policy that ties the score to the declared panel removes that incentive.
 
-## What the tool does
+## Method
 Per-gene skill is `50 + 50 (f_g - e_g) / (f_g - c_g)` with floor error `f_g`, ceiling error `c_g` and error `e_g`. `panel_score(pred, names, truth, truth_names, floor_err, ceil_err, policy, match)` averages over the official panel. For a missing gene:
 - `drop`: skip it (average over present genes only);
 - `zero_fill`: score an all-zero prediction for that gene;
 - `floor_fill`: give it the floor skill 50.
 `match="name"` or `"position"` chooses how columns are aligned. `run_demo(seed)` builds 60 genes with some hard genes, then lets a participant drop genes using a noisy local view of their own per-gene skill.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/benchmark-design/057-gene-panel-mismatch-policy/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/benchmark-design/057-gene-panel-mismatch-policy/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -51,6 +54,8 @@ Per-gene skill is `50 + 50 (f_g - e_g) / (f_g - c_g)` with floor error `f_g`, ce
         "drop_below_own_floor": 12
       }
     }
+
+</details>
 
 ## Reading the result
 - Full panel: 79.398 under every policy (they only differ for missing genes).

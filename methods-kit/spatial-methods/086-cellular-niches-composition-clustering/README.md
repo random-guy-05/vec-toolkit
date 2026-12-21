@@ -1,7 +1,5 @@
 # Methods Kit 086 — Cellular niches: clustering neighbourhood-composition vectors
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A niche is a recurring local mixture of cell types. Describe every cell by the cell-type composition of its k nearest neighbours and cluster those vectors: the clusters are niches, and they cut across cell types. This item implements the composition vectors, k-means with k-means++ seeding, silhouette choice of the number of niches and the adjusted Rand index, and measures how the neighbourhood size and the transform of the composition change recovery of planted niches.
 
 **Background:** Neighbourhood-composition clustering ("cellular neighbourhoods"), Goltsev et al., Cell 2018 and Schürch et al., Cell 2020; k-means++ seeding, Arthur & Vassilvitskii, SODA 2007; silhouette, Rousseeuw, J. Computational and Applied Mathematics 1987; adjusted Rand index, Hubert & Arabie, J. Classification 1985. A minimal NumPy implementation of the idea.
@@ -17,14 +15,15 @@ Multiplexed imaging (CODEX, IMC, MERFISH) and annotated 3D embryos, where cell t
 
 k (neighbours) is the main choice. Too small and each vector is a noisy draw from the local mixture; too large and vectors blur across niche boundaries. The clr transform inflates differences between small fractions (which are mostly sampling noise at small k).
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/086-cellular-niches-composition-clustering/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -60,6 +59,8 @@ python3 methods-kit/spatial-methods/086-cellular-niches-composition-clustering/t
       "no_niche_control_max_silhouette": 0.298,
       "planted_data_max_silhouette": 0.35
     }
+
+</details>
 
 ## Reading the result
 - Cell type alone agrees poorly with niche (ARI 0.231): each niche contains every type in different proportions.

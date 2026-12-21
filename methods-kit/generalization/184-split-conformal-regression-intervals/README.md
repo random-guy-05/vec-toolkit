@@ -14,14 +14,15 @@ Attach empirical predictive ranges to a continuous phenotype or expression model
 
 Measure absolute residuals on calibration cells, optionally divided by a fitted positive scale. Take the ceiling of (n + 1)(1 − α) as an order-statistic rank for the calibration quantile. Multiply that threshold by each query scale for the interval half-width.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/184-split-conformal-regression-intervals/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -43,6 +44,8 @@ python3 methods-kit/generalization/184-split-conformal-regression-intervals/tool
       },
       "plain_coverage_on_new_window_t_1_to_1.3": 0.3
     }
+
+</details>
 
 ## Reading the result
 

@@ -1,13 +1,11 @@
 # Toolkit 104 — Resolving the sign of principal axes: shape skewness versus a marker gene
 
-**Area:** geometry · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Principal axes of a cell cloud are defined only up to sign, and a frame built from them can be rotated by 180 degrees or mirrored depending on arbitrary eigenvector signs. This item builds an oriented, proper-rotation frame two ways (third-moment skewness of the shape, or correlation with a marker gene) and reports a z-score that says how much evidence supports each sign.
 
-## Why it matters for the next edition
+## When to use it
 Comparing predicted and reference embryos or hearts in a common frame needs axis directions to be consistent, and the head-to-tail or dorsal-to-ventral direction cannot be read from a PCA. If one specimen's frame is flipped, every direction-dependent geometry comparison downstream is wrong, and the failure is silent. This tool shows when shape alone is enough, when it is not, and how to flag the ambiguous cases.
 
-## What the tool does
+## Method
 1. `principal_axes(X)` gives the centroid, variances and axes, ordered by variance.
 2. `skew_signs`: project onto each axis, standardise, and compute the sample skewness `g`. Each axis is oriented toward the bulky end (negative third moment). The standard error comes from the plug-in influence function of the skewness, `u^3 - 3u - 1.5 g (u^2 - 1)`, and `z = -g / SE`. This is used instead of the normal-theory `sqrt(6/n)` because that is too large for flat, bounded shapes.
 3. `marker_signs`: sign and Fisher-z score (`arctanh(r) * sqrt(n - 3)`) of the correlation between each projected axis and a marker gene.
@@ -15,10 +13,15 @@ Comparing predicted and reference embryos or hearts in a common frame needs axis
 
 The demo uses an egg-shaped synthetic embryo whose cross-section widens toward +x and whose -y side is thinly stretched, with strength `asym`. A marker rises with x and another with y, plus noise. A frame counts as recovered when it is within 20 degrees of the true rotation.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/104-axis-sign-resolution/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/104-axis-sign-resolution/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -85,6 +88,8 @@ The demo uses an egg-shaped synthetic embryo whose cross-section widens toward +
         "frame_det": 1.0
       }
     }
+
+</details>
 
 ## Reading the result
 - Taking the eigenvector signs as they come (`none`) recovers the frame in 20% to 30% of trials, near the 25% expected by chance for four sign combinations.

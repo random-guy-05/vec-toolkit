@@ -1,13 +1,11 @@
 # Toolkit 081 — Validating a prediction matrix, its names and its 3D coordinates before upload
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A prediction file can fail for dull reasons: a NaN in one cell, a duplicated gene name, a coordinate array padded to 3D with a constant axis. Some of these are rejected by the upload check; others are accepted and quietly cost score. This item is a single array-level validator that returns structured issues (code, severity, count, detail) so a pipeline can stop on errors and log warnings.
 
-## Why it matters for the next edition
+## When to use it
 Every task type (temporal scRNA, 3D MERFISH heart and embryo interpolation or extrapolation, perturbation) ends in a cells-by-genes matrix, and the spatial tasks add an `(n_cells, 3)` coordinate array. The checks here are the same ones every participant writes by hand the night before the deadline. A shared, tested version with exact counts saves time and makes failures reproducible in a bug report.
 
-## What the tool does
+## Method
 `validate_arrays(X, genes, cells=None, coords=None, ...)` runs these checks and returns `{"ok", "issues"}`. `ok` means no error-severity issue.
 
 - Errors: `x_not_2d`, `x_bad_dtype`, `x_empty`, `genes_len_mismatch`, `n_genes_unexpected`, `genes_duplicate`, `genes_empty_name`, `cells_len_mismatch`, `cells_duplicate_id`, `too_many_cells`, `x_nan`, `x_inf`, `x_negative`, `coords_bad_shape`, `coords_bad_dtype`, `coords_nonfinite`.
@@ -15,10 +13,15 @@ Every task type (temporal scRNA, 3D MERFISH heart and embryo interpolation or ex
 
 Counts are exact (for example `too_many_cells` counts the excess, `genes_duplicate` counts every row involved in a duplicate). The demo injects one defect at a time into a clean synthetic submission and checks that the expected code appears with the expected count.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/081-submission-array-validator/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/081-submission-array-validator/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -98,6 +101,8 @@ Counts are exact (for example `too_many_cells` counts the excess, `genes_duplica
       ],
       "all_detected": true
     }
+
+</details>
 
 ## Reading the result
 - The clean 400 x 60 submission has `ok: true` and an empty `codes` list.

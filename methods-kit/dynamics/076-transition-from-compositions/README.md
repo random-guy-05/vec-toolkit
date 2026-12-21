@@ -14,14 +14,15 @@ Build a descriptive baseline for how relative state fractions evolve across regu
 
 Minimise the squared error between each adjacent composition pair relation X @ P and Y. After each gradient update, project rows of P onto the probability simplex. Report the rank of X to help diagnose non-identifiability.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/076-transition-from-compositions/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -82,6 +83,8 @@ python3 methods-kit/dynamics/076-transition-from-compositions/tool.py --seed 7
       ],
       "rank_constant_series": 1
     }
+
+</details>
 
 ## Reading the result
 

@@ -1,13 +1,11 @@
 # Toolkit 101 — Similarity alignment with a residual report, rotation uncertainty and a scale-bias check
 
-**Area:** geometry · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Aligning one 3D cell cloud to another (a predicted heart to a reference, one section to the next) usually ends with a single rotation, scale and shift and no sign of how far to trust them. This item wraps a weighted Umeyama similarity fit in a report: residuals, the worst-matched points, bootstrap uncertainty of the rotation and scale, a robust reweighted fit for bad correspondences, and a check of the scale bias that noise in the source cloud causes.
 
-## Why it matters for the next edition
+## When to use it
 Predicted 3D MERFISH hearts and embryos have to be compared in a common frame, and any alignment step sits in front of the geometry metrics. A wrong scale changes every distance-based score at once, and a handful of mismatched landmarks can tilt the rotation. This tool lets a participant or organiser see whether an alignment is well determined before reading anything into the downstream numbers. It uses only synthetic clouds, so nothing here relies on challenge data.
 
-## What the tool does
+## Method
 Given corresponding points `X_i` (source) and `Y_i` (target) and weights `w_i`, the fit minimises
 
     sum_i w_i * || s R X_i + t - Y_i ||^2
@@ -19,10 +17,15 @@ with `R` a proper rotation (the determinant correction is applied in the SVD ste
 3. `robust_umeyama(X, Y)` iterates the fit with Tukey bisquare weights, cut-off `3 * 1.4826 * median residual`.
 4. If the source points carry isotropic noise of sd `sigma_x`, least squares shrinks the scale by `V / (V + 3 sigma_x^2)`, where `V` is the clean mean squared distance to the centroid. `corrected_scale` divides this factor out when `sigma_x` is known.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/101-umeyama-alignment-report/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/101-umeyama-alignment-report/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -58,6 +61,8 @@ with `R` a proper rotation (the determinant correction is applied in the SVD ste
         "reverse_fit_scale_inverted": 1.1176
       }
     }
+
+</details>
 
 ## Reading the result
 - Clean fit (800 cells, target noise sd 5 per axis): RMSD 8.634 um against the 8.66 um expected from noise alone (`sqrt(3) * 5`), so the residual is all noise. The scale error is 0.00113 and the rotation error 0.1183 degrees. The bootstrap rotation spread (0.1144 degrees) matches the actual error, and the scale interval [1.11944, 1.12351] contains the true 1.12.

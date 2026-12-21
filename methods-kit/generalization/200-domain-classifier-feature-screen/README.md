@@ -14,14 +14,15 @@ Inspect whether a representation is driven by imaging run, reagent lot or instru
 
 Fit a two-class threshold from each feature's batch means. On held-out cells, flag features whose mean of the two class recall values crosses a preset threshold. Refit multifeature audit classifiers with and without the flagged columns to quantify what changed.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/200-domain-classifier-feature-screen/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -91,6 +92,8 @@ python3 methods-kit/generalization/200-domain-classifier-feature-screen/tool.py 
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

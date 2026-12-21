@@ -4,10 +4,10 @@
 
 A newcomer's laptop usually fails on the third step, not the first: the dense matrix loads, PCA is slow but fine, and then an all-pairs distance matrix asks for more memory than the machine has. This planning sheet computes memory and an operation count for the usual steps before you run them, flags what will not fit, and gives the largest chunk or subsample that does.
 
-## Why it matters for the next edition
+## When to use it
 Spatial tasks involve tens of thousands of cells and up to whole-embryo sizes; scRNA references can be larger. Neighbourhood statistics, kernel metrics and kNN baselines all scale with the square of the cell count. Planning first avoids crashed sessions and lets you choose chunk sizes and validation subsamples on purpose.
 
-## What the tool does
+## Method
 For a scenario (cells n, genes g, PCs d, validation cells m, memory budget, throughput):
 - dense matrix: `n g × 4` bytes (float32);
 - PCA: memory `n g × 8 + g² × 8`, operations ≈ `2 n g² + 10 g³` (covariance plus eigendecomposition);
@@ -18,10 +18,15 @@ For a scenario (cells n, genes g, PCs d, validation cells m, memory budget, thro
 
 Times assume 2 × 10⁹ useful operations per second unless you pass `--measure`, which times a matmul on your machine (not deterministic). The tool also checks that a chunked nearest-neighbour pass equals the all-at-once one. GB here means 1024³ bytes.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/194-compute-budget-planning/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/194-compute-budget-planning/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -107,6 +112,8 @@ Times assume 2 × 10⁹ useful operations per second unless you pass `--measure`
       "chunked_nn_equals_full": true,
       "note": "scenario sizes are illustrative; throughput is assumed"
     }
+
+</details>
 
 ## Reading the result
 - **30,000 cells × 500 genes**: the dense matrix is 0.056 GB and PCA about 8.1 s. All-pairs distances need 6.706 GB, which fits an 8 GB budget on paper but leaves almost nothing for anything else, so chunk anyway. A 5000-cell kernel metric needs 0.559 GB.

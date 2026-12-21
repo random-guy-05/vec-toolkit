@@ -1,13 +1,11 @@
 # Toolkit 132 — Velocity-transport extrapolation from OT-matched stage pairs
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When different cell types drift in different directions, copying the last stage or adding one global mean shift both miss the per-type movement. This item estimates a velocity for every last-stage cell from an exact optimal-transport matching of the last two training stages, smooths the velocities over expression-space neighbours, and pushes the last stage forward by the horizon.
 
-## Why it matters for the next edition
+## When to use it
 Extrapolating a later scRNA stage from earlier stages (and generating cells for an extrapolated MERFISH stage) needs a per-cell direction of change. A global mean shift mixes composition change with expression change and applies one direction to every type. Transport-based velocities are a simple, label-free baseline that respects type-specific drift, and they come with one tuning knob (k) whose trade-off this item measures.
 
-## What the tool does
+## Method
 1. Subsample equal numbers of cells from stages `t-1` and `t`; solve the exact assignment `min_pi sum_i ||x_i - y_pi(i)||^2` (Hungarian, in `devsim.lap`).
 2. Displacement of matched pair i: `d_i = y_pi(i) - x_i`; it is attached to the destination cell `y_pi(i)`.
 3. Smooth: `v(y) = mean of d over the k nearest last-stage cells to y`.
@@ -17,10 +15,15 @@ Invariants checked: the matching is a permutation, so `mean_i d_i = mean(Y) - me
 
 The simulator here freezes composition and uses `slope_sd=0.4`, so type labels are carried with the cells and the comparison is about expression velocity only. Metrics are illustrative (composition-weighted type-mean RMSE and a V-statistic energy distance), not the challenge's metrics.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/132-velocity-transport-extrap/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/132-velocity-transport-extrap/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -90,6 +93,8 @@ The simulator here freezes composition and uses `slope_sd=0.4`, so type labels a
       },
       "within_type_var_ratio_pred_over_last": 1.2397
     }
+
+</details>
 
 ## Reading the result
 - `same_type_match_fraction` is high: OT mostly matches cells to the same type without being told the labels.

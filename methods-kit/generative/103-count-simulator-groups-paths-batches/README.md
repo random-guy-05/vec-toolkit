@@ -1,7 +1,5 @@
 # Methods Kit 103 — A count simulator with groups, paths and batch effects
 
-**Area:** generative · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A simulator whose generating model you know lets you test an analysis before it meets real data: does a marker test find the planted markers, does a trajectory method see the planted path, does a batch correction remove the planted shift? This item generates negative-binomial counts with discrete groups, one continuous pseudotime path and batch effects, and returns the true mean matrix with every truth table.
 
 **Background:** Gamma-Poisson (negative-binomial) count simulators in the style of Splatter (Zappia, Phipson & Oshlack, Genome Biology 2017). This is a minimal NumPy sketch of that idea with far fewer features.
@@ -21,14 +19,15 @@ log mu_ig = log s_i + b_g + G[group_i, g] + P_g(t_i) + B[batch_i, g]; x_ig ~ NB(
 - B: per-batch, per-gene Gaussian shift, plus a per-batch whole-library offset in the size factor.
 - Counts are drawn as a gamma-Poisson mixture, which is exactly NB with mean mu and size theta.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/103-count-simulator-groups-paths-batches/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -60,6 +59,8 @@ python3 methods-kit/generative/103-count-simulator-groups-paths-batches/tool.py 
       },
       "standardised_squared_residual_mean": 0.997
     }
+
+</details>
 
 ## Reading the result
 The demo simulates 900 cells and 200 genes (44% zeros) and then checks that each planted effect is recoverable with simple estimators.

@@ -1,13 +1,11 @@
 # Toolkit 136 — Turning predicted type means into cells: residual resampling vs independent noise
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Most temporal and perturbation baselines predict a table of type means (K types x G genes). A submission needs individual cells. This item compares three ways to spread cells around the same predicted means: put every cell on the mean, add independent per-gene Gaussian noise, or add real residuals resampled from training cells of the same type. Only residual resampling keeps the gene-gene covariance.
 
-## Why it matters for the next edition
+## When to use it
 Population-level metrics (MMD- or energy-style distances, gene-gene co-variation, neighbourhood composition in 3D) see the spread of the cells, not just their means. A temporal scRNA extrapolation or a knockout prediction can have perfect means and still score badly if the cells are generated with the wrong covariance. The generator is a separate design choice from the mean model and should be tested separately.
 
-## What the tool does
+## Method
 Given predicted means `m_k` and output labels, each generator returns cells `x_i`:
 
 - **at_mean:** `x_i = m_{k(i)}` (zero spread).
@@ -16,10 +14,15 @@ Given predicted means `m_k` and output labels, each generator returns cells `x_i
 
 All generators get the true target means and the same labels, so differences come only from the spread. The truth is a fresh sample from the simulator at the target stage. Evaluation: energy distance to the truth sample, composition-weighted relative Frobenius error of within-type covariance against the true covariance, and the mean absolute off-diagonal gene-gene correlation of the largest type. These are illustrative metrics, not the challenge's.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/136-residual-resampling-generator/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/136-residual-resampling-generator/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -59,6 +62,8 @@ All generators get the true target means and the same labels, so differences com
         "at_mean"
       ]
     }
+
+</details>
 
 ## Reading the result
 - `at_mean` has perfect type means (RMSE 0) and the worst energy distance by more than an order of magnitude: means alone are not a population.

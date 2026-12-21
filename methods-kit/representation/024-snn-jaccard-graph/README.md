@@ -18,14 +18,15 @@ For cell i let N_i be its k nearest neighbours plus i itself. For each kNN edge 
 
 Edges are symmetrised: an edge exists if either cell lists the other. Including the cell itself in its own set makes w > 0 for every kNN edge and makes w = 1 for a clique in which every member lists all the others. Without self, a (k+1)-clique gives (k-1)/(k+1). Dense matrices are used here for clarity; for large n use sparse neighbour-set intersections.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/024-snn-jaccard-graph/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -66,6 +67,8 @@ python3 methods-kit/representation/024-snn-jaccard-graph/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 Two populations of 200 cells share a 3D space: one tight (sd 0.3) and one diffuse (sd 1.5), centres 5.5 apart, k = 15. The SNN code agrees with a set-based reference to 1e-12. Mean within-population SNN weight is 0.369 for the tight population and 0.372 for the diffuse one, while mean edge length is 0.253 against 1.356: the weights are comparable across densities, the lengths are not. The 26 cross-population edges have mean weight 0.252, lower than either population. When the cut is chosen to remove 70% of cross edges, cutting on SNN weight keeps 72.5% and 71.8% of within edges in the two populations; cutting on edge length keeps 100% in the tight population and only 50.4% in the diffuse one. Edge length is still the better single ranking of cross edges here (AUC 0.82 against 0.66 for SNN), so SNN weighting buys density-robustness, not sharper separation.

@@ -19,14 +19,15 @@ For a directed 0/1 adjacency matrix A without self-loops:
 
 The degree-preserving null repeatedly picks two edges a→b and c→d and rewires them to a→d and c→b, skipping swaps that would create a self-loop or a duplicate edge. Every gene keeps its in-degree and out-degree. Ten swaps per edge is a common choice. The Erdős–Rényi null keeps only the number of genes and edges. The enrichment is z = (observed − null mean) / null standard deviation over the ensemble.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/152-network-motif-enrichment-degree-preserving/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -71,6 +72,8 @@ python3 methods-kit/gene-networks/152-network-motif-enrichment-degree-preserving
       },
       "fraction_of_edges_unchanged_after_shuffle": 0.138
     }
+
+</details>
 
 ## Reading the result
 Three 50-gene networks with about 210 edges are compared against 100 random networks per null.

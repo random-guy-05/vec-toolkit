@@ -19,14 +19,15 @@ Kernel PCA is PCA in a feature space that is never built explicitly: everything 
 - Bandwidth: the median heuristic sets gamma = 1 / median squared pairwise distance. Very small gamma makes the kernel close to a low-order polynomial (exp(-g d^2) ~ 1 - g d^2 + ...), so kernel PCA behaves like PCA plus quadratic features; very large gamma makes K close to the identity, the spectrum flat and the components local.
 - Checks: with a linear kernel the scores equal ordinary PCA scores; with the degree-2 polynomial kernel they equal PCA scores of the explicit feature map phi(x) = (c, sqrt(2c) x_i, x_i^2, sqrt(2) x_i x_j).
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/037-kernel-pca-rbf/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -80,6 +81,8 @@ python3 methods-kit/representation/037-kernel-pca-rbf/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 **Checks.** Linear-kernel scores correlate 1.0 with PCA scores on the top three components, and degree-2 polynomial-kernel scores correlate 1.0 with PCA of the explicit 15-dimensional feature map; eigenvalues agree to 7e-16 relative error. Projecting the training cells with `transform` reproduces their fitted scores to 6e-15.

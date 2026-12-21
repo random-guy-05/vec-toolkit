@@ -14,14 +14,15 @@ Analyse previously acquired categorical observations of sampled cells when share
 
 For each pair of rows, compute the fraction of jointly observed features with different categories. Neighbour joining chooses the pair that minimises (m - 2)D(i,j) minus both row sums among m remaining nodes. Compare internal splits using normalised Robinson–Foulds distance.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/071-lineage-neighbour-joining/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -36,6 +37,8 @@ python3 methods-kit/dynamics/071-lineage-neighbour-joining/tool.py --seed 7
         "unrelated_tree": 0.9048
       }
     }
+
+</details>
 
 ## Reading the result
 

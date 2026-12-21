@@ -14,14 +14,15 @@ Three genes that repress each other in a ring form a delayed negative feedback l
 ## How it works
 Model: dx_i/dt = alpha / (1 + x_{i-1}^n) - x_i, indices mod 3, protein lifetime 1. The symmetric fixed point solves x (1 + x^n) = alpha (bisection). The Jacobian there is circulant: -1 on the diagonal and -s on the repression entries, with s = n x^n / (1 + x^n). Its eigenvalues are -1 - s w^k with w the cube roots of unity, so there is one real eigenvalue -1 - s and a complex pair with real part -1 + s/2 and imaginary part ±s sqrt(3)/2. The state loses stability when s = 2, which gives x_c^n = 2/(n - 2) and alpha_c = x_c (1 + x_c^n). Since s < n, a ring with n ≤ 2 never oscillates. At onset the imaginary part is sqrt(3), so the linear period is 2 pi / sqrt(3) ≈ 3.63 protein lifetimes. Simulations use fourth-order Runge-Kutta from a 20% kick of gene 0; amplitude and period (spacing of upward mean-crossings) are read from the second half of the run.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/149-repressilator-oscillations-parameter-sensitivity/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -94,6 +95,8 @@ python3 methods-kit/gene-networks/149-repressilator-oscillations-parameter-sensi
         0.326
       ]
     }
+
+</details>
 
 ## Reading the result
 For n = 3 the closed-form critical production rate is 3.7798 (= 3 · 2^(1/3)), the symmetric state there is 1.2599, and the largest eigenvalue real part is 0.0 as it should be. The linear period at onset is 3.6276.

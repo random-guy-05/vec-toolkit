@@ -1,23 +1,26 @@
 # Toolkit 073 — A team's best row is inflated by how many times it submitted
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A board that shows each team's best of its submissions rewards volume. With submission-to-submission noise, the expected maximum of k equal-quality files rises with k. This item computes how much, estimates the noise from within-team spread, subtracts the expected inflation and checks the result on synthetic teams of known quality. Teams are invented.
 
-## Why it matters for the next edition
+## When to use it
 Boards that report a best-of-k score cannot separate a better method from more draws. If per-submission noise comes from the scorer (cell sampling, random seeds) the effect can be a point or more, which is the size of many gaps between ranks. Organisers can cap submissions, average replicate scores, or publish the correction; participants can read the board knowing it favours high k.
 
-## What the tool does
+## Method
 For iid Gaussian noise with sd `sigma`, the expected best of k equal-quality submissions is `mu + sigma * e_k`, where
 
 `e_k = E[max of k standard normals] = integral x * k * phi(x) * Phi(x)^(k-1) dx`
 
 (`e_1 = 0`, `e_2 = 1/sqrt(pi)`). `expected_max_normal(k)` integrates this numerically. `pooled_sd` estimates `sigma` from teams with at least two submissions, and the adjusted score is `best - sd * e_k`. On the synthetic field the true quality `mu` is known, so the raw and adjusted orders can be compared with the truth.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/073-best-of-k-inflation/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/073-best-of-k-inflation/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -170,6 +173,8 @@ For iid Gaussian noise with sd `sigma`, the expected best of k equal-quality sub
       },
       "corr_k_with_best_minus_truth": 0.513
     }
+
+</details>
 
 ## Reading the result
 - `e_k` grows slowly: 0.5642 for k = 2, 1.163 for 5, 1.5388 for 10, 2.0428 for 30 and 2.3193 for 60. With a noise sd of about 1.3 to 1.5, a team with 60 submissions starts about 3 points ahead of a team with 1.

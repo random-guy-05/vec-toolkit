@@ -17,14 +17,15 @@ For cell `i` with neighbours `j`: `dN_i/dt = F(mean_j D_j) − N_i`, `dD_i/dt = 
 - Numerics: forward Euler for all cells at once with `dt = 0.05`; N relaxes at rate 1, D at rate ν = 1, and the coupling slopes are of order the loop gain (at most about 3 here), so `dt × rate` stays far below 1.
 - Periodic lattice of offset rows, six neighbours each (`hex_neighbors`).
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/165-notch-delta-lateral-inhibition/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -99,6 +100,8 @@ python3 methods-kit/developmental-models/165-notch-delta-lateral-inhibition/tool
         "mean_Notch_low_cells": 0.9413
       }
     }
+
+</details>
 
 ## Reading the result
 On the 16 × 16 lattice the neighbour-average eigenvalues run from −0.4979 to 1. The loop gain rises with the Delta repression strength b: 0.0692, 0.294 and 0.934 for b = 1, 3, 10 (stable, growth rate of the most unstable mode negative, the sheet stays uniform), 2.394 at b = 100 and 3.254 at b = 1000 (unstable, positive growth rate 0.0917 and 0.2729). The simulation agrees with the prediction at every value of b. At b = 100 the pattern has 80 high-Delta cells out of 256 (31%, a little under the 1/3 limit of a perfect hexagonal arrangement), no two of them adjacent (adjacent high-high pair fraction 0.0), a Delta contrast of 92 between the highest and lowest cell, neighbours of high cells with Delta near 0.011 versus 0.45 around low cells, and Notch 0.012 in high-Delta cells versus 0.94 in the others.

@@ -1,13 +1,11 @@
 # Toolkit 154 — The accept-if-better ratchet: tuning against a noisy score
 
-**Area:** Statistics and experimental design · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 "Try a tweak, keep it if the score went up" compares a fresh noisy score with the best noisy score seen so far. The stored best is a maximum of noisy draws, so it is biased upward, and the loop keeps tweaks for their luck. The reported gain is large and the true gain is near zero. This item simulates four acceptance rules on a problem where the true quality is known.
 
-## Why it matters for the next edition
+## When to use it
 Participants tune against noisy proxies with a limited number of scored submissions, and each decision is made by comparing one noisy score against another. When the evaluation noise is larger than the typical effect of a tweak, which is common for small changes to a method, accepting on a single comparison reports progress that is not there, and it cannot be re-measured later. Deciding how many evaluations to spend per comparison, and what margin to demand, is a design choice that can be made before starting.
 
-## What the tool does
+## Method
 `simulate_tuning(rng, policy, n_iter=40, noise_sd=0.5, prop_mean=-0.05, prop_sd=0.15, repeats=4, margin_sd=1.0)` starts at true quality 0. Each iteration proposes a candidate whose true quality is the current plus `N(prop_mean, prop_sd)` (most tweaks are slightly harmful), and an evaluation returns quality plus `N(0, noise_sd)`. Policies:
 - `naive_ratchet`: accept if the candidate's evaluation beats the best evaluation seen so far.
 - `reevaluate_incumbent`: accept if the candidate beats a fresh evaluation of the incumbent.
@@ -16,10 +14,15 @@ Participants tune against noisy proxies with a limited number of scored submissi
 
 The reported gain is the last accepted evaluation minus the first evaluation of the start point. `summarise` averages over 300 runs and returns the mean reported gain, mean true gain, their difference (`overstatement`), the fraction of runs with a negative true gain and evaluations per run.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/154-noisy-hill-climb-ratchet/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/154-noisy-hill-climb-ratchet/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -78,6 +81,8 @@ The reported gain is the last accepted evaluation minus the first evaluation of 
         }
       }
     }
+
+</details>
 
 ## Reading the result
 Most proposals are harmful (mean -0.05), so the true gain should be about zero or negative.

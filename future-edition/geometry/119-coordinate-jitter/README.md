@@ -4,10 +4,10 @@
 
 Cell positions in a predicted 3D embryo or heart are often noisy: they are resampled from a reference with added noise, interpolated between stages, or inherited from a noisy registration. Isotropic Gaussian jitter has exact, simple effects on some geometry summaries and erases structure below its own scale on others. This item measures both on a synthetic hollow organ and reports the largest jitter that stays inside a stated tolerance for each summary.
 
-## Why it matters for the next edition
+## When to use it
 Spatial tasks score geometry in several ways at once: global shape (pair-distance distributions), occupancy overlap on a voxel grid, scale, and local neighbourhood similarity. The same jitter hurts these very differently, so a prediction can look fine on one and poor on another because of positional noise alone. Knowing the jitter budget of each summary lets a participant decide how precisely positions have to be placed before polishing expression, and lets an organiser pick voxel sizes and neighbourhood sizes with the position noise of real data in mind.
 
-## What the tool does
+## Method
 Synthetic hollow organ: 6000 cells uniform in an ellipsoidal shell (wall at ellipsoidal radius 0.8 to 1.0, axes 250 x 180 x 150 um). Truth and a replicate are two independent draws of the same organ. Jitter is `N(0, sigma^2)` per axis, with sigma from 0 to 32 um.
 
 - **Mean squared pair distance** (`mean_sq_pair_distance`, exact in O(n)): each pair difference gains variance `2 sigma^2` on 3 axes, so the mean rises by exactly `6 sigma^2` in expectation.
@@ -20,10 +20,15 @@ Synthetic hollow organ: 6000 cells uniform in an ellipsoidal shell (wall at elli
 
 The D2, Dice and kNN summaries are illustrative reimplementations; check veckit for the official definitions.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/119-coordinate-jitter/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/119-coordinate-jitter/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -113,6 +118,8 @@ The D2, Dice and kNN summaries are illustrative reimplementations; check veckit 
         "deconvolved_thickness_um": 19.946
       }
     }
+
+</details>
 
 ## Reading the result
 - **The pair-distance identity is exact on average.** At sigma 16 the mean excess is 1552.5 um^2 against 1536 predicted, and at sigma 32 it is 6134.7 against 6144. One draw scatters by 127.6 um^2 at sigma 16, and at sigma 2 the scatter (17.8) is nearly as large as the effect (24 predicted), so a single draw cannot confirm a small jitter this way.

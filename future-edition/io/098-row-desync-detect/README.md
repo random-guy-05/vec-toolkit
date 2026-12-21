@@ -4,19 +4,24 @@
 
 After subsetting, sorting or concatenating, the expression matrix and `obsm['spatial_3D']` can end up in different row orders. Shapes still match, so nothing complains, but every cell now has another cell's position. This item tests whether neighbours in space are more similar in expression than random pairs, and locates a block of rows where that fails.
 
-## Why it matters for the next edition
+## When to use it
 Spatial tasks score neighbourhood structure. A desynced file has the right marginal distributions and a wrecked geometry-expression link, so it scores like a model that has learned nothing spatial. The check needs no reference data, only the file itself.
 
-## What the tool does
+## Method
 Standardise each gene, find each cell's `k` nearest spatial neighbours (`knn`), and compute `r = mean squared difference to neighbours / 2`, where 2 is the expected value for independent standardised values. `r < 1` means locally coherent expression; `r` near 1 means no relation.
 
 - `desync_test(X, C, k=8, n_perm=50, rng=0, z_thresh=-5)` compares `r` with a null from permuting the expression rows, and gives `z` and a permutation p-value. The verdict is `spatially_coherent` when `z < -5`, and `no_detectable_alignment` otherwise. A z-score threshold is used because with many cells a p-value alone flags tiny effects. The p-value cannot go below `1 / (n_perm + 1)`.
 - `locate_block(X, C, k=8, window=101, thresh=0.9)` smooths the per-cell ratio along the row index and returns segments where it stays above `thresh`.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/098-row-desync-detect/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/098-row-desync-detect/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -67,6 +72,8 @@ Standardise each gene, find each cell's `k` nearest spatial neighbours (`knn`), 
         ]
       ]
     }
+
+</details>
 
 ## Reading the result
 - Aligned: ratio 0.478488 against a null of 1.00075 (z -164), verdict `spatially_coherent`.

@@ -16,14 +16,15 @@ Comparing samples, stages or batches that were sequenced to different depths: an
 
 The demo has 400 cells sequenced to about 6,000 reads and 400 to about 1,500, with identical biology except 50 genes raised 2-fold in the shallow group. Genes are called when `|Welch z| > 4` on log values.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/012-binomial-thinning-vs-normalising/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -90,6 +91,8 @@ python3 methods-kit/preprocessing/012-binomial-thinning-vs-normalising/tool.py -
         "cells_below_target": 0
       }
     }
+
+</details>
 
 ## Reading the result
 The exact table shows the bias: at 0.5 counts per 10,000 the mean log-normalised value is 0.1487 at depth 1,500 and 0.2725 at depth 6,000 (the true `log1p` level is 0.4055); at 5 per 10,000 it is 1.1903 against 1.6327; only at 50 per 10,000 do the two depths nearly agree (3.8285 and 3.8903). On the simulated data, log normalisation calls 787 of the 950 unchanged genes, all pointing towards the deeper group, and the mean squared z of unchanged genes is 37.14 instead of about 1. The depth bias also hides real changes: only 19 of the 50 raised genes are called, because the bias works against them. The observed shift of unchanged genes follows the closed form (correlation 0.921; by expression tertile 0.211, 0.455 and 0.316 observed against 0.208, 0.426 and 0.259 predicted). The remaining gap at higher expression is a real composition effect: the raised genes take a larger share of the shallow group's reads, so every other gene's share falls slightly. After thinning every cell to 863 reads, there are 0 false calls, the mean squared z is 1.22 (the excess over 1 is that composition effect), and 38 of the 50 raised genes are called. The cost is that 77% of the reads are discarded (22.6% kept).

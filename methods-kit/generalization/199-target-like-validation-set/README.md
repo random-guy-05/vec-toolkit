@@ -1,7 +1,5 @@
 # Methods Kit 199 — Picking a validation set that looks like the target domain
 
-**Area:** generalization · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Use unlabelled target profiles to identify validation cells that resemble an intended application domain. The example compares random, whole-group and classifier-selected splits while exposing the loss of training coverage.
 
 **Background:** Kernel maximum mean discrepancy, Gretton et al., JMLR 2012. Classifier two-sample methods, Lopez-Paz & Oquab, ICLR 2017. This example uses them as feature-only validation-set selection rules.
@@ -14,14 +12,15 @@ Choose a validation design for transfer to a new donor, stage or region whose fe
 
 Evaluate candidate regressions on random source cells, whole groups closest to the target by RBF maximum mean discrepancy, or source cells most likely to be target under a domain classifier. Refit the selected model on all source cells and measure it on an independently simulated labelled target.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/199-target-like-validation-set/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -97,6 +96,8 @@ python3 methods-kit/generalization/199-target-like-validation-set/tool.py --seed
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

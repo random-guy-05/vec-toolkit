@@ -18,14 +18,15 @@ Flow matching trains a velocity field that carries Gaussian noise to the data al
 - The network is a tanh MLP on [x, t]; Adam with a learning rate decaying from 3e-3 to 3e-4, minibatches of 256, 8000 steps.
 - Sampling integrates the ODE with Euler or midpoint steps. The learned paths are curved, so too few Euler steps lands samples near the cluster mean.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/110-conditional-flow-matching/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -62,6 +63,8 @@ python3 methods-kit/generative/110-conditional-flow-matching/tool.py --seed 7
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 The population is three Gaussian cell states in 2D with weights 0.5 / 0.3 / 0.2 (sd 0.35); 2000 cells train the field and 800 fresh cells are held out. Quality is the energy distance to the held-out cells (0 means the same distribution).

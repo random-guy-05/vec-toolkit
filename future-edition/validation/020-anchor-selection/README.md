@@ -1,23 +1,26 @@
 # Toolkit 020 — Which files to turn into calibration anchors
 
-**Area:** Local validation and score prediction · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When the real score of a file is learned only by scoring it, the files you choose to score become the anchors. The natural habit is to score your best files, but those cluster in proxy space, so the calibration line is poorly determined exactly where it will be used. This item selects anchors to minimise prediction variance at the files you care about, and flags candidates outside the anchors' domain.
 
-## Why it matters for the next edition
+## When to use it
 With a small number of scored submissions, anchors are scarce. Choosing them so that the calibration is well determined at the final candidates is a cheap design decision, and the domain check says when a candidate is too far from every anchor to trust the line.
 
-## What the tool does
+## Method
 With features `f = [1, proxy metrics]` and noise `sigma^2`, the prediction variance at a target is `sigma^2 f' (X'X)^-1 f` (`avg_pred_var`, averaged over the intended finals).
 
 - `greedy_i_optimal`: add, one at a time, the pool file that most reduces this average, then run exchange passes (swap a chosen file for an unchosen one while the criterion improves).
 - `leverage` and `domain_flags`: a candidate's leverage `h = f'(X'X)^-1 f`; it is flagged as an extrapolation if it exceeds every anchor's own leverage, with a minimum interval inflation of `sqrt(1 + h)`.
 - Demo: pool of 30 files with two proxy metrics, truth `real = 20 + 0.5 p1 + 0.3 p2`; the 3 best files are the intended finals (not scored); choose 6 anchors from the rest.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/020-anchor-selection/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/020-anchor-selection/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -100,6 +103,8 @@ With features `f = [1, proxy metrics]` and noise `sigma^2`, the prediction varia
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - Average prediction variance at the finals, in units of sigma^2: greedy I-optimal 0.69, a random 6-file choice (median of 200) 1.78, and the habit (the 6 best remaining files by proxy) 17.6.

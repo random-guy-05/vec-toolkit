@@ -14,14 +14,15 @@ Prioritise borderline cells for manual annotation review alongside separate supp
 
 Use an isotropic Gaussian model with common variance. Apply a stable softmax to negative squared distances divided by twice the variance. Normalise Shannon entropy by the log of the number of classes.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/060-soft-assignment-entropy/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -64,6 +65,8 @@ python3 methods-kit/cell-states/060-soft-assignment-entropy/tool.py --seed 7
         10.078
       ]
     }
+
+</details>
 
 ## Reading the result
 

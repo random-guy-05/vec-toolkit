@@ -4,10 +4,10 @@
 
 A mirrored embryo or heart has exactly the same pairwise cell distances as the original. Every metric built only from distances (D2 shape distributions, radius-neighbourhood composition, variograms, Moran's I) therefore scores a prediction and its mirror image identically. This item gives a frame-free handedness test with a bootstrap confidence interval. It says "undecided" when the anatomy or the sample is not asymmetric enough to tell.
 
-## Why it matters for the next edition
+## When to use it
 Left-right asymmetry is real biology; heart looping, for example, has a fixed direction. Mirror images also come easily from pipelines: a flipped axis convention, a PCA frame with an unresolved sign, or a reflection allowed during alignment. Because distance-only metrics cannot see a mirror, a participant can lose handedness without any of their local checks changing. Organisers who care about handedness need a test like this one, or a frame-fixed metric. This item does not cover aligning with proper rotations (the existing determinant lesson) or resolving PCA axis signs (item 104). It assumes nothing about the frame.
 
-## What the tool does
+## Method
 Take three labelled populations (three cell types, or cells weighted by three genes). Let a, b and c be their centroids minus the overall centroid:
 
     chi = det[a, b, c] / (|a| |b| |c|),   -1 <= chi <= 1
@@ -16,10 +16,15 @@ chi is a pseudoscalar. It is unchanged by rotation, translation, uniform scaling
 
 Demo: a toy organ with three cell-type regions. In the strong case they point well out of a common plane. In the weak case, one centre is only 12 µm off the plane of the other two. Predictions use new cells, a random proper rotation, 7% scaling and a shift; mirrored ones are reflected through a plane. The demo also runs illustrative D2-style and neighbourhood-composition comparisons (check veckit for the official metric definitions), and repeats the test with three graded genes instead of labels.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/117-chirality-check/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/117-chirality-check/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -95,6 +100,8 @@ Demo: a toy organ with three cell-type regions. In the strong case they point we
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - Strong asymmetry: the reference has chi = 0.728 (CI 0.685–0.766). The same-handed prediction gives 0.730 ("same") and its mirror -0.730 ("mirrored"). No alignment was needed, although the prediction is rotated, scaled and shifted.

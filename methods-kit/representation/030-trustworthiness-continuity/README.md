@@ -1,7 +1,5 @@
 # Methods Kit 030 — Trustworthiness and continuity of an embedding
 
-**Area:** representation · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A 2D embedding of cells can go wrong in two separate ways: it can put cells side by side that are far apart in the data, or it can pull apart cells that were neighbours. Trustworthiness measures the first error and continuity the second, using neighbour ranks rather than raw distances. This item computes both, checks them three independent ways, and shows a fold and a tear of a ring of cells moving them in opposite directions.
 
 **Background:** trustworthiness and continuity; Venna & Kaski, ICANN 2001 (and Venna & Kaski, Neural Networks 2006). The co-ranking matrix view is from Lee & Verleysen, Neurocomputing 2009. A minimal NumPy implementation of these definitions.
@@ -20,14 +18,15 @@ A 2D embedding of cells can go wrong in two separate ways: it can put cells side
 - Co-ranking matrix Q[l, m] counts pairs with data rank l and map rank m. Intruders are the entries below the top-left k x k block and missed neighbours the entries to its right, so T and C can be read off one matrix.
 - For a map unrelated to the data, each map neighbour is an intruder with probability (n-1-k)/(n-1), with data rank uniform on k+1..n-1, giving E[T] = 1 - (n-k)(n-1-k) / ((n-1)(2n-3k-1)), about 0.5 for k much smaller than n.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/030-trustworthiness-continuity/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -116,6 +115,8 @@ python3 methods-kit/representation/030-trustworthiness-continuity/tool.py --seed
         "max_abs_difference_rank_vs_brute_force": 0.0
       }
     }
+
+</details>
 
 ## Reading the result
 The data are 300 cells on a noisy ring in 10 dimensions. The PCA map keeps the ring and scores 0.996 / 0.997 (trustworthiness / continuity) at k = 5 and 1.0 / 1.0 at k = 20 and 60. Squashing the ring onto one axis (a fold) brings cells at angles +a and -a together: trustworthiness falls to 0.75 at k = 5 while continuity stays at 0.971, because data neighbours are still close in the map. Cutting the ring into 12 arcs of about 25 cells and laying them out in shuffled order (a tear) does the opposite at small k: trustworthiness 0.993, continuity 0.924 at k = 5 and 0.981 / 0.882 at k = 20. At k = 60, larger than an arc, the map neighbourhood spills into unrelated arcs and both drop (0.70 / 0.654), so the scale k decides which error you see. Random positions give 0.498, 0.514 and 0.545 for trustworthiness at k = 5, 20 and 60, close to the closed-form expectations 0.503, 0.515 and 0.542. The rank-matrix implementation agrees exactly with the co-ranking matrix and with a plain-Python loop on a 60-cell subsample. Simple kNN preservation (fraction of k neighbours kept) is low for every map at k = 5, even PCA (0.691), because noise reshuffles the nearest few; it cannot tell a fold from a tear.

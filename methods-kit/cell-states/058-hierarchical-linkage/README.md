@@ -14,14 +14,15 @@ See how the grouping of reference profiles depends on whether assembly requires 
 
 Agglomeration repeatedly merges the closest pair of groups. Update distances with the minimum for single linkage, maximum for complete linkage, or the size-weighted mean for average linkage. A fixed-count cut stops at the corresponding merge.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/058-hierarchical-linkage/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -51,6 +52,8 @@ python3 methods-kit/cell-states/058-hierarchical-linkage/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

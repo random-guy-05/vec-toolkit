@@ -22,14 +22,15 @@ Without smoothing this is `1/(n-1)`. Diffusion reduces the effective number of i
 
 The demo has 600 cells on a 1D trajectory with Poisson counts: 60 signal genes (sigmoids of latent time), 60 null genes with the same mean in every cell, and 200 iid Gaussian genes that are independent of the graph and check the formula.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/011-knn-diffusion-imputation/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -90,6 +91,8 @@ python3 methods-kit/preprocessing/011-knn-diffusion-imputation/tool.py --seed 7
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 Signal recovery improves quickly: the mean correlation of a signal gene with its true expression rises from 0.826 in raw data to 0.956 at t = 1 and 0.98 at t = 3, peaks at 0.985 at t = 9 and falls to 0.976 at t = 27 as the steep transitions blur. At the same time the false correlation grows. For iid genes the formula and the simulation agree (0.0017 and 0.0017 raw, 0.0059 and 0.0059 at t = 1, 0.0258 and 0.0243 at t = 3; at t = 9 and 27 the approximation overstates, 0.1759 against 0.1396). The constant-mean null genes are a little higher than the iid genes at every t (0.0024 raw, 0.0129 at t = 1) because log-normalised low counts share a cell-depth component. No null pair has `|r| > 0.3` in raw data, but 14.2% do at t = 3 and 51.8% at t = 9, and 57.9% of signal–null pairs exceed that level at t = 9. The setting that gives the best-looking genes is also the one where most correlations are artefacts.

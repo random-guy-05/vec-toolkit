@@ -1,13 +1,11 @@
 # Toolkit 155 — Forking paths: trying many pipelines and reporting the best, and the max-T fix
 
-**Area:** Statistics and experimental design · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Normalisation, filtering and the choice of summary statistic are all defensible, and a participant who tries several and reports the one with the smallest p-value has run many tests while reporting one. This item builds 18 reasonable pipelines, measures the false-positive rate of "report the best one" on data with no effect, and implements the Westfall–Young max-T permutation adjustment, which restores error control without assuming the pipelines are independent.
 
-## Why it matters for the next edition
+## When to use it
 Local validation and DE-style checks on perturbation, stage and extrapolation tasks all involve choices (log or raw, drop low-depth cells or not, mean or fraction-above-median) made after seeing data. If the choice is made by looking at which pipeline separates two conditions best, the p-value no longer means what it says. The adjustment lets a participant explore all the pipelines and still report an honest p-value, at a cost they can measure.
 
-## What the tool does
+## Method
 Pipelines are every combination of transform (raw, log1p, sqrt), cell filter (none, drop the lowest 10% or 20% by depth) and statistic (difference of means, or difference in the fraction of cells above the pooled median): 18 in total. Each yields a statistic for the observed labels and for each of B label permutations.
 
 - `per_path_p(obs, perm)` is the per-pipeline permutation p-value `(1 + count) / (1 + B)`.
@@ -15,10 +13,15 @@ Pipelines are every combination of transform (raw, log1p, sqrt), cell filter (no
 
 The study uses 200 cells with variable depth and gamma-Poisson counts, 200 simulated datasets and 199 permutations. The `effect` is a multiplicative change of `exp(0.25)` in group 1.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/155-forking-paths-maxt/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/155-forking-paths-maxt/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -41,6 +44,8 @@ The study uses 200 cells with variable depth and gamma-Poisson counts, 200 simul
         "n_paths": 18
       }
     }
+
+</details>
 
 ## Reading the result
 Rates are fractions of 200 datasets, so the standard error is about 0.015 near 0.05 and about 0.035 near 0.4.

@@ -6,20 +6,25 @@ A neighbourhood-composition score compares, for each cell type, what types of ce
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.
 
-## Why it matters for the next edition
+## When to use it
 In the 3D MERFISH tasks the cell-type map is a main output. A neighbourhood score is a natural way to ask whether types are next to the right types. Knowing that a prediction with 30% of the cells still scores almost the same tells a participant that this score does not reward getting cell numbers right, and that another metric has to cover that.
 
-## What the tool does
+## Method
 For every cell, count the cell types among neighbours within radius `r` (excluding itself) and turn that into fractions. `C[a, b]` is the mean fraction of type `b` around cells of type `a`; each row is a distribution. Similarity is
 
 `1 - 0.5 * sum_a w_a * L1(C_pred[a], C_truth[a])`
 
 with `w_a` the truth's share of cells of type a. The tissue is a 1.05 x 1 x 1 slab with three bands along x, 10% random relabelling, and 800 cells. Predictions: an independent replicate, the truth's labels shuffled, bands in order 0,2,1 instead of 0,1,2, and a 30% subsample of a replicate.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/029-radius-neighbourhood-composition/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/029-radius-neighbourhood-composition/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -72,6 +77,8 @@ with `w_a` the truth's share of cells of type a. The tissue is a 1.05 x 1 x 1 sl
       "shuffled_rows_vs_global_composition_max_abs": 0.0148,
       "note": "illustrative reimplementation; check veckit for the official definition"
     }
+
+</details>
 
 ## Reading the result
 - The truth's matrix `C` has strong diagonals (0.794, 0.702, 0.834) because neighbours are mostly the same band type. The mean neighbour count is 15.05 and no cell is isolated.

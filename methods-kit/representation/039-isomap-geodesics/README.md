@@ -14,14 +14,15 @@ Explore unfolded developmental trajectories where local distances track gradual 
 
 The symmetric union of kNN edges uses Euclidean edge lengths. Floyd–Warshall computes the graph distances, then double centring their squares gives a Gram matrix for classical metric scaling. Keep directions from the largest positive eigenvalues.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/039-isomap-geodesics/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -39,6 +40,8 @@ python3 methods-kit/representation/039-isomap-geodesics/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

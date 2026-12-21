@@ -14,14 +14,15 @@ Use the model to interpret fluctuations or covariance between two time-resolved 
 
 State X decays at rate a and state Y at rate b, driven by gX. At equilibrium the covariance satisfies a continuous Lyapunov equation, giving var(X)=σₓ²/(2a), cov(X,Y)=g var(X)/(a+b), and var(Y)=(g cov(X,Y)+σᵧ²/2)/b. A time-step innovation has covariance Σ−AΣAᵀ for the exact state-transition matrix A.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/178-noise-propagation-cascades/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -74,6 +75,8 @@ python3 methods-kit/developmental-models/178-noise-propagation-cascades/tool.py 
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

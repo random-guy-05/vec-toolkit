@@ -14,14 +14,15 @@ Explore time-resolved reporters when a tissue's interpretation may depend on bot
 
 The response tends toward C/(K+C) with time constant τ. For a time bin of constant input the response at its end is y + (1−exp(−Δt/τ))(C/(K+C)−y). The demo records the peak and duration above a fixed response threshold.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/175-dose-versus-duration/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -41,6 +42,8 @@ python3 methods-kit/developmental-models/175-dose-versus-duration/tool.py --seed
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

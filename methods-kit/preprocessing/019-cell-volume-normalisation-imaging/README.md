@@ -1,7 +1,5 @@
 # Methods Kit 019 — Normalising imaging-based panels by cell volume
 
-**Area:** preprocessing · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 In imaging-based spatial transcriptomics a larger cell holds more transcripts, so raw counts mix cell size with expression. The scRNA-seq default, dividing by total counts, is unreliable on a targeted panel of a few hundred genes, because a cell type that strongly expresses a handful of panel markers has a large total for biological reasons. Dividing by segmented cell volume avoids that, but takes on every segmentation error. This item implements total-count, volume, fitted-power-of-volume and hybrid normalisers and measures each against the known per-cell scale, with closed forms for the biases.
 
 **Background:** Dividing imaging counts by cell volume, as in MERFISH analyses such as Moffitt et al., Science 2018; mRNA numbers scaling with cell volume, Padovan-Merhar et al., Molecular Cell 2015; the attenuation of a slope fitted on a noisy regressor is classical regression dilution (e.g. Fuller, *Measurement Error Models*, Wiley 1987). This is a minimal NumPy illustration of the idea, not the processing pipeline of any of these papers.
@@ -19,14 +17,15 @@ Model: counts of gene `g` in cell `c` are `Poisson(e_c * V_c^b * conc_g(type))`,
 
 The demo uses 1,500 cells, a 150-gene panel and three types with median volumes 1.0, 2.0 and 0.7; the smallest type expresses ten panel genes 20-fold. The same cells are analysed twice, once with exact volumes and once with segmentation error `tau = 0.25`. Gene 0 is a housekeeping gene with equal concentration in every type, so after a correct normalisation its type means agree.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/019-cell-volume-normalisation-imaging/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -117,6 +116,8 @@ python3 methods-kit/preprocessing/019-cell-volume-normalisation-imaging/tool.py 
         }
       }
     }
+
+</details>
 
 ## Reading the result
 Without normalisation the type means of the log factor error span 1.031 (closed form 1.026): the large type looks almost three times as "expressed" as the small one. Total counts remove nearly all within-type error (sd 0.063) but leave a type range of 1.149 (closed form 1.147), slightly worse than doing nothing, because the small type's ten 20-fold markers inflate its totals. On the housekeeping gene this shows up as a spurious log ratio of 1.185 between types.

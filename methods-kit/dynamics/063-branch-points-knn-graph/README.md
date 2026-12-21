@@ -1,7 +1,5 @@
 # Methods Kit 063 — Detecting branch points on a kNN graph
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Developmental data branch: one progenitor, several fates. Before fitting separate trajectories per branch you need to know how many branches there are and where they split. This item finds them with graph geodesics only: the farthest cell from the root is a tip, the cell farthest from the tree built so far is the next tip, and the tree node closest to that tip is where the new branch leaves.
 
 **Background:** Shortest-path tree and tip detection on kNN graphs, as used in trajectory-inference tools; the branch rule here is in the spirit of the geodesic branching of Haghverdi et al., Nature Methods 2016, and of graph-based trajectory methods such as Monocle and Slingshot. A minimal NumPy implementation of the idea, not a reimplementation of any of them.
@@ -16,14 +14,15 @@ Build the symmetric kNN graph with Euclidean edge lengths. Run Dijkstra from the
 
 The cutoff is the one choice that matters: it is the shortest side branch you are willing to call a real branch.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/063-branch-points-knn-graph/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -66,6 +65,8 @@ python3 methods-kit/dynamics/063-branch-points-knn-graph/tool.py --seed 7
         "n_branch_points": 0
       }
     }
+
+</details>
 
 ## Reading the result
 On a Y of 900 cells rooted at the stem, the method finds 2 tips (near (-0.66, 0.80) and (0.67, 0.77)) and 1 branch point 0.0259 from the true junction. Rooted at the end of one arm instead, it still finds 1 branch point, 0.0769 from the junction. On a comb with two side branches it finds 2 branch points, 0.0207 and 0.0479 from the two true junctions. On an unbranched line it finds 1 tip and 0 branch points.

@@ -1,13 +1,11 @@
 # Toolkit 177 — Compute budget guard: per-stage ledger, ETA and a stop rule that finishes inside the budget
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Overnight sweeps and agent runs often have a hard limit (job time limit, paid compute cap, deadline). The usual pattern, "check after each iteration whether we are over budget", overshoots by up to one iteration, and a job killed at the limit loses the checkpoint it was about to save.
 
-## Why it matters for the next edition
+## When to use it
 Rebuilds and sweeps for the next edition run under fixed budgets, and an unfinished run leaves no usable file. A stop rule that predicts the next iteration's cost and reserves time for saving makes it likely that the run ends with a saved result, and the ledger documents where the time went.
 
-## What the tool does
+## Method
 `Budget(wall_s, clock)` keeps the start time, a per-stage ledger (`with b.stage("name"):`) and a list of iteration times (`record_iteration`). `eta(done, total)` is elapsed per iteration times the iterations remaining. `may_start_iteration(q=0.9, safety=1.2, min_obs=3, prior_s=None, reserve_s=0.0)` returns true only if
 
 `elapsed + safety * quantile_q(iteration times) + reserve_s <= wall_s`.
@@ -16,10 +14,15 @@ With fewer than `min_obs` observations it uses `prior_s` (default 10% of the bud
 
 `simulate(policy, costs, budget_s, setup_s, save_s)` runs 500 variable iteration costs (log-normal, median about 58 s) with a 3,600 s budget, 120 s setup and a 90 s checkpoint save under three policies: `check_after` (stop when elapsed exceeds the budget), `check_after_with_reserve` (stop when elapsed plus the save time exceeds it) and `predictive`. A job that overruns is treated as killed before saving.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/177-compute-budget-guard/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/177-compute-budget-guard/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -71,6 +74,8 @@ With fewer than `min_obs` observations it uses `prior_s` (default 10% of the bud
       },
       "eta_after_10_of_50_s": 2298.6
     }
+
+</details>
 
 ## Reading the result
 - `check_after` does 60 iterations and finishes at 3,717.8 s, 117.8 s over budget, so `iterations_saved` is 0: the work is lost.

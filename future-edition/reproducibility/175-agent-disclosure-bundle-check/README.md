@@ -1,23 +1,26 @@
 # Toolkit 175 — Agent-track disclosure bundle: a machine-checkable checklist with cross-file checks
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A disclosure in prose is hard to audit, and a checklist that tests only whether files exist can be satisfied with empty files. This item checks that the files agree with each other.
 
-## Why it matters for the next edition
+## When to use it
 Agent-track teams may be asked to show the prompt, the environment, the action log, external data and any human intervention behind a submission. A bundle that is consistent across those files lets an organiser verify an entry in seconds, and shows the team where its own disclosure has gaps before submitting.
 
-## What the tool does
+## Method
 Bundle layout (relative paths): `prompt/locked_prompt.txt` and `prompt/lock.json`, `manifest.json`, one file in `submission/`, `environment.json`, `action_log.jsonl`, `external_data.json`, `human_interventions.json`, `agent.json`, `rebuild.sh`.
 
 `check_bundle(root)` runs ten required checks (prompt present and matching its lock hash, a single submission file whose hash is listed in the manifest, environment recorded, action log parseable, external data each with a licence and purpose, a human-interventions file whose length covers the human events in the log, agent model and version) and two recommended ones (`rebuild.sh` runs the same `python3` commands as the prompt, and the log's `final_artifact` hash equals the submission). It returns `complete`, pass counts, the failed ids and each check's detail.
 
 `make_bundle(root, seed)` writes a consistent synthetic bundle used by the demo, which then applies five defects to copies.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/175-agent-disclosure-bundle-check/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/175-agent-disclosure-bundle-check/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -70,6 +73,8 @@ Bundle layout (relative paths): `prompt/locked_prompt.txt` and `prompt/lock.json
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - The complete bundle passes 10/10 required and 2/2 recommended checks.

@@ -1,13 +1,11 @@
 # Toolkit 179 — Static hazard scan of agent-written Python: network, shell, clock, unseeded randomness, unsorted listings
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Agent-generated pipelines often contain lines that make a run irreproducible or break the rules of an offline audit: a network call, a shell-out, a timestamp in an output name, `default_rng()` with no seed, iteration over `os.listdir` without sorting. They are easy to write and easy to miss in a long script.
 
-## Why it matters for the next edition
+## When to use it
 Agent-track entries are rebuilt from a locked prompt on another machine, and rules about data and network access matter. A quick static scan of the code the agent wrote reports where such hazards are, by file and line, before an auditor does. It turns reproducibility review from reading everything into reading findings.
 
-## What the tool does
+## Method
 `scan_source(src)` parses the source with `ast` and visits imports, calls, subscripts, loops and string constants. `scan_tree(root)` applies it to every `.py` file under a directory and reports syntax errors as `syntax_error`.
 
 The 12 rules, by severity:
@@ -17,10 +15,15 @@ The 12 rules, by severity:
 
 The safe forms do not fire: `sorted(os.listdir(d))`, `default_rng(seed)`, `random.seed(...)` anywhere in the file, `sorted({...})`. The demo scans a synthetic hazardous file, a safe file and a file with a syntax error; names are shuffled by the seed, and the findings do not depend on it.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/179-agent-code-hazard-scan/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/179-agent-code-hazard-scan/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -60,6 +63,8 @@ The safe forms do not fire: `sorted(os.listdir(d))`, `default_rng(seed)`, `rando
       },
       "hazardous_rules_not_triggered": []
     }
+
+</details>
 
 ## Reading the result
 - The hazardous file triggers all 12 rules with 13 findings (the subprocess rule fires on both the import and the call), 4 of them high: the network import, the subprocess import, the subprocess call and `eval`. `hazardous_rules_not_triggered` is empty.

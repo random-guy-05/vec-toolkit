@@ -6,16 +6,21 @@ A single distribution distance such as MMD says how different two populations ar
 
 This is a diagnostic and not a challenge metric. The MMD shown next to it is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definitions.
 
-## Why it matters for the next edition
+## When to use it
 A generated population can fail in two opposite ways. It can miss part of the truth (a cell type absent), or it can include cells that the truth does not contain. A distance on its own gives one number for both. Precision and recall give two, and tell a participant what to fix, for example a model that collapses to the common cell types versus one that adds too much noise.
 
-## What the tool does
+## Method
 For a support set `S`, estimate its manifold as the union of balls around each point, with the radius the distance to its k-th nearest neighbour (k = 5, excluding the point itself). `coverage(S, Q, k)` is the fraction of query points inside that union. Precision = coverage of the predicted cells by the truth's balls (are predicted cells in real states?). Recall = coverage of the truth cells by the prediction's balls (are real states covered?). The truth has 6 cell types in 8 dimensions with 600 cells. Predictions: a replicate, one with 3 of the 6 types, one with noise doubled and one with noise halved.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/039-distribution-precision-recall/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/039-distribution-precision-recall/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -47,6 +52,8 @@ For a support set `S`, estimate its manifold as the union of balls around each p
       },
       "note": "diagnostic, not a challenge metric; MMD is an illustrative reimplementation"
     }
+
+</details>
 
 ## Reading the result
 - The replicate has precision 0.93 and recall 0.925, not 1.0: that is the ceiling for k = 5 and 600 cells.

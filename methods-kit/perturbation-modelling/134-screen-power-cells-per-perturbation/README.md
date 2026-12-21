@@ -1,7 +1,5 @@
 # Methods Kit 134 — Power of a perturbation screen: cells per perturbation
 
-**Area:** Perturbation modelling · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 How many cells per perturbation does a single-cell screen need to see a given change in a gene? The answer depends mostly on how many UMIs the gene gets per cell, on its overdispersion and on how many genes you test. This item gives the closed-form power and sample size for a Wald test of a log fold change on negative-binomial counts, and checks the formula against simulated screens.
 
 **Background:** the standard two-sample sample-size formula for a Wald test (e.g. Cohen, Statistical Power Analysis for the Behavioral Sciences, 1988), with the negative-binomial (gamma-Poisson) variance commonly used for single-cell counts. A minimal NumPy implementation, not a published screen-design tool.
@@ -20,14 +18,15 @@ Two terms matter. 1/mu is Poisson sampling noise, which dominates for genes with
 
 The simulation draws gamma-Poisson counts, estimates the dispersion from the data by moments, and counts how often the Wald test rejects.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/perturbation-modelling/134-screen-power-cells-per-perturbation/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -95,6 +94,8 @@ python3 methods-kit/perturbation-modelling/134-screen-power-cells-per-perturbati
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 For a 1.5-fold change with dispersion 0.2 and 2000 genes tested, a gene with 2 UMIs per cell needs 192 cells per perturbation for 80% power, one with 0.5 UMIs needs 581 and one with 0.1 UMIs needs 2655. At 100 cells per perturbation, a common screen size, power is 0.286 even for the well-expressed gene. Without the multiple-testing correction the numbers drop by a factor of about 3.3 (59, 179, 815 cells). The formula agrees with simulation to within 0.02 (0.729 vs 0.744, 0.807 vs 0.822, 0.987 vs 0.985). Collecting 4 times as many control cells cuts the requirement from 581 to 324 perturbed cells, and 20 times only to 256: past a few-fold excess, controls stop helping.

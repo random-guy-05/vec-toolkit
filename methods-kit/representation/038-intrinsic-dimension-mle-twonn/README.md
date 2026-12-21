@@ -14,14 +14,15 @@ Check whether a cell-state representation supports a local curve, surface or hig
 
 The k-neighbour estimate pools log distance ratios log(Tₖ/Tⱼ) and inverts the average. TwoNN uses μ=T₂/T₁, whose model tail is P(μ>m)=m⁻ᵈ, so the likelihood estimate is n/Σ log μ. The demo also fits the empirical log-tail slope.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/038-intrinsic-dimension-mle-twonn/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -98,6 +99,8 @@ python3 methods-kit/representation/038-intrinsic-dimension-mle-twonn/tool.py --s
         "closed_form_sd_approx_d_over_sqrt_n": 0.126
       }
     }
+
+</details>
 
 ## Reading the result
 

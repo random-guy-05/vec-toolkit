@@ -1,23 +1,26 @@
 # Toolkit 091 — Finding duplicated cells in a prediction and classifying the duplication
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Prediction files can contain cells that are copies of each other: the same expression row at a different position (typical of resampling baselines), the same row at the same position, near-copies with tiny noise, or different cells at the same point. This item counts each kind and reports an effective number of distinct cells.
 
-## Why it matters for the next edition
+## When to use it
 Distribution and neighbourhood metrics treat a file as a sample of cells. A file where 5% of the rows are copies has fewer independent cells than its row count says, and spatial neighbourhoods around a pair of coincident cells are degenerate. Duplicates are not always a mistake (a baseline that resamples reference cells will have them), so the tool classifies them rather than rejecting. Whether duplicates are allowed is a question for the official rules page.
 
-## What the tool does
+## Method
 `duplicate_report(X, coords=None, *, expr_tol=None, coord_tol=1e-6)`:
 - Exact row groups from `np.unique(axis=0)` give `extra_rows_same_expression` (rows beyond the first of each group).
 - If coordinates are given, the same on `[X | coords]` gives full duplicates, and the difference gives `extra_rows_expression_only_copy`. The same applies to coordinates, giving `extra_rows_coordinate_collision`.
 - `near_duplicate_expression_pairs`: pairs closer than `expr_tol` that are not identical. By default `expr_tol` is 1% of the median distance between random cell pairs. Candidates are found with a chunked distance matrix and re-checked by direct differences, so floating-point cancellation does not create false pairs.
 - `effective_distinct_expression = 1 / sum(p_g^2)` over exact-duplicate groups, where p_g is a group's share of the cells.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/091-duplicate-cell-detect/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/091-duplicate-cell-detect/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -44,6 +47,8 @@ Distribution and neighbourhood metrics treat a file as a sample of cells. A file
         "effective_distinct_expression": 2694.61
       }
     }
+
+</details>
 
 ## Reading the result
 - The synthetic file has 3000 cells with 150 expression-only copies, 60 near-copies, 40 coordinate collisions and 20 full duplicates injected. The report recovers each: `extra_rows_expression_only_copy` is 150, `near_duplicate_expression_pairs` 60, `extra_rows_coordinate_collision` 40 and `extra_rows_full_duplicate` 20.

@@ -16,14 +16,15 @@ Reasoning about periodic patterns in development (digits, feather and hair folli
 - The unstable band is between the roots of `Du Dv k⁴ − (Dv J11 + Du J22) k² + det J = 0`; the fastest-growing `k` sets the predicted wavelength `2π/k`.
 - Numerics: semi-implicit (IMEX) Euler with a Fourier-space diffusion step, `u^ = (u^ + dt N^)/(1 + dt D k²)`. Diffusion is implicit, so there is no diffusive CFL limit; the reaction terms are explicit and have rates of order 1, so `dt = 0.05` is safe (the single-mode check uses `dt = 0.01`). Periodic boundaries, 64 × 64 grid.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/163-turing-activator-inhibitor-2d/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -85,6 +86,8 @@ python3 methods-kit/developmental-models/163-turing-activator-inhibitor-2d/tool.
         "u_std_over_mean": 0.0
       }
     }
+
+</details>
 
 ## Reading the result
 With a = 0.1, b = 0.9 the steady state is (1, 0.9) and without diffusion both eigenvalues have real part −0.1: stable. All four Turing conditions hold at Dv/Du = 20, above the critical ratio 8.568. The unstable band is k = 0.272 to 0.822 and the fastest-growing mode is k = 0.4866, a wavelength of 12.9 with growth rate 0.263. After 300 time units the simulation has formed a strong pattern (activator between 0.277 and 3.027, relative standard deviation 0.763) whose dominant wave number is 0.628, a wavelength of 10.0, inside the predicted band. The linear prediction therefore gives the right scale and the right band but not the exact final wavelength: the ratio of simulated to predicted wavelength is 0.775. Nonlinear terms and the discrete set of wave numbers allowed by the periodic box (multiples of 2π/40 = 0.157) pick the final one. With Dv = 4, below the threshold, the small initial noise decays away and the standard deviation is zero to the printed precision.

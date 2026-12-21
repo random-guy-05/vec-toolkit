@@ -14,14 +14,15 @@ Plan the size of a new cohort or labelling effort by measuring error across repe
 
 At each sample size, repeat training and independent evaluation. Fit a + b n^(−c) by searching the exponent and solving a weighted least-squares fit for the remaining coefficients. Use the fitted curve to find a sample size for a target error.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/198-learning-curves-extrapolation/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -119,6 +120,8 @@ python3 methods-kit/generalization/198-learning-curves-extrapolation/tool.py --s
         "samples_needed_for_error_floor_plus_10pct": 441.0
       }
     }
+
+</details>
 
 ## Reading the result
 

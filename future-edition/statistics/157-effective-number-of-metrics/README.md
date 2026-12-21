@@ -1,13 +1,11 @@
 # Toolkit 157 — How many independent tests are seven correlated metrics? The effective number of tests
 
-**Area:** Statistics and experimental design · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Asking "did my change improve any of the per-metric scores?" is a multiple-testing question. Bonferroni over all metrics overcorrects when the metrics move together. The effective number of independent tests, computed from the eigenvalues of the metric correlation matrix, gives a Šidák correction that is much closer to exact. This item implements the Nyholt and Li–Ji estimators and checks them against a Monte Carlo reference on a correlation matrix with known structure.
 
-## Why it matters for the next edition
+## When to use it
 The challenge scores a prediction with several metrics (the demo labels seven of them: DE, direction, MMD, variogram, d2, Dice and neighbourhood), and participants compare variants of a method on each. Reading seven comparisons and reporting the one that improved is a forking-paths problem (item 155). How strict to be depends on how correlated the metrics are, and a first approximation to that is an effective number of tests between 1 and 7.
 
-## What the tool does
+## Method
 For a correlation matrix with eigenvalues `lambda_1..lambda_M`:
 
     Nyholt (2004):  M_eff = 1 + (M - 1) (1 - Var(lambda) / M)            (Var with ddof = 1)
@@ -17,10 +15,15 @@ The corrected per-test level is the Šidák `alpha_1 = 1 - (1 - alpha)^(1/M_eff)
 
 The correlation matrix is invented, not measured: `two_factor_corr` makes three "expression" metrics loading 0.85 on one factor and four "geometry" metrics loading 0.75 on another, with the factors correlated at 0.3.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/157-effective-number-of-metrics/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/157-effective-number-of-metrics/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -64,6 +67,8 @@ The correlation matrix is invented, not measured: `two_factor_corr` makes three 
         "li_ji": 5.0
       }
     }
+
+</details>
 
 ## Reading the result
 - The mean off-diagonal correlation is 0.3732 and the largest eigenvalue is 3.24, so the seven metrics behave like fewer than seven tests: `meff_nyholt` is 5.8848 and `meff_li_ji` is 5.0.

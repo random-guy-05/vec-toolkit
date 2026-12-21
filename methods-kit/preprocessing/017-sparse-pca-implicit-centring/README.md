@@ -14,14 +14,15 @@ Estimate leading PCs on sparse transcript counts when materializing a fully cent
 
 For column means μ, Xc V = XV−1(μᵀV), and XcᵀU = XᵀU−μ(1ᵀU). The sparse operator applies these products in random subspace iteration, then the projected matrix yields approximate singular values and loadings.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/017-sparse-pca-implicit-centring/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -71,6 +72,8 @@ python3 methods-kit/preprocessing/017-sparse-pca-implicit-centring/tool.py --see
         "max_principal_angle_deg_vs_true_pcs": 13.57
       }
     }
+
+</details>
 
 ## Reading the result
 

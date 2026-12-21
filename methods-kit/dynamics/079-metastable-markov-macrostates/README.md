@@ -14,14 +14,15 @@ Identify long-lived regions of a symmetric cell-state graph across which transit
 
 Normalise a symmetric weight matrix by degrees to form a reversible walk. Diagonalise its symmetric conjugate and sort states by the second right eigenvector. Sweep cuts and minimise the cut flux divided by the smaller side’s stationary mass.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/079-metastable-markov-macrostates/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -40,6 +41,8 @@ python3 methods-kit/dynamics/079-metastable-markov-macrostates/tool.py --seed 7
       ],
       "matches_blocks": true
     }
+
+</details>
 
 ## Reading the result
 

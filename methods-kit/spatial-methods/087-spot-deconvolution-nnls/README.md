@@ -1,7 +1,5 @@
 # Methods Kit 087 — Spot deconvolution with non-negative least squares
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A spot in a spot-based spatial assay covers several cells. If each cell type has a reference profile, a spot's expression is roughly a non-negative mixture of those profiles, and non-negative least squares (NNLS) recovers the mixing proportions with the sign constraint built in. This item implements the Lawson–Hanson active-set NNLS solver from scratch, adds a variance-weighted refit for count noise, and shows what sequencing depth and near-identical reference profiles do to the answer.
 
 **Background:** NNLS active-set algorithm, Lawson & Hanson, *Solving Least Squares Problems* (Prentice-Hall 1974); NNLS as a baseline for expression deconvolution, e.g. Abbas et al., PLoS ONE 2009 (bulk tissue). A minimal NumPy implementation of the idea, not a port of any deconvolution package.
@@ -20,14 +18,15 @@ For a spot y (genes) and signature matrix S (genes x types, columns sum to 1), s
 
 **Clipped OLS** (unconstrained least squares, set negatives to zero, renormalise) is the shortcut it is compared with.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/087-spot-deconvolution-nnls/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -84,6 +83,8 @@ python3 methods-kit/spatial-methods/087-spot-deconvolution-nnls/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - **Depth:** the error of the weighted NNLS proportions falls from 0.0411 RMSE at 300 counts per spot to 0.0185 at 1,500 and 0.0084 at 8,000, roughly as 1/sqrt(depth).

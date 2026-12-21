@@ -14,14 +14,15 @@ Inferring a regulatory network can be cut into one sparse regression per target 
 ## How it works
 For each target g, with standardised regulator matrix X (cells x regulators) and centred target y: minimise (1/2n)|y - Xb|^2 + lambda |b|_1. The solver sweeps coordinates, setting b_k = soft(c_k - sum_{j != k} G_kj b_j, lambda) / G_kk with G = X'X/n and c = X'y/n. At lambda_max = max|X'y|/n every coefficient is zero. For stability selection, fit on many random half-samples of the cells at lambda = 0.3 lambda_max and record how often each regulator has a non-zero coefficient. A regulator selected in most subsamples is a confident edge; correlated decoys flip in and out and score lower.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/144-per-target-lasso-network-inference/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -40,6 +41,8 @@ python3 methods-kit/gene-networks/144-per-target-lasso-network-inference/tool.py
       "mean_frequency_true_edges": 0.877,
       "mean_frequency_false_edges": 0.136
     }
+
+</details>
 
 ## Reading the result
 The synthetic data have 80 cells, 20 correlated regulators and 30 targets with 3 regulators each (90 true edges). Ranking edges by absolute marginal correlation gives an AUC of 0.842: a decoy that shares a latent program with a true regulator looks nearly as good. A single lasso fit at 0.3 lambda_max gives 0.9713, and stability selection over 40 half-samples gives 0.9831. Calling every edge selected in at least 80 percent of subsamples gives 80 edges, 72 of them true. The mean selection frequency is 0.877 for true edges and 0.136 for false ones.

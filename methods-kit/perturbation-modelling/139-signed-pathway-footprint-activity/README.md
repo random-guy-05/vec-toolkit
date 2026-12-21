@@ -14,14 +14,15 @@ Use a predefined footprint to compare observed cell response profiles across sam
 
 Take the signed weighted sum of standardized effects and divide by the Euclidean norm of the footprint. Shuffle the effect vector within detectability strata to compare the observed value with random gene assignments that preserve those strata.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/perturbation-modelling/139-signed-pathway-footprint-activity/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -37,6 +38,8 @@ python3 methods-kit/perturbation-modelling/139-signed-pathway-footprint-activity
         0.485
       ]
     }
+
+</details>
 
 ## Reading the result
 

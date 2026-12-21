@@ -4,10 +4,10 @@
 
 A differential-expression (DE) table lists, for each gene, how much it changes between two conditions. Sorted by fold change, the top of the list looks like the answer. It often is not: lowly expressed genes have noisy fold changes and crowd the top, and the pseudocount silently shrinks them. This item builds pseudobulk data with known true fold changes and shows three reading rules on the table a newcomer would compute.
 
-## Why it matters for the next edition
+## When to use it
 Perturbation tasks are about what changes under a knockout, and DE-style summaries are a natural way to describe and check a predicted response. If your predicted response chases noisy low-count genes, or you compare fold changes computed with different pseudocounts, you will misread both your prediction and the training data. How the official metrics treat DE is defined in veckit.
 
-## What the tool does
+## Method
 600 genes, 3 replicate pseudobulk samples per condition (200 cells each), 15% of genes truly DE with |log2FC| between 0.8 and 1.5, biological replicate noise (log-normal SD 0.15) and Poisson counts. `de_table(A, B, pseudocount)` computes:
 - mean CPM per condition, `log2FC = log2((mean_B + c) / (mean_A + c))` with pseudocount `c` in CPM;
 - replicate sign agreement: the share of replicate pairs whose log2FC has the same sign as the overall one.
@@ -19,10 +19,15 @@ Genes are split into expression terciles. Rules shown:
 
 Formal tests (BH, power, effect-size thresholds) are in the statistics area.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/198-reading-de-results/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/198-reading-de-results/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -70,6 +75,8 @@ Formal tests (BH, power, effect-size thresholds) are in the statistics area.
       },
       "top20_raw_from_low_tier": 12
     }
+
+</details>
 
 ## Reading the result
 - 108 of 600 genes are truly DE.

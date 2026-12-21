@@ -14,14 +14,15 @@ Use this to compare co-expression between two independently sampled cell states 
 
 For group sizes n and m, divide atanh(rA) − atanh(rB) by the square root of 1/(n−3) + 1/(m−3). Convert to two-sided normal p-values and apply Benjamini–Hochberg to unique off-diagonal pairs.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/158-differential-coexpression-fisher-transform/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -59,6 +60,8 @@ python3 methods-kit/gene-networks/158-differential-coexpression-fisher-transform
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 

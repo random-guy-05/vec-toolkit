@@ -6,16 +6,21 @@ D2 is a histogram of pairwise distances between cells. It is invariant to rotati
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.
 
-## Why it matters for the next edition
+## When to use it
 A shape metric that ignores pose lets a prediction be scored without a registered coordinate frame, which is helpful, but a good D2 score does not mean the cells are in the right places. A participant who matches D2 may still have a mirrored or distorted anatomy. A score near the floor is also a statement about the sampling floor at that cell count.
 
-## What the tool does
+## Method
 `pair_distances(x)` returns all i<j distances; `d2_hist` bins them into 40 bins on [0, 3] after dividing by the mean distance (or on a fixed range if `normalise=False`); `d2_distance` is the total-variation distance (0 to 1) between two histograms. The test cloud is an ellipsoid with axes (2.0, 1.2, 1.0). A homometric pair (two 6-point sets on a line, `[0,1,4,10,12,17]` and `[0,1,8,11,13,17]`) has the same multiset of pair distances but is not congruent, not even after mirroring, as the test verifies.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/027-d2-shape-distribution/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/027-d2-shape-distribution/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -56,6 +61,8 @@ A shape metric that ignores pose lets a prediction be scored without a registere
       },
       "note": "illustrative reimplementation; check veckit for the official definition"
     }
+
+</details>
 
 ## Reading the result
 - A random rotation plus translation (`rigid_motion`) and a mirror image (`mirror_image`) both give a D2 distance of 0.0.

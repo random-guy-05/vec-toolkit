@@ -1,7 +1,5 @@
 # Methods Kit 003 — Variance-stabilising transforms compared: log1p, shifted log, acosh and residuals
 
-**Area:** preprocessing · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Count noise grows with the mean. A transform that gives every gene the same noise level lets PCA, distances and linear models treat genes evenly. This item compares log(1+x), a shifted log whose pseudo-count is matched to the dispersion, the delta-method acosh transform for negative-binomial noise, and Pearson residuals. Variances are computed exactly from the negative-binomial pmf, so differences are not sampling noise.
 
 **Background:** Delta-method variance-stabilising transforms for the negative binomial (as used for count data in DESeq, Anders & Huber, Genome Biology 2010); shifted-log pseudo-count 1/(4 alpha) and transformation comparison, Ahlmann-Eltze & Huber, Nature Methods 2023; Pearson residuals, Lause et al., Genome Biology 2021. This is a teaching comparison, not a reimplementation of those papers' benchmarks.
@@ -18,14 +16,15 @@ and tends to `2 sqrt(x)` as `alpha` goes to 0 (the Poisson square-root transform
 
 The variance of each transform is the exact sum over the pmf of `(f(k) - E f)^2 p(k)`. The delta method is a first-order approximation, so the acosh variance is near 1, not exactly 1, and drifts with alpha.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/003-variance-stabilising-transforms/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -110,6 +109,8 @@ python3 methods-kit/preprocessing/003-variance-stabilising-transforms/tool.py --
         "pearson_residual_true_depth": 0.993
       }
     }
+
+</details>
 
 ## Reading the result
 At alpha = 0.1, the exact variance of acosh is 0.350 at mu = 0.1, 1.567 at mu = 1 and 1.052 at mu = 300: close to 1 for means of about 10 and above, and unstable below mu = 3 where counts are discrete and mostly zero. The variance of log(1+x) is 0.045, 0.252, 0.294 and then falls to 0.108 at mu = 300, so it first rises and then falls with expression, a max/min ratio of 6.5 over the whole range and 2.7 for mu of 3 and above. The shifted log is flat for mu of 3 and above (ratio 1.30) but its variance level is only about 0.11-0.14 and it collapses at low means (ratio 12.6 over the whole range); acosh has ratios 1.36 and 4.5. With unequal depths (sd 0.5 on the log scale) at mu = 30, the variance of acosh on depth-normalised counts moves from 1.055 to 1.148, while Pearson residuals computed with the true depth stay at 0.996: depth noise has to be modelled, not just divided out.

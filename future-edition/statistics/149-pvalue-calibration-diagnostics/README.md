@@ -1,13 +1,11 @@
 # Toolkit 149 — Is your test calibrated? Diagnostics for a vector of null p-values
 
-**Area:** Statistics and experimental design · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Before trusting a DE pipeline or a custom test, run it on data where nothing changed (label shuffles, split halves of one condition) and look at the p-values. They should be uniform. This item reports the genomic-control inflation factor, a Kolmogorov–Smirnov test against Uniform(0, 1), observed-over-expected tail ratios and quantile points, and a one-word verdict, and demonstrates each on a generator with a known fault.
 
-## Why it matters for the next edition
+## When to use it
 Every DE-based number in the challenge depends on its p-values being calibrated: a rank test on zero-heavy data (item 141), cell-level tests on pooled specimens (item 147), a permutation test with too few shuffles (item 148). A participant or organiser who builds a local scorer can check it on shuffled labels in a few seconds. Inflated p-values create false DE genes, deflated ones hide real genes, and a discrete p-value with a coarse floor can never pass a BH threshold over many genes.
 
-## What the tool does
+## Method
 `calibration_report(p)` returns:
 - `lambda_gc`: the median of `z^2` implied by the two-sided p-values (`z = norm_ppf(p/2)`) divided by the null median of a chi-square with 1 degree of freedom, 0.4549. It is 1 for uniform p, above 1 for too many small p-values, below 1 for too few.
 - `ks_d`, `ks_p`: the one-sample KS statistic against Uniform(0, 1) and its p-value (Kolmogorov distribution with Stephens' small-n correction).
@@ -17,10 +15,15 @@ Every DE-based number in the challenge depends on its p-values being calibrated:
 
 `norm_ppf` is Acklam's approximation with one refinement step, in NumPy only.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/149-pvalue-calibration-diagnostics/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/149-pvalue-calibration-diagnostics/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -110,6 +113,8 @@ Every DE-based number in the challenge depends on its p-values being calibrated:
         "verdict": "inflated"
       }
     }
+
+</details>
 
 ## Reading the result
 Each generator makes 5000 p-values.

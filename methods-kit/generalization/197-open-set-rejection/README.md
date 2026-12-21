@@ -14,14 +14,15 @@ Flag cells for review when a reference atlas may lack a type present in the quer
 
 Compute uncertainty as one minus the largest class probability or distance as the smallest class-conditional Mahalanobis distance. Choose each cutoff using a held-out known-class quantile. The combined rule splits the allowed known-type rejection rate across the two criteria.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/197-open-set-rejection/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -81,6 +82,8 @@ python3 methods-kit/generalization/197-open-set-rejection/tool.py --seed 7
         "rejected_beyond_a_type": 0.972
       }
     }
+
+</details>
 
 ## Reading the result
 

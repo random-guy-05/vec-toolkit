@@ -1,21 +1,24 @@
 # Toolkit 016 — A rolling-origin backtest for extrapolation: the origins you test on decide the winner
 
-**Area:** Local validation and score prediction · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Extrapolating past the last observed stage can be backtested by pretending an earlier stage was the last and forecasting the next one or two. If expression programmes accelerate early and saturate late, early origins reward trend-following and late origins reward copying or damping. This item shows how the choice of origins decides which method looks best.
 
-## Why it matters for the next edition
+## When to use it
 Extrapolation tasks ask for a stage after the last training stage, where programmes may already be switching off or saturating. A backtest averaged over all origins is dominated by the early, fast-changing part of the series and can favour a method that is the worst at the target.
 
-## What the tool does
+## Method
 - Methods (`forecast`): `copy` (last stage), `linear` (last + h * last slope), `damped` (last + slope * sum of phi^k for k = 1..h, phi = 0.5).
 - `rolling_origin(data, origins, h)`: for each origin `o`, use only stages up to `o` to forecast `o + h` and report mean RMSE per method. A test confirms that stages after the evaluation stage are never used.
 - Data: 100 logistic programmes that switch on between stages 3.5 and 7.5, observed at stages 0 to 9 with noise; the unseen target is stage 9 + h. Origin windows: early (2 to 4), late (the last three origins that leave room for horizon h), all. 40 repetitions, horizons 1 and 2.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/016-rolling-origin-backtest/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/016-rolling-origin-backtest/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -89,6 +92,8 @@ Extrapolation tasks ask for a stage after the last training stage, where program
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - Horizon 1: early origins and all origins pick linear (RMSE 0.246 and 0.249, against copy 0.379 and 0.369). Late origins pick damped (0.226, against linear 0.259 and copy 0.378). On the unseen target, damped (0.129) and copy (0.138) beat linear (0.213).

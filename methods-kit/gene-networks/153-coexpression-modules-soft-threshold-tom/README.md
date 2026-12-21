@@ -14,14 +14,15 @@ Use modules to summarize coordinated variation across animal specimens or annota
 
 Raise absolute correlations to a positive power, then calculate shared neighbourhood strength relative to the smaller degree of each pair. Cluster one minus this overlap with average linkage and cut the resulting tree. The first principal component summarizes each module.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/153-coexpression-modules-soft-threshold-tom/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -82,6 +83,8 @@ python3 methods-kit/gene-networks/153-coexpression-modules-soft-threshold-tom/to
       "ari_plain_abs_correlation_vs_truth": 0.981,
       "ari_shuffled_truth_vs_truth": -0.006
     }
+
+</details>
 
 ## Reading the result
 

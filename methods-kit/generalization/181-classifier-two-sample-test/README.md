@@ -14,14 +14,15 @@ Check for a distribution difference between assays, donors or developmental stag
 
 Balance the two dataset sizes, assign binary dataset labels and predict them in stratified folds. Add squared features to detect variance shifts. Refit after permutations of the labels to build a null distribution of held-out accuracy.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/181-classifier-two-sample-test/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -64,6 +65,8 @@ python3 methods-kit/generalization/181-classifier-two-sample-test/tool.py --seed
       "rejection_rate_at_5pct_no_shift_40_reps": 0.05,
       "rejection_rate_at_5pct_with_shift_40_reps": 1.0
     }
+
+</details>
 
 ## Reading the result
 

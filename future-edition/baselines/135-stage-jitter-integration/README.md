@@ -1,23 +1,26 @@
 # Toolkit 135 — Predicting for a spread of stages instead of a single stage
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A target "stage" in a benchmark is usually a pool of specimens whose true developmental stages scatter around the nominal one. Even a perfect predictor evaluated at the nominal stage then has the right means but too little spread. This item integrates a stage-conditional sampler over a stage distribution, gives the exact extra variance under a linear drift, and measures when a distribution metric can tell the two apart.
 
-## Why it matters for the next edition
+## When to use it
 Extrapolated and interpolated targets (a later scRNA stage, an interpolated MERFISH embryo) are built from several embryos. Distribution-level metrics compare whole cell clouds, so a prediction that collapses every cell onto one stage is too narrow along each type's direction of change. Any temporal baseline that can sample cells at an arbitrary stage can be wrapped this way at no extra modelling cost.
 
-## What the tool does
+## Method
 - Truth: `n_specimens` specimens at `t_j ~ N(t*, s^2)`, cells pooled.
 - **Point prediction:** all cells sampled at `t*` (here from the true simulator, so it is the best possible point prediction).
 - **Integrated prediction:** cells sampled at 64 stratified stages `t* + s z_q`, with `z_q` the normal quantiles at `(q + 0.5)/64`.
 - Closed form (linear drift `mu_k(t) = a_k + b_k t`): the integrated within-type covariance is `Sigma_k + s^2 b_k b_k^T`, so each gene's variance rises by `s^2 b_kg^2`, and the population spreads with sd `s ||b_k||` along `b_k`. Means are unchanged to first order (a small composition-tilt term remains when composition drifts).
 - Over 12 repeats per spread: V-statistic energy distance and pseudobulk RMSE to the pooled truth (illustrative metrics, not the challenge's).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/135-stage-jitter-integration/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/135-stage-jitter-integration/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -102,6 +105,8 @@ Extrapolated and interpolated targets (a later scRNA stage, an interpolated MERF
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - `main_type_mean_gene_variance`: the integrated sample (and a 30,000-cell check) matches `closed_form_integrated`; the point prediction stays at `closed_form_point`; the pooled truth sits with the integrated prediction.

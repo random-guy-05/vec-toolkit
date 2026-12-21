@@ -4,20 +4,25 @@
 
 Most first-week time is lost on workflow, not modelling: which array goes where, which checks to run before saving, and how to tell whether a baseline is any good. This item walks through the whole loop once on an invented challenge (load training stages, build a baseline, self-check, score locally, save), so the steps are familiar before you touch real data.
 
-## Why it matters for the next edition
+## When to use it
 Every task type in the challenge (temporal scRNA, 3D MERFISH-style heart or embryo, perturbation) follows the same loop: training data in, one predicted cell population out. The toy here is a temporal extrapolation (two training stages, predict the next one), the same shape as a forward-in-time task. Run it once and you have a template for the order of operations. The real file formats, cell limits and metrics are on the official site and in veckit; this toy does not copy them.
 
-## What the tool does
+## Method
 1. **Data.** `make_toy_challenge` makes 3 cell types and 40 genes, 1000 cells at stages 1 and 2, and a hidden truth at stage 3. Type fractions change linearly with stage, per-type gene means drift log-linearly, counts are Poisson with log-normal sequencing depth.
 2. **Baselines.** `baseline_copy_last` copies stage 2. `baseline_trend` extrapolates the type fractions linearly (`f3 = f2 + step * (f2 - f1)`, clipped and renormalised) and each type's gene means log-linearly (`m3 = m2 * (m2 / m1) ** step`), then draws fresh Poisson counts while keeping each donor cell's depth.
 3. **Self-checks.** `check_prediction` tests: 2D, gene count, finite, non-negative, integer-valued, within a cell limit (1500 here, invented), no empty cells.
 4. **Local toy score.** Distance = RMS over genes of the differences in mean and SD of `log1p(counts per 1e3)`. Skill = `50 + 50 * (d_floor - d) / (d_floor - d_ceiling)`, with the floor = copy of the first training stage and the ceiling = one half of the truth against the other.
 5. **Save.** `save_bundle` writes a compressed `.npz` (pass `--out file.npz`).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/181-first-submission-walkthrough/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/181-first-submission-walkthrough/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -58,6 +63,8 @@ Every task type in the challenge (temporal scRNA, 3D MERFISH-style heart or embr
       "step5_saved": null,
       "note": "toy challenge and toy score; see the official site for real formats and metrics"
     }
+
+</details>
 
 ## Reading the result
 - The anchors are a floor distance of 0.5114 (copy the first stage) and a ceiling of 0.0923 (truth half against truth half).

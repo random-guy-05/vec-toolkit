@@ -1,23 +1,26 @@
 # Toolkit 158 — Empirical-Bayes shrinkage of noisy per-gene effects
 
-**Area:** Statistics and experimental design · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Per-gene effect estimates (fold changes, perturbation shifts) come with very different standard errors, and the genes with the largest estimates are partly large because of noise. Empirical Bayes estimates the distribution of true effects from all genes at once and shrinks each estimate toward it, by more when its standard error is large. This item implements a normal-prior shrinker and a mixture-prior shrinker with a point mass at zero, fitted by EM, which also returns the local false sign rate.
 
-## Why it matters for the next edition
+## When to use it
 Perturbation and stage-contrast tasks are built from per-gene effects measured in a few specimens, with large error for lowly expressed genes. A participant who picks the top genes by raw effect to calibrate a response, or to decide which genes a model must get right, selects the noisiest estimates, and the winner's-curse inflation is large (see below). Shrunken effects are better estimates of the underlying effect and carry an honest statement of sign certainty. The same shrinkage applies to any reference built from noisy per-gene contrasts.
 
-## What the tool does
+## Method
 Given estimates `b_g` with known standard errors `s_g` and the model `b_g ~ N(beta_g, s_g^2)`:
 - `normal_eb(b, s)`: prior `beta ~ N(0, tau^2)` with `tau^2 = mean(b^2 - s^2)` clipped at 0 (method of moments). Posterior mean `b tau^2 / (tau^2 + s^2)`.
 - `mixture_eb(b, s, grid=GRID)`: prior `sum_k pi_k N(0, sigma_k^2)` over the grid `sigma_k` in {0, 0.05, 0.1, 0.2, 0.4, 0.8, 1.6}, where `sigma_0 = 0` is a point mass at zero. Weights `pi_k` come from EM on the marginal likelihood `b_g ~ N(0, sigma_k^2 + s_g^2)`. It returns the weights, posterior means and the local false sign rate `lfsr_g = min(P(beta_g >= 0 | data), P(beta_g <= 0 | data))`, the posterior probability that the sign is wrong. It is in the spirit of adaptive shrinkage (ashr), without being that package.
 
 `simulate_effects` draws 2000 genes, 15% with `beta ~ N(0, 0.6^2)` and the rest exactly zero, with `s_g` log-uniform from 0.05 to 0.5.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/158-empirical-bayes-gene-effects/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/158-empirical-bayes-gene-effects/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -50,6 +53,8 @@ Given estimates `b_g` with known standard errors `s_g` and the model `b_g ~ N(be
         "wrong_sign_or_zero_rate": 0.0
       }
     }
+
+</details>
 
 ## Reading the result
 - 85.3% of the 2000 genes have a true zero effect; the fitted weight on the zero component is 0.8263. The remaining weight is on `sigma` 0.4 (0.0945) and 0.8 (0.0711).

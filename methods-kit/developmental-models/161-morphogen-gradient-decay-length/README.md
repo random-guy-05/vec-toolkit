@@ -1,7 +1,5 @@
 # Methods Kit 161 — Morphogen gradients from diffusion and degradation: decay length and scaling
 
-**Area:** Developmental models · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A morphogen that is made at one end of a tissue, spreads by diffusion and is removed at a constant rate forms a gradient. This item solves that 1D reaction–diffusion problem numerically, checks it against the closed-form solutions, and uses it to show three things a modeller needs: the decay length is sqrt(D/k), a change in source strength shifts a threshold boundary by lambda·ln(f), and a gradient only scales with tissue length if the decay length is tied to it.
 
 **Background:** Source–diffusion–degradation gradient (the "synthesis, diffusion, degradation" model) as a quantitative form of positional information; Wolpert, Journal of Theoretical Biology, 1969 (positional information) and Crick, Nature, 1970 (diffusion in embryogenesis). This is a minimal NumPy implementation of the standard model, not of any specific published software.
@@ -19,14 +17,15 @@ Equation on [0, L]: `dc/dt = D c_xx − k c`, with `c(0) = c0` and no flux at `x
 - Scaling with size: with fixed `D` and `k` the boundary position as a fraction of `L` falls like `1/L`. If `k` is set so that `λ ∝ L` (here `k = D/(λ0 L/L0)²`) the fractional position is constant.
 - For a source switched on at `t = 0` in a long tissue there is an exact transient (erfc form, see `transient_analytic`), used to check the time stepper.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/161-morphogen-gradient-decay-length/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -91,6 +90,8 @@ python3 methods-kit/developmental-models/161-morphogen-gradient-decay-length/too
         "sd_fitted_lambda_um": 0.171
       }
     }
+
+</details>
 
 ## Reading the result
 With D = 20 µm²/s and k = 0.02 /s the decay length is 31.623 µm; the log-linear fit of the numerical profile returns 31.624 µm. The maximum error against the cosh solution falls from 6.1e-4 (60 nodes) to 9.6e-6 (480 nodes), a factor of about 4 per doubling, which is second-order accuracy. The explicit run uses dt = 0.03125 s, below the stability limit of 0.0625 s, stays between 0 and c0, and ends within 9e-6·c0 of the steady state after 8/k. The transient at t = 2/k differs from the erfc closed form by 5e-5·c0. Raising the source by 2 moves the 10% threshold by 21.92 µm, which equals λ ln 2; a factor 4 moves it twice as far. In the scaling table the boundary sits at 0.384, 0.192 and 0.096 of L for fixed k as the tissue doubles, and at 0.192 for every size once k follows 1/L². With 10% log-normal noise on the profile, 200 fits give a mean decay length of 31.649 µm with a standard deviation of 0.171 µm.

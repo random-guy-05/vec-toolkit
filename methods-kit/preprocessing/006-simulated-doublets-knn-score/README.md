@@ -1,7 +1,5 @@
 # Methods Kit 006 — Simulated doublets and a kNN doublet score
 
-**Area:** preprocessing · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When two cells share a droplet or well, the resulting profile looks like a mixture of two cell types and can be mistaken for a new intermediate state, which is a particular risk in developmental data where intermediates are expected. This item implements the simulate-and-compare approach: build artificial doublets from the observed cells, embed all cells together, and score each observed cell by the fraction of artificial doublets among its neighbours.
 
 **Background:** Scrublet, Wolock, Lopez & Klein, Cell Systems 2019. A minimal NumPy implementation of the neighbour-fraction idea; it does not reproduce Scrublet's score rescaling or automatic threshold.
@@ -17,14 +15,15 @@ Droplet scRNA-seq of developing tissues, where a doublet of progenitor and diffe
 
 A heterotypic doublet lies between clusters, where artificial doublets are dense and real cells are sparse, so its score is near 1. A single cell inside a cluster has real neighbours around it. A homotypic doublet is two cells of the same type: after library normalisation it looks like a slightly less noisy cell of that type, so there is no signal to find. Default `k` is `0.5 sqrt(n_cells + n_artificial)`.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/006-simulated-doublets-knn-score/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -48,6 +47,8 @@ python3 methods-kit/preprocessing/006-simulated-doublets-knn-score/tool.py --see
         "recall_homotypic": 0.077
       }
     }
+
+</details>
 
 ## Reading the result
 There are 888 cells, 88 of them planted doublets: 62 heterotypic and 26 homotypic (random pairs; about 70% are heterotypic with three types). The AUC for heterotypic doublets against singlets is 0.996. For homotypic doublets it is 0.874, above 0.5 only because two cells' worth of counts is less noisy and sits nearer the cluster centre than a typical single cell, not because the method sees a mixture. Mean score is 0.439 for singlets (not 0, because artificial doublets also fall inside clusters and the pool is two-thirds artificial), 0.939 for heterotypic and 0.717 for homotypic doublets. Calling the top 88 scores recovers 96.8% of heterotypic doublets and 7.7% of homotypic ones, with precision 0.705 overall: the homotypic share caps what can be found.

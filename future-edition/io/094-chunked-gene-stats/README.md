@@ -4,20 +4,25 @@
 
 Per-gene means, variances, minima, maxima and non-zero counts are the first thing to compute on a large prediction or reference, and the `sum(x^2)/n - mean^2` shortcut fails in float32 when a column has a large offset. This item computes these statistics one row-chunk at a time with a stable merge formula and checks them against a full-matrix computation.
 
-## Why it matters for the next edition
+## When to use it
 Reference and prediction matrices can be too big to densify (tens of thousands of cells by thousands of genes), and the checks in the other items (state detection, distribution checks, centring) all start with column statistics. Some columns carry large offsets: uncentred coordinates, or intensity-like values. A naive float32 accumulation of those gives a wildly wrong variance, with no error raised.
 
-## What the tool does
+## Method
 `RunningStats` keeps `(n, mean, M2, min, max, nnz)` per gene. `update(chunk)` forms the same triple for the chunk and calls `merge`, which applies the pairwise formula of Chan et al.:
 
 `delta = mean_b - mean_a`, `mean = mean_a + delta * n_b / n`, `M2 = M2_a + M2_b + delta^2 * n_a * n_b / n`.
 
 The variance is `M2 / (n - ddof)`. The result equals the full-matrix value for any chunking. `chunked_stats(X, chunk_rows)` loops over row chunks and returns the stats plus per-cell totals; `X` can be an `np.memmap` or `np.load(..., mmap_mode="r")`, so only one chunk is in memory. `naive_var_float32` is the shortcut formula, for comparison.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/094-chunked-gene-stats/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/094-chunked-gene-stats/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -38,6 +43,8 @@ The variance is `M2 / (n - ddof)`. The result equals the full-matrix value for a
       "offset_genes_naive_rel_err": 20.9644,
       "offset_genes_chunked_rel_err": 1.17883e-14
     }
+
+</details>
 
 ## Reading the result
 - A 20,000 x 300 float32 matrix is held on disk as a memmap and processed in 1500-row chunks (1.72 MiB each, against 22.9 MiB for the whole matrix).

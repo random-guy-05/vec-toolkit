@@ -14,14 +14,15 @@ Use this as an inspectable example of fitting a continuous distribution for low-
 
 Add Gaussian noise of known scale, train a network to predict the negative noise, then divide by the noise standard deviation to estimate the score. Annealed Langevin updates use that score across a decreasing noise schedule.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/120-denoising-score-matching/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -74,6 +75,8 @@ python3 methods-kit/generative/120-denoising-score-matching/tool.py --seed 7
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 

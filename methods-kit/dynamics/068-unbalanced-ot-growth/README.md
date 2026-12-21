@@ -25,14 +25,15 @@ and `pi = diag(u) exp(-C/eps) diag(v)`. An infinite penalty fixes that marginal 
 
 The choice that matters is the pair of penalties. Each observed descendant should be accounted for, so `lam_b` is large; how much each ancestor sends out is what you want to learn, so `lam_a` is small. With equal penalties the two sides compromise: for a single pair at zero cost the plan mass is the geometric mean `sqrt(a b)`, so a three-fold growth difference is pulled towards 1. Masses must be on a common scale: here each cell weighs `1/n1` at both time points, so the total descendant mass is the population fold change.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/068-unbalanced-ot-growth/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -84,6 +85,8 @@ python3 methods-kit/dynamics/068-unbalanced-ot-growth/tool.py --seed 7
         "sqrt_ab": 1.0
       }
     }
+
+</details>
 
 ## Reading the result
 Two states of 150 cells each move apart between time points; state A triples and state B stays the same size (600 cells at t2), so the true growth ratio is 3.0. With equal penalties of 1 the recovered ratio is 1.5396, and with equal penalties of 10 only 1.1067: both underestimate the difference. Holding descendants nearly fixed (`lam_b = 100`) and relaxing ancestors moves the ratio up as `lam_a` falls: 1.9248 at 1, 2.8622 at 0.1 and 2.9955 at 0.01, with growth of A at 3.0072 and B at 1.0039. Balanced transport with normalised masses gives a ratio of exactly 1.0, since every row is forced to its own mass. The solver matches the single-pair closed form `exp((lam_a log a + lam_b log b - c)/(eps + lam_a + lam_b))` to 10 decimals, and with equal penalties at zero cost it gives the geometric mean 1.0.

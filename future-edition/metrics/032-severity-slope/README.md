@@ -6,16 +6,21 @@ A severity slope asks whether a predicted perturbation has the right overall siz
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.
 
-## Why it matters for the next edition
+## When to use it
 For the perturbation task, a score that asks for magnitude can have a ceiling below 100 on the skill scale because the truth itself has finite cells. A participant who sees their severity at 0.7 may be doing as well as possible. It also matters for which direction the regression runs and whether genes were selected using the truth.
 
-## What the tool does
+## Method
 `severity_slope(d_pred, d_true, mask=None) = sum(dp * dt) / sum(dt^2)`, a least-squares slope through the origin of prediction on truth. If the truth is observed with noise (`dt = delta + N(0, se^2)` on every gene) and the prediction is exact, the expected slope to first order is `sum(delta^2) / (sum(delta^2) + G * se^2)` (`expected_dilution`). The simulated truth has 500 genes, 100 with effects ~ N(0, 0.6^2). Results are means over 100 replicates.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/032-severity-slope/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/032-severity-slope/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -33,6 +38,8 @@ For the perturbation task, a score that asks for magnitude can have a ceiling be
       },
       "note": "illustrative reimplementation; check veckit for the official definition"
     }
+
+</details>
 
 ## Reading the result
 - A prediction at exactly half the truth gives 0.5, an exact answer.

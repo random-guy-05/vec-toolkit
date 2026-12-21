@@ -14,14 +14,15 @@ Use donor-level ratios for positive morphology or expression summaries measured 
 
 For each donor subtract the log of the control mean from the log of the treatment mean. Average these log effects and exponentiate. Resample entire donor pairs for a percentile interval.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/perturbation-modelling/129-donor-stratified-response-ratios/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -34,6 +35,8 @@ python3 methods-kit/perturbation-modelling/129-donor-stratified-response-ratios/
       ],
       "cell_weighted_ratio": 1.533
     }
+
+</details>
 
 ## Reading the result
 

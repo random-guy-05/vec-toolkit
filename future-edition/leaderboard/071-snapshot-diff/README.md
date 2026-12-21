@@ -1,13 +1,11 @@
 # Toolkit 071 — Diff two saved leaderboard snapshots
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A leaderboard is a moving target. If you save the public board as JSON now and then, a diff shows what changed between saves: new rows, rows that disappeared, rows rescored in place, rows renamed, new teams, and how best ranks moved. This item implements that diff on synthetic snapshots (invented teams).
 
-## Why it matters for the next edition
+## When to use it
 Rescoring, removals and renames are normal events on a live board (a scoring fix, a disqualification review, a team editing a label), but they change the history that later analyses assume. A snapshot diff lets participants and organisers keep an audit trail of such changes without any access beyond the public page, and lets analyses state which snapshot they used.
 
-## What the tool does
+## Method
 Rows are dictionaries with `team`, `track`, `model`, `scored_at` and a `metrics` dictionary. `diff(a, b)`:
 - keys rows by `(team, track, model, scored_at)`; keys only in B are `added`, only in A are `removed`;
 - matches an unmatched removed row to an unmatched added row on `(team, track, scored_at, metric tuple)`, and reports it as `renamed`;
@@ -15,10 +13,15 @@ Rows are dictionaries with `team`, `track`, `model`, `scored_at` and a `metrics`
 - reports `new_teams`, `gone_teams` and `rank_moves_up_positive` (change of every team's best-row rank, by the mean over metrics).
 The CLI also accepts two JSON files: `tool.py --a a.json --b b.json`.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/071-snapshot-diff/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/071-snapshot-diff/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -104,6 +107,8 @@ The CLI also accepts two JSON files: `tool.py --a a.json --b b.json`.
         "new_team": "Maple"
       }
     }
+
+</details>
 
 ## Reading the result
 - Snapshot A has 36 rows. Snapshot B has 41: six rows added (`n_added: 6`), one removed, one rescored, one renamed.

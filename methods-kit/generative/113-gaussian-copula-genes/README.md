@@ -1,7 +1,5 @@
 # Methods Kit 113 — Gaussian-copula simulation of gene–gene dependence
 
-**Area:** generative · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A simulator that draws every gene from its own count distribution reproduces each gene's mean, variance and zero fraction, and produces cells with no co-expression at all. A Gaussian copula adds gene–gene dependence without touching the per-gene distributions. This item fits negative-binomial marginals, estimates the copula correlation from counts and simulates new cells, all in NumPy.
 
 **Background:** Copulas and the split of a joint distribution into marginals plus a copula (Sklar, 1959, Publications de l'Institut de Statistique de l'Université de Paris); Gaussian-copula simulation of single-cell counts as in scDesign2 (Sun, Song, Li & Li, Genome Biology 2021). This is a minimal NumPy implementation of the idea, with moment-fitted NB marginals and a single cell population.
@@ -18,14 +16,15 @@ A simulator that draws every gene from its own count distribution reproduces eac
 4. Simulation. z ~ N(0, R), u = Phi(z), y = smallest k with F(k) >= u for each gene.
 - Phi uses `math.erfc` (accurate in the lower tail); Phi^-1 uses Acklam's rational approximation plus one Newton step; NB CDFs come from the pmf recurrence p(k+1) = p(k) (k + r)/(k + 1) · mu/(mu + r).
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/113-gaussian-copula-genes/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -57,6 +56,8 @@ python3 methods-kit/generative/113-gaussian-copula-genes/tool.py --seed 7
         "max_abs_error_zero_fraction": 0.027
       }
     }
+
+</details>
 
 ## Reading the result
 The observed data are 2000 cells and 20 genes with NB marginals (means 1–30, sizes 1–8). Genes 0–5 form a module with latent correlation 0.7; the other genes are independent. Both simulations generate 2000 cells from the fitted model.

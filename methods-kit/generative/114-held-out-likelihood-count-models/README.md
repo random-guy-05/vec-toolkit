@@ -14,14 +14,15 @@ Use this when comparing count distributions or choosing the number of latent cel
 
 Fit each family and component count on training rows. For each evaluation row, sum over the mixture components in log space. Compare models by the mean log-likelihood per cell and estimate the standard error of the row-wise differences.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/114-held-out-likelihood-count-models/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -106,6 +107,8 @@ python3 methods-kit/generative/114-held-out-likelihood-count-models/tool.py --se
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

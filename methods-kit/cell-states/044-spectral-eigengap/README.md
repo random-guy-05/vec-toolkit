@@ -14,14 +14,15 @@ Separate curved cell states whose coordinates overlap under Euclidean centroid c
 
 For adjacency A and degree matrix D, form L = I - D^(-1/2) A D^(-1/2). Inspect the gap after each of the smallest eigenvalues, then cluster row-normalised eigenvectors with k-means.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/044-spectral-eigengap/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -52,6 +53,8 @@ python3 methods-kit/cell-states/044-spectral-eigengap/tool.py --seed 7
       },
       "zero_eigenvalues_of_3_component_graph": 3
     }
+
+</details>
 
 ## Reading the result
 

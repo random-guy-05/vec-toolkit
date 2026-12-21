@@ -1,13 +1,11 @@
 # Toolkit 001 — Calibrating a local proxy score onto board scores with leave-one-out error
 
-**Area:** Local validation and score prediction · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
+How close will a local score come to the leaderboard score for a new submission? Fit a line to submissions with both scores, then leave each submission out in turn and measure the prediction error.
 
-A team builds a local scorer, but its numbers are not on the board's scale. If a few files have known board scores ("anchors"), the proxy can be mapped onto the board scale with a line per metric. The open question is how wrong that map will be for a new file. This item fits the line and reports the leave-one-out (LOO) error, which is the honest answer to that question.
-
-## Why it matters for the next edition
+## When to use it
 Every task type (temporal scRNA, 3D MERFISH heart and embryo interpolation/extrapolation, perturbation) has several metrics, and the board gives only a limited number of scored submissions. A participant who can predict a file's board score within a known error can spend those submissions on the files that matter. Per-metric skill scores run from 50 (floor) to 100 (split-half ceiling), so each metric has its own offset and slope against a local proxy.
 
-## What the tool does
+## Method
 For each metric, with proxy `x` and board score `y` on `n` anchors:
 
 1. Fit `y = a + b x` by least squares.
@@ -16,10 +14,15 @@ For each metric, with proxy `x` and board score `y` on `n` anchors:
 
 The CLI simulates four metrics whose proxies are `a + b * real + file-specific mismatch`, uses 8 anchors, and predicts 3 held-out candidate files. Illustrative only: no official metric is implemented here (see veckit, github.com/aristoteleo/veckit, for the official definitions).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/001-anchor-linear-calibration/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/001-anchor-linear-calibration/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -72,6 +75,8 @@ The CLI simulates four metrics whose proxies are `a + b * real + file-specific m
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - The raw proxy is far off the board scale: `raw_mae` is 5.12 (de_score), 4.30 (mmd), 2.16 (variogram) and 5.37 (neighbourhood). After the per-metric line the LOO error is 2.09, 1.66, 0.96 and 1.42.

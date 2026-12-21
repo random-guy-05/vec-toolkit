@@ -1,23 +1,26 @@
 # Toolkit 003 — Calibrate each metric separately, then aggregate
 
-**Area:** Local validation and score prediction · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 The board score is an aggregate of per-metric skill scores. A local proxy aggregate weights the metrics by how strongly each proxy responds, which is not the board's weighting. Calibrating the aggregate in one step then fails for files whose metric profile differs from the anchors'. This item shows the effect and the fix.
 
-## Why it matters for the next edition
+## When to use it
 Tasks such as the 3D MERFISH ones are scored on several metrics at once. A file that is strong on one metric and weak on another can have the same board aggregate as another file with the opposite profile, but a different proxy aggregate. Per-metric calibration is the cheap way to avoid that.
 
-## What the tool does
+## Method
 - Board aggregate: `y_agg = sum_m w_m y_m` with equal weights. Proxy for metric `m`: `x_m = c_m + s_m y_m + noise`.
 - One-step: fit `y_agg ~ a + b * x_agg` where `x_agg = sum w_m x_m` (`loo_aggregate`).
 - Per-metric: fit `y_m ~ a_m + b_m x_m` separately, predict each, then aggregate (`loo_per_metric`).
 - `effective_proxy_weights(slopes)`: `w_m s_m / sum(w s)`, the share of the proxy aggregate's variation that each metric contributes.
 - Simulation: 5 metrics, 10 anchor files, 30 repetitions. Case 1: unequal slopes (0.3 to 1.6). Case 2: all slopes equal to the mean.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/003-per-metric-calibration/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/003-per-metric-calibration/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -48,6 +51,8 @@ Tasks such as the 3D MERFISH ones are scored on several metrics at once. A file 
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - Unequal slopes: LOO MAE is 1.30 for aggregate calibration and 0.59 for per-metric calibration, a bit under half the error.

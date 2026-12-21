@@ -14,14 +14,15 @@ Adjust normalized expression across multiple technical runs when biological grou
 
 The run first fits a common biological design and standardizes each gene. It estimates batch mean shifts γ and variance factors δ², then shrinks effects toward a normal prior and scales toward an inverse-gamma prior. It transforms the observations back to the expression scale and restores the modeled biological covariates.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/013-empirical-bayes-location-scale-batch/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -82,6 +83,8 @@ python3 methods-kit/preprocessing/013-empirical-bayes-location-scale-batch/tool.
         "type_left_out": 0.792
       }
     }
+
+</details>
 
 ## Reading the result
 

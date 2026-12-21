@@ -1,13 +1,11 @@
 # Toolkit 138 — Filling a target 3D geometry with types and expression from a reference stage
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 For a spatial task you often have, or have predicted, the cell positions of the target stage, plus a measured spatial reference at a nearby stage. The simplest useful baseline fills each target position with the type and expression of nearby reference cells. This item does that by kNN in normalised coordinates, shows what goes wrong in raw coordinates once the tissue has grown, and shows the trade-off in the number of neighbours.
 
-## Why it matters for the next edition
+## When to use it
 3D MERFISH heart and embryo tasks at an interpolated or extrapolated stage need expression at every predicted position. Geometry and expression are often built separately; this is the join between them. The join can lose a lot if the coordinate frames are not matched, or if the neighbourhood is too small (noisy) or too large (spatial gradients wiped out).
 
-## What the tool does
+## Method
 Simulator: an ellipsoidal tissue whose size grows as `R(t) = exp(growth * t)`; cell type is set by the normalised anterior-posterior coordinate `u = x / (2R)` (four bands), and expression has a type mean plus a spatial gradient `grad_g * u`.
 
 - **Normalisation:** centre each cloud on its centroid, then divide by its RMS radius (`rms`, default) or per-axis sd (`axis`). `raw` uses coordinates as they are.
@@ -17,10 +15,15 @@ Simulator: an ellipsoidal tissue whose size grows as `R(t) = exp(growth * t)`; c
 
 Evaluation against the truth at t1: label accuracy, per-cell expression RMSE against the true cells, and RMSE against the noise-free mean (type mean plus gradient), which isolates the predictable part. These are illustrative checks, not challenge metrics.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/138-spatial-expression-transfer/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/138-spatial-expression-transfer/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -81,6 +84,8 @@ Evaluation against the truth at t1: label accuracy, per-cell expression RMSE aga
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - Normalised kNN keeps about 92% label accuracy whatever the growth, because positions only rescale. Raw coordinates fall from about 96% (no growth) to 66% when the tissue is 2.7x larger.

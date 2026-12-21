@@ -1,23 +1,26 @@
 # Toolkit 078 — Dependency-free SVG plots of a leaderboard
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Two static SVG writers built from strings, with no plotting library: a dot-and-interval plot (one row per team, sorted by score, with a bar for a noise interval) and a per-metric percentile heatmap. Both follow light and dark colour schemes, escape team names and parse as XML. The demo draws a synthetic board of invented teams.
 
-## Why it matters for the next edition
+## When to use it
 A board is more honest with its uncertainty on the page. A dot with an interval tells a reader that two close teams are not separated; a heatmap shows who is strong in which metric, which a single column hides. Plain SVG files can be saved, embedded in a report or a README, and opened in any browser without a plotting stack.
 
-## What the tool does
+## Method
 - `dot_interval_svg(names, score, lo, hi, title)`: rows sorted by score, a dot at the score, a bar from `lo` to `hi`, and a `<title>` tooltip with the exact values and rank. Axis ticks come from `nice_ticks`.
 - `metric_heatmap_svg(names, metrics, values, title)`: teams by metrics; each cell is coloured by the team's percentile inside that metric (`percentile_ranks`, ties averaged) on a seven-step single-hue ramp, with the value in a tooltip. Rows are sorted by mean score.
 - Colours are CSS custom properties with a `prefers-color-scheme: dark` override, the ramp is reversed in dark mode so high values stay the most contrasting, and names are escaped (the demo has a team called `Dahlia & <Co>` to test it).
 - `run(seed, out_dir)` builds both plots, checks that they parse as XML and optionally writes them.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/078-svg-leaderboard-plot/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/078-svg-leaderboard-plot/tool.py --seed 7
+```
     python3 future-edition/leaderboard/078-svg-leaderboard-plot/tool.py --seed 7 --out-dir /tmp/lb_svg   # also writes the two .svg files
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -54,6 +57,8 @@ A board is more honest with its uncertainty on the page. A dot with an interval 
         "Maple"
       ]
     }
+
+</details>
 
 ## Reading the result
 - The 16-team board produces a dot-and-interval plot with 16 circles (6,500 bytes) and a heatmap with 120 rectangles (19,948 bytes). The count of 120 is 16 teams x 7 metrics = 112 cells, plus 1 background rectangle and 7 legend swatches.

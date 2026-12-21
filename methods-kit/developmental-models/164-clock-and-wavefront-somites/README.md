@@ -16,14 +16,15 @@ Predicting how segment size should change when the clock period or the speed of 
 - Simulation: phases are time-stepped (`dt = T/400`, so the front time is found to within `dt` and a segment edge to within `v dt`), each cell stops when the front reaches it, and boundaries are placed where the cycle number (the integer part of the frozen phase) changes.
 - Independent period noise between neighbouring cells moves the frozen phase by up to (number of cycles passed) × (relative period sd), so cells near a boundary fall on either side of it at random.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/164-clock-and-wavefront-somites/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -80,6 +81,8 @@ python3 methods-kit/developmental-models/164-clock-and-wavefront-somites/tool.py
         }
       }
     }
+
+</details>
 
 ## Reading the result
 With T = 30 min and v = 2 µm/min the segment length is 59.958 µm (predicted 60). A front twice as fast gives 120 µm, a clock with half the period gives 29.984 µm (predicted 30): both follow v·T. A phase wave travelling with the front at c = +10 µm/min gives 74.938 µm (predicted 75) and one travelling against it at c = −10 gives 50.0 µm (predicted 50). Without noise there are 9 boundaries in the 600 µm axis, as expected. Even a 0.5% period difference between neighbouring cells gives 68 detected boundaries instead of 9, 2% gives 266 and 5% gives 650: independent clocks cannot make clean boundaries, which is why real segmentation needs neighbouring cells to synchronise.

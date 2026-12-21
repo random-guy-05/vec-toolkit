@@ -1,13 +1,11 @@
 # Toolkit 140 — A harness that scores simple temporal baselines across scenarios, relative to copy-last
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Whether a temporal baseline is "good" depends on the scenario: a trend that wins on a steady drift loses when nothing changes, and a short horizon hides differences that a long one exposes. This harness runs a fixed set of simple baselines over five synthetic scenarios, scores them against the known truth, and reports skill relative to copy-last-stage. You can register your own baseline and get the same table.
 
-## Why it matters for the next edition
+## When to use it
 Temporal scRNA extrapolation and interpolated or extrapolated spatial stages are judged on several metric families at once. A new method should be shown to beat the simple baselines in more than one regime, on more than one metric, over more than one replicate. A harness with known truth makes that check cheap before any real data is touched, and makes regime dependence visible.
 
-## What the tool does
+## Method
 Scenarios (training stages 0-4, 500 cells per stage, 3 replicate worlds each):
 
 | scenario | change from default simulator | target |
@@ -27,10 +25,15 @@ Baselines (all inline, `fn(train, t_target, rng, K) -> (labels, X)`):
 
 Metrics against the truth: composition-weighted type-mean RMSE, composition L1, and energy distance on all cells (illustrative, not challenge metrics). Skill is `1 - mean error / mean error of copy_last` over replicates, so copy-last is 0 by construction and positive means better. The full output (`--full`) adds error means, error sd and the number of replicates where each baseline beat copy-last on each metric.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/140-baseline-harness/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/140-baseline-harness/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -240,6 +243,8 @@ Metrics against the truth: composition-weighted type-mean RMSE, composition L1, 
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - On a linear drift the trend is the best non-oracle baseline in every metric, and its lead grows with horizon (type-mean skill about 0.63 at h=1, 0.88 at h=3) because copy-last's bias grows with horizon and the trend's does not.

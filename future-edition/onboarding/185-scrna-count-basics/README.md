@@ -4,20 +4,25 @@
 
 A single-cell RNA counts matrix is mostly zeros, and cells differ several-fold in total counts. Newcomers often read the zeros as "gene off" and the depth differences as biology. This item shows, on synthetic negative-binomial counts, that genes detected per cell tracks depth and that the zero fraction of each gene is largely predicted by sampling at that gene's mean.
 
-## Why it matters for the next edition
+## When to use it
 Temporal scRNA and perturbation tasks ask for predicted count matrices. A prediction with the right gene means but the wrong depth distribution or the wrong zero pattern will look different to any distribution-level metric. Knowing what the zeros are lets you generate counts that look like the real thing instead of adding an ad hoc "dropout" step.
 
-## What the tool does
+## Method
 Counts are simulated as `X_cg ~ Poisson(lambda)`, `lambda ~ Gamma(theta, s_c m_g / theta)`, which is a negative binomial (NB) with mean `s_c m_g` and variance `mu + mu^2 / theta`. Then `describe_counts(X)`:
 - size factors `s_c = library_c / mean(library)`;
 - one global dispersion by the method of moments: `E[X^2] - E[X] = (1 + 1/theta) E[s^2] m^2`, pooled over genes with mean above 0.05;
 - predicted zero fraction per gene: Poisson `mean_c exp(-s_c m_g)`, NB `mean_c (1 + s_c m_g / theta)^(-theta)`;
 - the mean absolute error of each prediction against the observed zero fraction.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/185-scrna-count-basics/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/185-scrna-count-basics/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -80,6 +85,8 @@ Counts are simulated as `X_cg ~ Poisson(lambda)`, `lambda ~ Gamma(theta, s_c m_g
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - Library sizes run from 281.9 to 1480.1 counts between the 5th and 95th percentiles. Genes detected per cell (113 to 234) follow depth closely: correlation 0.9698 with log library size.

@@ -4,19 +4,24 @@
 
 The flag statistic for a pair of rows from different teams is the tie evidence in bits (the sum of `log2(N / multiplicity)` over metrics where they tie exactly). What threshold is "high"? This item sets it from a permutation null: shuffle the metric columns, recompute the maximum pair score, and take the 95th percentile of that maximum as a threshold with about a 5% family-wise false-flag rate for the whole board. Teams are invented.
 
-## Why it matters for the next edition
+## When to use it
 A threshold picked by feel gives a false-flag count nobody knows. When lattice and capped columns are included, analytic base rates are awkward, and a permutation null handles them without extra assumptions. It also exposes a subtlety: metrics are correlated through team quality, so a plain column shuffle underestimates how often two similar-quality rows tie on several columns. Flags are evidence for review, not proof; public numbers cannot separate a shared recipe from a shared account.
 
-## What the tool does
+## Method
 - `pair_scores(vals, team, cols)`: bits for every cross-team pair with at least one exact tie in `cols`.
 - `permute_columns(vals, rng, strata)`: permute every column independently, within strata of the row mean (10 quantile strata by default) to keep the quality dependence. `n_strata=0` gives the plain column shuffle.
 - `null_max(vals, team, cols, n_perm, rng)`: the maximum pair score on each permuted board.
 - The threshold is the 95th percentile of those maxima (`method="higher"`), compared with a naive fixed threshold of 8 bits. The demo reports it for `continuous_only` columns and for `all_metrics` (with lattice and capped columns), on a 300-row board with three planted pairs.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/077-permutation-flag-fpr/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/077-permutation-flag-fpr/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -102,6 +107,8 @@ A threshold picked by feel gives a false-flag count nobody knows. When lattice a
         "naive_flags_on_one_null_board": 22
       }
     }
+
+</details>
 
 ## Reading the result
 - Continuous columns only: the null maximum has median and 95th percentile 7.23 bits, which is one chance tie. The calibrated threshold is 7.23, so a pair needs more than a single tie to be flagged. All 3 planted pairs are flagged (28.92, 14.46 and 14.46 bits), and a fixed 8-bit threshold gives 0 flags on one permuted board.

@@ -14,14 +14,15 @@ Identify cells whose predictions need review because they have unusual combinati
 
 Fit mean and scale on reference cells. Compare standardized distances to nearest reference cells against a leave-one-out distance quantile. Also compute leverage in the reference design and a simple range check per feature.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/190-applicability-domain/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -55,6 +56,8 @@ python3 methods-kit/generalization/190-applicability-domain/tool.py --seed 7
         "median_error_not_flagged_by_knn": 0.149
       }
     }
+
+</details>
 
 ## Reading the result
 

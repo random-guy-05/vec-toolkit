@@ -1,13 +1,11 @@
 # Toolkit 142 — Mann–Whitney U is not a test of the mean, so DE rules add a mean-shift threshold
 
-**Area:** Statistics and experimental design · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 The Mann–Whitney U test asks whether `P(X > Y) + 0.5 P(X = Y)` differs from 1/2. It does not ask whether the means differ. This item builds four classes of genes with known truth (null, pure shift, shape change with equal means, outlier-driven mean change) and shows which rule calls which class: rank test plus Benjamini–Hochberg alone, a mean threshold alone, or both together.
 
-## Why it matters for the next edition
+## When to use it
 The challenge's DE metrics combine a Mann–Whitney U test, BH correction and a |Δ mean log| ≥ 0.25 threshold. A participant who optimises "the DE gene set" needs to know what that combined rule rewards. A prediction that changes the detection rate and level of a gene without changing its mean is significant on ranks but dropped by the threshold; a prediction that adds a few high outlier cells moves the mean but not the ranks. Knowing which genes can enter the called set under each reading tells you which predicted effects are worth modelling for perturbation, extrapolation and interpolation tasks.
 
-## What the tool does
+## Method
 `de_calls(x, y, alpha=0.05, min_delta=0.25)` takes two cells-by-genes matrices on a log scale and returns, per gene, the AUC, the tie-corrected normal-approximation p, the BH q, `delta = mean(y) - mean(x)`, and three boolean masks: `mwu_bh` (q < alpha), `delta_only` (|delta| ≥ min_delta) and `combined` (both).
 
 `simulate_panel` makes 60 genes in each class with 400 cells per group:
@@ -16,10 +14,15 @@ The challenge's DE metrics combine a Mann–Whitney U test, BH correction and a 
 - shape: detection 0.9 to 0.3 and level 1 to 3, which cancels in the mean while the rank distribution changes.
 - outlier: 5% of cells gain +7, which moves the mean by about +0.35 but barely moves ranks.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/142-mwu-is-not-a-mean-test/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/142-mwu-is-not-a-mean-test/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -57,6 +60,8 @@ The challenge's DE metrics combine a Mann–Whitney U test, BH correction and a 
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - Null genes: mean AUC 0.5003 and 1.7% pass the rank test, but none pass the mean threshold or the combined rule in this run.

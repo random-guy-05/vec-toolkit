@@ -1,13 +1,11 @@
 # Toolkit 180 — Graded reproduction report: byte-identical, value-identical, within tolerance or not reproduced
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 "Did the rebuild reproduce the submission?" deserves a graded answer. A rebuilt .npz can differ in bytes but hold identical arrays (container metadata, member order), differ in the last float bits (another BLAS or summation order), or hold different predictions. One yes/no hides these differences.
 
-## Why it matters for the next edition
+## When to use it
 Rebuilding a heart, embryo or perturbation submission on another machine often gives within-tolerance rather than byte-identical results. A graded report states what was found and how large the differences are, and an explicit tolerance means that the claim made in a disclosure can be checked by anyone with the same files.
 
-## What the tool does
+## Method
 Levels: 3 `byte_identical`, 2 `value_identical`, 1 `within_tolerance`, 0 `not_reproduced`.
 
 `compare_file(ref, new, rtol, atol)`: equal bytes give level 3. Otherwise the files are read as `.npy`/`.npz`; different array names, shape or dtype give 0; equal arrays (NaN equal to NaN) give 2; float arrays that differ are checked with `np.isclose(rtol, atol)` and give 1 if all entries are inside, else 0; integer or other arrays that differ give 0. Evidence per array includes `max_abs_diff`, `max_rel_diff` (null if not finite), `fraction_changed` and `fraction_outside_tolerance`.
@@ -16,10 +14,15 @@ Levels: 3 `byte_identical`, 2 `value_identical`, 1 `within_tolerance`, 0 `not_re
 
 The demo builds a reference and four rebuilds: same code, `.npz` members written in the other order, a float32 embedding accumulated in a different order, and a different seed.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/180-graded-reproduction-report/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/180-graded-reproduction-report/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -68,6 +71,8 @@ The demo builds a reference and four rebuilds: same code, `.npz` members written
         "| `submission.npz` | within_tolerance | embedding: {\"fraction_changed\": 0.7866666666666666, \"fraction_outside_tolerance\": 0.0, \"max_abs_diff\": 2.86102294921875e-06, \"max_rel_diff\": 3.148306211258343e-05} |"
       ]
     }
+
+</details>
 
 ## Reading the result
 - `same_code` is `byte_identical`; reordering the `.npz` members gives `value_identical` (different bytes, equal arrays).

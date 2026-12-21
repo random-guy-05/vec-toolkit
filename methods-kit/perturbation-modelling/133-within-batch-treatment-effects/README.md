@@ -14,14 +14,15 @@ Use overlap diagnostics when you inherit observations processed across plates, d
 
 Calculate the mean treatment-control contrast within each batch, then average using weight n1 n0 / (n1 + n0). This is equivalent to a least-squares adjustment with batch indicators under a common effect and equal observation variance.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/perturbation-modelling/133-within-batch-treatment-effects/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -53,6 +54,8 @@ python3 methods-kit/perturbation-modelling/133-within-batch-treatment-effects/to
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 

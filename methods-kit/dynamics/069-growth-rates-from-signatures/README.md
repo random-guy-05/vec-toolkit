@@ -26,14 +26,15 @@ Population models and transport between time points need a growth rate for every
 
 The bounds, centres and slope are modelling choices, not estimates; set them from known doubling times of your system where you can.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/069-growth-rates-from-signatures/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -60,6 +61,8 @@ python3 methods-kit/dynamics/069-growth-rates-from-signatures/tool.py --seed 7
       },
       "rate_bounds_respected": true
     }
+
+</details>
 
 ## Reading the result
 In 1500 synthetic cells over 600 genes, proliferating cells raise a 30-gene proliferation signature 1.3-fold and apoptotic cells raise a 30-gene apoptosis signature 1.4-fold. The proliferation score separates proliferating cells with AUC 0.9722 and the apoptosis score separates apoptotic cells with AUC 0.9787. A null signature of 30 highly expressed genes with no biology behind it sits 1.3997 above the global mean when scored raw, but 0.015 after control subtraction. Mean net growth is 0.077 for quiescent, 0.5477 for proliferating and -0.6974 for apoptotic cells, so after one time unit a cell is expected to leave 1.0974, 1.786 and 0.5316 descendants on average. All rates stay inside their bounds.

@@ -1,21 +1,24 @@
 # Toolkit 159 — Nested cross-validation: the CV score of the configuration you picked is optimistic
 
-**Area:** Statistics and experimental design · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 If you try many configurations (feature sets, regularisation, hyperparameters, blend weights) and report the cross-validated error of the winner, that number is biased low. The winner was chosen partly because its folds happened to be easy. Nested cross-validation puts the whole selection procedure inside an outer loop, so the outer error estimates the error of "select, then refit". This item compares the two on a ridge regression problem where the true error can be measured on a large fresh sample.
 
-## Why it matters for the next edition
+## When to use it
 Tuning a prediction method on a few held-out stages, specimens or crops and then quoting the best configuration's held-out score is the same selection effect. The more configurations tried and the fewer the held-out units, the larger the optimism. A participant can use nested CV, or a held-out unit never touched during selection, to see what the procedure is worth before spending a scored submission on it.
 
-## What the tool does
+## Method
 `select(X, y, configs, folds)` returns the configuration with the lowest k-fold CV error and that error. `nested_cv_error(X, y, configs, rng, outer=5, inner=5)` runs the same selection inside each outer training set, refits the winner on that training set and scores it on the outer test fold. `ridge_fit` is ridge regression with an unpenalised intercept, solved in closed form.
 
 The problem: 60 samples, 30 standard-normal features, two of which carry signal (coefficients 0.3 and 0.2), noise sd 1. The configurations are 60 random subsets of 5 features crossed with ridge penalties 0.1, 3 and 30 (180 in all). For each replicate, the true error of the selected model is measured on 5000 fresh samples. The irreducible MSE is 1.0 and predicting the mean gives `1 + 0.3^2 + 0.2^2 = 1.13`.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/159-nested-cross-validation/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/159-nested-cross-validation/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -44,6 +47,8 @@ The problem: 60 samples, 30 standard-normal features, two of which carry signal 
       "bias_nested_cv": 0.0477,
       "fraction_reps_selected_cv_below_true": 0.85
     }
+
+</details>
 
 ## Reading the result
 Averages are over 20 replicates.

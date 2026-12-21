@@ -4,19 +4,24 @@
 
 Two accounts with an identical row (every metric the same to four decimals) hold the same output file or the same result of a deterministic pipeline. This item groups rows by their full metric tuple, calls the earliest row the origin, and classifies each cross-account repeat from public fields only. Accounts here are synthetic.
 
-## Why it matters for the next edition
+## When to use it
 A board is easier to trust if repeats can be told apart. The same file uploaded twice within minutes is different from a weak account jumping late in the period onto a row another account posted days earlier, and both are different from a single account resubmitting its own file. The classes give a reviewer something to look at first. They do not say how the file reached the second account.
 
-## What the tool does
+## Method
 `find_copies(acct, times, vals, co_minutes=60, late_frac=0.85, z_jump=3)`:
 - Groups rows by the full metric tuple. Within a group, the earliest row is the origin.
 - Same-account repeats go to `self_duplicates` (benign).
 - Cross-account repeats are `co-submission` if they arrive within `co_minutes` of the origin, `late jump` if they arrive in the last 15% of the period and the copying account's best score rises far beyond its own history (robust z of the jump against its own previous improvements, using the median and MAD), and otherwise `cross-account copy`.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/067-row-copy-late-jump/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/067-row-copy-late-jump/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -54,6 +59,8 @@ A board is easier to trust if repeats can be told apart. The same file uploaded 
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - The board has 250 rows from 33 accounts over 30 days, with three planted situations.

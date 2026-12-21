@@ -1,13 +1,11 @@
 # Toolkit 096 — Explaining what changed between two versions of a prediction
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Before re-uploading a revised prediction, you want to know that the only differences are the ones you meant. This item aligns two versions by cell id and gene name and reports added and removed cells and genes, whether the files differ only by row or column order, which genes changed and by how much, and how the coordinates moved.
 
-## Why it matters for the next edition
+## When to use it
 Files evolve through many small edits: a different cap, a re-sorted matrix, a gene-wise rescaling, a shifted coordinate frame. Compare by position and a re-sort looks like a total change; compare by name and a real change in four genes is easy to see. A coordinate translation or rescale is a one-line description rather than a thousand moved cells. This is a pre-flight check for any task.
 
-## What the tool does
+## Method
 `diff_submissions(A, genes_a, cells_a, B, genes_b, cells_b, coords_a=None, coords_b=None, atol=1e-6, top=10)`:
 - Aligns on the common cell ids and gene names (names must be unique).
 - Reports `cells_added`, `cells_removed`, `genes_added`, `genes_removed`, whether the order of common cells or genes changed, `n_genes_changed`, `n_cells_changed` (entries differing by more than `atol`) and `max_abs_diff`.
@@ -15,10 +13,15 @@ Files evolve through many small edits: a different cap, a re-sorted matrix, a ge
 - With coordinates: the common translation, the rms residual after removing it, the ratio of rms radii (a scale change) and the number of cells moved.
 - `identical_content` (same sets, no value or coordinate change) and `only_reordered` (identical content in a different order).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/096-submission-diff/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/096-submission-diff/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -94,6 +97,8 @@ Files evolve through many small edits: a different cap, a re-sorted matrix, a ge
         "only_reordered": true
       }
     }
+
+</details>
 
 ## Reading the result
 - Version 2 of the synthetic file drops 12 cells, adds 5 new ones, multiplies 4 genes by 1.5, shifts coordinates by (5, -3, 0) and shuffles rows and columns. The diff finds the 12 removed cells (matching the truth), the 5 added, and exactly the four modified genes (`G008`, `G009`, `G033`, `G043`), out of 60 genes.

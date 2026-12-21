@@ -16,14 +16,15 @@ Single-cell and spot-based counts contain many zeros, and a common question is w
 - EM: E-step, for zeros the responsibility of the structural zero is z_i = pi / (pi + (1 - pi) NB(0)); M-step, pi = mean z and a weighted NB fit with weights 1 - z (the weighted fitter from item 101).
 - LRT = 2 (l_ZINB - l_NB). pi = 0 lies on the boundary of [0, 1), so under the null the statistic is 0 with probability one half and chi-square with 1 degree of freedom otherwise. The p-value is 0.5 P(chi2_1 > LRT), which equals 0.5 erfc(sqrt(LRT / 2)). Using the plain chi2_1 would make the test conservative.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/102-zinb-vs-nb-lrt/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -55,6 +56,8 @@ python3 methods-kit/generative/102-zinb-vs-nb-lrt/tool.py --seed 7
         "fraction_p_below_0.05": 0.75
       }
     }
+
+</details>
 
 ## Reading the result
 - `zero_rich_nb_gene`: 72% of cells read zero, which looks like dropout, but a plain NB with a small size already predicts 72.2% zeros. The statistic is 0.0 and p = 0.494, so no inflation term is justified. The fitted pi of 0.049 is just the EM start value hardly moving: pi is weakly identified here, which is why the test, not the fitted pi, is the thing to read.

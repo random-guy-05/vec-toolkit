@@ -14,14 +14,15 @@ Fit fluorescence profiles along an aligned tissue axis to compare gradient lengt
 
 For steady diffusion D and degradation k far from a distant boundary, the length is L = √(D/k), giving A exp(−x/L)+B. At any candidate L, weighted least squares solves for A and B. The outer search profiles weighted error on a log-length grid and refines near its best bin.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/180-fit-reaction-diffusion-gradient/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -37,6 +38,8 @@ python3 methods-kit/developmental-models/180-fit-reaction-diffusion-gradient/too
       "decay_rate_if_diffusion_known": 0.02353,
       "provided_diffusion": 0.14
     }
+
+</details>
 
 ## Reading the result
 

@@ -14,14 +14,15 @@ Explore developmental data where continuous progressions and branches matter. Us
 
 Construct a symmetrized adaptive kernel and normalize its rows to a Markov operator P. At diffusion time t, transform transition probabilities in Pᵗ to −log(Pᵗ+ε). Their row distances are then embedded by classical scaling and refined by stress majorization. A spectral-entropy knee selects the default time.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/032-phate-potential-distance/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -129,6 +130,8 @@ python3 methods-kit/representation/032-phate-potential-distance/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

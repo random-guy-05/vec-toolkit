@@ -1,13 +1,11 @@
 # Toolkit 061 — How stable is each leaderboard rank under score noise?
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A leaderboard prints one rank per team, as if it were exact. Scores carry noise, and the aggregate depends on which metrics are averaged. This item puts a rank interval and a probability of finishing first or in the top k on each team of a synthetic board, using two bootstraps.
 
-## Why it matters for the next edition
+## When to use it
 Prize and recognition thresholds are drawn on ranks. If two teams are 0.15 points apart and the per-metric noise is 1 point, the order between them is not established by the board. Organisers can publish rank intervals next to ranks, and participants can see how much a position is worth. All teams here are invented.
 
-## What the tool does
+## Method
 For a board of per-metric scores `obs[team, metric]` and an aggregate equal to the mean over metrics:
 - Parametric bootstrap (`parametric_draws`): redraw every value as `obs + N(0, sigma)` and re-rank, `n_boot` times. This asks how the order moves under score noise.
 - Metric bootstrap (`metric_bootstrap_draws`): resample the metric columns with replacement. This asks whether the order survives a slightly different set of metrics.
@@ -15,10 +13,15 @@ For a board of per-metric scores `obs[team, metric]` and an aggregate equal to t
 
 The synthetic board has 14 teams, 7 metrics, and true skill per metric known, so the coverage of the true rank by the interval can be checked.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/061-rank-stability-bootstrap/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/061-rank-stability-bootstrap/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -257,6 +260,8 @@ The synthetic board has 14 teams, 7 metrics, and true skill per metric known, so
       "true_rank_coverage_noise_ci": 1.0,
       "leader_p_rank1_noise": 1.0
     }
+
+</details>
 
 ## Reading the result
 - The leader (`Hazel`, 73.9718) is ahead of the second team by 1.65 points. With per-metric noise of 1.0 the aggregate noise is about 0.38, so the noise interval is `[1, 1]` and `p_rank1_noise` is 1.0. The metric-set interval is wider, `[1, 3]`: with a different weighting of metrics another team could lead.

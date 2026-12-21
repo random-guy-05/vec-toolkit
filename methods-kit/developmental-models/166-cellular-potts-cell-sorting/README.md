@@ -1,7 +1,5 @@
 # Methods Kit 166 — Cell sorting by differential adhesion in a cellular Potts model
 
-**Area:** Developmental models · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Simulate the sorting of mixed animal cells whose boundary sites can copy neighbouring cell identities. The contact penalty competes with a target-volume term, and the demo tracks interfaces between different types.
 
 **Background** The cellular Potts model follows Graner & Glazier, Physical Review Letters (1992), and Glazier & Graner, Physical Review E (1993).
@@ -14,14 +12,15 @@ Develop a qualitative baseline for how a mixed multicellular aggregate could seg
 
 Each unlike cell label at neighbouring sites contributes contact energy J(type₁,type₂). Each cell also contributes λ(V−V₀)². For every proposal, a target site copies a neighbour label with probability min(1, exp(−ΔH/T)). The implementation evaluates ΔH locally and handles downhill-only evolution at zero temperature.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/166-cellular-potts-cell-sorting/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -81,6 +80,8 @@ python3 methods-kit/developmental-models/166-cellular-potts-cell-sorting/tool.py
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

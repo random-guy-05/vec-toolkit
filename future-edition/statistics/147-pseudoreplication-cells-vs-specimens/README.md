@@ -1,13 +1,11 @@
 # Toolkit 147 — Cells are not independent replicates: pseudoreplication versus specimen-level tests
 
-**Area:** Statistics and experimental design · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A cell-level test treats thousands of cells from a few specimens as independent samples. If specimens differ at all, the cells within one specimen are correlated and the cell-level false-positive rate climbs far above its nominal level. This item measures the inflation with a 4 versus 4 specimen design, shows the design-effect formula that predicts it, and compares cell-level tests with pseudobulk and exact specimen-label permutation.
 
-## Why it matters for the next edition
+## When to use it
 The challenge's truth sets come from a handful of embryos or hearts per stage or condition, with thousands of cells each. A DE call computed on pooled cells tells you the specimens in this experiment differ, not that the condition matters. For perturbation tasks, for any local validation that compares a prediction against a truth with few specimens, and for any plan that assumes more cells means more evidence, the replicated unit is the specimen. Adding cells within the same specimens does not repair this.
 
-## What the tool does
+## Method
 `simulate` makes two conditions with 4 specimens each and 250 cells per specimen: `value = effect * condition + specimen offset + N(0, 1) cell noise`, with specimen offsets `N(0, specimen_sd^2)`. Four tests are compared: `mwu_p` and `welch_t` on pooled cells, `welch_t` on specimen means (`pseudobulk`), and `specimen_permutation_p`, the exact permutation test on specimen means over all relabellings.
 
 The design effect for `m` cells per specimen and intraclass correlation `rho` is
@@ -16,10 +14,15 @@ The design effect for `m` cells per specimen and intraclass correlation `rho` is
 
 and the effective number of independent cells is `n_cells / DE`. `icc_oneway` is the ANOVA estimator of `rho`. `betainc` and `t_two_sided_p` implement the Student t distribution in pure Python so no SciPy is needed.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/147-pseudoreplication-cells-vs-specimens/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/147-pseudoreplication-cells-vs-specimens/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -57,6 +60,8 @@ and the effective number of independent cells is `n_cells / DE`. `icc_oneway` is
       },
       "note": "specimen_permutation with 4 vs 4 has smallest attainable p = 2/70 = 0.0286"
     }
+
+</details>
 
 ## Reading the result
 - With no specimen variation (`specimen_sd` 0.0), every test is near 5%: the cell-level tests reject 7.0% and 7.5% of 200 null datasets, within Monte Carlo noise of 0.05 (standard error about 0.015).

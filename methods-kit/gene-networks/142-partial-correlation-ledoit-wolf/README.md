@@ -1,7 +1,5 @@
 # Methods Kit 142 — Partial correlations with Ledoit–Wolf shrinkage
 
-**Area:** Gene regulatory networks · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Partial correlation asks whether two genes are still related after accounting for every other gene, which removes many indirect links. It needs an inverse covariance matrix, which is unstable or impossible when cells are few compared with genes. This item implements the Ledoit–Wolf shrinkage intensity toward a scaled identity, partial correlations from the shrunk precision, and a planted-network comparison against the pseudo-inverse.
 
 **Background:** Ledoit & Wolf, "A well-conditioned estimator for large-dimensional covariance matrices", Journal of Multivariate Analysis 2004. Partial correlation networks are the standard Gaussian graphical model idea. This is a minimal NumPy implementation of that shrinkage formula, not of any published package.
@@ -19,14 +17,15 @@ Partial correlation asks whether two genes are still related after accounting fo
 
 The choice that matters is the target. An identity target assumes comparable gene variances, so standardise genes (z-score) first if their scales differ a lot.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/142-partial-correlation-ledoit-wolf/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -66,6 +65,8 @@ python3 methods-kit/gene-networks/142-partial-correlation-ledoit-wolf/tool.py --
         }
       }
     }
+
+</details>
 
 ## Reading the result
 The network has 50 genes and 60 true edges. At n = 30 cells (fewer cells than genes) the shrinkage intensity is 0.743; the edge AUC is 0.7931 for Ledoit–Wolf against 0.5579 for the pseudo-inverse, and the RMSE of partial correlations is 0.0563 against 0.2494. At n = 45 the pseudo-inverse is at chance (AUC 0.4796, RMSE 0.4045) because the sample covariance is nearly singular, while Ledoit–Wolf reaches 0.8344. The delta falls as n grows (0.593 at n = 100, 0.274 at n = 400), and by n = 400 the two methods are about equal in AUC (0.9979 and 0.9986), with the shrunk estimate still lower in RMSE (0.0367 against 0.0527).

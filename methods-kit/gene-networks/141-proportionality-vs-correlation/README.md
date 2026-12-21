@@ -1,7 +1,5 @@
 # Methods Kit 141 — Proportionality versus correlation for compositional expression
 
-**Area:** Gene regulatory networks · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Sequencing counts give each gene's share of a cell's reads, not its absolute amount. The share depends on how deeply the cell was sampled and on what every other gene is doing. This item implements the centred log-ratio (clr) transform and the proportionality coefficient rho_p, and shows on synthetic counts why they are safer than Pearson correlation for finding co-regulated genes.
 
 **Background:** Proportionality as a measure of association for relative data; Lovell et al., "Proportionality: a valid alternative to correlation for relative data", PLoS Computational Biology 2015, and the rho_p form of Quinn et al., Scientific Reports 2017. The clr transform is from Aitchison's work on compositional data (1986). This is a minimal NumPy implementation of the idea, not of the published package.
@@ -16,14 +14,15 @@ Sequencing counts give each gene's share of a cell's reads, not its absolute amo
 2. For genes i and j, rho_p = 1 - var(z_i - z_j) / (var(z_i) + var(z_j)) = 2 cov(z_i, z_j) / (var(z_i) + var(z_j)). It is 1 when the ratio x_i / x_j is constant across cells, 0 when the genes are unrelated, and lies in [-1, 1]. Unlike a ratio-only variance, it is scaled so that high-variance gene pairs are comparable with low-variance ones.
 3. The pseudocount c matters for sparse genes. Large c shrinks all values toward zero; c around 0.5 to 1 is a common start. Zero-inflated genes still need care.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/141-proportionality-vs-correlation/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -54,6 +53,8 @@ python3 methods-kit/gene-networks/141-proportionality-vs-correlation/tool.py --s
         "mean_rho_p_from_absolute": -0.0505
       }
     }
+
+</details>
 
 ## Reading the result
 With 60 genes, 20 planted co-regulated pairs and a strong per-cell depth factor, unrelated pairs have a mean raw-count Pearson correlation of 0.8655, because depth moves every gene together. The mean rho_p of unrelated pairs is -0.0145. Ranking planted pairs above the rest gives an AUC of 0.933 for raw correlation, 0.9662 for correlation of log shares, and 0.9985 for rho_p. The practical difference shows in the second block: choosing the cut that recovers 90 percent of planted pairs, raw correlation also calls 19.94 percent of unrelated pairs, log shares 6.23 percent, and rho_p 0.4 percent.

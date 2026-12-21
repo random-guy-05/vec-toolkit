@@ -4,20 +4,25 @@
 
 MERFISH (multiplexed error-robust fluorescence in situ hybridisation) images a chosen panel of genes directly in tissue. Each segmented cell gets counts for the panel genes and a position; stacking serial sections gives a 3D embryo or organ. People coming from scRNA are often surprised by how different these tables look. This item generates a small synthetic dataset with the same broad features and gives a describer you can run on real arrays.
 
-## Why it matters for the next edition
+## When to use it
 The challenge's 3D tasks (heart and whole embryo, interpolation and extrapolation) ask for cells with expression and 3D coordinates. Before modelling, you need to know your data: how many counts per cell, how sparse, what length unit the coordinates are in, whether z is quantised into sections, and which genes carry spatial pattern. `describe_spatial` answers those in one call.
 
-## What the tool does
+## Method
 **Generator** (`generate_merfish_like`): cells uniform inside an ellipsoid (toy radii 400, 250, 200 µm), with z snapped to `n_sections` planes `dz` apart (plus 1 µm jitter); a 500-gene panel with log-normal gene abundances; 10 genes with a gradient along x or y (`logit += 2 * coord / radius`); counts are Poisson around depth × normalised gene weights, with log-normal depth (median 150).
 
 **Describer** (`describe_spatial(X, xyz)`): counts per cell (5/50/95%), median genes detected, fraction of zero entries, extent per axis, sections, and the genes most correlated with any axis.
 - Sections: sort z, take the gaps between consecutive values, and cut at the biggest relative drop `gap[k] / gap[k+1]` among gaps at least a quarter of the largest. A drop below 2 means one section.
 - Spatial pattern: Pearson correlation of log-normalised expression with each centred coordinate; a gene's score is its largest absolute correlation.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/184-merfish-data-anatomy/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/184-merfish-data-anatomy/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -76,6 +81,8 @@ The challenge's 3D tasks (heart and whole embryo, interpolation and extrapolatio
       },
       "top5_patterned_that_are_true_gradients": 5
     }
+
+</details>
 
 ## Reading the result
 - 4000 cells × 500 genes, with 75, 150 and 287 counts per cell at the 5th, 50th and 95th percentiles. The median cell has only 106 of 500 genes detected, and 78.5% of all entries are zero.

@@ -1,13 +1,11 @@
 # Toolkit 075 — Pareto fronts across metrics: who is best at something
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 An aggregate score hides trade-offs. One team may win the expression metrics and lose the geometry ones, and another the reverse. This item computes the non-dominated fronts of a board, how many rows dominate each row, and which teams win under at least one positive weighting of the metrics. Teams are invented.
 
-## Why it matters for the next edition
+## When to use it
 Several tasks combine expression metrics (differential expression, direction) and geometry metrics (MMD, variogram, neighbourhood). Organisers who pick an aggregation rule are choosing a weighting. A front shows which teams are unbeaten on a combination of metrics no matter the weights, and which are dominated by someone else on every metric. It also shows that a team can be on the front and still win under no weighting.
 
-## What the tool does
+## Method
 - `dominates(a, b)`: `a >= b` on every metric and `>` on at least one.
 - `nondominated_sort(X)`: front 1 is undominated rows, front 2 is undominated once front 1 is removed, and so on.
 - `dominance_matrix(X)`: how many rows dominate each row.
@@ -15,10 +13,15 @@ Several tasks combine expression metrics (differential expression, direction) an
 - `weight_winners(X, n_w, rng)`: rows that maximise `w . X` for at least one of `n_w` random positive weight vectors (Dirichlet). Every such winner is on front 1; front-1 rows in a concave part of the front win under no weighting.
 The synthetic board has 24 teams, 5 metrics, a common skill and a built-in expression/geometry trade-off.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/075-pareto-front/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/075-pareto-front/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -105,6 +108,8 @@ The synthetic board has 24 teams, 5 metrics, a common skill and a built-in expre
       ],
       "aggregate_winner": "Hazel"
     }
+
+</details>
 
 ## Reading the result
 - 24 teams fall in 4 fronts of sizes 7, 8, 5 and 4. Seven teams are unbeaten.

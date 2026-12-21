@@ -1,21 +1,24 @@
 # Toolkit 164 — Byte-identical rebuild checker that tells you where the first difference is
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 "Rebuild it and compare" only helps if a mismatch tells you where to look. A bare hash comparison says only that something differs. This item points to the file, the byte and a readable window around it, which is usually enough to recognise a timestamp, a shuffled order or a forgotten seed.
 
-## Why it matters for the next edition
+## When to use it
 Agent-track entries are expected to rebuild the submission from a locked prompt. The first rebuild of most pipelines is not identical, and the cause is usually mundane: a build time in a report, genes written in set order, a seed missing in one step. A checker that localises the first difference cuts the time to find these from hours to minutes.
 
-## What the tool does
+## Method
 `rebuild_check(builder, n_runs=2)` calls `builder(out_dir, run_index)` once per run, each time in a fresh empty directory, and compares every later run to the first with `compare_trees`. `compare_trees(a, b)` hashes every regular file (relative POSIX paths), lists `missing_in_rebuild`, `extra_in_rebuild` and `matching_files`, and for each differing file calls `first_difference(a_bytes, b_bytes, window=8)`, which returns the first differing offset, the number of differing bytes inside the common prefix, both sizes, and hex and ASCII windows.
 
 The run index is passed to the builder only so the demo can simulate run-to-run drift; a real builder ignores it. The demo has three builders: `clean`, `timestamp_and_order` (a build time in a JSON report and gene names written in a different order each run) and `forgotten_seed` (the prediction array uses a different seed per run).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/164-byte-identical-rebuild/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/164-byte-identical-rebuild/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -67,6 +70,8 @@ The run index is passed to the builder only so the demo can simulate run-to-run 
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - `clean`: `identical` is `true` and all three files match.

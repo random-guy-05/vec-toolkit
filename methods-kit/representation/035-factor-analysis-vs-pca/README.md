@@ -1,7 +1,5 @@
 # Methods Kit 035 — Factor analysis versus PCA under gene-specific noise
 
-**Area:** representation · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Genes differ widely in how noisy they are: lowly expressed genes, genes with bursty transcription and genes hit by measurement artefacts can carry far more variance than signal. PCA has no noise model and ranks directions by total variance, so a handful of noisy genes can pull components towards themselves. Factor analysis (FA) adds a separate noise variance per gene and estimates it. This item fits FA by EM from scratch and compares it with PCA and probabilistic PCA on data with planted factors and planted noisy genes.
 
 **Background:** factor analysis fitted by EM; Rubin & Thayer, Psychometrika 1982. Probabilistic PCA and its closed-form solution; Tipping & Bishop, Journal of the Royal Statistical Society B 1999. A minimal NumPy implementation of these ideas.
@@ -19,14 +17,15 @@ Genes differ widely in how noisy they are: lowly expressed genes, genes with bur
 - Scale: if gene j is multiplied by d_j, the FA solution maps exactly (row j of L times d_j, psi_j times d_j^2), because the model is equivariant under diagonal rescaling. PCA's eigenvectors change, which is why PCA results depend on whether genes are standardised.
 - The comparison measure is the largest principal angle between the estimated and the true loading subspace (0 degrees = same subspace).
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/035-factor-analysis-vs-pca/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -66,6 +65,8 @@ python3 methods-kit/representation/035-factor-analysis-vs-pca/tool.py --seed 7
         "pca_angle_between_unscaled_back_fit_and_original_fit_deg": 49.84
       }
     }
+
+</details>
 
 ## Reading the result
 EM runs 225 iterations, the log-likelihood rises from -25783.75 to -25358.47, and it never falls between iterations. FA recovers the noise structure: the six noisy genes get an estimated psi of 19.679 on average (true 20.0) and the others 0.286 (true 0.293). PPCA has to describe all genes with one noise variance, 3.134, which fits neither group.

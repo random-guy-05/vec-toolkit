@@ -1,13 +1,11 @@
 # Toolkit 065 — Model-name templates and version counters that run across accounts
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 People name models by habit: `unet-v3`, `kestrel_run_12`, `final2`. When one version counter runs across several accounts (v3 on one, v4 on another, v5 on a third) the naming looks like one author using several accounts. When each account counts from 1, the same template says nothing. This item tests for the first pattern and separates it from common generic templates. Teams and names are invented.
 
-## Why it matters for the next edition
+## When to use it
 Boards with free-text model names carry a trace of working habits. A shared counter is a more specific signal than a shared word, but it is still evidence and not proof. A shared recipe passed between collaborators, a public notebook with a fixed naming scheme, or a team that legitimately runs several entries would all produce it, and public data cannot tell these from a shared account.
 
-## What the tool does
+## Method
 1. `template(name)`: lower-case, separators to `-`, digit runs to `#` (`Kestrel_run_12` becomes `kestrel-run-#`).
 2. `cluster_templates(temps, max_dist=0.15)`: single-link clusters of templates by normalised Levenshtein distance, using union-find.
 3. For a cluster used by two or more accounts, `counter_interleave(rows)` merges the rows in time order and computes:
@@ -16,10 +14,15 @@ Boards with free-text model names carry a trace of working habits. A shared coun
    - `dup_frac`: share of counter values used by more than one account (a restart-per-account sign).
 4. `analyse` calls the cluster `shared_counter` when `step1_frac >= 0.8`, `dup_frac == 0`, accounts switch, and at least 4 numbered rows from 2 or more accounts exist.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/065-model-name-templates/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/065-model-name-templates/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -97,6 +100,8 @@ Boards with free-text model names carry a trace of working habits. A shared coun
         ]
       ]
     }
+
+</details>
 
 ## Reading the result
 - The synthetic board has 106 rows from 19 accounts and 19 templates. Three clusters are used by more than one account.

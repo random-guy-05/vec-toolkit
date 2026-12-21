@@ -14,14 +14,15 @@ A regulatory network drawn as arrows says little about the levels it produces. W
 ## How it works
 For gene i: dx_i/dt = a_i (leak_i + (1 - leak_i) R_i(x)) - gamma_i x_i. Each activator j contributes x_j^n / (K_ij^n + x_j^n) and each repressor K_ij^n / (K_ij^n + x_j^n). With AND logic the activator terms multiply; with OR logic they combine as 1 - prod(1 - term). Repressor terms always multiply. The solution stays between 0 and a_i / gamma_i. Integration is classical RK4. A constitutive gene has x(t) = (a / gamma)(1 - exp(-gamma t)), which the tests use to check accuracy; halving the step lowers the error by about 16 times. Steady states are found by integrating until the derivative vanishes. A knockout sets the gene's production to zero.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/147-hill-function-ode-network-simulator/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -70,6 +71,8 @@ python3 methods-kit/gene-networks/147-hill-function-ode-network-simulator/tool.p
       "ta_time_to_half_maximum": 1.68,
       "rk4_error_vs_closed_form_dt_0.1": 7.99e-08
     }
+
+</details>
 
 ## Reading the result
 The demo network is Inp -> Ta -> {Tb, Tc}, with Tb activating Out and Tc repressing it. The wild-type steady state is Inp 1.0, Ta 1.2351, Tb 2.8415, Tc 1.4207, Out 0.7158 (reached at t = 49.12 for the derivative tolerance used). Twenty random starting points end within 4e-10 of one another, so there is a single attractor. Ta takes 1.68 time units to reach half its final level. Knockouts behave as the wiring says: losing the repressor Tc raises Out to 2.7841, while losing the activator Tb drops it to 0.06 (only the small leak is left). Losing Inp or Ta leaves every downstream gene at its leak level (for example Tb 0.0898 and 0.08). The last line shows the integrator error against the closed form of a constitutive gene: 8e-08 at dt = 0.1.

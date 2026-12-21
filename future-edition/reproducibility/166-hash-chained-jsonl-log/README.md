@@ -1,23 +1,26 @@
 # Toolkit 166 — Crash-safe, hash-chained JSONL experiment log with a verifier
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A log that says "we tried 12 variants and kept this one" is only evidence if it cannot be quietly edited, and it has to survive a crash. Plain append-only files can lose half a line when a job is killed, and any line can be changed afterwards. This item gives a small log writer and verifier for both problems.
 
-## Why it matters for the next edition
+## When to use it
 Challenge teams tune many variants against a proxy or a board. Auditors and organisers can ask how many variants were tried and in what order. A chained log makes edits and deletions visible after the fact, and a crash-safe writer means an overnight sweep that is killed mid-write still leaves a verifiable log.
 
-## What the tool does
+## Method
 Each record is canonical JSON (sorted keys, compact separators) with three reserved fields: `seq` (0, 1, 2, ...), `prev` (the previous record's `h`, or 64 zeros for the first) and `h`, the SHA-256 of the record without `h`. `ChainedLog(path).append(record)` writes one line, flushes and calls `fsync`.
 
 `verify(path)` checks every line: valid JSON, `h` matches the content (edit), `seq` is the expected number (deletion), `prev` matches the previous record's hash (deletion or reordering), and the file ends with a newline (no torn tail). On reopening, `ChainedLog` keeps the longest verifiable prefix, moves everything after it to a `.torn` sidecar, and appends a `recovered` record with the number of quarantined bytes.
 
 The demo logs 12 variants with random alpha and proxy scores, simulates a crash, reopens, then tampers with copies.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/166-hash-chained-jsonl-log/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/166-hash-chained-jsonl-log/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -65,6 +68,8 @@ The demo logs 12 variants with random alpha and proxy scores, simulates a crash,
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - The clean log verifies: 12 records, head hash prefix `eb9608467e0896f3`.

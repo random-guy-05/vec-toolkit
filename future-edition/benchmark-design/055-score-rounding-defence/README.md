@@ -1,23 +1,26 @@
 # Toolkit 055 — Score rounding as a defence: how many decimals, and why a floor clip is not enough
 
-**Area:** Benchmark robustness and scorer design for organisers · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Rounding returned scores is an obvious way to limit what each submission leaks. This item tests it against the least-squares recovery attack of item 045 on a smooth quadratic metric, and measures what rounding costs honest teams in ties and rank agreement.
 
-## Why it matters for the next edition
+## When to use it
 Boards typically show scores to several decimals. How many are needed for honest teams, and how much protection does coarser rounding give? The answer depends on the metric: for a smooth quadratic one the protection is weak, and the cost to honest ranking is real.
 
-## What the tool does
+## Method
 - `reported(x, t, decimals, a, b, floor)`: the score `a - b||x - t||^2`, optionally clipped below at `floor`, rounded.
 - `recover(X, s)`: least-squares recovery of hidden `t`.
 - `attack_rmse(t, decimals, scale, k, rng, floor)`: recovery error with k probes of spread `scale`.
 - `honest_cost(decimals, rng)`: Kendall tau between rounded and exact scores for 30 close honest teams, and the fraction of tied pairs.
 - `run_demo(seed)`: decimals 6, 3, 2, 1, 0; probe scales 1 and 30; 30 probes; a 5-dimensional hidden target (no-information RMSE 1.0).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/benchmark-design/055-score-rounding-defence/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/benchmark-design/055-score-rounding-defence/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -62,6 +65,8 @@ Boards typically show scores to several decimals. How many are needed for honest
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - Rounding does little against this attack. Even at 0 decimals the recovery RMSE is 0.024884 with probes of scale 1, against a no-information RMSE of 1.0. At 1 decimal it is 0.0026.

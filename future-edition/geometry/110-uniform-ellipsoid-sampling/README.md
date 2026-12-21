@@ -1,21 +1,24 @@
 # Toolkit 110 — Sampling cells uniformly in and on an ellipsoid, and checking against closed forms
 
-**Area:** geometry · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Synthetic embryos and hearts are often built as ellipsoids, and two sampling shortcuts are both wrong: a radius drawn uniformly on [0, 1] crowds cells at the centre, and a sphere sample scaled by the axes is not uniform on the ellipsoid surface. This item gives the correct samplers, the buggy ones next to them, and closed-form checks that show the difference in a few lines.
 
-## Why it matters for the next edition
+## When to use it
 Simulated test beds, null models and baseline "uniform fill" predictions for 3D MERFISH tasks are commonly ellipsoids. A silent density error in them changes nearest-neighbour distances and neighbourhood statistics, and those errors can be mistaken for a property of a method being tested. These checks take a second to run and catch the bug before anything is built on top.
 
-## What the tool does
+## Method
 - Volume: the radius on the unit ball must be `U^(1/3)` (`ball_uniform`); `ball_wrong_radius` uses `U`. A linear map by the axes keeps the fill uniform (`ellipsoid_volume_uniform`). Box rejection (`box_rejection`) is also correct but keeps only `pi/6` of its proposals.
 - Surface: the area element on the ellipsoid is `a b c * ||A^-1 u|| dOmega`, so `ellipsoid_surface_uniform` accepts a sphere point `u` with probability `a_min * ||A^-1 u||`. `ellipsoid_surface_naive` skips this.
 - Checks against closed forms: unit-ball mean pair distance `36/35`, unit-sphere mean pair distance `4/3`, share inside half the radius `1/8`, KS distance of the radius to the CDF `r^3`, spheroid surface areas (prolate and oblate formulas, against a Monte Carlo area estimate), and the exact z-distribution on a spheroid surface (`spheroid_z_cdf`).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/110-uniform-ellipsoid-sampling/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/110-uniform-ellipsoid-sampling/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -75,6 +78,8 @@ Simulated test beds, null models and baseline "uniform fill" predictions for 3D 
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - Unit ball: 12.52% of the correct sample lies within half the radius (closed form 12.5%), against 49.88% for the wrong radius. The mean pair distance is 1.0294 against 36/35 = 1.0286 for the correct sampler and 0.7397 for the wrong one. The KS distance to `r^3` is 0.0075 against 0.3871.

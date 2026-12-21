@@ -16,14 +16,15 @@ Multidimensional scaling turns a matrix of dissimilarities between cells, sample
 - Stress: sum_{i<j} (d_ij(Y) - delta_ij)^2. SMACOF repeats the Guttman transform Y <- (1/n) B(Y) Y, with B_ij = -delta_ij / d_ij and B_ii the negative row sum. The stress never increases from one iteration to the next, but the iteration can end in a local minimum, so start from the classical solution or from several random starts.
 - If delta is not Euclidean, B has negative eigenvalues; classical MDS then drops them silently, and SMACOF can do better because it targets distances directly.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/027-classical-and-stress-mds/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -50,6 +51,8 @@ python3 methods-kit/representation/027-classical-and-stress-mds/tool.py --seed 7
         "smacof_start_stress_equals_classical": true
       }
     }
+
+</details>
 
 ## Reading the result
 For 150 points in a plane the classical solution recovers the configuration up to rotation (Procrustes error 0, stress 0, no negative eigenvalues). For a 6D point cloud squeezed into 2D no exact solution exists: classical MDS reaches a normalised stress of 0.210, SMACOF started from it reaches 0.156 after 219 iterations, and the stress never increased. For shortest-path distances on a kNN graph of a rolled-up sheet, which are not Euclidean, the double-centred matrix has negative eigenvalues carrying 13.3% of its absolute eigenvalue mass, and the first two coordinates carry 88.1% of the positive variance. Classical stress is 0.077 and SMACOF reduces it to 0.059.

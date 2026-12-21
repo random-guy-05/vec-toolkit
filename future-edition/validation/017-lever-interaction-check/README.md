@@ -1,21 +1,24 @@
 # Toolkit 017 — Do separately measured improvements add up? A factorial check
 
-**Area:** Local validation and score prediction · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Each of several improvements to a file may gain a few points on its own, but if they fix the same underlying error their gains overlap, and the sum of the single gains overstates what the combination delivers. This item runs a full 2^k factorial on a local proxy and reports the sum of single gains, the measured gain with everything on, the pairwise interactions and the best subset.
 
-## Why it matters for the next edition
+## When to use it
 A write-up that says "base 70, plus 6.5 for lever A, plus 5.9 for lever B..." makes a claim about the combination that nobody tested. Local scoring is cheap, so the factorial can be run before any number is quoted or any file is chosen.
 
-## What the tool does
+## Method
 - `factorial_design(k)` gives all 2^k on/off settings; `additivity_report(score_fn, k)` evaluates `score_fn` on each and reports base, single gains, their sum, the all-on gain, the overestimate, the best subset and the pairwise interactions (`fit_effects`, least squares on 1, `z_i`, `z_i z_j`).
 - Quadratic model for the demo: `score(z) = 100 - c ||e - sum_i z_i d_i||^2`, where `e` is the file's error and `d_i` is what lever `i` removes. Then exactly `main_i = 2c e.d_i - c ||d_i||^2` and `interaction_ij = -2c d_i.d_j`; levers with overlapping directions (`d_i.d_j > 0`) are sub-additive.
 - Demo: 4 levers, base score 70, overlap 0.5, with and without proxy noise sd 0.5.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/017-lever-interaction-check/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/017-lever-interaction-check/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -77,6 +80,8 @@ A write-up that says "base 70, plus 6.5 for lever A, plus 5.9 for lever B..." ma
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - The four single gains are 6.47, 5.88, 6.04 and 6.44, summing to 24.82. All four together gain 19.85, so the sum overstates by 4.97 points (25%).

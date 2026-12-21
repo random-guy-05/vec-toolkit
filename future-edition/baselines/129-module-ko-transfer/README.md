@@ -1,13 +1,11 @@
 # Toolkit 129 — Predict a knockout of a new gene from a training knockout through gene modules
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Perturbation tasks can train on a knockout of gene A and ask for a knockout of gene B. Copying A's response is right only if B acts on the same genes. Predicting no effect is safe but leaves B's downstream genes unchanged. This item builds a module-aware predictor: it learns gene modules and gene loadings from control co-variation across specimens, fits a per-type response scale on A's module, and moves that response onto B's module, with the strong self effect placed on B and not on A.
 
-## Why it matters for the next edition
+## When to use it
 A perturbation task with a different training KO is exactly this problem. Copying the training KO can be worse than predicting nothing when B sits in a different module: the copy puts effects on genes B does not touch and misses the genes it does. A baseline that reasons about where the effect lands gives a fairer floor than either trivial choice.
 
-## What the tool does
+## Method
 Simulator (`devsim.py`): knocking out gene j shifts every gene g in j's module by `-s r_k dose_k(j) w_g`, and shifts j itself by `-3`.
 
 **Honest note:** module membership does not show up in the simulator's control cells. `tool.py` therefore adds one extra synthetic signal: per-specimen control pseudobulks in which each module has a shared random activity `f_{s,m}` loaded on its genes with the same weights `w_g` that the KO uses. Real data would need a comparable source of co-variation, such as specimens, perturbation atlases or a GRN prior. Without one this predictor has nothing to learn from.
@@ -20,10 +18,15 @@ Predictor (`module_aware_predict`):
 
 These are compared with zero effect, a copy of the training effect, and the true effect. The test KO is taken from A's module ("same module") and from another module ("different module").
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/129-module-ko-transfer/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/129-module-ko-transfer/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -79,6 +82,8 @@ These are compared with zero effect, a copy of the training effect, and the true
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - **Same module:** on genes other than A and B, the copy beats zero because it hits the right genes. Over all genes the copy is no better than zero, because it puts the -3 self effect on A and misses it on B. The module-aware predictor fixes the self effect and is best on both readings.

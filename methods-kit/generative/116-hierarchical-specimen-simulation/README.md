@@ -14,14 +14,15 @@ Use this to simulate a transformed expression trait or cell morphology measureme
 
 For an equal number of cells in each specimen, the pooled within-specimen mean square estimates cell variance. The between-specimen mean square adds the number of cells times the specimen variance. Draw one intercept per simulated specimen and one residual per cell.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/116-hierarchical-specimen-simulation/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -32,6 +33,8 @@ python3 methods-kit/generative/116-hierarchical-specimen-simulation/tool.py --se
       "hierarchical_specimen_mean_variance": 1.739,
       "independent_specimen_mean_variance": 0.057
     }
+
+</details>
 
 ## Reading the result
 

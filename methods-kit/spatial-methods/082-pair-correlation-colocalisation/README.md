@@ -1,7 +1,5 @@
 # Methods Kit 082 — Pair correlation function for cell-type co-localisation
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 The pair correlation function g(r) is the density of cells at distance r from a typical cell, relative to random placement. Because it is the derivative of K rather than its running total, it tells you *at which distance* two cell types attract or avoid each other. This item gives an edge-corrected kernel estimator for auto (A with A) and cross (A with B) g, checked against closed forms.
 
 **Background:** Pair correlation function and its kernel estimator, as described in Stoyan & Stoyan, *Fractals, Random Shapes and Point Fields* (Wiley 1994) and Illian, Penttinen, Stoyan & Stoyan, *Statistical Analysis and Modelling of Spatial Point Patterns* (Wiley 2008); Ripley's isotropic edge correction (Ripley 1977). A minimal NumPy implementation of the idea.
@@ -21,14 +19,15 @@ For centres A (n_A cells), partners B (n_B cells) and a window of area |W|,
 
 Closed forms used as checks: for a Thomas process (parents with intensity kappa, Gaussian offspring spread sigma), g_auto(r) = 1 + exp(−r^2 / 4 sigma^2) / (4 pi kappa sigma^2), and between parents and their own offspring g_cross(r) = 1 + exp(−r^2 / 2 sigma^2) / (2 pi kappa sigma^2).
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/082-pair-correlation-colocalisation/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -113,6 +112,8 @@ python3 methods-kit/spatial-methods/082-pair-correlation-colocalisation/tool.py 
       },
       "closed_form_at_r0.04": 3.423
     }
+
+</details>
 
 ## Reading the result
 - **A (43 parent cells) with B (445 offspring):** at r = 0.04 the estimate is 3.443 against the closed form 3.423, and the attraction fades to about 1 by r = 0.2. With only 43 centres a single pattern is noisy: at r = 0.09 and 0.14 the estimate dips to 0.829 and 0.709 although the true value is about 1. At r = 0.02 the estimate (4.963) is below the closed form (5.72) because the kernel averages over a curve that is steep there.

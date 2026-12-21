@@ -1,21 +1,24 @@
 # Toolkit 156 — Peeking after every seed: how much it inflates false positives, and boundaries that allow it
 
-**Area:** Statistics and experimental design · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Running one more seed, checking the test, and stopping as soon as p < 0.05 pushes the false-positive rate far above 5%. Group-sequential designs fix this with a stricter boundary at each look, chosen so the probability of ever crossing it under the null is the nominal level. This item calibrates Pocock (constant) and O'Brien–Fleming boundaries by simulation for any schedule of looks, and compares error, power and the average number of seeds used.
 
-## Why it matters for the next edition
+## When to use it
 Comparing two methods by adding seeds until the difference looks significant is natural when each run is expensive and the budget is limited. It is also an optional-stopping design, and the usual 1.96 threshold no longer means 5%. Planned boundaries make stopping early legitimate: when the effect is large you stop sooner, and when there is none you still keep the error rate.
 
-## What the tool does
+## Method
 After seed `n_k` the standardised statistic is `z_k = sum(d_1..d_{n_k}) / (sigma sqrt(n_k))`, where `d_i` is the per-seed score difference and `sigma` is its known SD (for example from a pilot). A design stops and rejects at the first look with `|z_k| >= b_k`. `calibrate(looks, kind, alpha)` finds, by simulating many null paths, the constant `c` such that the chance of ever crossing is `alpha`, for boundaries `b_k = c` (Pocock) or `b_k = c * sqrt(n_K / n_k)` (O'Brien–Fleming, strict early and close to 1.96 at the end). `compare` evaluates five designs on the same paths: naive peeking at 1.96 every look, a single look at the end, Bonferroni over the looks, Pocock and O'Brien–Fleming.
 
 The demo looks after every seed from 3 to 30 (28 looks) with `effect` in units of the SD of the per-seed difference.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/156-sequential-peeking-boundaries/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/156-sequential-peeking-boundaries/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -70,6 +73,8 @@ The demo looks after every seed from 3 to 30 (28 looks) with `effect` in units o
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - Naive peeking at 1.96 after each of 28 looks rejects a true null 24.1% of the time, nearly five times 5%.

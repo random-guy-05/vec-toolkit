@@ -14,14 +14,15 @@ Prioritise unusual cells for review of QC, specimen representation, and state ma
 
 Use reachability distance, the larger of a pairwise distance and the neighbour’s k-distance. Invert the mean reachability distance to obtain local density. Divide the neighbours’ average local density by the cell’s own value.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/054-rare-cells-lof/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -69,6 +70,8 @@ python3 methods-kit/cell-states/054-rare-cells-lof/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

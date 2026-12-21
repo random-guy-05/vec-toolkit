@@ -1,7 +1,5 @@
 # Methods Kit 112 — Smoothed bootstrap (kernel density) sampling of cells
 
-**Area:** generative · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 The simplest generator of "more cells like these" is to resample the cells you have. The plain bootstrap does that, but every generated cell is an exact copy of a real one. The smoothed bootstrap adds Gaussian noise to each resampled cell, which is the same as sampling from a kernel density estimate (KDE). This item implements both, the variance-corrected version that keeps the covariance, and two ways to pick the bandwidth.
 
 **Background:** The bootstrap (Efron, Annals of Statistics 1979); the smoothed bootstrap and its variance correction (Silverman & Young, Biometrika 1987); kernel density estimation and the normal-reference bandwidth rule (Silverman, *Density Estimation for Statistics and Data Analysis*, Chapman & Hall 1986). This is a minimal NumPy implementation of these ideas.
@@ -18,14 +16,15 @@ The simplest generator of "more cells like these" is to resample the cells you h
 - Bandwidth. Silverman's normal-reference factor h = (4/(d+2))^(1/(d+4)) n^(-1/(d+4)) is optimal for Gaussian data. Leave-one-out (LOO) likelihood instead picks the h that maximises the mean of log f_hat_{-i}(x_i), where cell i is left out of its own density estimate. Both shrink as n grows.
 - The KDE is evaluated with whitened (Mahalanobis) distances and a log-sum-exp, so it is stable in several dimensions.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/112-smoothed-bootstrap-kde/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -67,6 +66,8 @@ python3 methods-kit/generative/112-smoothed-bootstrap-kde/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 The training population is 300 cells from two states in a five-dimensional PCA-like space; each sampler generates 1500 cells, compared with 1500 held-out cells from the same population.

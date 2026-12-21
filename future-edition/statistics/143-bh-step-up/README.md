@@ -1,13 +1,11 @@
 # Toolkit 143 — Benjamini–Hochberg, Holm, Bonferroni and Benjamini–Yekutieli: what each one controls
 
-**Area:** Statistics and experimental design · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 People say "multiple-testing corrected" as if it named one procedure. BH controls the expected fraction of false calls among the calls (FDR). Holm and Bonferroni control the chance of any false call (FWER). Benjamini–Yekutieli (BY) is BH made valid under arbitrary dependence, at a large cost in power. This item implements all four from scratch and measures FDR, FWER and power on a simulated 1000-gene panel with independent and equicorrelated test statistics.
 
-## Why it matters for the next edition
+## When to use it
 The challenge's DE metrics use Benjamini–Hochberg. When you build a local DE scorer, tune a threshold or reason about how many genes "should" be called, you need to know that a BH call set is allowed to contain false genes (about 5% of calls at q = 0.05 in expectation) and that the chance of at least one false gene is high. Swapping in Holm or Bonferroni in a local check would shrink the call set by a factor of three or more and change which predictions look best.
 
-## What the tool does
+## Method
 For sorted p-values `p_(1) <= ... <= p_(m)`:
 
     BH:   q_(i) = min_{j >= i} p_(j) * m / j
@@ -17,10 +15,15 @@ For sorted p-values `p_(1) <= ... <= p_(m)`:
 
 `bh_reject_count(p, q)` gives the textbook step-up count (largest k with `p_(k) <= k q / m`), which equals the number of BH adjusted p-values at or below q. `simulate` draws z scores `z_g = effect * 1[g < m1] + sqrt(rho) * common + sqrt(1-rho) * e_g`, with 100 true effects of size 3 among 1000 genes, converts to two-sided normal p-values and records the false discovery proportion, whether any false call occurred and the fraction of true effects found, averaged over 200 panels.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/143-bh-step-up/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/143-bh-step-up/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -119,6 +122,8 @@ For sorted p-values `p_(1) <= ... <= p_(m)`:
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - Independent tests: BH's FDR is 0.0448, right at its theoretical value `alpha * m0 / m = 0.05 * 900 / 1000 = 0.045` (`fdr_bound_bh`). BH finds 49.9% of the true effects; Holm and Bonferroni find 14.6%. That is the price of controlling FWER (0.02) instead of FDR.

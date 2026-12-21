@@ -1,22 +1,25 @@
 # Toolkit 007 — Detecting where a proxy flattens near the top
 
-**Area:** Local validation and score prediction · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Local proxies often flatten near the top of the score range, exactly where finalists live. There, a small proxy difference stands for a large real difference, and the proxy's own noise becomes a large real-score noise. This item measures the local gain around each candidate from anchors and flags candidates in the flat region.
 
-## Why it matters for the next edition
+## When to use it
 Skill scores are capped by the split-half ceiling, and metrics such as distribution distances compress near it. A team comparing two strong candidates on a flattened proxy is comparing numbers that carry little information. Knowing the local gain says how much to trust a close comparison.
 
-## What the tool does
+## Method
 - `local_gain(x_anchor, y_anchor, x_at, k)`: least-squares slope `dy/dx` of real score on proxy over the `k` anchors nearest to `x_at` in proxy value.
 - `global_gain`: the slope over all anchors.
 - `saturation_report`: for each candidate, the local gain, `implied_real_sd = |gain| * proxy_noise_sd`, and a flag `saturated` when `|local gain| > ratio * |global gain|` (default ratio 2.5, k = 7).
 - Synthetic proxy: `80 - 40 exp(-(real - 50)/10)`, which rises and flattens toward 80; 20 anchors; proxy noise sd 0.4. `true_gain` is the analytic `dy/dx` for comparison.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/007-proxy-saturation/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/007-proxy-saturation/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -60,6 +63,8 @@ Skill scores are capped by the split-half ceiling, and metrics such as distribut
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - The global gain is 1.28 real points per proxy point. Local gains for the four candidates (real scores 60, 70, 80, 88) are 1.21, 3.38, 4.61 and 9.52, and the last three are flagged.

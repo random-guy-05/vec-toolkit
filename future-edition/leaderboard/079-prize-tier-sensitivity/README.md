@@ -1,13 +1,11 @@
 # Toolkit 079 — See which prize decisions depend on which integrity flag
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Before an organiser acts on integrity flags, they need to know which prize decisions actually hinge on which flag, and how large those changes are next to the scorer's own noise. This item takes a board (rows with a team and a score), a list of flags (a row and its evidence in bits) and a set of prize tiers, and reports how the tiers move under two removal policies as the evidence threshold changes. Teams, rows and flags are invented.
 
-## Why it matters for the next edition
+## When to use it
 A flag is evidence for review, not proof, and public data cannot distinguish a shared recipe from a shared account. A decision still has to be made about the board in front of the organisers, and it helps to know in advance how much of it rests on any one judgement. Most flags change nothing (the flagged row is not its team's best, or the team sits outside the tiers), a few change the podium, and the policy chosen (drop a row or drop the team) can matter more than the threshold. Comparing the change with scorer noise also shows how much of the podium was already uncertain without any removal. The tool shows the consequences of policies; it does not recommend removing anyone.
 
-## What the tool does
+## Method
 - `make_board(seed)`: 30 invented teams, 157 rows, six flags planted on strong teams. Some flagged rows are not the team's best row.
 - `apply_policy(teams, scores, flags, T, policy)`: removes what the policy says for all flags with `bits >= T` and returns the team ranking. `drop_rows` removes flagged rows and each team keeps its best remaining row. `drop_team` removes the whole team. `keep_all` and `T = inf` are the no-op baseline.
 - Tiers: gold (1), silver (2), bronze (3), finalist (4 to 10). `tier_moves(base, new)` lists each team whose tier changes.
@@ -15,10 +13,15 @@ A flag is evidence for review, not proof, and public data cannot distinguish a s
 - **Single-flag hinge:** for each flag alone, whether it is the team's best row, whether the podium changes and which tiers move.
 - **Noise:** `boundary_margins` gives the score gap between the last team in a tier and the next, in units of the scorer's noise (the difference of two noisy scores has sd `sigma * sqrt(2)`). `podium_probability` adds independent `N(0, sigma^2)` noise to every row score, 300 draws, and counts how often each team is on the podium. The demo uses sigma = 0.5 and a reference threshold of 20 bits (a stated demo value, not a recommendation).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/079-prize-tier-sensitivity/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/079-prize-tier-sensitivity/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -282,6 +285,8 @@ A flag is evidence for review, not proof, and public data cannot distinguish a s
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - **Baseline.** The podium is `team-ilmenite > team-feldspar > team-basalt`. The gap between bronze and fourth place is 0.09 points, 0.13 in noise units, so third place is close to a coin flip before any removal. The gold gap is 0.8 (1.13 noise units).

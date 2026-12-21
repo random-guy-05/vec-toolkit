@@ -14,14 +14,15 @@ Select diverse observations for manual inspection, plotting, or a quick pilot on
 
 Scale each coordinate by its range and bin the points on a fixed-width grid. Repeatedly visit nonempty boxes in random order, drawing one unused point per box. Draws are without replacement.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/040-geometric-sketching-rare-states/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -50,6 +51,8 @@ python3 methods-kit/representation/040-geometric-sketching-rare-states/tool.py -
         "probability_of_including_rarest_state": 1.0
       }
     }
+
+</details>
 
 ## Reading the result
 

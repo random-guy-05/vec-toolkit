@@ -1,7 +1,5 @@
 # Methods Kit 007 — Estimating the ambient RNA profile and subtracting contamination
 
-**Area:** preprocessing · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Free RNA from lysed cells is captured in every droplet, so a cell's counts include genes that belong to other cell types, which can look like co-expression or a new state. The profile of this ambient RNA can be measured from empty droplets; how much of each cell is contamination can be read from marker genes the cell cannot express. This item implements both estimates and a group-wise subtraction.
 
 **Background:** Ambient RNA estimation from empty droplets and silent marker genes, as in SoupX, Young & Behjati, GigaScience 2020. This is a minimal NumPy implementation of that idea, not the published software; it uses a simpler thinning step to remove counts.
@@ -16,14 +14,15 @@ Contamination: if a gene is silent in a group of cells, all its counts there are
 
 Subtraction: for each group and gene, the expected ambient total is `S = rho sum_c n_c p_g`; a fraction `f = min(1, S / sum_c x_cg)` of that group's counts is taken as ambient, and each count is thinned with a binomial of probability `1 - f`. Subtracting per cell and gene would fail because the expectation in one cell is usually well below one count.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/007-ambient-rna-profile-and-subtraction/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -65,6 +64,8 @@ python3 methods-kit/preprocessing/007-ambient-rna-profile-and-subtraction/tool.p
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 With true contamination 0.05, 0.1 and 0.2 the estimated fractions are 0.0502, 0.1007 and 0.2005; at 0 the estimate is exactly 0. The profile from 3000 empty droplets has L1 error about 0.03 from the true soup. Counts of the other types' markers fall from 48604 to 929 (rho 0.05), 97315 to 1492 (0.1) and 193810 to 2302 (0.2). Subtraction also removes the ambient share of each cell's own markers: the retained own-marker fraction is 0.9827, 0.9639 and 0.9225, which matches the closed form `(1 - rho) / (1 - rho + rho / 3)` for three equal-size types (0.982, 0.964, 0.923), because the soup contains one third of each marker's own share.

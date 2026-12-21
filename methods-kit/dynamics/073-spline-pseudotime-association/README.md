@@ -14,14 +14,15 @@ Find genes with gradual or transient expression patterns after computing an inde
 
 Rescale pseudotime, place knots at its quartiles, and fit a cubic regression spline with truncated-power terms max(t-k, 0)^3. Compare its explained variance to the same fit under shuffled cell rows using a plus-one finite permutation p-value.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/073-spline-pseudotime-association/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -43,6 +44,8 @@ python3 methods-kit/dynamics/073-spline-pseudotime-association/tool.py --seed 7
         0.34
       ]
     }
+
+</details>
 
 ## Reading the result
 

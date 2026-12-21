@@ -14,14 +14,15 @@ Assess how segmentation or assignment errors could create apparently mixed expre
 
 Neighbour distances set symmetric contact weights W. Off-diagonal entries of M are the fitted rate times W, and each diagonal retains the remainder. Observed counts have expectation MᵀT. A marker count ratio updates the rate, and a constrained gradient iteration estimates T.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/020-transcript-spillover-correction/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -58,6 +59,8 @@ python3 methods-kit/preprocessing/020-transcript-spillover-correction/tool.py --
         "corrected_twice_the_rate": 0.0735
       }
     }
+
+</details>
 
 ## Reading the result
 

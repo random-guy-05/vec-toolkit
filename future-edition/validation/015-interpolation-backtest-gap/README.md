@@ -1,22 +1,25 @@
 # Toolkit 015 — A held-out-stage backtest for interpolation, and why its gap must match the task
 
-**Area:** Local validation and score prediction · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 To choose an interpolation method for an unobserved stage, you hide observed stages and predict them from their neighbours. The result depends on how far apart those neighbours are. At a gap smaller than the task's, measurement noise dominates and the backtest can prefer a different method than the one that will work at the real gap. This item shows the effect with linear and cubic midpoints.
 
-## Why it matters for the next edition
+## When to use it
 Interpolation tasks (a held-out stage between two observed ones) have a fixed gap, often larger than the spacing among the stages you can use for a backtest. A backtest at the closest spacing is cheap and tempting, but it measures noise more than curvature.
 
-## What the tool does
+## Method
 - Truth: per-gene sigmoid switches on a stage grid with spacing 0.125, observed with noise sd 0.05; the target stage (2.0) is removed. Task gap `H = 0.5`.
 - Methods: linear midpoint (`(f(t-h) + f(t+h))/2`) and cubic midpoint through `t-3h, t-h, t+h, t+3h` (`(-f_-3 + 9 f_-1 + 9 f_+1 - f_+3)/16`).
 - Truncation error grows with `h` (about `h^2` for linear, `h^4` for cubic); noise does not shrink with `h` and the cubic stencil amplifies it (sum of squared weights 0.64 against 0.5).
 - `backtest(series, h)`: hide each observed stage and predict it from stencil neighbours at gap `h`; `target_error`: error at the real target against the noise-free truth. The tool compares backtests at `H/4, H/2, H` against the target. 30 repetitions of 80 genes.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/015-interpolation-backtest-gap/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/015-interpolation-backtest-gap/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -48,6 +51,8 @@ Interpolation tasks (a held-out stage between two observed ones) have a fixed ga
       },
       "target_cubic_wins_fraction": 1.0
     }
+
+</details>
 
 ## Reading the result
 - At the target (gap 0.5) cubic is better: RMSE 0.146 against 0.167 for linear, and cubic wins in 100% of repetitions.

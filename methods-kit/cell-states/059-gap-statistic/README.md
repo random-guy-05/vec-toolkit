@@ -14,14 +14,15 @@ Choose a small range of candidate cluster counts to inspect when your cell embed
 
 Compute k-means within-group sum of squares at each k for the data and for uniform reference matrices in the rotated bounding box. Gap is mean log reference dispersion minus log observed dispersion. Pick the first k whose gap reaches the next gap within its reference spread. If no tested k meets that criterion, report the largest observed gap as a fallback.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/059-gap-statistic/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -50,6 +51,8 @@ python3 methods-kit/cell-states/059-gap-statistic/tool.py --seed 7
       ],
       "chosen_k": 3
     }
+
+</details>
 
 ## Reading the result
 

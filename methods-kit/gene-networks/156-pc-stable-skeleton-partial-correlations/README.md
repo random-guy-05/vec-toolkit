@@ -14,14 +14,15 @@ Use this to explore conditional relations among a few continuous features measur
 
 Start from a complete graph and test increasing conditioning-set sizes from each endpoint’s current neighbours. Regress both endpoints on the selected features, compute Fisher-transformed residual correlation and discard the edges for which the test fails to reject independence. Freeze adjacency within each level.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/156-pc-stable-skeleton-partial-correlations/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -49,6 +50,8 @@ python3 methods-kit/gene-networks/156-pc-stable-skeleton-partial-correlations/to
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 

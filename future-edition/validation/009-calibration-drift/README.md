@@ -1,22 +1,25 @@
 # Toolkit 009 — Detecting calibration drift as new anchors arrive
 
-**Area:** Local validation and score prediction · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Calibration lines are fitted on the anchors you have so far. If new anchors come from a different method family that the proxy rates wrongly, pooled error grows slowly and is easy to miss. This item predicts each new anchor from the earlier ones, tracks the standardized residuals with a CUSUM alarm, and compares a pooled refit with a refit that has a family term.
 
-## Why it matters for the next edition
+## When to use it
 Early anchors are often from one method family, and later ones from another. A proxy that over-rates the new family makes every prediction on that family optimistic by the same amount. Catching this at the first or second new anchor changes which files you submit.
 
-## What the tool does
+## Method
 - `standardized_residuals(x, y, min_fit=5)`: for anchor `t >= min_fit`, fit on anchors before `t` and compute `z = (y_t - yhat) / sqrt(s^2 (1 + h))`, which is roughly standard normal if the relation is stable.
 - `cusum(z, k=0.5, h=5, clip=3)`: two-sided CUSUM on `z` clipped to [-3, 3] so one wild point cannot alarm alone. Returns the index of the first alarm, or -1.
 - `loo_mae` with and without a family indicator column (`_X(x, fam)`).
 - Simulation: 9 family-A anchors, then 7 family-B anchors whose real score is 4 points below what the proxy implies; noise sd 1.0. 200 repetitions for detection rate and for false alarms with no drift.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/009-calibration-drift/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/009-calibration-drift/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -46,6 +49,8 @@ Early anchors are often from one method family, and later ones from another. A p
       "mean_delay_anchors": 2.301,
       "false_alarm_rate_no_drift": 0.04
     }
+
+</details>
 
 ## Reading the result
 - In the example, the first family-B anchor is at index 4 of `z` and the alarm fires there (`alarm_index_in_z` 4). The z for that anchor is -6.35, well outside normal.

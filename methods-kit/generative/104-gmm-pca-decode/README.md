@@ -19,14 +19,15 @@ A population of cells is often well described by a few clusters, each roughly Ga
 4. Per-gene size theta from moments on the training fit, then x ~ NB(mu, theta) as a gamma-Poisson draw.
 BIC = -2 log L + (number of parameters) log n picks the number of components.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/104-gmm-pca-decode/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -64,6 +65,8 @@ python3 methods-kit/generative/104-gmm-pca-decode/tool.py --seed 7
         "independent_genes": -0.034
       }
     }
+
+</details>
 
 ## Reading the result
 - Six principal components hold 58.6% of the variance of the 60-gene log expression; the rest is mostly count noise.

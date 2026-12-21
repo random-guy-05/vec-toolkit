@@ -1,13 +1,11 @@
 # Toolkit 120 — Procrustes mean shape from several specimens
 
-**Area:** geometry · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A stage reference built from several specimens (replicate embryos or hearts) needs a mean shape. Averaging landmark coordinates in each specimen's own frame shrinks and blurs the result, because the specimens differ in position, size and orientation as well as in shape. This item implements generalised Procrustes analysis (GPA), Procrustes distances, a tangent-space PCA of shape variation and an outlier check, and shows how large the error of the naive mean is.
 
-## Why it matters for the next edition
+## When to use it
 Stage tasks in 3D rely on a few specimens per stage. A reference, a hold-out target or a baseline built by pooling or averaging those specimens inherits any frame mismatch between them. The average of misoriented specimens is too small and too round, and nothing in a mean-expression check shows it. GPA gives a mean shape that is free of that artefact, a distance of every specimen to the mean (useful for spotting a specimen with swapped landmark labels or a mirror image), and the main mode of real shape variation between specimens.
 
-## What the tool does
+## Method
 Landmarks are matched points per specimen, shape `(m, 3)`. When there are no cell correspondences, `type_centroid_landmarks(X, labels, types)` turns a labelled cell cloud into one centroid per cell type, in a fixed order.
 
 - `preshape(X)`: centre and scale to unit centroid size. `centroid_size(X)` is the root of the summed squared distances to the centroid.
@@ -20,10 +18,15 @@ For specimens rotated by angle theta about uniformly random axes, `E[R] = (1 + 2
 
 Synthetic specimens: 14 landmarks on an asymmetric curve, 10 specimens, one mode of biological variation (elongation of the first axis), landmark noise of 3 um, then a random rotation, a scale between 0.8 and 1.25 and a translation.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/120-procrustes-mean-shape/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/120-procrustes-mean-shape/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -70,6 +73,8 @@ Synthetic specimens: 14 landmarks on an asymmetric curve, 10 specimens, one mode
         "robust_z": 64.63
       }
     }
+
+</details>
 
 ## Reading the result
 - **GPA recovers the shape, the naive mean does not.** The Procrustes distance to the true mean shape is 0.2895 for the naive coordinate mean, 0.01 for the GPA mean and 0.0484 for the median single specimen. The GPA mean is closer to the truth than any typical specimen, as averaging noise should make it.

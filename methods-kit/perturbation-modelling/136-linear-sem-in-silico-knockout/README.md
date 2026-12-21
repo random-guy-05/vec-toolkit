@@ -1,7 +1,5 @@
 # Methods Kit 136 — In-silico knockouts by propagating through a linear structural equation model
 
-**Area:** Perturbation modelling · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Given a regulatory graph and unperturbed cells, what would a knockout do? A linear structural equation model answers by cutting the arrows into the knocked-out gene, fixing its value and propagating the change along every directed path. This item fits the model from observational cells, predicts a knockout, checks it against simulated knockout cells and shows why a correlation-based prediction gets the wrong genes.
 
 **Background:** linear structural equation models and path analysis (Wright, Journal of Agricultural Research 1921) with the intervention (do) operator (Pearl, Causality, 2000; 2nd ed. 2009). Linear SEMs underlie many causal network methods for expression data. A minimal NumPy implementation with a known graph.
@@ -20,14 +18,15 @@ With the graph known, each row of B is a least-squares regression of a gene on i
 
 The demo plants a 12-gene DAG with a hub above the knocked-out gene, three children of the knockout target, three siblings (children of the hub only) and random further edges, simulates 3000 observational cells, and compares predictions with the exact knockout means and with 3000 simulated knockout cells.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/perturbation-modelling/136-linear-sem-in-silico-knockout/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -61,6 +60,8 @@ python3 methods-kit/perturbation-modelling/136-linear-sem-in-silico-knockout/too
         "marginal_regression": -1.173
       }
     }
+
+</details>
 
 ## Reading the result
 The fitted weights are within 0.033 of the planted ones. For the 7 descendants of the knocked-out gene the SEM prediction is off by 0.046 on average, against 0.386 for the correlational baseline (simulated knockout cells themselves are 0.015 from the exact means, which is sampling noise). For non-descendants the SEM predicts no change, which is right by construction once the graph is right, while the baseline is off by 1.242 on average. The sibling Pqx4 shares only the hub with the knocked-out gene: its true change is 0, and the baseline predicts -1.173 because the two genes are correlated through the hub.

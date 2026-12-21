@@ -4,10 +4,10 @@
 
 A leaderboard row often shows several metric columns, such as expression distribution, composition, spatial organisation and differential expression. When one column is low, newcomers usually assume the matching part of their model is broken. This item plants one known defect at a time in a synthetic spatial prediction and measures how far each of four toy metrics moves. The resulting fingerprint shows that some defects stay in one column and others spill into several.
 
-## Why it matters for the next edition
+## When to use it
 Per-metric scores are often the main feedback a leaderboard gives you, and every reading costs a submission. Reading them well saves submissions. On 3D tasks, spatial columns respond to geometry and neighbourhoods; on perturbation tasks, DE columns respond to the direction of change, but also to composition errors. The fingerprint table gives you hypotheses to test locally before you submit again.
 
-## What the tool does
+## Method
 Cells of 3 types fill x-bands in a 100³ box; counts are Poisson around type profiles plus a shared "change" vector (the stage or condition effect). Four toy distances (larger is worse):
 - **expression**: mean over genes of a quantile-based 1-Wasserstein distance on `log1p` counts;
 - **composition**: total-variation distance between type fractions after nearest-centroid labelling;
@@ -18,10 +18,15 @@ Twelve clean predictions give each metric's mean and seed-to-seed SD. Each defec
 
 These are illustrative stand-ins, not the official metrics; check veckit for the official definitions.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/189-reading-per-metric-columns/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/189-reading-per-metric-columns/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -105,6 +110,8 @@ These are illustrative stand-ins, not the official metrics; check veckit for the
       "patterns_match_expected": true,
       "patterns_all_distinct": true
     }
+
+</details>
 
 ## Reading the result
 - **Shuffled space** moves only the spatial column (z = 98.9); the other three stay within ±1. A spatial-only drop points at geometry, not expression.

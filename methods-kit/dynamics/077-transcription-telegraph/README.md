@@ -14,14 +14,15 @@ Compare a simple switching model with the variability of an already measured sin
 
 Let on and off switching rates be a and b, with synthesis s and decay d. Draw an active fraction from Beta(a/d, b/d), then draw a Poisson count with mean s/d times that fraction. The stationary mean determines a/(a+b), and the excess variance over the mean determines a+b.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/077-transcription-telegraph/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -39,6 +40,8 @@ python3 methods-kit/dynamics/077-transcription-telegraph/tool.py --seed 7
       ],
       "fitted_active_synthesis_per_off_switch": 8.575
     }
+
+</details>
 
 ## Reading the result
 

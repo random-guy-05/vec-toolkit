@@ -1,7 +1,5 @@
 # Methods Kit 121 — Assigning guides to cells with a two-component count mixture
 
-**Area:** Perturbation modelling · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Every cell in a Perturb-seq or CROP-seq screen has some UMIs for guides it does not carry, from ambient RNA and barcode swapping. A fixed UMI cut-off therefore either admits false assignments or drops real cells. This item fits a two-component Poisson mixture per guide and returns a posterior probability that each cell really carries the guide.
 
 **Background:** a minimal NumPy implementation of count-mixture guide calling, in the spirit of the guide-assignment steps used in Perturb-seq pipelines (Dixit et al., Cell 2016; Norman et al., Science 2019). It is not a copy of any published software.
@@ -12,14 +10,15 @@ Any pooled CRISPR screen read out by single-cell RNA-seq, with guide UMIs captur
 ## How it works
 For one guide, counts y_i follow (1 - pi) Poisson(s_i * lam_bg) + pi Poisson(s_i * lam_sig), where s_i is a per-cell exposure such as scaled library size. EM alternates two steps. The E-step computes the posterior r_i that cell i is in the signal component. The M-step sets pi = mean(r), lam_sig = sum(r y) / sum(r s) and lam_bg = sum((1-r) y) / sum((1-r) s). The log-likelihood never decreases. A cell is called positive when r_i > 0.5 (change the threshold to trade precision against recall). Multiplying all exposures by a constant rescales both rates and leaves the posteriors unchanged.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/perturbation-modelling/121-guide-assignment-count-mixture/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -120,6 +119,8 @@ python3 methods-kit/perturbation-modelling/121-guide-assignment-count-mixture/to
       "cells_with_exactly_one_guide_called": 0.8645,
       "cells_with_exactly_one_guide_true": 0.8688
     }
+
+</details>
 
 ## Reading the result
 The mixture reaches precision 0.998 and recall 0.996 on 4000 cells with 8 guides, where 15% of cells carry two guides. Calling a guide whenever a cell has at least 1 UMI has recall 1.0 but precision 0.168, because ambient counts are common. A cut-off of 5 UMIs gives precision 0.589 and 10 UMIs gives 0.983 / 0.984, so a hand-picked cut-off only works when it happens to sit between the two rates of that guide. The fitted ambient rates, signal rates and carrier fractions in the table match the planted values closely, guide by guide.

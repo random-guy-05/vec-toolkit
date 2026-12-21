@@ -1,7 +1,5 @@
 # Methods Kit 064 — RNA velocity: the steady-state model from spliced and unspliced counts
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Unspliced pre-mRNA turns into spliced mRNA, which then decays. If a gene is at equilibrium the ratio of unspliced to spliced is fixed by the rates; cells off that ratio are moving. This item simulates a gene with exact kinetics, fits the equilibrium line from cells at the extremes of the phase portrait, and returns the signed velocity `u - gamma_hat s` for every cell.
 
 **Background:** RNA velocity, steady-state model; La Manno et al., Nature 2018. A minimal NumPy implementation of the idea (extreme-quantile line fit with optional offset), not the published software.
@@ -14,14 +12,15 @@ Unspliced pre-mRNA turns into spliced mRNA, which then decays. If a gene is at e
 ## How it works
 The gene obeys `du/dt = alpha - beta u` and `ds/dt = beta u - gamma s`. At equilibrium `u = (gamma/beta) s`. The fit uses cells where `s` or `u` is in its top quantile (default 5%) or both are in their bottom quantile, and regresses `u` on `s` with an offset. The estimated slope is `gamma_hat = gamma/beta`, and the velocity is `v = u - (gamma_hat s + offset)`, which has the sign of `ds/dt` up to the positive factor `beta`. The closed-form solution of the two equations is used for simulation and is tested against small-step Euler integration.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/064-rna-velocity-steady-state/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -40,6 +39,8 @@ python3 methods-kit/dynamics/064-rna-velocity-steady-state/tool.py --seed 7
         "mean_sign_agreement_of_velocity_with_true_ds_dt": 0.8476
       }
     }
+
+</details>
 
 ## Reading the result
 With 40 genes of each kind and 800 cells per gene, genes that reach equilibrium give a median `gamma_hat / (gamma/beta)` of 0.9778 (median relative error 0.0285), and the sign of the velocity agrees with the true `ds/dt` for 0.9295 of cells with a clear change. Genes that are switched on only briefly never reach a plateau: the median ratio is 0.0818 (median relative error 0.9182), the fitted line is almost flat, and sign agreement drops to 0.8476.

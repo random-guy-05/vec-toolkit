@@ -21,14 +21,15 @@ A state with f(x) = x is a fixed point under both schemes. Cycles can differ: sy
 
 The demo circuit (genes invented) has a held input Sig; fate regulators Fa = (Sig or Fa) and not Fb, and Fb = (not Sig or Fb) and not Fa; markers Ma = Fa and Mb = Fb; and a negative loop Cy = Fb and not Dy, Dy = Cy that runs only in fate B.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/150-boolean-network-attractors-developmental-circuit/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -202,6 +203,8 @@ python3 methods-kit/gene-networks/150-boolean-network-attractors-developmental-c
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 The 7-gene circuit has 128 states and four synchronous attractors: for each value of the signal, a fate-A fixed point (Fa and Ma on) and a fate-B cycle of length 4 in which Fb and Mb stay on while Cy and Dy oscillate. Asynchronous updating finds the same four attractors, and the fixed points are the same in both schemes (true).

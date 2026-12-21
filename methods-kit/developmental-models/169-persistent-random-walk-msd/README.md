@@ -14,14 +14,15 @@ Compare animal cell trajectories measured by live imaging with a baseline that r
 
 Each turn adds a Gaussian increment with standard deviation σ. Heading correlation after k steps is r^k with r = exp(−σ²/2). The squared displacement over m steps of length ℓ has expectation ℓ²[m + 2 Σ(k=1…m−1)(m−k)r^k].
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/169-persistent-random-walk-msd/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -64,6 +65,8 @@ python3 methods-kit/developmental-models/169-persistent-random-walk-msd/tool.py 
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

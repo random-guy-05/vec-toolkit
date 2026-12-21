@@ -4,10 +4,10 @@
 
 Some mistakes produce predictions that look fine on the obvious summary (the mean) and are badly wrong elsewhere. This catalogue plants four common ones in synthetic predictions, shows the symptom in numbers, and gives a small check function for each that you can run on your own arrays.
 
-## Why it matters for the next edition
+## When to use it
 All task types ask for a population of cells, not a mean profile. Distribution-level metrics see spread, rare types and gene-gene structure; a quick look at means does not. These checks take seconds and catch the mistakes before a submission does. File-format mistakes are handled by the io area; these four are modelling mistakes.
 
-## What the tool does
+## Method
 | Mistake | What happens | Check |
 |---|---|---|
 | mean collapse | averaging cells (type means, kNN smoothing, ensembling by averaging) keeps the mean, erases within-type spread | `check_spread(pred, truth)`: median per-feature SD ratio, well below 1 is a warning |
@@ -17,10 +17,15 @@ All task types ask for a population of cells, not a mean profile. Distribution-l
 
 Data: 4 cell types with Gaussian expression around random centres, frequencies 55/30/12/3%.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/193-modelling-mistakes-catalogue/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/193-modelling-mistakes-catalogue/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -88,6 +93,8 @@ Data: 4 cell types with Gaussian expression around random centres, frequencies 5
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - **Mean collapse**: the mean error is the same, 0.0893, before and after collapsing, but the spread ratio drops from 1.0036 to 0.7533. It does not drop to 0 because differences between types remain; the within-type spread is what is gone.

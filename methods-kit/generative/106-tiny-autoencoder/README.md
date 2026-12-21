@@ -17,14 +17,15 @@ An autoencoder squeezes expression into a short code and rebuilds it. With a non
 - Adam (lr 0.01) on full batches; the dataset is small enough.
 - The test suite compares every analytic gradient with central finite differences (relative error below 1e-5).
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/106-tiny-autoencoder/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -44,6 +45,8 @@ python3 methods-kit/generative/106-tiny-autoencoder/tool.py --seed 7
       },
       "latent_vs_true_pseudotime_abs_spearman": 0.999
     }
+
+</details>
 
 ## Reading the result
 The data are 400 cells on a bent one-dimensional trajectory through 12 genes plus Gaussian noise (sd 0.08); 300 cells train and 100 are held out.

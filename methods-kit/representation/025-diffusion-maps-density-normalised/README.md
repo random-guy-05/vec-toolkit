@@ -20,14 +20,15 @@ With a Gaussian kernel K(x, y) = exp(-|x - y|^2 / eps) and q(x) = sum_y K(x, y):
 
 In the limit of many cells and small eps, alpha = 0 gives the operator of a diffusion with a drift set by the sampling density, alpha = 1/2 the Fokker-Planck operator, and alpha = 1 the Laplace-Beltrami operator of the manifold itself, independent of density. For a segment of length L the first nontrivial eigenfunction of the latter is cos(pi t / L). Here P is not diagonalised directly: the symmetric conjugate D^-1/2 K_alpha D^-1/2 is, which is numerically safer and gives the same eigenvalues.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/025-diffusion-maps-density-normalised/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -76,6 +77,8 @@ python3 methods-kit/representation/025-diffusion-maps-density-normalised/tool.py
         }
       }
     }
+
+</details>
 
 ## Reading the result
 500 cells lie on an arc with density proportional to exp(-5 t / L); 37% of them are in the first tenth of the arc. In every setting the first coordinate orders cells correctly (Spearman 1.0), so a pseudotime ordering survives any alpha. What changes is the geometry of the coordinate. Compared on a grid uniform in arclength, the first coordinate has correlation 0.811 with the true eigenfunction cos(pi t / L) for alpha = 0, 0.922 for alpha = 1/2 and 0.997 for alpha = 1. Half way along the arc the coordinate has travelled 4.7%, 16.3% and 42.5% of its range for the three settings (0.5 would be ideal): without normalisation almost all of the coordinate's range is spent crossing the sparse end of the arc. The eigenvalues also change: lambda_1 is 0.830, 0.922 and 0.965.

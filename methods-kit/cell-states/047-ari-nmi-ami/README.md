@@ -14,14 +14,15 @@ Compare an annotation with a graph partition or assess stability over preprocess
 
 A contingency table counts co-occurring labels. ARI adjusts pair agreement for chance, and AMI subtracts expected mutual information under fixed marginals. NMI divides mutual information by the mean label entropy.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/047-ari-nmi-ami/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -91,6 +92,8 @@ python3 methods-kit/cell-states/047-ari-nmi-ami/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

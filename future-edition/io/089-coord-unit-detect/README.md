@@ -4,20 +4,25 @@
 
 Coordinates in `obsm['spatial_3D']` have a unit that the array itself does not record. A file in millimetres or in pixels looks like a valid float array. This item estimates the unit from the median nearest-neighbour distance and flags odd axes: a constant axis, or a z axis that is really a section index.
 
-## Why it matters for the next edition
+## When to use it
 Spatial tasks are scored on geometry (distances, neighbourhoods, point-cloud agreement). A prediction at the wrong scale, or with z holding section numbers, can have the right shape and a ruinous geometry. A median nearest-neighbour spacing of order ten micrometres is a physical fact about densely packed tissue, so it gives a unit check that needs no reference data. Which unit the challenge expects is a rules question; check the official rules page.
 
-## What the tool does
+## Method
 - `nn_distances(C, max_n=3000)` gives the nearest-neighbour distance for up to 3000 sampled cells against all cells, by direct differences.
 - `detect_units(C, expected_nn_um=(4.0, 30.0))` takes the median NN distance d, converts it under each candidate unit (`um`, `mm`, `m`, `nm`, `0.1um_px`) with `implied_nn_um = d / factor`, and marks units whose implied spacing is inside the assumed range. The verdict is `unambiguous` (one unit fits), `ambiguous` (several) or `none_plausible`. It also gives the pixel size that would make d plausible.
 - `axis_checks(C)` flags `constant_axis`, `integer_levels_section_index?` (integer values with few levels) and `extent_tiny_vs_other_axes`.
 
 The 4-30 µm range is an assumption about dense tissue; change it for your tissue.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/089-coord-unit-detect/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/089-coord-unit-detect/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -93,6 +98,8 @@ The 4-30 µm range is an assumption about dense tissue; change it for your tissu
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - The synthetic tissue has a median NN distance of 8.20794 in micrometres. The same cloud stored in mm, m, nm or 0.1 µm pixels gives 0.00820794, 8.20794e-06, 8207.94 and 82.0794. Each is recognised as the right unit, with verdict `unambiguous`.

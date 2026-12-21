@@ -6,16 +6,21 @@ Energy distance and Gaussian MMD are both distribution distances, but they respo
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.
 
-## Why it matters for the next edition
+## When to use it
 If a metric saturates, a very wrong prediction and a moderately wrong one can score nearly the same, and a score on the 50-to-100 skill scale may bunch at the floor. If it does not saturate, a few far-off predictions dominate an average. Knowing which behaviour a candidate metric has matters when choosing how to normalise scores and how to read gaps between submissions.
 
-## What the tool does
+## Method
 Energy distance: `2 E|X-Y| - E|X-X'| - E|Y-Y'|`. With the kernel `k(a,b) = |a-z0| + |b-z0| - |a-b|` (any anchor `z0`), the V-statistic MMD^2 equals it exactly; the tool checks this. A 10-dimensional Gaussian truth is compared with a prediction shifted along one direction by `s` from 0 to 32, using energy distance and a Gaussian MMD^2 whose sigma is fixed from the truth. It also scales both samples by 2.5 and compares the ratios, and reports the increment between shifts of 16 and 32.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/023-energy-distance-vs-mmd/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/023-energy-distance-vs-mmd/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -84,6 +89,8 @@ Energy distance: `2 E|X-Y| - E|X-X'| - E|Y-Y'|`. With the kernel `k(a,b) = |a-z0
       },
       "note": "illustrative reimplementation; check veckit for the official definition"
     }
+
+</details>
 
 ## Reading the result
 - The identity holds: `energy_V` and `mmd2_V_distance_kernel` are both 0.0744485171.

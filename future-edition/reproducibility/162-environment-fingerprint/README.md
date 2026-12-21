@@ -1,13 +1,11 @@
 # Toolkit 162 — Non-identifying environment fingerprint with a numeric behaviour probe
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 To say a rebuild "should" match a reference you need to know whether the two environments can produce the same float bits. Copying `pip freeze` and `uname -a` into a disclosure leaks machine names and still does not answer that question. This item records only the facts that matter for numeric output and adds a probe that measures the behaviour directly.
 
-## Why it matters for the next edition
+## When to use it
 Agent-track bundles are rebuilt by an auditor on a different machine. If the rebuilt MERFISH or scRNA prediction differs in the last float bits, the auditor needs to know whether that is expected (different BLAS, different SIMD dispatch) or a real change. A fingerprint with no identifying fields can be published with the submission, and the probe hash lets two machines be compared even if their version strings differ.
 
-## What the tool does
+## Method
 `collect_fingerprint()` returns a flat dict: Python version and implementation, NumPy version, BLAS and LAPACK names from the NumPy build info, the SIMD extensions NumPy found, OS name, machine architecture, byte order, `float_info.epsilon`, CPU count, and six environment variables (`OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`, `VECLIB_MAXIMUM_THREADS`, `NUMEXPR_NUM_THREADS`, `PYTHONHASHSEED`). It never reads hostname, user name, home directory or working directory.
 
 `numeric_probe(seed)` builds fixed random arrays and hashes the raw bytes of: float32 and float64 matrix products, a float32 sum of 100,003 values, `log1p(exp(.))` in float32, `sin` of large float64 arguments and `eigvalsh`. Two machines that share the probe digest are likely to reproduce float outputs bit-for-bit.
@@ -16,10 +14,15 @@ Agent-track bundles are rebuilt by an auditor on a different machine. If the reb
 
 The demo compares a synthetic reference (so the output does not depend on the computer running it) against five modified copies.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/162-environment-fingerprint/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/162-environment-fingerprint/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -88,6 +91,8 @@ The demo compares a synthetic reference (so the output does not depend on the co
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - `live_fingerprint_has_identifying_fields` is `false` and the 17 field names are listed: the demo prints names, not this machine's values, so the reference output is the same on every computer.

@@ -1,13 +1,11 @@
 # Toolkit 141 — Mann–Whitney U on zero-heavy expression needs the tie-corrected variance
 
-**Area:** Statistics and experimental design · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Single-cell expression is mostly exact zeros, so a gene's pooled values fall into a few huge tie groups. The textbook normal approximation to the Mann–Whitney U test ignores ties and uses a variance that is too large, so the test rejects far less often than its nominal level. This item implements the tie-corrected variance from scratch, checks it against exhaustive enumeration of relabellings, and measures how much type I error and power the uncorrected version throws away.
 
-## Why it matters for the next edition
+## When to use it
 The challenge's differential-expression metrics rank genes with a Mann–Whitney U test followed by Benjamini–Hochberg. For perturbation tasks and for stage-to-stage DE in the temporal scRNA and MERFISH tasks, most genes are lowly expressed and mostly zero. Anyone who builds a local scorer, a power calculation or a DE-based proxy has to use the same tie handling as the real test, or the number of genes that pass will be off by a large factor. If an organiser's reference implementation does not correct for ties, the DE gene lists are shorter than they should be, and this item shows by how much on a typical zero-heavy gene.
 
-## What the tool does
+## Method
 With `n = n1 + n2` pooled values and tie groups of sizes `t_k`, the null mean of U is `n1 n2 / 2` and the permutation variance of U (given the observed tie pattern) is
 
     Var(U) = n1 n2 / 12 * [ (n + 1) - sum_k (t_k^3 - t_k) / (n (n - 1)) ]
@@ -16,10 +14,15 @@ The no-ties formula is the same expression without the sum. `rankdata` returns a
 
 The simulation draws log1p of `Poisson(0.8)` counts masked by a detection probability, 60 cells per group and 1500 replicates. Type I error uses equal detection (0.3 vs 0.3). Power uses detection 0.3 vs 0.5.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/141-mwu-tie-correction/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/141-mwu-tie-correction/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -64,6 +67,8 @@ The simulation draws log1p of `Poisson(0.8)` counts masked by a detection probab
         "naive_normal_p": 0.5229
       }
     }
+
+</details>
 
 ## Reading the result
 - The simulated genes are 83.5% zeros (`mean_zero_fraction` 0.8349). At nominal 5%, the tie-corrected test rejects 4.5% of null genes (`type1_error.tie_corrected` 0.0447); the uncorrected version rejects 0.27% (`naive` 0.0027). The uncorrected test is not "safer": its p-values are not uniform, and it detects far fewer true changes (next bullet).

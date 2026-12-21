@@ -1,13 +1,11 @@
 # Toolkit 118 — Landmark registration error: why a small residual does not mean a good alignment
 
-**Area:** geometry · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When a predicted 3D organ is aligned to a reference with a few matched landmarks, the number people report is the residual at those landmarks. That residual says little about how well the cells you care about line up. This item implements the first-order formulas for the fiducial registration error (FRE) and the target registration error (TRE) of a rigid fit, checks them by Monte Carlo, and maps TRE over a synthetic organ for a clustered and a spread landmark set.
 
-## Why it matters for the next edition
+## When to use it
 Heart and embryo tasks in 3D ask for predicted cell positions in a shared frame. Any pipeline that registers a prediction, a specimen or an external reference to the stage reference with landmarks (type centroids, anatomical points, a few matched cells) has this problem. Adding landmarks makes the residual go up while the error at other cells goes down, so the residual is a poor guide for choosing a landmark design. A participant can compute the expected error map for a design before running anything, and see that landmarks bunched on one side leave the far side badly aligned even when the residual looks fine.
 
-## What the tool does
+## Method
 Three errors are easy to mix up: FLE (how wrong each landmark position is), FRE (the residual at the landmarks after the rigid fit) and TRE (the error the fit leaves at other points). For isotropic localisation error with mean square `<FLE^2>` (3D, so `3 sigma^2`) and N landmarks, first-order theory (Fitzpatrick, West and Maurer, 1998) gives
 
     <FRE^2>    = (1 - 2/N) <FLE^2>
@@ -23,10 +21,15 @@ where `d_k` is the distance of target `r` from principal axis k of the landmark 
 
 The demo uses `sigma = 5` um per axis (FLE of 8.66 um in 3D), 3000 synthetic cells in an ellipsoid and 200 probe cells for the Monte Carlo (1500 trials per design, 800 per landmark count). It also sweeps the number of landmarks N = 4, 8, 16, 32 on the ellipsoid surface.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/118-registration-error-tre/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/118-registration-error-tre/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -86,6 +89,8 @@ The demo uses `sigma = 5` um per axis (FLE of 8.66 um in 3D), 3000 synthetic cel
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - **The formulas hold.** For both designs the Monte Carlo FRE matches the prediction (7.0 against 7.071 um for the clustered set, 7.057 against 7.071 um for the spread set). The mean ratio of simulated to predicted TRE^2 over the probe cells is 1.0162 and 1.0222, and the simulated and predicted TRE agree across probe cells with correlation 1.0 and 0.995.

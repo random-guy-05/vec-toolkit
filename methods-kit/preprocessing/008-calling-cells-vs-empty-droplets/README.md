@@ -16,14 +16,15 @@ Droplet scRNA-seq of embryonic tissues, where small or low-RNA cell types (early
 4. For each barcode between a lower total and the knee, the statistic is the multinomial log-likelihood `sum_g x_g log p_g`. The null distribution is simulated with the barcode's own total: draw `q ~ Dirichlet(alpha p)`, then `x ~ Multinomial(n, q)`. The p-value is `(1 + #{null <= observed}) / (n_sim + 1)`.
 5. Benjamini-Hochberg adjustment over the tested barcodes; those with q below the FDR are cells.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/008-calling-cells-vs-empty-droplets/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -50,6 +51,8 @@ python3 methods-kit/preprocessing/008-calling-cells-vs-empty-droplets/tool.py --
         "false_discovery_proportion": 0.0032
       }
     }
+
+</details>
 
 ## Reading the result
 There are 2810 barcodes: 2500 empty, 250 cells (about 3000 counts) and 60 small cells (about 150 counts, a different type). The knee is at 605 counts and calls all 250 cells but none of the small cells (recall 0.0), with no empty droplets. Adding the profile test on the 319 barcodes between 40 counts and the knee (259 of them empty droplets) recovers all 60 small cells (recall 1.0) and calls 1 empty droplet (false discovery proportion 0.0032 at a 5% FDR). The fitted Dirichlet concentration is 500, near the 300 used to generate the empty droplets. The Monte Carlo p-value cannot be smaller than 1/400, so the number of simulations limits how strict the FDR can be.

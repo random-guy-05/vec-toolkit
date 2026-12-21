@@ -14,14 +14,15 @@ Assign a broad lineage label when the atlas contains several known sibling types
 
 Fit reference profiles on the leaves of a user-supplied tree. At each node compute conditional support among children, move down the highest-supported branch above threshold, and otherwise return the current node.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/053-hierarchical-annotation/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -63,6 +64,8 @@ python3 methods-kit/cell-states/053-hierarchical-annotation/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

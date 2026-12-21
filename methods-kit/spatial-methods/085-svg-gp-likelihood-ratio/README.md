@@ -1,7 +1,5 @@
 # Methods Kit 085 — Spatially variable genes by Gaussian-process likelihood ratio
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Model each gene's expression as a Gaussian process over space plus independent noise, and compare it with a model without the spatial part. The likelihood ratio ranks genes, the fitted length scale says how large the gene's pattern is, and the fraction of spatial variance says how much of the gene's variability is spatial. This item shows the eigen-decomposition trick that makes all genes and all variance ratios cheap, and why the textbook chi-square null is not enough after maximising over length scales.
 
 **Background:** Gaussian-process test for spatially variable genes, SpatialDE (Svensson, Teichmann & Stegle, Nature Methods 2018); boundary-mixture null for a variance component, Self & Liang, JASA 1987. A minimal NumPy implementation of the idea in SpatialDE.
@@ -19,14 +17,15 @@ One eigen-decomposition per l serves every gene and every delta. The best LLR ov
 
 For a single l, the null distribution of the LLR is the boundary mixture 0.5 chi2_0 + 0.5 chi2_1, because delta = 0 lies on the edge of the parameter space. Maximising over several l inflates it, so the item also builds an empirical null from white-noise genes on the same coordinates: p = (1 + #{null LLR >= observed}) / (N + 1).
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/085-svg-gp-likelihood-ratio/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -82,6 +81,8 @@ python3 methods-kit/spatial-methods/085-svg-gp-likelihood-ratio/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - **Null genes:** the chi-square mixture rejects 0.1 of 200 null genes at 0.05, twice the nominal rate, because of the maximisation over seven length scales; the empirical null gives 0.065.

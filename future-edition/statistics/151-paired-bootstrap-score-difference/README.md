@@ -1,21 +1,24 @@
 # Toolkit 151 — Bootstrap interval for the score difference of two predictions on one truth
 
-**Area:** Statistics and experimental design · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Two predictions scored against the same truth sample share that truth's sampling noise. The right interval for the difference resamples the truth cells once and recomputes both scores (a paired bootstrap). Bootstrapping each score separately and subtracting treats shared noise as independent and gives intervals that are far too wide. This item shows both, measures coverage on a problem with a known answer, and includes a version for metrics that do not decompose into per-cell losses.
 
-## Why it matters for the next edition
+## When to use it
 Most day-to-day decisions are "is prediction B better than prediction A on this truth?" with a few hundred or thousand truth cells and an unknown amount of noise in the score. A paired interval says whether a gap is bigger than what the truth sample alone could produce. This applies to any metric computed against a fixed truth: per-cell losses, centroid distances, distribution distances. It does not account for variation in the prediction itself or across specimens.
 
-## What the tool does
+## Method
 `paired_bootstrap_ci(loss_a, loss_b, rng, n_boot, level)` takes per-truth-cell losses for A and B (same cells), resamples cell indices once per replicate and returns the observed difference of means and a percentile interval. `independent_bootstrap_ci` does the wrong thing on purpose, with independent resamples for A and B. `paired_bootstrap_metric(metric_a, metric_b, n_truth, rng)` is generic: each metric is a function of an index array into the truth, and both are evaluated on the same resample.
 
 The study uses a three-dimensional Gaussian truth. Prediction A is the truth shifted by 0.1 along one axis and prediction B by 0.4. The loss for a truth cell is its negative log density under a Gaussian KDE (bandwidth 0.5) of a prediction, so lower is better and the true difference B minus A is positive. 150 replicates of 300 truth cells and 500 bootstrap resamples are used.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/151-paired-bootstrap-score-difference/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/151-paired-bootstrap-score-difference/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -45,6 +48,8 @@ The study uses a three-dimensional Gaussian truth. Prediction A is the truth shi
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - The per-cell losses of A and B correlate at 0.8541 in one sample, which is what the pairing exploits.

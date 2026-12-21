@@ -1,21 +1,24 @@
 # Toolkit 053 — Truth-collection planning: more cells or more specimens?
 
-**Area:** Benchmark robustness and scorer design for organisers · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 The reliability of a ranking depends on how well the truth sample represents the population. Adding cells from the same specimen reduces cell sampling noise only; between-specimen variation shrinks only with more specimens. This item gives a closed-form variance and a simulation of ranking reliability to help organisers split a fixed budget between specimens and cells.
 
-## Why it matters for the next edition
+## When to use it
 Truth sets for new stages, regions or perturbations are bought in specimens and cells. The two choices have different returns, and organisers who collect cell-rich single specimens can find that the ranking barely improves. This applies to temporal scRNA, MERFISH sections and perturbation truth sets.
 
-## What the tool does
+## Method
 - `truth_mean_var(S, n, tau, sigma) = tau^2 / S + sigma^2 / (S n)`: per-gene variance of the pooled truth mean with S specimens of n cells, specimen effect SD tau, cell SD sigma.
 - `reliability(S, n, rng, ...)`: for 12 teams with fixed bias vectors, draws two independent truth errors from that variance, scores the teams by squared error in both, and returns the mean Kendall tau between the two rankings over 300 repetitions.
 - `run_demo(seed)`: reliability for a single specimen with growing n, and for a fixed budget of 4000 cells split into 1, 2, 4 or 8 specimens.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/benchmark-design/053-truth-collection-size-planning/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/benchmark-design/053-truth-collection-size-planning/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -36,6 +39,8 @@ Truth sets for new stages, regions or perturbations are bought in specimens and 
       },
       "variance_floor_one_specimen": 0.0225
     }
+
+</details>
 
 ## Reading the result
 - One specimen: reliability is 0.44 at 250 cells and 0.461, 0.477, 0.464 at 1000, 4000, 16000. It saturates; the variance floor from the specimen term alone is 0.0225 (tau^2 with tau = 0.15). The small non-monotone wiggle is Monte Carlo noise.

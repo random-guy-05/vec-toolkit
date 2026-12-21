@@ -6,16 +6,21 @@ Shuffling each gene's column independently keeps every gene's distribution exact
 
 The MMD here is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.
 
-## Why it matters for the next edition
+## When to use it
 A generator of single cells can match every gene's marginal distribution and still produce cells that no real cell resembles, with genes of a module not co-expressed. For the temporal scRNA task and the 3D MERFISH tasks, a participant who checks only per-gene summaries could get this wrong without noticing. The correlation distance is a cheap extra diagnostic.
 
-## What the tool does
+## Method
 `marginal_w1(x, y)` is the mean over genes of the 1D Wasserstein-1 distance with equal cell counts (sorted matching). `corr_distance(x, y)` is the root-mean-square difference of the off-diagonal gene-gene Pearson correlations. `mmd2_median(x, y)` is an unbiased Gaussian MMD^2 with the median pooled squared distance as the bandwidth parameter. The data has 24 genes in three modules (three latent factors with loadings 0.7 to 1.2, noise 0.6) and 500 cells. Predictions: a replicate, the truth with each column shuffled independently, a column-shuffled replicate, and a version with weaker module structure (noise 1.2).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/035-gene-covariation-distance/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/035-gene-covariation-distance/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -47,6 +52,8 @@ A generator of single cells can match every gene's marginal distribution and sti
       },
       "note": "MMD here is an illustrative reimplementation; check veckit for the official definition"
     }
+
+</details>
 
 ## Reading the result
 - The column-shuffled truth has `marginal_w1` of exactly 0.0, better than the replicate's 0.1472: a per-gene metric ranks it as the best prediction possible.

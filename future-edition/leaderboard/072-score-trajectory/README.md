@@ -4,19 +4,24 @@
 
 Teams that iterate usually improve with diminishing returns. A step far above the curve a team has been following can mean a new method, new data, a lucky draw, or a file from somewhere else. This item fits a saturating curve to each team's submissions, forecasts the deadline score and flags one-step-ahead surprises. Teams are invented.
 
-## Why it matters for the next edition
+## When to use it
 A forecast of where each team will plateau tells participants how much effort is left in their approach, and gives organisers a baseline for what "ordinary progress" looks like. Large unexplained steps are worth a look, and most of them are innocent: a new idea works. A flag is a prompt for a human to look, not a finding.
 
-## What the tool does
+## Method
 - `fit(t, y)`: the model `y(t) = a - b * exp(-t / tau)`, with `tau` on a log grid from 1 to 60 days and `a, b` by least squares for each `tau`.
 - `pooled_noise_sd(teams)`: a robust (MAD) estimate of the residual noise pooled over all teams, because scorer noise is largely shared and one team's 15 to 25 points are too few to estimate its own.
 - `one_step_flags`: for each submission `j` from the 7th on, fit on submissions `1..j-1`, predict `j`, and compute `z = (y_j - prediction) / (sd * sqrt(1 + 3/j))`. Flag when `z >= 4`.
 The synthetic field has 10 ordinary teams and `Leap-sim`, whose level jumps by +6 points after 70% of its submissions.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/072-score-trajectory/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/072-score-trajectory/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -145,6 +150,8 @@ The synthetic field has 10 ordinary teams and `Leap-sim`, whose level jumps by +
         "index": 13
       }
     }
+
+</details>
 
 ## Reading the result
 - The pooled noise estimate is 0.686 against a true 0.8, adequate for a flag threshold.

@@ -17,14 +17,15 @@ A normalising flow is a generative model with an exact likelihood and exact samp
 - Stacking layers with alternating masks lets every coordinate be transformed.
 - Loss = mean [ 0.5 |z|^2 + (d/2) log 2 pi - log|det| ]. Backprop passes through each layer in reverse: the fixed coordinates get g + (gradient through the net), the free ones g exp(s); the s-gradient is g x exp(s) - 1 (the -1 is the log-determinant term).
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/109-affine-coupling-flow/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -44,6 +45,8 @@ python3 methods-kit/generative/109-affine-coupling-flow/tool.py --seed 7
         "held_out_real": 0.0332
       }
     }
+
+</details>
 
 ## Reading the result
 The data are a two-moons population in two dimensions (500 training points, 500 held out, noise sd 0.1); the flow has 6 coupling layers with 32-unit hidden layers, trained for 1500 full-batch Adam steps.

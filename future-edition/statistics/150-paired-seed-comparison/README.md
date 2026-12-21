@@ -1,23 +1,26 @@
 # Toolkit 150 — Comparing two methods across the same seeds: paired tests and how many seeds you need
 
-**Area:** Statistics and experimental design · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When two methods are scored on the same set of truths, seeds, held-out stages or specimens, most of the variation in a score is shared difficulty. An unpaired test leaves that variance in the denominator and cannot see small gains. A paired test works on the per-seed difference and removes it. This item gives a paired t interval, an exact sign-flip test, an unpaired Welch test for contrast, and a calculator for the number of seeds each design needs.
 
-## Why it matters for the next edition
+## When to use it
 Participants decide between candidate methods using a handful of reruns or held-out splits, and the leaderboard offers only a few scored submissions. Whether a 0.5-point difference is real depends on how many paired comparisons you have and how large the spread of the per-seed difference is, not on the spread of the scores. This item turns that into a number of runs to budget before starting.
 
-## What the tool does
+## Method
 `paired_t(a, b, level=0.95)` computes `d = b - a`, the mean difference, its t-based confidence interval and the p-value. `sign_flip_p(a, b)` is the paired permutation test that flips the sign of each difference: exact over all `2^n` sign patterns for `n <= 16`, Monte Carlo with the +1 rule above that. `welch_p(a, b)` is the unpaired test.
 
 `seeds_needed(delta, sd, alpha=0.05, power=0.8, paired=True)` returns the smallest `n` with `(t_{alpha/2, df} + t_{beta, df}) * se <= delta`, where `se = sd / sqrt(n)` for the paired case (`sd` is the SD of the per-seed difference) and `se = sd * sqrt(2/n)` for the unpaired case (`sd` is the SD of one method's scores, `n` is runs per method). It uses central t quantiles, a common approximation that is slightly optimistic compared with the noncentral t.
 
 `simulate_scores` generates `score = base + difficulty[seed] + gain * (method B) + noise`, with difficulty sd 2.0, noise sd 0.4, 8 seeds and a true gain of 0.5.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/150-paired-seed-comparison/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/150-paired-seed-comparison/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -48,6 +51,8 @@ Participants decide between candidate methods using a handful of reruns or held-
         "unpaired_per_method": 263
       }
     }
+
+</details>
 
 ## Reading the result
 - Scores of A and B are correlated at 0.9667 across seeds, because difficulty is shared.

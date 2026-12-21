@@ -17,14 +17,15 @@ Deciding whether a measured boundary sharpness (for example the width of a trans
 - Cell reading noise (log-normal, sd `s_l`, independent per cell): the probability that the cell at `x` takes the inner fate is `Φ((x_b − x)/(λ s_l))`, a ragged zone of width `λ s_l`.
 - If the boundary is estimated by counting the cells of the inner fate, stray cells on both sides cancel. The count has variance `Σ p_i(1 − p_i)` in cell units, about `λ s_l/(√π dx)`, so the boundary sd is about `sqrt(dx λ s_l/√π)`. That is smaller than `λ s_l` whenever the ragged zone spans several cells.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/162-french-flag-boundary-precision/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -84,6 +85,8 @@ python3 methods-kit/developmental-models/162-french-flag-boundary-precision/tool
         "boundary_estimate_sd_predicted_over_L": 0.0212
       }
     }
+
+</details>
 
 ## Reading the result
 With λ = 0.3 of the tissue length and thresholds 0.5 and 0.15 the noiseless flag has 10, 18 and 72 cells of the three fates; the exact boundaries sit at 0.2079 and 0.5691 of the length. With 20% source noise, the boundary sd is 0.0199, 0.0394 and 0.0816 of the length for λ = 0.1, 0.2, 0.4, essentially λ times 0.2 (0.02, 0.04, 0.08), which is 1, 2 and 4 cells at a cell size of 0.02. A steeper gradient places the boundary more precisely. With 20% cell reading noise and λ = 0.2 the ragged zone has sd 0.04, and the fraction of embryos in which a cell takes the inner fate follows the normal-CDF closed form (0.893 vs 0.888 at one sd inside the boundary, 0.209 vs 0.216 one sd outside). Counting cells gives a boundary estimate with sd 0.0209, close to the predicted 0.0212 and half the 0.04 ragged-zone sd.

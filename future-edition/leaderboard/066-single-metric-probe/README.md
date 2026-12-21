@@ -1,19 +1,22 @@
 # Toolkit 066 — Finding rows that copy another row and change exactly one metric
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When per-metric scores are visible on a board, a later row that equals an earlier row on all metrics but one, to four decimals, is a signature of an edit that changed a single component. This item finds those pairs, scores how unlikely the matching metrics are by chance, and separates edits by the same account (normal iteration) from edits across accounts. Accounts here are synthetic.
 
-## Why it matters for the next edition
+## When to use it
 Organisers who show per-metric scores should know that the board reveals how one component responds to a change in the file. Rows that differ in exactly one metric across accounts are the board-level trace of that. The detector gives organisers and reviewers a measurable way to see how common it is. It does not show intent or identity: a team can also reuse a public file and change one thing, or two members of a team can use two accounts.
 
-## What the tool does
+## Method
 For each metric `m`, `find_probes` hashes the tuple of the other six values. Rows that share the key but differ in `m` are `(source, probe)` candidates, with the earlier row as the source. Each candidate gets tie-evidence bits from the shared continuous metrics (`dir`, `mmd`, `vario`, `dice`, `nbhd`) as the sum of `log2(N / multiplicity)`. Lattice (`de`, a k/46 value) and capped (`d2`) columns must match but add no bits. Candidates under `min_bits` (15) are dropped, full copies are not reported, and `series` groups cross-account probes by (source, metric).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/066-single-metric-probe/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/066-single-metric-probe/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -121,6 +124,8 @@ For each metric `m`, `find_probes` hashes the tuple of the other six values. Row
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - The board has 245 rows from 40 accounts plus one planted account (`Probe-sim`), which copies an early strong row of `acct-05` four times, changing one metric each time.

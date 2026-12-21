@@ -14,14 +14,15 @@ Use a full single-cell reference to explore what might be learned from a targete
 
 Standardise shared genes with the reference means and scales. For each spatial cell, find its nearest reference cells and average their unmeasured-gene values with weights that decay with squared distance. Refit the neighbour search with one measured gene removed to assess a known target.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/093-spatial-gene-imputation-reference/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -49,6 +50,8 @@ python3 methods-kit/spatial-methods/093-spatial-gene-imputation-reference/tool.p
         0.023
       ]
     }
+
+</details>
 
 ## Reading the result
 

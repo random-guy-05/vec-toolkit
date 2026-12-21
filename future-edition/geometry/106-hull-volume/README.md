@@ -1,23 +1,26 @@
 # Toolkit 106 — Tissue volume from a cell cloud: convex hull, Efron correction and what a bent organ does to it
 
-**Area:** geometry · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Volume is an obvious summary of an embryo or heart cloud, and a convex hull is the obvious way to compute it. The hull is biased low for small samples, and it measures the space an organ spans rather than the tissue when the organ is curved. This item includes a NumPy-only 3D convex hull, a vertex-count correction, a k-nearest-neighbour volume and a voxel count, and compares them on a ball and on a bent tube of known volume.
 
-## Why it matters for the next edition
+## When to use it
 Predicted hearts and embryos at later stages are bigger, and also change shape, for example a heart tube that loops. A volume-based growth check, or a scale term in a geometry score, gets a spurious growth factor if the estimator responds to bending. Knowing which estimators are blind to shape change and which are not helps participants sanity-check their own predictions and organisers choose a robust size measure.
 
-## What the tool does
+## Method
 - `convex_hull(P)`: incremental 3D hull returning outward-oriented triangles and the hull vertices; `hull_volume(P, F)` sums signed tetrahedra.
 - Efron correction: for `n` uniform points in a convex body, `E[N_{n+1}] = (n + 1)(1 - E[V(hull_n)] / V(K))` with `N` the number of hull vertices, so `V(hull) / (1 - N / n)` removes the small-sample shrinkage (`efron_corrected_volume`).
 - `knn_volume(P, k=6)`: mean volume of the ball reaching the k-th neighbour, divided by `k`, times `n - 1`. It tracks local density, not the outline, but cells near the surface inflate it.
 - `voxel_volume(P, h)`: count of occupied voxels times `h^3`.
 - The bent tube is a uniform tube of radius 25 around a 270 degree arc of radius 90, with exact volume `pi r^2 Rc span` (Pappus). It is compared with a straight cylinder of the same length and radius, so the true volume ratio is 1.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/106-hull-volume/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/106-hull-volume/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -74,6 +77,8 @@ Predicted hearts and embryos at later stages are bigger, and also change shape, 
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - On a uniform ball, the raw hull volume is 0.7414 of the true volume at n = 250 and 0.9655 at n = 16000. The deficit shrinks as `n^-0.482` (theory for a ball: about -0.5), so the hull is biased low for small clouds. The Efron-corrected ratio is between 0.9993 and 1.0165 at every n.

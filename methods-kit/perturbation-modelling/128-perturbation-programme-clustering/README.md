@@ -1,7 +1,5 @@
 # Methods Kit 128 — Clustering perturbations into shared response programmes
 
-**Area:** Perturbation modelling · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Perturbations that act through the same pathway produce similar downstream expression changes. Grouping perturbations by the similarity of their effect profiles recovers these shared programmes without annotation. This item does that end to end on effect vectors, including the filter that keeps inactive perturbations from forming noise clusters.
 
 **Background:** hierarchical clustering of perturbation effect profiles by correlation, as used to group genes into functional modules in genome-scale and combinatorial Perturb-seq (Replogle et al., Cell 2022; Norman et al., Science 2019); average linkage is Sokal and Michener's UPGMA (1958). A minimal NumPy version, not their pipeline.
@@ -12,14 +10,15 @@ Screens with hundreds to thousands of perturbations where you want to know which
 ## How it works
 The profile of each perturbation is a vector of effects over genes. The distance is 1 - r (signed) or 1 - |r| (sign-blind), with r the Pearson correlation between profiles. Average linkage merges the two clusters with the smallest mean pairwise distance until k clusters remain. The number of clusters is the k in 2..8 with the best mean silhouette. A perturbation is called active if its effect vector norm exceeds the noise-only norm, noise_sd * sqrt(genes), by z standard deviations of that norm (about noise_sd / sqrt(2)). The adjusted Rand index compares two partitions, is 1 for identical partitions regardless of labels and has mean 0 for random ones.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/perturbation-modelling/128-perturbation-programme-clustering/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -45,6 +44,8 @@ python3 methods-kit/perturbation-modelling/128-perturbation-programme-clustering
         "k_sign_blind_by_silhouette": 3
       }
     }
+
+</details>
 
 ## Reading the result
 Of 55 simulated perturbations, 10 are inactive and the activity filter flags 11 as inactive, including all 10. The remaining 45 are clustered into the planted 3 programmes (chosen by silhouette) with ARI 1.0. When the programme signal is weakened, ARI falls: 0.372 at strength 0.5, 0.973 at 1.0 and 1.0 from 1.5 on. When half of one programme acts in the opposite direction, the signed distance gives 4 clusters (the sign-flipped members form their own), whereas the sign-blind distance gives 3.

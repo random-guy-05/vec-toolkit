@@ -1,7 +1,5 @@
 # Methods Kit 081 — Ripley's K and L with edge correction and simulation envelopes
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Ripley's K function asks whether cells are more clustered or more evenly spaced than random placement would give, at every distance scale at once. This item gives an exact isotropic edge correction for a rectangular window, the variance-stabilised L function, and a Monte Carlo test against complete spatial randomness (CSR) whose p-value is valid over all distances together, not just pointwise.
 
 **Background:** K function and isotropic edge correction, Ripley, Journal of Applied Probability 1976 and J. Royal Statistical Society B 1977; L function, Besag 1977 (discussion of Ripley 1977); Monte Carlo tests, Besag & Diggle, Applied Statistics 1977. Thomas cluster process, Thomas, Biometrika 1949. This is a minimal NumPy implementation of these ideas, not a port of spatstat.
@@ -20,14 +18,15 @@ Under CSR K(r) = pi r^2, so L(r) − r = 0. Clustering gives L − r > 0, regula
 - **Envelopes and a global test.** Simulate CSR with the same n, compute L − r for each simulation, and report the pointwise min/max envelope. Checking "is the curve outside the envelope at some r" is not a valid test (it tests many r at once). Instead the statistic T = max_r |L(r) − r| is compared with the same statistic in the simulations: p = (1 + #{T_sim >= T_obs}) / (n_sim + 1).
 - **Reference processes.** A Thomas process (Poisson parents, Poisson offspring with Gaussian spread sigma) has the closed form K(r) = pi r^2 + (1 − exp(−r^2 / 4 sigma^2)) / kappa, which checks the estimator. Random sequential inhibition gives a hard-core pattern with K(r) = 0 below the minimum distance.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/081-ripley-k-l-envelopes/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -180,6 +179,8 @@ python3 methods-kit/spatial-methods/081-ripley-k-l-envelopes/tool.py --seed 7
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - **CSR (300 cells):** L − r stays inside the envelope at every r and the global test gives p = 0.06, so randomness is not rejected at 0.05.

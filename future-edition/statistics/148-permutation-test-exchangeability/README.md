@@ -1,13 +1,11 @@
 # Toolkit 148 — Permutation tests done right: the +1 rule and stratified shuffles
 
-**Area:** Statistics and experimental design · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Permutation tests are valid for any statistic, but only if the shuffled labels are exchangeable under the null. Two details decide whether the p-value is trustworthy: report `(1 + k) / (1 + B)` rather than `k / B`, and shuffle only within the levels of a nuisance factor (stage, slide, batch) when that factor is unevenly split between groups. This item implements both and shows what goes wrong without them.
 
-## Why it matters for the next edition
+## When to use it
 Perturbed and control embryos or cells are rarely balanced across stage, specimen or slide. A free label shuffle then answers "do the two groups differ?", which is true because of the imbalance, instead of "does the label matter among comparable cells?". Participants who build custom statistics (a cell-type composition shift, a spatial summary, a median) have no off-the-shelf test for them, and a permutation test is the practical choice, so they need to know when it is valid.
 
-## What the tool does
+## Method
 `permutation_test(values, mask, rng, stat=diff_means, n_perm=999, strata=None, alternative="two-sided")` returns the observed statistic and the Monte Carlo p-value
 
     p = (1 + #{|T*| >= |T_obs|}) / (1 + B)
@@ -16,10 +14,15 @@ which is exactly valid for Monte Carlo B and can never be 0. `permuted_masks(mas
 
 `confounded_sample` makes expression depend on stage (two stages, effect 1.0) while the "perturbed" label is 75% late-stage and the control label 25%. The label has no effect at all in the first test and an effect of 0.6 in the second.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/148-permutation-test-exchangeability/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/148-permutation-test-exchangeability/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -37,6 +40,8 @@ which is exactly valid for Monte Carlo B and can never be 0. `permuted_masks(mas
       },
       "stage_confounded_label_effect_0.6_stratified_power": 0.855
     }
+
+</details>
 
 ## Reading the result
 - With 199 permutations the smallest possible p is 0.005 (`smallest_possible_p`). A perfect split of two groups gets exactly 0.005 (`extreme_split_p_with_plus_one`), not 0. Reporting 0 would claim more than 199 shuffles can support.

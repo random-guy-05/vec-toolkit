@@ -14,14 +14,15 @@ Use the method to denoise cell or spot measurements along an existing neighbourh
 
 Build a symmetric adjacency W and Laplacian L = diag(W1) − W. Minimising squared deviation from the input plus λ times the Laplacian roughness gives (I + λL)z = y. This progressively shrinks high-frequency graph modes.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/092-laplacian-smoothing-oversmoothing/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -57,6 +58,8 @@ python3 methods-kit/spatial-methods/092-laplacian-smoothing-oversmoothing/tool.p
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

@@ -4,10 +4,10 @@
 
 Many benchmark scores rescale a raw metric so that a reference floor scores 50 and a split-half ceiling scores 100. A skill number then hides how big a raw change it represents, and that differs between metrics. This item inverts the map, shows the raw cost of one skill point on metrics with wide and narrow floor-ceiling gaps, and shows with a toy how a prediction can score above 100.
 
-## Why it matters for the next edition
+## When to use it
 To decide where to spend effort, you need to know whether one more point on a column is a big or a tiny raw improvement. On a metric whose floor and ceiling are close together, a tiny raw change moves the skill a lot, and so does noise. And a score above 100 does not by itself mean an error or an exploit; it can follow from how the ceiling was built. How the official scorer defines floors and ceilings, and whether it clips, is set by the organisers (see the site and veckit).
 
-## What the tool does
+## Method
 
     skill = 50 + 50 (raw - floor) / (ceiling - floor)
     raw   = floor + (skill - 50) (ceiling - floor) / 50
@@ -17,10 +17,15 @@ The sign of `ceiling − floor` handles both "lower is better" distances and "hi
 
 The above-ceiling toy draws a 400-cell truth and splits it in halves. The ceiling is the distance between the two halves; the floor (a biased baseline) and a large unbiased 1600-cell prediction are compared with the full truth. Distance = RMS difference of per-gene means. Expected squared distances are `2/200 = 0.01` for half against half and `1/1600 + 1/400 ≈ 0.0031` for the prediction, so the prediction is usually closer than the ceiling.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/190-skill-score-translation/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/190-skill-score-translation/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -63,6 +68,8 @@ The above-ceiling toy draws a 400-cell truth and splits it in halves. The ceilin
       },
       "toy_above_ceiling_fraction_over_100_in_20_draws": 1.0
     }
+
+</details>
 
 ## Reading the result
 - On metric A (floor 0.80, ceiling 0.20), one skill point costs 0.012 in raw distance (`raw_change_per_skill_point` is −0.012 because the distance has to fall); reaching 75 needs 0.5, reaching 90 needs 0.32.

@@ -6,16 +6,21 @@ Predicting each cell as its expected profile (its cell-type centroid) minimises 
 
 MMD and energy distance here are illustrative reimplementations; check veckit (github.com/aristoteleo/veckit) for the official definitions.
 
-## Why it matters for the next edition
+## When to use it
 Which generation strategy is best depends on the metric family being scored. A model tuned to pseudobulk or per-cell error will shrink its output towards the mean, while one tuned to distribution metrics must keep cell-to-cell variation. For the temporal scRNA and perturbation tasks, a participant needs to know which family a metric belongs to before deciding whether to sample cells or to output expected values.
 
-## What the tool does
+## Method
 Truth: 500 cells with 5 cell-type centroids in 20 dimensions, plus noise of SD sigma = 0.8. Three predictions with the correct cell types and matched cells: `sampled_cells` (centroid plus fresh noise of SD sigma), `shrunk_halfway` (noise SD sigma/2) and `centroid_per_cell` (no noise). For per-cell matched MSE the expected values are `2 sigma^2`, `1.25 sigma^2` and `sigma^2` respectively: a sampled cell has the truth's noise plus its own independent noise, whereas the centroid carries only the truth's noise. Also reported: pseudobulk MSE (mean profile), an unbiased Gaussian MMD^2 with a pooled-median bandwidth, energy distance and the mean per-gene variance ratio to truth.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/038-variance-collapse/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/038-variance-collapse/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -52,6 +57,8 @@ Truth: 500 cells with 5 cell-type centroids in 20 dimensions, plus noise of SD s
       },
       "note": "MMD/energy are illustrative reimplementations; check veckit for the official definitions"
     }
+
+</details>
 
 ## Reading the result
 - Matched MSE reproduces the closed form: 1.2771 (expected 1.28), 0.7826 (0.8) and 0.6339 (0.64). The centroid prediction has half the per-cell error of the sampled one.

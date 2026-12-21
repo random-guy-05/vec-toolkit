@@ -6,16 +6,21 @@ Correlation between a predicted and a true mean expression profile is dominated 
 
 This is an illustrative reimplementation of the idea, not of any official metric; check veckit (github.com/aristoteleo/veckit) for the official definitions.
 
-## Why it matters for the next edition
+## When to use it
 In the perturbation task, only a small fraction of genes change on knockout. A metric on raw profiles gives a no-change baseline nearly full marks, so it cannot rank submissions, and a participant using it to select a model learns nothing. Computing the correlation on changes relative to the control is the standard fix, and the same reasoning applies to any metric whose score is dominated by baseline expression.
 
-## What the tool does
+## Method
 `pearson`, `rankdata` and `spearman` (average ranks for ties) are implemented in NumPy. For a control profile `c`, a true perturbed profile `t` and a prediction `p`, the raw score is `corr(p, t)` and the delta score is `corr(p - c, t - c)`. The simulation has 500 genes, 50 with a true change (SD 0.7), a control profile with SD 1.0 across genes and measurement noise of 0.05. The delta score is `None` (undefined) for an exact copy of the control since the predicted change has zero variance. For a prediction with independent additive error, raw correlation is about `sqrt(var_base / (var_base + var_err))` (`raw_corr_bound`).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/033-delta-vs-raw-correlation/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/033-delta-vs-raw-correlation/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -53,6 +58,8 @@ In the perturbation task, only a small fraction of genes change on knockout. A m
       "raw_corr_approx_for_wrong_sign": 0.9175,
       "note": "delta is taken against the same control profile for prediction and truth"
     }
+
+</details>
 
 ## Reading the result
 - An exact copy of the control scores Pearson 0.9751 and Spearman 0.9808 on raw profiles. A copy with a little noise scores 0.9734.

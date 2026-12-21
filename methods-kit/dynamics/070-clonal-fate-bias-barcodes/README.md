@@ -24,14 +24,15 @@ For clone `c` with `n_c` late cells of which `k_c` chose fate A:
 
 Every early cell inherits its clone's estimate, which links fate to the progenitor state.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/070-clonal-fate-bias-barcodes/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -70,6 +71,8 @@ python3 methods-kit/dynamics/070-clonal-fate-bias-barcodes/tool.py --seed 7
       },
       "null_clones_fraction_p_below_0.05": 0.015
     }
+
+</details>
 
 ## Reading the result
 600 clones contribute 4871 late cells and 1217 early cells; each clone's true chance of fate A rises with its early state along a progenitor axis. The fitted prior has mean 0.5082 (population fraction 0.5098) and concentration 2.852, so the clones are strongly heterogeneous. Shrinkage cuts the error against the true clone bias from 0.2523 (raw fraction) to 0.1635, and from 0.4075 to 0.2166 for the 150 clones with at most 2 late cells, where raw fractions can only be 0, 0.5 or 1. The binomial test with BH at 0.1 flags 65 clones: 0.2462 of the strongly biased clones (true bias more than 0.35 from the population) overall, none of those with at most 4 late cells, and 0.6667 of those with at least 12. The weakly biased group's 0.0702 is not all false positives, since many of those clones are still biased, just by less. Early-cell state correlates with the estimated fate bias at Spearman 0.6666, against 0.8687 for the true per-clone bias: fate is largely predictable before commitment here, and sampling noise hides part of it. On clones simulated without bias, 0.015 of tests give p < 0.05, below the nominal 0.05 because exact tests on small counts are conservative.

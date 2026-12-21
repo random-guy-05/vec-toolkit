@@ -1,13 +1,11 @@
 # Toolkit 174 — Deterministic .npz, .gz and .tar writers: same arrays, same bytes
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Two builds can hold identical arrays and still produce different file hashes, because the container writes metadata around the data. A byte-identical rebuild check then fails for reasons unrelated to the science, and a tar file can also carry the builder's user name.
 
-## Why it matters for the next edition
+## When to use it
 Submissions are .npz or .h5ad files, and bundles are often tar or gzip archives. A rebuild check by file hash (items 163 and 164) only works if the containers are deterministic. Fixing the container removes a whole class of false mismatches, and zeroing owner names removes an unintended disclosure of the builder's account.
 
-## What the tool does
+## Method
 Effects measured with a simulated clock (`time.time` patched, no waiting) and a simulated Windows (`sys.platform` patched):
 - `np.savez`: bytes follow keyword order and depend on the writing operating system (zip 'made by' field), but not on the clock in current Python and NumPy.
 - The example explicitly gives `gzip.compress` a different header timestamp for each build. Tar members carry mtime, numeric owner, and user and group names.
@@ -17,10 +15,15 @@ Writers:
 - `deterministic_gzip(data, level=9)`: `mtime=0`, no file name in the header.
 - `deterministic_tar(path, files)`: sorted members, mtime 0, uid and gid 0, empty names, USTAR format.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/174-deterministic-archives/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/174-deterministic-archives/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -48,6 +51,8 @@ Writers:
         "deterministic_metadata_zeroed": true
       }
     }
+
+</details>
 
 ## Reading the result
 - `np.savez` is unchanged one hour later (`true`) but not when keyword order changes (`false`) and not between simulated Linux and Windows (`false`; 3 bytes differ).

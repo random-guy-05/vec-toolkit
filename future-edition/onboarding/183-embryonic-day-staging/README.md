@@ -4,20 +4,25 @@
 
 Mouse embryos are labelled by embryonic day (E-day), counted from the day a mating plug is found (noon of that day is often taken as E0.5). Embryos with the same label are not at the same developmental age: litters differ, and so do embryos within a litter. This toy model shows how large that spread is relative to quarter-day steps, and how a morphological clock (somite number) stages embryos more finely.
 
-## Why it matters for the next edition
+## When to use it
 Temporal and spatial tasks name a target stage, but each real specimen is one embryo with its own true age. If neighbouring labels overlap in true age, a temporal model's error has a floor that no method can remove, and an "E8.25" training specimen can be younger than an "E8.0" one. Knowing this helps you weight specimens, choose interpolation partners, and read differences between specimens with the same label.
 
-## What the tool does
+## Method
 True age = label + litter offset (SD `sd_litter_days`) + embryo offset (SD `sd_embryo_days`). All spreads are invented for illustration.
 
 - The probability that an embryo from a later label (by `delta` days, different litter) is truly younger has the closed form
   `P = Phi(-delta / sqrt(2 * (sd_litter^2 + sd_embryo^2)))`; the tool checks it by Monte Carlo.
 - A toy somite clock: somites = `somites_per_day * (age - onset)` + counting noise, rounded and clipped at 0. In mice a new somite pair forms roughly every two hours, hence 12 per day here. Inverting the clock gives an age estimate wherever at least one somite is present.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/183-embryonic-day-staging/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/183-embryonic-day-staging/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -52,6 +57,8 @@ True age = label + litter offset (SD `sd_litter_days`) + embryo offset (SD `sd_e
         "8.75": 12.0
       }
     }
+
+</details>
 
 ## Reading the result
 - True age varies by SD 0.2224 days around its label (the model value is sqrt(0.2² + 0.1²) = 0.224).

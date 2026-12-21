@@ -1,13 +1,11 @@
 # Toolkit 127 — Calibrating the effective stage of specimens with noisy stage labels
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Embryos collected at the same nominal day are not at the same developmental stage. Temporal baselines that use the nominal labels as exact times blur specimens together and pick the wrong "latest" specimen. This item places every specimen on a fitted expression trajectory, maps the placement back onto the label scale, and shows what that does and does not fix.
 
-## Why it matters for the next edition
+## When to use it
 Temporal scRNA tasks and 3D MERFISH stage tasks are trained on specimens labelled by collection day. If two specimens labelled with the same day differ by a quarter of a day, a copy-latest-specimen baseline or a nearest-stage interpolation can be built from the wrong specimen. Ranking specimens by calibrated stage is a cheap preprocessing step for any temporal baseline.
 
-## What the tool does
+## Method
 Each specimen i gives a profile `m_i` (its per-type mean expression, flattened to K*G values). True stage is `t_i = label_i + e_i`, `e_i ~ N(0, s^2)` (label noise of the Berkson type).
 
 1. Fit a per-coordinate line `m_ij ~ A_j + B_j t` using the current times (start: labels).
@@ -17,10 +15,15 @@ Each specimen i gives a profile `m_i` (its per-type mean expression, flattened t
 
 Without expression noise, `t_hat` is an exact affine function of true time (the tool checks the residual). Two uses are evaluated against a target at stage 5: extrapolating the fitted trajectory, and copying the most advanced specimen.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/127-stage-calibration/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/127-stage-calibration/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -66,6 +69,8 @@ Without expression noise, `t_hat` is an exact affine function of true time (the 
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - Calibrated times track true times better than labels (lower RMSE, higher Spearman), and they order specimens inside a label group, where labels give only ties.

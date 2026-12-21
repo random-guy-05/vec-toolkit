@@ -6,20 +6,25 @@ Pairwise-distance summaries ignore where a cloud sits and how it is oriented. A 
 
 This is an illustrative diagnostic and not an implementation of any official challenge metric; check veckit (github.com/aristoteleo/veckit) for the official definitions.
 
-## Why it matters for the next edition
+## When to use it
 In the 3D MERFISH tasks, a predicted embryo or heart is a set of cell coordinates. Metrics based on pairwise distances (item 027) or on spatial statistics (item 026) are blind to rigid motion. A position-sensitive distance is a useful second view: it shows whether a prediction is in the right place with the right orientation, which matters if the coordinate frame is meant to be shared. It also shows how much of a gap is only a frame mismatch.
 
-## What the tool does
+## Method
 Project both clouds onto `n_proj` random unit directions, sort the 1D projections, and average the matching cost:
 
 `SW_p = ( mean over directions of W_p^p(proj_x, proj_y) )^(1/p)`, with p = 2.
 
 Equal sample sizes use exact sorted matching. Unequal sizes compare quantiles on a common grid of `max(n, m)` levels. For a pure translation `t`, the value given the directions is `sqrt(mean((dirs @ t)^2))`, and with many directions this tends to `|t| / sqrt(3)` in 3D. The test cloud is an ellipsoid with axes (3, 1.5, 1); an isotropic sphere is used as a control for rotation.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/025-sliced-wasserstein-point-clouds/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/025-sliced-wasserstein-point-clouds/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -48,6 +53,8 @@ Equal sample sizes use exact sorted matching. Unequal sizes compare quantiles on
       "unequal_n_replicate_300_vs_500": 0.0905,
       "note": "sliced Wasserstein is a diagnostic here, not an official challenge metric"
     }
+
+</details>
 
 ## Reading the result
 - The noise floor between two independent samples of the same ellipsoid (500 cells each) is 0.0749. Differences of that size are sampling noise.

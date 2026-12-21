@@ -14,14 +14,15 @@ Check model sensitivity to realistic feature shifts from an instrument, sample q
 
 Apply a selected shift to held-out cells over a specified severity grid while retaining common random draws within a repeat. Measure each cell set with the same trained model. Summarise the first tolerance crossing and average change over the sweep.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/195-controlled-shift-sweeps/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -271,6 +272,8 @@ python3 methods-kit/generalization/195-controlled-shift-sweeps/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

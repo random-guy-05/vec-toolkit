@@ -4,20 +4,25 @@
 
 A conditional knockout deletes a gene only in chosen cells. The gene is "floxed" (flanked by loxP sites), and a Cre recombinase expressed from a lineage-specific driver cuts out the flanked DNA. Recombination is not perfect: not every Cre-expressing cell recombines both alleles, recombination happens at different times, and protein made before the cut lingers (perdurance). This toy simulation shows how those facts dilute the effect you measure.
 
-## Why it matters for the next edition
+## When to use it
 Perturbation tasks compare knockout embryos with controls. The measured response is a population average over cells that are fully deleted, partly deleted, not deleted, or outside the Cre lineage altogether. A prediction built for an ideal "null cell" will overshoot. Recombination reporters help find the lineage, but a reporter-positive cell is not proof that the target gene was deleted in that cell.
 
-## What the tool does
+## Method
 A fraction `f` of cells is in the Cre lineage. In each lineage cell each of two floxed alleles is excised independently with probability `p`; a reporter recombines independently with probability `p_reporter`. Excision times are uniform over the last `T` days, and protein from an excised allele decays with half-life `h`. A downstream gene responds linearly to the remaining protein, keeping 10% basal expression. Closed forms the simulation is checked against:
 
     fraction homozygous deleted = f p^2,   heterozygous = 2 f p (1 - p)
     mean protein = 1 - f p (1 - D),        D = (h / (T ln 2)) (1 - exp(-T ln 2 / h))
     P(homozygous | reporter+) = p^2
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/188-cre-flox-knockout-concepts/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/188-cre-flox-knockout-concepts/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -55,6 +60,8 @@ A fraction `f` of cells is in the Cre lineage. In each lineage cell each of two 
         "homozygous_deleted_only": -3.3219
       }
     }
+
+</details>
 
 ## Reading the result
 - With f = 0.3 and p = 0.8, only 0.192 of all cells are homozygous deleted (closed form 0.192), and 0.095 are heterozygous.

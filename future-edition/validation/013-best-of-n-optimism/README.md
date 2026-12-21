@@ -1,13 +1,11 @@
 # Toolkit 013 — Winner's curse when picking the best of N variants on a noisy proxy
 
-**Area:** Local validation and score prediction · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Score N variants with a noisy local estimate and keep the top one. Its estimate is biased upward, because the winner is partly the one whose error was most favourable. This item measures that bias, matches it to a closed form, and shows two fixes: shrinkage toward the mean and an independent second proxy.
 
-## Why it matters for the next edition
+## When to use it
 Teams routinely generate dozens of variants and report the best local score. The reported number is optimistic by an amount that depends on N, the true spread among variants and the proxy error, all of which can be estimated. Quoting the corrected number keeps a team's claims honest, and avoids a letdown at the board.
 
-## What the tool does
+## Method
 Variants have true scores `theta_i ~ N(m, tau^2)`; estimates are `x_i = theta_i + e_i`, `e ~ N(0, s^2)`, with `s` known from LOO calibration. The pick is `argmax x`.
 
 - Expected bias of the pick: `E[x_max - theta_selected] = s^2 / sqrt(tau^2 + s^2) * e_N`, `e_N` the expected maximum of N standard normals (`optimism_formula`).
@@ -15,10 +13,15 @@ Variants have true scores `theta_i ~ N(m, tau^2)`; estimates are `x_i = theta_i 
 - Independent proxy: score only the winner again with a second, independent estimate.
 - Simulated with `tau = 1`, `s = 1.5`, 4000 repetitions per N.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/013-best-of-n-optimism/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/013-best-of-n-optimism/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -64,6 +67,8 @@ Variants have true scores `theta_i ~ N(m, tau^2)`; estimates are `x_i = theta_i 
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - The naive bias is 0.71, 1.46, 1.92 and 2.56 points for N = 2, 5, 10, 30. The closed form gives 0.706, 1.453, 1.915, 2.554, so the formula is accurate here.

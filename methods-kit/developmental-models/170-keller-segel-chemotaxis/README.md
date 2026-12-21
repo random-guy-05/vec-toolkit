@@ -14,14 +14,15 @@ Build a baseline for cell redistribution along a periodic one-dimensional axis. 
 
 Cell flux is J = −Dₙ ∂ₓn + χn ∂ₓc. The cue obeys ∂ₜc = D꜀∂ₓₓc + pn − kc. Face velocities come from neighbour cue differences, with the upstream cell density multiplying velocity. A cell update subtracts outgoing flux and adds incoming flux, so total mass is conserved.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/170-keller-segel-chemotaxis/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -40,6 +41,8 @@ python3 methods-kit/developmental-models/170-keller-segel-chemotaxis/tool.py --s
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

@@ -12,14 +12,15 @@ Combinatorial CRISPR screens read out by expression, and any paired-perturbation
 ## How it works
 For genes i, d_AB[i] ~ c1 d_A[i] + c2 d_B[i], fitted by least squares without intercept. Reading the coefficients: (1, 1) additive; (1, 0) or (0, 1) one perturbation masks the other (epistasis, dominance); both above 1 synergy; both between 0 and 1 buffering. R^2 of the fit measures how much of the double response is explained by the singles; a low value means a new response, called neomorphic here. The interaction magnitude ||d_AB - (d_A + d_B)|| / ||d_A + d_B|| measures the distance from pure addition. Bootstrap over genes gives standard errors for c1 and c2. The labels use tolerances (tol = 0.25 on coefficients, R^2 of at least 0.85) that you should set from your own noise level.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/perturbation-modelling/124-double-perturbation-interaction/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -90,6 +91,8 @@ python3 methods-kit/perturbation-modelling/124-double-perturbation-interaction/t
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 The additive pair gives c = (0.983, 0.973) with an interaction magnitude of 0.128, which is the noise floor of this simulation, not a real interaction. Synergy by a factor of 1.6 gives (1.612, 1.621), buffering by 0.5 gives (0.501, 0.485), and the two dominance cases give (0.979, -0.015) and (0.002, 0.99). The neomorphic pair keeps coefficients near 1 but R^2 drops to 0.351 because the double adds a response in genes untouched by either single; its interaction magnitude is 1.357. All six are labelled correctly. Bootstrap standard errors are about 0.01.

@@ -1,23 +1,26 @@
 # Toolkit 165 — Locked agent prompt: fixed text, declared slots and a diff of any drift
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 For an agent-track entry the prompt is part of the method. If the prompt used for the submission differs by one command or one extra sentence from the prompt that was disclosed, the disclosure is wrong. A hash alone says only that something changed. This item says what changed and allows the few things that are meant to vary.
 
-## Why it matters for the next edition
+## When to use it
 A locked prompt for a MERFISH or scRNA rebuild needs a task name, a seed and an output file name; everything else (which files may be read, which commands run, what is reported) should be fixed. An auditor can check the received prompt against the lock in seconds and see, for example, that an added line permitted reading a held-out file.
 
-## What the tool does
+## Method
 `make_lock(template, slots)` normalises the template (CRLF to LF, trailing spaces stripped, one final newline), stores its SHA-256, and requires that the `{{slot}}` names in the template and the declared slots match exactly. A slot rule is either `{"allowed": [values]}` or `{"pattern": regex}`.
 
 `check_prompt(candidate, template, lock)` normalises the candidate, matches each line that contains slots against a regex built from the template line, replaces matched lines by the template line, and diffs the result against the locked text with `difflib.unified_diff`. It then checks each slot: present, one consistent value everywhere, and allowed or matching its pattern. `ok` is true only with no diff and no violation. `render(template, values)` produces a candidate for tests.
 
 The demo uses a short synthetic template with slots `task`, `seed` and `out` and checks seven candidates.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/165-locked-prompt-check/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/165-locked-prompt-check/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -70,6 +73,8 @@ The demo uses a short synthetic template with slots `task`, `seed` and `out` and
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - `exact_render`, `other_seed` (a different value in the seed slot) and `windows_line_endings_and_trailing_spaces` are `ok`: declared slots may vary and whitespace is normalised.

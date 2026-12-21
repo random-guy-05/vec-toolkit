@@ -1,13 +1,11 @@
 # Toolkit 115 — Build an exact fixed-radius neighbour graph with a NumPy grid hash
 
-**Area:** geometry · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Radius-neighbourhood composition, Moran's I, variograms and density checks all start from "every pair of cells closer than r". Brute force needs n^2/2 distances, which is about 3 x 10^8 for a 25,000-cell heart and grows quadratically. This item gives a vectorised NumPy grid hash that returns exactly the brute-force edge set while evaluating about 92 candidate distances per cell. It also gives closed forms for the expected degree, so you can tell a density problem from a boundary effect.
 
-## Why it matters for the next edition
+## When to use it
 Neighbourhood-based geometry scores and local diagnostics for 3D embryo and heart predictions need radius graphs on tens of thousands of cells, often many times (per radius, per candidate file, per bootstrap). Without SciPy's KD-tree, people fall back to O(n^2) loops or subsample. Both change the answer or the turnaround time. Exactness matters too: the graph should not depend on the algorithm.
 
-## What the tool does
+## Method
 `radius_pairs(X, r, box=None)`:
 1. Bin cells into cubes of side >= r. Integer cube coordinates are packed into one int64 key; cells are sorted by key and `np.unique` gives each cube's start and count.
 2. For each of the 27 neighbouring offsets, look up the neighbour cube with `searchsorted`, expand every (cell, neighbour-cube) pair into candidate pairs with `repeat`/`cumsum` (no Python loop over cells), keep i < j, and test d^2 <= r^2 (inclusive).
@@ -17,10 +15,15 @@ Helpers: `brute_pairs` (reference), `degrees`, `to_csr` (symmetric CSR), and two
 - periodic cube: E[degree] = (n - 1) * (4/3 pi r^3) / L^3 exactly, with Var/mean = 1 - p (binomial);
 - a cell at distance d < r from a flat boundary keeps the fraction 1 - pi h^2 (3r - h) / (3 * 4/3 pi r^3), h = r - d, of its ball. That fraction is 1/2 on the boundary.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/115-grid-hash-radius-graph/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/115-grid-hash-radius-graph/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -76,6 +79,8 @@ Helpers: `brute_pairs` (reference), `degrees`, `to_csr` (symmetric CSR), and two
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - On the 3374-cell subset, the grid hash and brute force return the same 21,432 edges with identical distances. The hash evaluated 256,298 candidate distances against 5,690,251 for brute force (about 22x fewer). The gap grows with n.

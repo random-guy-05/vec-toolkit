@@ -6,18 +6,23 @@ A variogram summarises how similar a gene's expression is between cells at a giv
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.
 
-## Why it matters for the next edition
+## When to use it
 For the 3D MERFISH tasks, spatial expression structure is something a model can get right or wrong separately from its expression levels. A prediction with the right pattern at the wrong amplitude, or the right amplitude with no pattern (cells shuffled), should be diagnosed differently. A decomposition tells a participant which fault they have.
 
-## What the tool does
+## Method
 `gamma(h) = 1/(2 N(h)) * sum over pairs at distance ~h of (z_i - z_j)^2`, binned over 12 distance bins from 0 to 0.6 (`semivariogram`). Over all pairs the pair-weighted mean of gamma equals the unbiased sample variance, so the variance is the sill. `variogram_distance` takes the mean absolute difference over non-empty bins, each bin weighted equally, so the many long-distance pairs near the sill do not dominate. The normalised version divides each variogram by its own sample variance. `practical_range` is the first bin centre where the normalised variogram reaches 0.95 of the sill.
 
 The truth is a Gaussian random field (random Fourier features, length 0.2) plus a nugget (white noise, variance 0.2), at 600 random points in the unit cube. Four predictions: an independent replicate of the same process, the truth amplified x1.5, the truth shuffled across cells, and an independent field with length 0.4.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/026-variogram-sill-and-range/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/026-variogram-sill-and-range/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -80,6 +85,8 @@ The truth is a Gaussian random field (random Fourier features, length 0.2) plus 
       },
       "note": "illustrative reimplementation; check veckit for the official definition"
     }
+
+</details>
 
 ## Reading the result
 - The truth's variance is 0.834 and the pair-weighted gamma over all pairs is also 0.834, so the sill identity holds. The practical range is 0.425.

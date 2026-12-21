@@ -6,16 +6,21 @@ This item degrades a synthetic 3D embryo along one axis at a time (expression no
 
 The metrics are illustrative reimplementations; check veckit (github.com/aristoteleo/veckit) for the official definitions.
 
-## Why it matters for the next edition
+## When to use it
 A metric panel is only useful if each kind of error is caught by at least one metric. Participants with limited submission chances need to know which errors a score can and cannot reveal, and organisers can use the same map to check that a proposed metric set has no blind spot.
 
-## What the tool does
+## Method
 A synthetic embryo of 400 cells in an ellipsoid with three anterior-posterior cell types; expression is a type programme plus a smooth spatial field plus noise (10 genes). Six metrics: MMD on expression (median bandwidth), normalised variogram distance, normalised D2 total variation, occupancy Dice (voxel 0.4), neighbourhood composition similarity (radius 0.35), and scale log ratio. Four degradation axes at strengths 0, 0.25, 0.5 and 1: add expression noise; relabel a share of cells and regenerate their expression; shuffle expression and labels among a share of cells; scale the coordinates by up to 1.3. The "shift in replicate SD" is the change from strength 0 to 1 divided by the SD of each metric across 5 independent replicates.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/040-metric-response-curves/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/040-metric-response-curves/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -233,6 +238,8 @@ A synthetic embryo of 400 cells in an ellipsoid with three anterior-posterior ce
       },
       "note": "illustrative reimplementations; check veckit for the official definitions"
     }
+
+</details>
 
 ## Reading the result
 - Expression noise is seen by MMD (12.3 replicate SDs) and the variogram (44.6), and is invisible to the four metrics that do not read expression (D2, Dice, neighbourhood, scale), which stay exactly at their base values in `curves`.

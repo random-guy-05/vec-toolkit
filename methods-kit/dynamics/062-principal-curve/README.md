@@ -1,7 +1,5 @@
 # Methods Kit 062 — Fitting a principal curve to a trajectory
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A principal curve is a smooth curve that runs through the middle of a point cloud, where each point of the curve is the average of the cells that project onto it. It turns a low-dimensional embedding of a developmental trajectory into an ordered path and a position for each cell. This item implements the project-then-smooth alternation and shows it recovering a planted arc where a straight line (the first principal component) cannot.
 
 **Background:** Principal curves; Hastie & Stuetzle, Journal of the American Statistical Association 1989. A minimal NumPy implementation of the idea (local-linear smoother, polyline projection), not the published software.
@@ -16,14 +14,15 @@ Start with the first principal component as the initial parameter `lambda` for e
 
 The main choice is the bandwidth (a fraction of curve length). Too small and the curve chases noise, too large and it cuts corners.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/062-principal-curve/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -45,6 +44,8 @@ python3 methods-kit/dynamics/062-principal-curve/tool.py --seed 7
         2.993
       ]
     }
+
+</details>
 
 ## Reading the result
 The demo has 500 cells on a half circle (true length 3.1416, noise sd 0.07 per coordinate). The fitted curve has length 3.2727, mean radial error 0.0265 (max 0.0995), and the position along it matches the true angle at Spearman 0.9968. The residual is 1.2214 times the perpendicular noise floor `n sd^2` (the excess comes from the curve ends and a little smoothing bias), against 19.36 for the straight-line fit. The squared distance falls from 3.664 to 2.993 over 58 iterations.

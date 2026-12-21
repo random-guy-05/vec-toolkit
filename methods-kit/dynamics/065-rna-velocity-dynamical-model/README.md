@@ -14,14 +14,15 @@ The steady-state model needs genes to reach equilibrium. The dynamical model doe
 ## How it works
 With `beta = 1` fixing the time unit, the model has rates `alpha` (transcription during induction) and `gamma` (degradation), and phase lengths `t_on` and `t_off`. The curve is `u(t) = alpha/beta + (u0 - alpha/beta) e^{-beta t}`, with `s(t)` given in closed form, followed from `(0, 0)` for `t_on`, then with `alpha = 0`. For given parameters every cell is assigned its nearest point on the curve (its latent time) and the loss is the summed squared distance. A coordinate pattern search on the log-parameters minimises it from several starting points.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/065-rna-velocity-dynamical-model/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -46,6 +47,8 @@ python3 methods-kit/dynamics/065-rna-velocity-dynamical-model/tool.py --seed 7
       "spearman_latent_time_vs_true_time": 0.9775,
       "fit_sse_over_noise_floor": 0.302
     }
+
+</details>
 
 ## Reading the result
 On 300 cells from `alpha=5, gamma=0.5, t_on=4, t_off=6`, the fit returns alpha 5.0075 and gamma 0.487 (relative error 0.0259). The steady-state line on the same cells has relative error 1.9814, because the gene never reaches its plateau. The latent time ranks cells with Spearman 0.9775 against the true time. `t_off` comes out at 7.9597 instead of 6: once the gene has decayed to near zero, extra repression time adds almost no curve length, so `t_off` is poorly determined. The fit error sits at 0.302 of the 2-D noise level, below 1 because projecting onto the curve removes the noise component along it.

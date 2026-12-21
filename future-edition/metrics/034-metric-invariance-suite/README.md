@@ -6,16 +6,21 @@ Before relying on a metric you should know what changes it ignores. This item ap
 
 The nine built-in metrics are illustrative reimplementations; check veckit (github.com/aristoteleo/veckit) for the official definitions.
 
-## Why it matters for the next edition
+## When to use it
 Coordinate frames, units, gene order and cell order are easy to get wrong when writing a submission file. A metric that depends on them punishes a correct but differently-framed prediction, and one that ignores them can reward a wrong one. Running a metric through this table once shows which assumptions the submission format must enforce. Organisers can use it on a draft scorer, and participants on a local one.
 
-## What the tool does
+## Method
 `check_invariance(metrics, pred_expr, pred_xyz, truth_expr, truth_xyz, rng, rtol=1e-6)` computes each metric on the original inputs and on each transformed prediction, and records `True` when `|v - base| <= rtol * (1 + |base|)`. A metric is any function `f(pred_expr, pred_xyz, truth_expr, truth_xyz) -> float`. The built-in metrics are mean-profile MSE, MMD with a fixed sigma and with a pooled median sigma, energy distance, normalised D2, occupancy Dice (voxel 0.6), sliced Wasserstein (fixed directions), log RMS-radius ratio, and a normalised variogram distance. The test file asserts the whole table against theory.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/034-metric-invariance-suite/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/034-metric-invariance-suite/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -142,6 +147,8 @@ Coordinate frames, units, gene order and cell order are easy to get wrong when w
       },
       "note": "True = value unchanged (rel tol 1e-6). Built-in metrics are illustrative reimplementations; check veckit for the official definitions."
     }
+
+</details>
 
 ## Reading the result
 - The four expression metrics (`mean_profile_mse`, both MMDs, `energy`) are `true` for every spatial transformation, because they never read coordinates. They are `false` for expression scale (x2), expression shift (+1) and permuting the genes of the prediction only. They are `true` for permuting the genes of both prediction and truth.

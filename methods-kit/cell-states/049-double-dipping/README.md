@@ -14,14 +14,15 @@ Diagnose whether a cluster annotation workflow reports confirmatory p-values for
 
 Generate a one-population matrix, derive two groups with k-means, then measure the fraction of genes with small approximate Welch p-values. Repeat using predefined random labels or held-out features with different amounts of cross-feature dependence.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/049-double-dipping/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -54,6 +55,8 @@ python3 methods-kit/cell-states/049-double-dipping/tool.py --seed 7
         "200": 0.212
       }
     }
+
+</details>
 
 ## Reading the result
 

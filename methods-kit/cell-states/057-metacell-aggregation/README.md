@@ -14,14 +14,15 @@ Average neighbouring cells before examining combinations of noisy features, whil
 
 Sort cells by a supplied coordinate, form consecutive groups, and average within each. In the simulation the known means of each cell let you compare the average’s noise with the error caused by pooling dissimilar cells.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/057-metacell-aggregation/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -50,6 +51,8 @@ python3 methods-kit/cell-states/057-metacell-aggregation/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

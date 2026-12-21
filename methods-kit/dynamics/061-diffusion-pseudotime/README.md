@@ -1,7 +1,5 @@
 # Methods Kit 061 — Diffusion pseudotime from a root cell
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Diffusion pseudotime assigns every cell a number that grows with how far a random walk on the cell graph has to go to reach it from a root cell. Because the walk follows the data manifold, it orders cells along curved trajectories where a straight-line distance would fold back. This item gives you the kernel, the eigendecomposition and the DPT distance, and checks the closed spectral form against the definition as a sum of random-walk powers.
 
 **Background:** Diffusion pseudotime; Haghverdi, Büttner, Wolf, Buettner & Theis, Nature Methods 2016, building on diffusion maps (Coifman & Lafon 2006) and the adaptive kernel of Haghverdi et al., Bioinformatics 2015. This is a minimal NumPy implementation of the idea, not the published software.
@@ -20,14 +18,15 @@ The DPT distance sums over all walk lengths:
 
 which equals the norm of `sum_{t>=1}(P^t - 1 pi^T)` differences. Choices that matter: the neighbour count `k` (it sets the kernel width), whether to density-normalise, and the root. Pseudotime is the distance from the root.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/061-diffusion-pseudotime/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -51,6 +50,8 @@ python3 methods-kit/dynamics/061-diffusion-pseudotime/tool.py --seed 7
         0.8897
       ]
     }
+
+</details>
 
 ## Reading the result
 The demo places 400 cells on a 270-degree arc with noise and uses the cell at one end as root. DPT correlates with true arc position at Spearman 0.9994, while straight-line distance from the root gives only 0.721, because the far end of the arc comes back towards the root. With the root in the middle, DPT tracks the absolute offset from the root (0.9914), as it should. The spectral formula agrees with the matrix definition (maximum relative difference 0.0 at 10 decimals). The top eigenvalue is 1.0 and the next ones are 0.9933, 0.9727, 0.9366, 0.8897: slow modes along the arc.

@@ -14,14 +14,15 @@ Test marker genes after clustering a transcript count matrix where the independe
 
 For each Poisson count C, draw train from Binomial(C, eps) and use C minus train as test. For negative-binomial size b, first draw the binomial allocation probability from Beta(eps b, (1-eps)b). Under the respective model the two copies are marginally independent.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/050-count-splitting/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -59,6 +60,8 @@ python3 methods-kit/cell-states/050-count-splitting/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

@@ -14,14 +14,15 @@ Use this for retrospective comparison of measured fractional responses from matc
 
 For responses scaled from zero to one, the Bliss expectation under independent action is a + b − ab. Calculate the observed combined response minus that expectation within each replicate, then average the differences and bootstrap matched rows.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/perturbation-modelling/140-bliss-independence-paired-readouts/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -41,6 +42,8 @@ python3 methods-kit/perturbation-modelling/140-bliss-independence-paired-readout
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 

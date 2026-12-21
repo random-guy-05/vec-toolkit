@@ -1,22 +1,25 @@
 # Toolkit 059 — Anchor choice sets each metric's effective weight and can flip winners
 
-**Area:** Benchmark robustness and scorer design for organisers · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A skill score that maps a raw error between a floor (50) and a ceiling (100) gives one raw unit a value of `50 / (floor - ceiling)` skill points. A metric whose floor baseline sits close to the ceiling is therefore steep, and it dominates a summed total. This item shows how the choice of anchors changes the winner in a two-metric total.
 
-## Why it matters for the next edition
+## When to use it
 Boards add per-metric skills. Which baseline defines each metric's floor is a design decision, often made case by case, and a stronger baseline on one metric silently raises that metric's weight in the total. Organisers can check effective weights before a task opens.
 
-## What the tool does
+## Method
 - `skill(raw, floor, ceil) = 50 + 50 (floor - raw) / (floor - ceil)`.
 - `effective_weight(floor, ceil) = 50 / (floor - ceil)`.
 - `make_teams(rng)`: eight teams on a trade-off frontier between two raw errors (one metric's error rises as the other's falls).
 - `run_demo(seed)`: three anchor sets: metric 1 has the strong floor (0.35 versus 0.60 for metric 2, same ceiling 0.10), the reverse, and equal floors. It reports weight ratios, winners, totals and Kendall tau between the resulting rankings.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/benchmark-design/059-anchor-choice-rank-effects/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/benchmark-design/059-anchor-choice-rank-effects/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -92,6 +95,8 @@ Boards add per-metric skills. Which baseline defines each metric's floor is a de
       },
       "winner_changes": true
     }
+
+</details>
 
 ## Reading the result
 - The weight ratio of metric 1 over metric 2 is 2.0 in set A, 0.5 in set B, 1.0 in set C.

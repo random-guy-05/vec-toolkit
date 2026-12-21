@@ -1,21 +1,24 @@
 # Toolkit 097 — A self-describing .npz bundle for predictions, with an embedded schema and checksums
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When a NumPy-only pipeline hands a prediction to whoever writes the final h5ad, the arrays travel without their context: units, stage, value state, which array belongs to which. This item writes arrays and an embedded JSON schema into one `.npz`, and verifies shapes, dtypes and content hashes on reading.
 
-## Why it matters for the next edition
+## When to use it
 Hand-offs between people or scripts are where a gene list gets truncated, coordinates lose their unit, or a stale array is paired with new names. A bundle that carries its own checks makes those failures visible at the point of conversion. The final file is still an h5ad; check the official rules page for what it must contain.
 
-## What the tool does
+## Method
 - `write_bundle(path, arrays, meta=None)` stores each array, and a schema holding for every array its shape, dtype and a SHA-256 of `dtype|shape|bytes`, plus free-form `meta` (task, stage, units, value state). Object-dtype arrays are refused, since they need pickle to load; convert strings with `np.asarray(x, dtype=str)`.
 - `read_bundle(path)` loads with `allow_pickle=False` and returns `(arrays, schema, issues)`. Issues are listed for a missing schema, unknown format, missing or unlisted arrays, and shape, dtype or hash mismatch.
 - `cross_checks(arrays)` enforces: `cell_ids` length equals the rows of `X`, `gene_names` length equals the columns, `spatial_3D` is `(n, 3)`, and ids and names are unique.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/097-npz-bundle-schema/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/097-npz-bundle-schema/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -43,6 +46,8 @@ Hand-offs between people or scripts are where a gene list gets truncated, coordi
       ],
       "object_dtype": "refused: gene_names: object dtype needs pickle to load; convert strings with np.asarray(x, dtype=str)"
     }
+
+</details>
 
 ## Reading the result
 - A 500 x 40 bundle round-trips exactly with no issues, and the metadata (stage, unit, value state, task) comes back. The file is 19,685 bytes against 98,640 raw bytes.

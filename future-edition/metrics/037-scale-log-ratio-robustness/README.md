@@ -6,16 +6,21 @@ A scale log ratio compares the overall size of a predicted point cloud with the 
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.
 
-## Why it matters for the next edition
+## When to use it
 In the 3D MERFISH tasks a predicted embryo may contain a few cells placed far from the rest. If the size estimator is the RMS radius, those cells can dominate and make a good prediction look badly sized; if it is a robust estimator, a real size error stays visible and outliers are tolerated. Whoever fixes the estimator decides how outliers are penalised, and a participant should know whether their local scorer matches.
 
-## What the tool does
+## Method
 Four estimators: `rms_radius` (root mean square distance to the centroid), `median_radius` (median distance to the coordinate-wise median), `median_pair_distance` (median of all pairwise distances, subsampled to 800 cells) and `trimmed_rms` (RMS distance to the coordinate-wise median of the closest 95% of cells). All are scale-equivariant, so a pure enlargement by 1.2 gives `|log 1.2| = 0.1823` for all. The truth is a uniform unit ball of 800 cells. Predictions are a replicate, the replicate enlarged by 1.2, the replicate with 1% or 5% of its cells moved onto a shell at 5 radii, and a hollow shell with the same RMS radius as the ball (`sqrt(3/5)`).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/037-scale-log-ratio-robustness/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/037-scale-log-ratio-robustness/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -58,6 +63,8 @@ Four estimators: `rms_radius` (root mean square distance to the centroid), `medi
       "log_1.2": 0.1823,
       "note": "illustrative reimplementation; check veckit for the official definition"
     }
+
+</details>
 
 ## Reading the result
 - A 1.2x enlargement gives 0.181 to 0.1876 for all four estimators against the exact `log 1.2 = 0.1823` (differences are sampling noise in the cloud). A true size error is seen by all.

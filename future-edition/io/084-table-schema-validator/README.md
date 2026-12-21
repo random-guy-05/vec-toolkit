@@ -1,21 +1,24 @@
 # Toolkit 084 — Validating obs/var metadata tables against a declarative schema
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Metadata columns in an h5ad (`obs`, `var`) fail in quieter ways than the expression matrix: stage stored as strings, "nan" as a label, a typo in a cell-type name, hours instead of days. This item checks a table against a small declarative schema and returns structured issues.
 
-## Why it matters for the next edition
+## When to use it
 Stage labels, cell-type labels and cell ids are what temporal, spatial and perturbation tasks use to group and join cells. A stage in the wrong unit or a cell type spelled two ways changes which cells count as which group, without any error. A schema written once per task lets a participant check their own file and lets organisers publish what they expect.
 
-## What the tool does
+## Method
 A table is a dict `{column: 1D array}`. A schema maps each column to `{"kind": "str"|"int"|"float"|"bool", "required", "nullable", "unique", "allowed", "min", "max", "warn_rare_below"}`. `validate_table(table, schema, name="table", allow_extra=True)` returns `{"ok", "issues"}`, where each issue has table, column, code, severity and exact count.
 
 Codes: `ragged_columns`, `missing_column`, `wrong_kind`, `numeric_stored_as_string` (every value parses as the wanted number, so the fix is a cast), `nulls` (including string nulls such as `"nan"`, `"NA"`, `"None"`, empty), `not_unique`, `not_allowed`, `below_min`, `above_max`, `rare_categories` (warning), `unexpected_column` (warning).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/084-table-schema-validator/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/084-table-schema-validator/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -74,6 +77,8 @@ Codes: `ragged_columns`, `missing_column`, `wrong_kind`, `numeric_stored_as_stri
       ],
       "all_detected": true
     }
+
+</details>
 
 ## Reading the result
 - The clean synthetic `obs` and `var` tables pass with no issues.

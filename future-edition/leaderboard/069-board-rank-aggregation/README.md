@@ -1,13 +1,11 @@
 # Toolkit 069 — One overall ranking from several boards: the aggregation rule picks the winner
 
-**Area:** Leaderboard analytics and integrity · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When a challenge has several boards (temporal scRNA, spatial heart, embryo, perturbation) and teams enter some of them, an overall ranking has to be built by a rule. Different reasonable rules give different winners. This item compares five rules on a synthetic field of invented teams.
 
-## Why it matters for the next edition
+## When to use it
 Boards in one edition have different score spreads (one board's scores span 4 points, another's 16) and teams enter different subsets. A mean of raw scores is dominated by the wide board; a mean of ranks ignores gaps; a rule that counts a missing board as last place rewards breadth. Organisers should state the rule before the results exist, and participants should know what each rule rewards.
 
-## What the tool does
+## Method
 For a teams-by-boards score table with `NaN` for boards not entered, `aggregate(s)` gives per-team values (higher is better) for:
 - `mean_score`: mean raw score over boards entered;
 - `mean_z`: mean per-board z-score over boards entered;
@@ -16,10 +14,15 @@ For a teams-by-boards score table with `NaN` for boards not entered, `aggregate(
 - `copeland`: pairwise wins minus losses over the boards two teams both entered (by the sign of the board majority).
 `kendall_tau_a` compares the rule orders. The synthetic field has 14 teams and 4 boards with spreads of 1x to 4x; each team misses about 20% of boards, but enters at least one.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/069-board-rank-aggregation/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/069-board-rank-aggregation/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -105,6 +108,8 @@ For a teams-by-boards score table with `NaN` for boards not entered, `aggregate(
         "borda_missing~copeland": 0.725
       }
     }
+
+</details>
 
 ## Reading the result
 - Three teams win under some rule: `Hazel` (`mean_score`, `mean_z`, `copeland`), `Kelp` (`mean_rank`) and `Iris` (`borda_missing`). `n_distinct_winners` is 3.

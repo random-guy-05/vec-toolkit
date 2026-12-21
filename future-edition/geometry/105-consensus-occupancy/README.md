@@ -1,13 +1,11 @@
 # Toolkit 105 — Consensus occupancy masks from replicate specimens: choosing the threshold
 
-**Area:** geometry · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Occupancy-style shape comparisons need a voxel mask of the tissue, and one sparsely sampled specimen is a poor mask. Pooling several registered replicates helps, but the vote threshold q matters, and no fixed q (union, majority, intersection) is right at every voxel size. This item builds the consensus mask, shows the failure of fixed thresholds at two voxel sizes, and tests a closed-form rule for q that depends on cells per voxel.
 
-## Why it matters for the next edition
+## When to use it
 Occupancy overlap (Dice on voxelised cells) is a natural geometry metric for 3D MERFISH hearts and embryos, and in practice a reference mask is built from replicate specimens of a stage. The voxel size and the number of cells per voxel change what the best mask is, so a threshold tuned at one resolution silently inflates or erodes the shape at another. Organisers choosing a protocol, and participants checking their own predicted occupancy, both need to know this.
 
-## What the tool does
+## Method
 1. `occupancy(X, grid)` marks each voxel that holds at least one cell; `occupancy_frequency` averages this over specimens; `consensus_mask(freq, q)` keeps voxels occupied in at least a fraction q of them.
 2. For `n` cells placed uniformly in volume `V`, an interior voxel of side `h` is occupied with probability `1 - (1 - h^3 / V)^n` (`expected_fill_fraction`).
 3. Half-voxel rule: set `q*` to the occupancy probability of a voxel that is half inside the shape, `1 - (1 - h^3 / (2V))^n`, rounded to a reachable level `k / K` with at least `1 / K`. Such a voxel is on the boundary, so this puts the cut at the boundary.
@@ -15,10 +13,15 @@ Occupancy overlap (Dice on voxelised cells) is a natural geometry metric for 3D 
 
 Replicates (8 specimens, 6000 cells each, ellipsoid axes 300, 200, 150 um) carry registration error (shift sd 8 um, 2 degree rotation, 2% scale) and 0.5% debris.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/105-consensus-occupancy/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/105-consensus-occupancy/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -139,6 +142,8 @@ Replicates (8 specimens, 6000 cells each, ellipsoid axes 300, 200, 150 um) carry
         "best_rule_vs_true_shape": "union"
       }
     }
+
+</details>
 
 ## Reading the result
 - Coarse voxels (40 um, 10.2 cells per voxel): nearly every interior voxel is filled (observed fill 1.0). Single specimens inflate the shape (volume ratio 1.2721, Dice 0.8724). Loose rules make it worse (union: volume ratio 1.7858, Dice 0.7179) and strict ones are best against the truth (intersection: Dice 0.9601, volume ratio 0.9427). The half-voxel rule picks q = 1.0, the same mask as the intersection.

@@ -1,22 +1,25 @@
 # Toolkit 002 — Isotonic versus linear calibration of a proxy, by number of anchors
 
-**Area:** Local validation and score prediction · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A local proxy is usually monotone in the board score but often not linear: it saturates near the top or has a knee. Isotonic regression fits any monotone shape, but it needs more anchors than a line. This item measures where the crossover is, using LOO error on synthetic data.
 
-## Why it matters for the next edition
+## When to use it
 Skill scores are bounded (50 at the floor, 100 at the split-half ceiling), so a proxy that is linear in the middle of the range tends to bend near the ends. Which calibration to use depends on how many scored anchors a team has, and that number is small early in a challenge and larger later.
 
-## What the tool does
+## Method
 - `pava`: pool-adjacent-violators, the least-squares non-decreasing fit. Ties in the proxy are averaged first (`fit_isotonic`).
 - `predict_isotonic`: linear interpolation between knots, flat outside the anchor range (no extrapolation).
 - `loo_mae(x, y, kind)`: LOO mean absolute error for `"linear"` or `"isotonic"`.
 - `simulate`: truth `real = 50 + 45 (1 - exp(-(proxy - 20)/s)) / (1 - exp(-50/s)) + N(0, 1.5^2)` with proxy in [20, 70]. Small `s` means a sharp knee; large `s` is nearly linear. 40 repetitions per anchor count.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/002-isotonic-calibration/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/002-isotonic-calibration/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -75,6 +78,8 @@ Skill scores are bounded (50 at the floor, 100 at the split-half ceiling), so a 
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - Strong curvature (s = 12): isotonic wins at every anchor count. LOO MAE is 3.78 vs 5.83 at 6 anchors and 1.46 vs 4.50 at 48. The linear error plateaus near 4.5 because the bias from the wrong shape does not shrink with more anchors.

@@ -4,20 +4,25 @@
 
 Boards in one challenge share teams but not metrics. Whether a team that is strong on one board is also strong on another is a question about rank agreement. This item gives Kendall's tau-b (which handles ties from lattice-valued scores), a permutation p-value, a team-bootstrap interval and top-k overlap for every pair of boards. Teams are invented.
 
-## Why it matters for the next edition
+## When to use it
 If boards agree closely, one of them is redundant for ranking. If they agree weakly, an overall winner depends on how they are combined (see the aggregation item). A board with a k/n-valued metric ties often, which a naive tau mishandles. Organisers can check board agreement before deciding on weights, and participants can see whether a good result on one task predicts another.
 
-## What the tool does
+## Method
 `counts(x, y)` returns concordant pairs C, discordant pairs D, and pairs tied only in x (Tx) or only in y (Ty). Then
 
 `tau_b = (C - D) / sqrt((C + D + Tx) * (C + D + Ty))`.
 
 `permutation_p` permutes one board's scores across teams (999 permutations, two-sided). `bootstrap_ci` resamples teams with replacement (500 draws, 95% interval). `topk_overlap` is the share of the top k teams that two boards share. The synthetic data has 20 teams and four boards driven by a common latent skill with different weights; the last board takes only values k/12 and ties often.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/070-kendall-tau-boards/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/070-kendall-tau-boards/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -134,6 +139,8 @@ If boards agree closely, one of them is redundant for ranking. If they agree wea
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - `temporal` vs `heart`: tau-b 0.3684 (C = 130, D = 60), permutation p 0.025, interval [0.02, 0.67], top-5 overlap 0.4. Positive and nominally significant, but the interval is wide with 20 teams.

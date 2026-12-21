@@ -1,13 +1,11 @@
 # Toolkit 161 — Seeding every source of randomness, including Python's per-process string-hash order
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A pipeline can seed NumPy, pass a same-process rerun, and still write a different file in every fresh process. The cause is that Python randomises the hash of strings per process, so iterating a `set` of gene names visits them in a different order each time. This item demonstrates the effect in real child interpreters and shows which coding patterns are immune.
 
-## Why it matters for the next edition
+## When to use it
 Agent-track entries may be rebuilt from a locked prompt in a new process, on another day, by an auditor. Gene panels, cell-type names and stage labels are strings, and top-k gene selection, marker lists and tie-breaking are everywhere in temporal scRNA, 3D MERFISH and perturbation pipelines. When expression values tie (zeros, clipped values, equal means), the chosen subset follows set order, so a rebuild can select different genes and change the submission without any error message.
 
-## What the tool does
+## Method
 A child program builds a synthetic panel of 40 gene names from a fixed seed and picks the top 8 in six ways. It prints one SHA-256 digest per way. The parent launches the child in fresh interpreters with `-s` and a minimal environment, in an empty temporary directory, once per `PYTHONHASHSEED`:
 
 1. `set_iteration`: take the first k items of `[g for g in set_of_names]`.
@@ -19,10 +17,15 @@ A child program builds a synthetic panel of 40 gene names from a fixed seed and 
 
 A variant is reproducible if all hash seeds give one distinct digest. A second pass runs the same hash seed twice to separate the hash-order effect from true randomness.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/161-seed-every-source/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/161-seed-every-source/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -70,6 +73,8 @@ A variant is reproducible if all hash seeds give one distinct digest. A second p
       },
       "lesson": "seed NumPy AND sort (or tie-break) anything iterated from a set of strings; set PYTHONHASHSEED in the launcher if hash order is unavoidable"
     }
+
+</details>
 
 ## Reading the result
 - With four different hash seeds, `set_iteration` and `ranked_from_set` give 4 distinct outputs out of 4 runs: the result depends on the hash seed, not on the pipeline seed (7 here). `numpy_unseeded` also gives 4.

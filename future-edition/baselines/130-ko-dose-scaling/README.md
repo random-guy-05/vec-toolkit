@@ -1,13 +1,11 @@
 # Toolkit 130 — Rescale a knockout effect by the knocked-out gene's dose at the new stage
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When the same knockout is asked for at a different stage, copying the training effect assumes the effect does not change. But removing a gene matters more where it was expressed more. If the downstream effect is proportional to the KO gene's dose, the copy is biased by exactly `(1 - ratio) x effect`. This item rescales the effect per cell type by `dose_target / dose_train`, with the dose read from control expression of the KO gene at both stages, and shows how a wrong dose law can make things worse.
 
-## Why it matters for the next edition
+## When to use it
 Perturbation tasks ask for a KO at a stage the training KO did not cover. Control data at the target stage are usually available, and they show how much of the KO gene each type expresses there. That is cheap information a plain copy throws away. The same correction carries over to the type-wise transfer of item 128.
 
-## What the tool does
+## Method
 Simulator (`devsim.py`): the effect of knocking out j on module gene g in type k is `-s r_k sigmoid(mu_kj(t)) w_g`. The self effect on j is a stage-constant `-3`.
 
 - `ratio_k = dose(m2_k) / dose(m1_k)`, where `m1_k` and `m2_k` are control type means of the KO gene at the training and target stages.
@@ -17,10 +15,15 @@ Simulator (`devsim.py`): the effect of knocking out j on module gene g in type k
 
 The scenario picks the KO gene whose dose changes most between stages 0 and 5, so this is the regime where scaling matters. The noiseless version uses the true type means and is exact.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/130-ko-dose-scaling/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/130-ko-dose-scaling/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -56,6 +59,8 @@ The scenario picks the KO gene whose dose changes most between stages 0 and 5, s
       "noiseless_scaled_max_abs_error": 2.220446049250313e-16,
       "unscaled_bias_identity_max_abs_error": 2.220446049250313e-16
     }
+
+</details>
 
 ## Reading the result
 - True dose ratios range from 0.25 to 2.2 across types. A single global scale would not fix this, so the rescaling has to be per type.

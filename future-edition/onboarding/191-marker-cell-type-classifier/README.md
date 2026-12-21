@@ -4,10 +4,10 @@
 
 Labelling cells by a few known marker genes is usually the first thing a newcomer does with a measured or predicted embryo. It works well with enough markers and enough counts, and fails quietly otherwise, especially for a cell type that is not in your marker list. This item implements the standard recipe and measures on synthetic data how accuracy depends on markers per type, counts per cell and the unassigned threshold.
 
-## Why it matters for the next edition
+## When to use it
 Cell-type labels feed composition checks, per-type baselines and sanity plots for every task type. Spatial panels contain a limited set of genes, so the number of markers per type may be small, and MERFISH-style cells have few counts. A cell type that appears only at the target stage has no markers in a list built from training stages. Knowing how the classifier behaves in those cases tells you how much to trust its labels.
 
-## What the tool does
+## Method
 `classify(X, markers, min_score)`:
 1. normalise to 10⁴ counts per cell and take `log1p`;
 2. z-score each gene across cells;
@@ -16,10 +16,15 @@ Cell-type labels feed composition checks, per-type baselines and sanity plots fo
 
 The simulation has 5 known types with 5 markers each (6-fold enrichment) and one novel type with its own enriched genes, none of them in the marker list. Accuracy counts unassigned known cells as wrong.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/191-marker-cell-type-classifier/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/191-marker-cell-type-classifier/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -53,6 +58,8 @@ The simulation has 5 known types with 5 markers each (6-fold enrichment) and one
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - **Markers per type** (200 counts per cell): accuracy is 0.637 with 1 marker, 0.727 with 2, 0.855 with 3 and 0.921 with 5.

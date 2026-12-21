@@ -1,13 +1,11 @@
 # Toolkit 144 — Estimating how many genes are truly changed, not just how many pass BH
 
-**Area:** Statistics and experimental design · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 The number of genes that pass a BH threshold is a count limited by power. It is not the number of genes that changed. Storey's estimator reads the flat right-hand part of the p-value histogram to estimate the fraction of genes that are null, `pi0`, and so gives a lower bound on the number of changed genes. This item implements the estimator with a fixed lambda and the bootstrap choice of lambda from Storey, Taylor and Siegmund (2004), and Storey q-values.
 
-## Why it matters for the next edition
+## When to use it
 Perturbation and stage-to-stage tasks are scored on DE agreement with a truth DE set. The size of that truth set depends on the sample size and the threshold, not only on biology. If you can estimate, from the p-value histogram of a reference comparison, how many genes are non-null versus how many are called, you know how much of the biology the called set misses. That separates "my prediction missed real changes" from "the call set could not have contained them".
 
-## What the tool does
+## Method
 For p-values `p_1..p_m` and a tuning value `lambda`:
 
     pi0_hat(lambda) = #{p_i > lambda} / (m (1 - lambda)),  clipped to [1/m, 1]
@@ -16,10 +14,15 @@ This works because null p-values are uniform, so a share `1 - lambda` of them fa
 
 `simulate_pvalues` uses 2000 genes, 20% non-null, with non-null z-effects `|N(0, 2)|`, so many are small. That makes the case honest: some changed genes are indistinguishable from null.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/144-storey-null-fraction/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/144-storey-null-fraction/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -35,6 +38,8 @@ This works because null p-values are uniform, so a share `1 - lambda` of them fa
       "estimated_nonnull_bootstrap": 228.3333,
       "all_null_panel_pi0_hat": 1.0
     }
+
+</details>
 
 ## Reading the result
 - In this draw 394 of 2000 genes are non-null (`true_pi0` 0.803). BH at q < 0.05 calls 65 genes, which is only a sixth of the non-null genes.

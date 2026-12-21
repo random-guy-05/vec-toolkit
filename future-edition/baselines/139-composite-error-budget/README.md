@@ -1,13 +1,11 @@
 # Toolkit 139 — Error budget of a composite prediction: temporal control plus transferred knockout effect
 
-**Area:** baselines · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A knockout asked for at a stage with no measured control needs two baselines stacked: a temporal prediction of the control (copy-last or a linear trend) plus a KO effect transferred from another stage. When the result is off, you need to know which half to fix. The squared error splits exactly into a control part, an effect part and a cross term, and this item computes that split as the horizon grows.
 
-## Why it matters for the next edition
+## When to use it
 Perturbation tasks can pair a KO with a stage that is not in the training data. Effort usually goes into the perturbation model, but at longer horizons the control half can dominate. The cross term also matters: if the same control sample is used both for the trend and for estimating the effect, the two errors are correlated and partly cancel. That flatters the composite on paper and changes when you re-estimate either half.
 
-## What the tool does
+## Method
 Prediction of KO type means at `t* = t_last + h`: `C_hat + D_hat`, where `C_hat` is the copy-last or per-type linear-trend control and `D_hat` is the type-wise KO effect estimated at the training stage (KO type means minus control type means). With `e1 = C_hat - mu(t*)` and `e2 = D_hat - delta(t*)`:
 
     ||e1 + e2||^2 = ||e1||^2 + ||e2||^2 + 2 <e1, e2>,   <a, b> = sum_k p_k(t*) mean_g a_kg b_kg
@@ -20,10 +18,15 @@ Shared-control experiment: the linear trend gives the KO training stage a weight
 
 This is checked over 40 replicates against a run with an independent control sample. The closed form uses the expected cell count per type, so it slightly understates the variance.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/139-composite-error-budget/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/139-composite-error-budget/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -134,6 +137,8 @@ This is checked over 40 replicates against a run with an independent control sam
         "closed_form_difference": -0.000727
       }
     }
+
+</details>
 
 ## Reading the result
 - `identity_gap` is about 1e-16: the split is exact, so the parts can be read as shares of the total.

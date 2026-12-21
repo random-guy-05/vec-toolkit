@@ -1,7 +1,5 @@
 # Methods Kit 067 — Fate probabilities from an absorbing Markov chain
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Once you have a cell-to-cell transition matrix (from pseudotime, velocity or real time) and know which cells are mature, each progenitor's chance of ending in each fate has an exact answer: make the mature cells absorbing and solve one linear system. This item builds a forward-biased kNN random walk on a branching point cloud, computes fate probabilities and expected steps to absorption, and checks the solver against the gambler's-ruin closed form and a Monte Carlo walk.
 
 **Background:** Absorption probabilities of finite Markov chains (fundamental matrix; Kemeny & Snell, *Finite Markov Chains*, 1960). Used for cell fate in Palantir (Setty et al., Nature Biotechnology 2019) and CellRank (Lange et al., Nature Methods 2022). This is a minimal NumPy implementation of the idea, not either published package.
@@ -24,14 +22,15 @@ Split cells into transient `T` and absorbing `A` (one group per fate). With `Q =
 
 Choices that matter: which cells you call terminal, the neighbour count `k`, and the forward `bias`. A strong bias makes walks run straight to the junction, so the split is decided by the few cells right at the branch point and fate probabilities become noisy from sample to sample; a weaker bias or larger `k` averages over more cells.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/dynamics/067-fate-probabilities-absorbing-chain/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -67,6 +66,8 @@ python3 methods-kit/dynamics/067-fate-probabilities-absorbing-chain/tool.py --se
         "closed_form": 0.81663076
       }
     }
+
+</details>
 
 ## Reading the result
 The Y-shaped cloud has 900 cells: a stem and two symmetric arms, with the last 27 and 28 cells of each arm made absorbing. Rows of `B` sum to 1.0. Cells at the start of the stem have fate probabilities 0.2264 and 0.7736: this one sample leans towards the second arm because of how cells happen to fall at the junction. Across 8 freshly sampled clouds the same quantity averages 0.536 with sd 0.1028, which is what a symmetric branch should give, plus sampling noise at the branch point. Along the first arm the probability of that arm's fate is already 0.8965 just past the junction (tau 1.0–1.3) and 1.0 further out, so commitment happens right after the split. Walks from the stem start take 69.1 steps on average to be absorbed. The linear-algebra answer agrees with 3000-walk Monte Carlo to within 0.0156 (the Monte Carlo error itself), and the gambler's-ruin check matches the closed form `(1 - q^4)/(1 - q^10)` to 8 decimals (0.81663076).

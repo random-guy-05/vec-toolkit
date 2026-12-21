@@ -1,22 +1,25 @@
 # Toolkit 063 — The base rate of "k or more exact ties" before flagging pairs
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A rule such as "flag any two rows that tie exactly on at least 2 metrics" sounds strict. Its number of false flags is `C(N,2) * P(>= 2 ties | unrelated rows)`, and that depends heavily on which columns are included. This item computes the base rate two ways, analytically and by counting all pairs, for each metric set and threshold. Rows and teams are invented.
 
-## Why it matters for the next edition
+## When to use it
 Boards mix continuous metrics with ones that take only a few values (a count out of 46 or 25, scaled) or that cap at 100. Ties in those columns are common among unrelated entries. A flag rule that includes them produces hundreds of pairs that mean nothing, and reviewers learn to ignore flags. A flag is evidence that two rows may be related, not proof, and public numbers cannot separate a shared recipe from a shared account; calibrating the base rate keeps the evidence honest.
 
-## What the tool does
+## Method
 - `collision_prob(col)`: chance that two unrelated rows tie in a column. For lattice and capped columns it is exact (sum of squared value frequencies). For continuous columns it is a smoothed density times the printed resolution (1e-4), so one-off planted ties do not inflate it.
 - `poisson_binomial_sf(q, k)`: the exact probability of at least k ties among independent columns with collision probabilities `q`, by dynamic programming.
 - `pair_tie_counts(vals, cols)`: the observed number of tied metrics for every pair.
 - The demo compares the analytic and empirical base rates and counts flagged cross-team pairs for `all_metrics` and `continuous_only` at k = 1, 2, 3, on a 300-row board with 4 planted partial copies.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/063-tie-base-rate/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/063-tie-base-rate/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -90,6 +93,8 @@ Boards mix continuous metrics with ones that take only a few values (a count out
       ],
       "n_planted": 4
     }
+
+</details>
 
 ## Reading the result
 - Per-column collision probabilities: about 4e-06 for each continuous metric, but 0.0648 for `de`, 0.0999 for `dice` and 0.00381 for `d2`.

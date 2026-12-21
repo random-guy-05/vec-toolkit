@@ -14,14 +14,15 @@ Compare cell-state abundance across conditions when independent specimens contri
 
 Choose representatives from the kNN graph and count the cells contributed by each specimen. Compare log proportions across the two conditions with a pooled t-test, then adjust for multiple testing using inverse k-distance weights.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/056-differential-abundance-knn/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -61,6 +62,8 @@ python3 methods-kit/cell-states/056-differential-abundance-knn/tool.py --seed 7
         "n_significant": 0
       }
     }
+
+</details>
 
 ## Reading the result
 

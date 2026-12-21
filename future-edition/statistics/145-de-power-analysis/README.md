@@ -1,21 +1,24 @@
 # Toolkit 145 — How many cells does a "MWU + BH + mean-shift" DE rule need to call a real fold change?
 
-**Area:** Statistics and experimental design · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A DE rule that combines a rank test, BH and a minimum mean difference on the log1p scale has a power that depends on cells per group, baseline expression and the true effect. For lowly expressed genes the mean threshold alone can make a real two-fold change uncallable at any sample size. This item simulates count data and tabulates power and false-call rate against cells per group.
 
-## Why it matters for the next edition
+## When to use it
 When you plan how many cells a predicted perturbed or extrapolated embryo needs, or how many cells an organiser should require in a truth set, the question is "how many cells until a real change is called". The answer is not a single number. A two-fold change in a mid-expressed gene is called with about 50 cells per group. The same fold change in a gene with mean count 0.2 is not called with 400, and no number of cells will fix that, because the log1p mean difference is smaller than the threshold.
 
-## What the tool does
+## Method
 `simulate_expression` draws gamma-Poisson (negative binomial) counts with a lognormal size factor and returns `log1p(count / size)`. The count mean is `size * mu * 2^log2fc` and the variance is `m + dispersion * m^2` (dispersion 0.5). `expected_delta(mu, log2fc)` is the population mean difference on the log1p scale by Monte Carlo, which is the quantity the threshold acts on.
 
 `de_power(rng, n_cells, mu, log2fc, ...)` builds a panel of 48 null and 12 DE genes, runs the tie-corrected rank test per gene, applies BH over all 60 and keeps genes with `|mean diff| >= 0.25` and `q < 0.05`. It returns the fraction of DE genes called (`power`) and of null genes called (`null_call_rate`) over 10 replicates.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/145-de-power-analysis/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/145-de-power-analysis/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -88,6 +91,8 @@ When you plan how many cells a predicted perturbed or extrapolated embryo needs,
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - Mean count 5, log2 fold change 1 (expected log1p delta 0.5911): power is 0.39 at 25 cells per group, 0.94 at 50 and 1.0 from 100 on.

@@ -4,18 +4,23 @@
 
 The challenge has three task families: temporal scRNA, 3D spatial (heart and whole embryo) and perturbation. Each gives you different arrays and asks for a different kind of prediction. This item builds tiny toy stand-ins, prints what is given and what is asked with array shapes, classifies each target (interpolation, forward or backward extrapolation, perturbation transfer), and proposes local validation splits of the same kind using only training data.
 
-## Why it matters for the next edition
+## When to use it
 The type of target decides what local validation is honest. An interpolation target should be validated by holding out an interior training stage; a forward extrapolation by holding out the last stage; a perturbation by predicting a known perturbation from control alone. Comparing the split's horizon (distance in days to the nearest training stage) with the target's tells you whether your local error is likely to be optimistic or pessimistic. The real stages, panels and formats are on the official site; these toys are invented.
 
-## What the tool does
+## Method
 - `classify_target(train_stages, target)` returns the kind, the horizon (for interpolation, the distance to the nearer neighbour) and the bracketing stages.
 - `mimic_splits(train_stages, target)` lists splits of the same kind: each interior stage held out for interpolation; the last stage (and the last two, if at least two stages remain) for forward extrapolation; the first stage for backward extrapolation. Each split reports its own horizon.
 - `toy_tasks` builds the three toy task descriptions (shapes only).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/onboarding/192-task-anatomy/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/onboarding/192-task-anatomy/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -118,6 +123,8 @@ The type of target decides what local validation is honest. An interpolation tar
       ],
       "reminder": "real stages, panels, cell limits and formats: see the official site"
     }
+
+</details>
 
 ## Reading the result
 - **Temporal (T1-like)**: three stages (583, 487 and 417 cells × 300 genes) and a target at E8.5, which is forward extrapolation with horizon 0.5. The only like-for-like split trains on E7.0 and E7.5 and holds out E8.0, also horizon 0.5. Holding out two stages would leave a single training stage, so it is not offered.

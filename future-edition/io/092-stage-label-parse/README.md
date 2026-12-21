@@ -1,13 +1,11 @@
 # Toolkit 092 — Parsing embryonic-stage labels written in many styles
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Stage labels appear as `E8.25`, `e8_25`, `E8p25`, `E 8,25`, `8.25dpc`, `E10.5_heart` and ranges like `E8.5-E9.0`. This item turns each into a number, a range and one canonical label, and rejects labels it cannot read safely (`E825`, `P0`, `adult`). It also shows why stage labels must never be sorted as strings.
 
-## Why it matters for the next edition
+## When to use it
 Temporal tasks are keyed by stage, and extrapolation tasks ask for stages outside the training range. A label written differently in two files makes joins miss, and string-sorting `E10.5` before `E9.5` silently reverses the time order, so "the latest stage" becomes the wrong one. A parser that rejects ambiguous labels is safer than one that guesses.
 
-## What the tool does
+## Method
 `parse_stage(label, *, day_range=(0.0, 21.0), grid=0.25)` returns `{"day", "lo", "hi", "kind", "label", "warnings"}` or raises `StageError`.
 - Accepts an optional `E`, a decimal separator of `.`, `,`, `p` or `_` between digits, an optional `dpc`, and a trailing tag after `_` or a space (`_heart`, ` embryo`).
 - Ranges (`E8.5-E9.0`, `e8.5 to 9`) return the lower bound, upper bound and midpoint as `day`.
@@ -15,10 +13,15 @@ Temporal tasks are keyed by stage, and extrapolation tasks ask for stages outsid
 - Warns when a value is off the 0.25-day grid.
 - `canonical(day)` writes `E8.0`, `E8.25`, `E8.5`.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/092-stage-label-parse/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/092-stage-label-parse/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -83,6 +86,8 @@ Temporal tasks are keyed by stage, and extrapolation tasks ask for stages outsid
         "E14.0"
       ]
     }
+
+</details>
 
 ## Reading the result
 - Six stages from 10.5 to 14.0 are written in seven spellings each, which gives 42 labels; `parsed_correctly` is 42.

@@ -14,14 +14,15 @@ Interpret ordered boundaries in embryonic expression profiles when axial extensi
 
 Gene i turns on at iτ plus optional timing noise. A cell exits at time t and is deposited at X(t), the integral of growth speed. Noiseless boundaries sit at X(iτ), giving spacing vτ under constant speed and normal-CDF expression transitions under Gaussian timing noise.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/173-hox-collinearity-sequential-activation/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -115,6 +116,8 @@ python3 methods-kit/developmental-models/173-hox-collinearity-sequential-activat
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

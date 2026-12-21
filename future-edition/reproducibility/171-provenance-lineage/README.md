@@ -1,13 +1,11 @@
 # Toolkit 171 — Provenance lineage: link steps by file hash and prove what a submission depends on
 
-**Area:** Agent-track reproducibility and engineering · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 "Did the held-out file influence the submission?" cannot be answered from a folder listing, because names get reused and a held-out file used only for tuning leaves no trace in the final array. Linking steps by content hash gives a graph that can be searched.
 
-## Why it matters for the next edition
+## When to use it
 Agent pipelines for the heart, embryo or perturbation tasks have steps such as normalise, fit, tune and predict, and an agent may read a validation file in a tuning step and mention it nowhere. A lineage graph from the submission back to its raw inputs shows whether a forbidden artefact is upstream, names the chain of steps, and distinguishes a diagnostic step that reads it (allowed, not upstream) from one that feeds the prediction.
 
-## What the tool does
+## Method
 Each step is `{name, inputs: [sha256], outputs: [sha256]}`. `build_graph(steps)` maps every output hash to the step that produced it and records parents of each step (the producers of its inputs); a hash with two producers is reported as `multiple_producers`.
 
 - `lineage(g, artefact)`: all upstream steps and artefacts.
@@ -18,10 +16,15 @@ Each step is `{name, inputs: [sha256], outputs: [sha256]}`. `build_graph(steps)`
 
 The demo writes real files, hashes them, and builds a six-step pipeline in which `tune_alpha` reads a held-out probe file.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/reproducibility/171-provenance-lineage/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/reproducibility/171-provenance-lineage/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -106,6 +109,8 @@ The demo writes real files, hashes them, and builds a six-step pipeline in which
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - In the leaky pipeline the submission's lineage contains five of the six steps (`qc` is not upstream, although it also reads the held-out file). `forbidden_in_lineage` is `["heldout_probe"]`, and the path is three hops: `heldout_probe -[tune_alpha]-> tuned_alpha`, `tuned_alpha -[predict]-> pred`, `pred -[write_submission]-> submission`.

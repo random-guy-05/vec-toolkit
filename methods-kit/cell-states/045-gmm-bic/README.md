@@ -14,14 +14,15 @@ Explore probabilistic state memberships in a reduced-dimensional embedding when 
 
 EM alternates posterior memberships and weighted parameter updates. BIC is the negative twice log likelihood plus the free parameter count multiplied by log(number of cells). Fit multiple restarts at each candidate k.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/045-gmm-bic/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -78,6 +79,8 @@ python3 methods-kit/cell-states/045-gmm-bic/tool.py --seed 7
         "best_k_by_BIC": 6
       }
     }
+
+</details>
 
 ## Reading the result
 

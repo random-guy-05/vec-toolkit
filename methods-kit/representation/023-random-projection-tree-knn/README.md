@@ -1,7 +1,5 @@
 # Methods Kit 023 — Approximate kNN by random-projection trees, measured by recall
 
-**Area:** representation · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Almost every embedding, clustering and label-transfer method starts from a k-nearest-neighbour graph, and exact search costs O(n^2) distances. This item builds a forest of random-projection trees, uses leaf-mates as candidate neighbours, computes exact distances only among candidates, and measures recall against brute force so you can tune the trees and leaf size for your own data.
 
 **Background:** random-projection trees as a space-partitioning idea, Dasgupta & Freund, STOC 2008; the forest-of-trees approximate-neighbour recipe used by libraries such as Annoy and by the NN-descent initialisation in UMAP. A minimal NumPy implementation of the idea, not of those libraries.
@@ -18,14 +16,15 @@ Almost every embedding, clustering and label-transfer method starts from a k-nea
 - Recall is the fraction of the exact k neighbours found, averaged over points. More trees and bigger leaves raise recall and cost.
 - Random projections adapt to the intrinsic dimension of the data rather than the ambient one, which is why this works on low-dimensional structure embedded in many genes.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/representation/023-random-projection-tree-knn/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -86,6 +85,8 @@ python3 methods-kit/representation/023-random-projection-tree-knn/tool.py --seed
       },
       "mean_kth_neighbour_distance_ratio_4_trees": 1.1508
     }
+
+</details>
 
 ## Reading the result
 The data are 2000 cells in 50 dimensions with 5 intrinsic dimensions and six clusters; k = 15. One tree with leaves of at most 20 points finds only 18% of the true neighbours while checking 0.7% of all pairs. Recall climbs to 33%, 53%, 76% and 93% at 2, 4, 8 and 16 trees, at 7.5% of all pairs checked for 16 trees. Leaf size trades the same way: with 4 trees, leaves of at most 10, 20, 40, 80 and 160 give recall 35%, 53%, 69%, 83% and 94%, with candidate counts growing from 25 to 351. The wrong neighbours that remain are not far off: with 4 trees the k-th returned distance is on average 1.15 times the exact k-th distance.

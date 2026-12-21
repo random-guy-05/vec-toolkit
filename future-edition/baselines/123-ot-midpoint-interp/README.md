@@ -4,10 +4,10 @@
 
 A simple way to predict cells at a stage between two measured stages is to pool the two (a mixture). When expression drifts a lot between them, the pool is bimodal and the truth sits between its two modes. Optimal-transport (OT) midpoints fix the location: pair the cells of the two stages and put each pair at its midpoint. This item shows that the fix has three costs that are easy to miss (spread shrinkage, entropic blur and forced cross-type pairs) and gives a type-aware variant that removes them.
 
-## Why it matters for the next edition
+## When to use it
 Interpolation tasks ask for cells, and distribution metrics (MMD, energy distance, neighbourhood and spatial statistics computed on cells) reward the right spread as well as the right location. OT-based interpolation is a standard tool (displacement interpolation, Waddington-OT style couplings). In high-dimensional, noisy expression it produces a population that is too narrow, and Sinkhorn with a large regularisation makes it much narrower. A mean metric cannot see any of this: every balanced midpoint has exactly the same pseudobulk as the mixture.
 
-## What the tool does
+## Method
 Two bracketing stages `X` (t = 1) and `Y` (t = 3), 300 cells each, 30 genes, 4 types; target t = 2.
 
 - **Mixture:** all cells of both stages.
@@ -19,10 +19,15 @@ Two bracketing stages `X` (t = 1) and `Y` (t = 3), 300 cells each, 30 genes, 4 t
 
 Two worlds: `slope_sd = 0.25` (small drift, drift-to-spread ratio about 0.8) and `slope_sd = 1.0` (large drift, ratio about 3.4). Evaluation against 600 true cells at t = 2: V-statistic energy distance, pseudobulk RMSE, and `spread_ratio = tr Cov(pred) / tr Cov(truth)` (illustrative, not challenge metrics).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/123-ot-midpoint-interp/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/123-ot-midpoint-interp/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -143,6 +148,8 @@ Two worlds: `slope_sd = 0.25` (small drift, drift-to-spread ratio about 0.8) and
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - **Large drift (`slope_sd` 1.0):** the mixture is far off (energy 0.8721, against 0.021 for a second true sample) and the exact OT midpoint is much better (0.2087). The midpoint is still too narrow (spread 0.6376), and Sinkhorn makes it narrower as eps grows (0.5685, 0.4404, 0.2673 for eps_rel 0.01, 0.1, 1). With eps_rel 1 it is about as bad as the mixture (0.8066).

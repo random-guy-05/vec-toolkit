@@ -1,21 +1,24 @@
 # Toolkit 152 — Which interval to report from 3 to 8 seeds? A coverage harness
 
-**Area:** Statistics and experimental design · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Reruns of a stochastic method are expensive, so people report three to five of them with some kind of error bar. At that size the normal-z interval and the percentile bootstrap undercover badly, and a min-max range covers the mean only `1 - 2^(1-n)` of the time. This item measures the actual coverage of any interval procedure by simulation and shows that the Student t interval is the one that holds up for small n when the noise is roughly symmetric.
 
-## Why it matters for the next edition
+## When to use it
 Seed-to-seed spread decides whether two methods or two settings can be told apart, and the number of reruns a participant can afford is small. An error bar from a procedure that covers 76% of the time when called 95% gives false confidence in a gap. The harness takes any interval function and any noise sampler, so participants can check the procedure they use on a noise shape like their own.
 
-## What the tool does
+## Method
 `coverage(ci_fn, sampler, true_mean, n, reps, rng)` draws `reps` samples of size `n`, builds the interval from each and returns the fraction that contain the true mean and the mean width. Interval functions: `z_interval` (mean ± 1.96 SE), `t_interval` (mean ± `t_crit(level, n-1)` SE), `percentile_bootstrap` (500 resamples) and `min_max`. `t_crit` inverts the Student t distribution by bisection on an incomplete-beta implementation. For symmetric continuous noise the min-max range misses the mean only if all `n` values fall on one side, so its coverage is `1 - 2 * 0.5^n`.
 
 Noise samplers are a normal and a right-skewed lognormal (sigma 0.8, centred to mean 0). 1500 replicates per cell.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/statistics/152-small-n-interval-coverage/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/statistics/152-small-n-interval-coverage/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -82,6 +85,8 @@ Noise samplers are a normal and a right-skewed lognormal (sigma 0.8, centred to 
         "20": 2.093
       }
     }
+
+</details>
 
 ## Reading the result
 The standard error of a coverage near 0.95 from 1500 replicates is about 0.006.

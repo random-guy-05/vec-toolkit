@@ -14,14 +14,15 @@ Use this for a smooth interpolation between distributions of a small set of cont
 
 Construct the linear Gaussian transport map A satisfying A C0 A = C1. Move each draw along its straight path by applying B = (1 − t)I + tA, giving covariance B C0 Bᵀ. Means interpolate linearly.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/117-gaussian-interpolation-continuous-condition/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -75,6 +76,8 @@ python3 methods-kit/generative/117-gaussian-interpolation-continuous-condition/t
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 

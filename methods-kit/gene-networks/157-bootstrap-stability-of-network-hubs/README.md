@@ -14,14 +14,15 @@ Use this before drawing conclusions from a correlation network built from a mode
 
 Make a graph with edges for absolute correlations above a fixed threshold. Count edges and compute eigenvector centrality. Resample rows, rebuild the graph and tally how often each feature appears in the top k by degree.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/157-bootstrap-stability-of-network-hubs/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -60,6 +61,8 @@ python3 methods-kit/gene-networks/157-bootstrap-stability-of-network-hubs/tool.p
         0.0
       ]
     }
+
+</details>
 
 ## Reading the result
 

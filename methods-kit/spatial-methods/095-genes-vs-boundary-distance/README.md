@@ -14,14 +14,15 @@ Profile expression near a tissue edge, lumen or compartment border. Repeated spe
 
 Project each cell onto every finite boundary segment, clip the projection to the segment and keep the shortest distance. Centre distances and expression within each specimen to remove its intercept. Regress residual expression on residual distance and permute distance only within specimens.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/095-genes-vs-boundary-distance/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -49,6 +50,8 @@ python3 methods-kit/spatial-methods/095-genes-vs-boundary-distance/tool.py --see
         0.005
       ]
     }
+
+</details>
 
 ## Reading the result
 

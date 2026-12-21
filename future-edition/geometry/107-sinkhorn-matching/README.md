@@ -4,10 +4,10 @@
 
 Two specimens never share cells, so a cell-level displacement from one stage to the next has to come from a matching, and entropic optimal transport (Sinkhorn) is the common choice. Its smoothing parameter epsilon decides whether the matching is noisy or blurred, and the raw transport cost is positive even between two samples of the same shape. This item provides a log-domain Sinkhorn solver, a barycentric displacement map, and the debiased Sinkhorn divergence, and shows how epsilon trades noise against shrinkage.
 
-## Why it matters for the next edition
+## When to use it
 Interpolation and extrapolation tasks in 3D MERFISH need a displacement field between stages, and the specimens at the two stages are different embryos. A matching with too small an epsilon latches onto individual cells; too large, and the predicted positions collapse toward the centre, which understates growth. The same entropic cost also tends to be reported as a distance between shapes, where its built-in bias hides real differences.
 
-## What the tool does
+## Method
 `sinkhorn(X, Y, eps)` solves the entropic problem with cost `|x - y|^2` in the log domain, with epsilon annealing, and returns the plan `P`, its cost `<P, C>`, the dual value `ot = <a, f> + <b, g>` and the marginal error.
 
 - `barycentric_map(X, Y, eps)`: `T(x_i) = sum_j P_ij y_j / a_i`, the matched position of each source cell.
@@ -15,10 +15,15 @@ Interpolation and extrapolation tasks in 3D MERFISH need a displacement field be
 
 The demo draws two independent ellipsoid samples (300 cells each), maps the second through a known smooth deformation (anisotropic growth, a bend and a shift), and measures the error of `T` against the known map across epsilon. A second experiment compares raw and debiased costs.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/107-sinkhorn-matching/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/107-sinkhorn-matching/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -76,6 +81,8 @@ The demo draws two independent ellipsoid samples (300 cells each), maps the seco
         "translated_copy_raw_entropic_ot": 2240.51
       }
     }
+
+</details>
 
 ## Reading the result
 - The map error is U-shaped in epsilon: 27.35 um at `eps = 20` (0.085 of the squared cell spacing, 15.29 um), 23.24 um at `eps = 1280` (best, 5.47 spacings squared), then 35.57 um at 5120 and 66.06 um at 20480.

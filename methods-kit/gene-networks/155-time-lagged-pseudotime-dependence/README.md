@@ -14,14 +14,15 @@ Use this as an exploratory check among equally spaced pseudotime-bin summaries a
 
 Fit a regression predicting each response from its preceding value. Add the preceding predictor value and calculate the fractional reduction in residual sum of squares. Repeat in the opposite direction.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/155-time-lagged-pseudotime-dependence/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -30,6 +31,8 @@ python3 methods-kit/gene-networks/155-time-lagged-pseudotime-dependence/tool.py 
       "response_to_driver": 0.0001,
       "same_bin_correlation": -0.0065
     }
+
+</details>
 
 ## Reading the result
 

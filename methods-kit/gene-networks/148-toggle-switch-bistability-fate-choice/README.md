@@ -1,7 +1,5 @@
 # Methods Kit 148 — Toggle-switch bistability and noise-driven fate choice
 
-**Area:** Gene regulatory networks · **Kind:** teach · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A pair of genes that repress each other is the simplest circuit that can hold a cell in one of two states, which makes it the standard minimal model of a binary fate decision. This item finds the fixed points and their stability exactly, derives where the two-state regime begins, and simulates noisy cells to show fate choice, the effect of a small bias and noise-driven switching.
 
 **Background:** The genetic toggle switch, Gardner, Cantor & Collins, Nature 2000. The symmetric analysis follows the usual dimensionless two-gene model; this is a minimal NumPy implementation of that model, not of the published circuit.
@@ -14,14 +12,15 @@ A pair of genes that repress each other is the simplest circuit that can hold a 
 ## How it works
 Dimensionless model: dx/dt = a(1 + beta)/(1 + y^n) - x and dy/dt = a/(1 + x^n) - y. Fixed points satisfy y = f(x), x = (1 + beta) f(y) with f(u) = a/(1 + u^n); this reduces to one equation, solved by a sign-change scan and bisection. At a fixed point the Jacobian is [[-1, -s_y], [-s_x, -1]] with s = a n u^(n-1)/(1 + u^n)^2, so its eigenvalues are -1 +/- sqrt(s_x s_y) and the point is stable when s_x s_y < 1. In the symmetric case (beta = 0) the middle fixed point has x(1 + x^n) = a and loop gain n x^n/(1 + x^n); it turns unstable when the gain passes 1, at x_c^n = 1/(n - 1), so a_c = x_c (1 + x_c^n). For n = 2 this is exactly a = 2. Noise is added as Euler-Maruyama steps with a constant noise amplitude sigma.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/148-toggle-switch-bistability-fate-choice/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -93,6 +92,8 @@ python3 methods-kit/gene-networks/148-toggle-switch-bistability-fate-choice/tool
         "sigma=0.4": 0.465
       }
     }
+
+</details>
 
 ## Reading the result
 With Hill coefficient 2 the closed-form critical production rate is 2.0. At a = 1.5 there is one stable state with x = y = 0.861. At a = 2.5 there are three fixed points: two stable states (x, y) = (0.5, 2.0) and (2.0, 0.5), and the unstable symmetric point at 1.115. At a = 4 the states are (0.268, 3.732) and (3.732, 0.268), with the saddle at 1.379.

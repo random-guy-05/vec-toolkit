@@ -14,14 +14,15 @@ Map relative cell concentration across a registered three-dimensional specimen f
 
 The density is the mean of isotropic three-dimensional Gaussian kernels centred at the cells. Evaluate each held-out cell against all the others across a bandwidth grid and choose the bandwidth with the largest average log density.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/098-kde-3d-density-bandwidth/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -61,6 +62,8 @@ python3 methods-kit/spatial-methods/098-kde-3d-density-bandwidth/tool.py --seed 
         2.0701
       ]
     }
+
+</details>
 
 ## Reading the result
 

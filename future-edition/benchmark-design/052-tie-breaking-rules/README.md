@@ -1,19 +1,22 @@
 # Toolkit 052 — Tie-breaking rules for rounded leaderboard scores
 
-**Area:** Benchmark robustness and scorer design for organisers · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 When board scores are rounded, teams tie at the prize line, and the organiser needs a rule decided in advance. This item simulates boards in which each team's score is the best of its noisy submissions, rounds them, and compares how often each rule picks the truly better of two tied teams.
 
-## Why it matters for the next edition
+## When to use it
 Prizes at the boundary of the top places are decided by a rule, and rounded display scores make ties frequent. A rule that looks neutral (earliest timestamp) may be a coin flip, and one that looks precise (the unrounded score) may reward submission volume. Organisers should publish the rule before the phase starts.
 
-## What the tool does
+## Method
 `simulate_board(rng)` draws 40 teams with true quality `q ~ N(70, 1)`, 1 to 39 submissions each, and a board score `q + max of noise` (so more submissions inflate the score). A secondary metric (correlated with `q`) and a timestamp (unrelated to `q`) are added. `run_demo(seed)` rounds scores to 0, 1 and 2 decimals, finds boards where a tie straddles the third place, picks two tied teams, and records how often each rule in `RULES` (unrounded score, fewest submissions, earliest timestamp, secondary metric) selects the one with higher true quality.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/benchmark-design/052-tie-breaking-rules/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/benchmark-design/052-tie-breaking-rules/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -50,6 +53,8 @@ Prizes at the boundary of the top places are decided by a rule, and rounded disp
       },
       "shared_placing": "always fair to both teams but splits the prize; use when no rule beats 0.5"
     }
+
+</details>
 
 ## Reading the result
 - Ties at the prize line are common with coarse rounding: 0.772 of boards at 0 decimals, 0.2217 at 1 decimal and 0.024 at 2 decimals.

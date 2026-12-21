@@ -1,7 +1,5 @@
 # Methods Kit 193 — Multi-task shrinkage across cell types
 
-**Area:** generalization · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Fit separate cell-type regressions while shrinking coefficients toward a shared model. Synthetic rare and common populations show how partial pooling changes prediction error.
 
 **Background:** Multi-task learning with shared regularisation, Evgeniou & Pontil, KDD 2004. This example uses a joint design for common coefficients plus penalised type deviations.
@@ -14,14 +12,15 @@ Share information when predicting a phenotype from the same features in several 
 
 Give type k coefficients w₀ + δₖ and penalise the sum of squared deviations δₖ. Fit the joint ridge system and tune the penalty using the diagonal of the hat matrix to compute leave-one-out residuals.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generalization/193-multitask-shrinkage-across-cell-types/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -68,6 +67,8 @@ python3 methods-kit/generalization/193-multitask-shrinkage-across-cell-types/too
         "shrunk_common_types": 0.3212
       }
     }
+
+</details>
 
 ## Reading the result
 

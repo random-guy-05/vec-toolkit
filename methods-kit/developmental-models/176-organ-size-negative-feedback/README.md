@@ -14,14 +14,15 @@ Fit a compact baseline to population-size trajectories from developing tissues o
 
 Per-cell net growth is r/(1+(N/K)^h)−d. Setting it to zero gives N* = K(r/d−1)^(1/h) when r>d>0. The solver uses Runge–Kutta in log population so positive initial sizes remain positive.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/developmental-models/176-organ-size-negative-feedback/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -41,6 +42,8 @@ python3 methods-kit/developmental-models/176-organ-size-negative-feedback/tool.p
         ]
       ]
     }
+
+</details>
 
 ## Reading the result
 

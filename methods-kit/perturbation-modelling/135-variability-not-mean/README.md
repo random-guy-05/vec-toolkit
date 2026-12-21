@@ -1,7 +1,5 @@
 # Methods Kit 135 — Perturbations that change variability, not the mean
 
-**Area:** Perturbation modelling · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Some perturbations leave a gene's average expression unchanged but make cells more or less alike, for example when a feedback loop is lost or transcription becomes more bursty. A differential-expression test of the mean is blind to these. This item implements two tests of spread, shows where the popular one on log-normalised data confuses spread with mean, and gives a count-level dispersion test that does not.
 
 **Background:** the Brown-Forsythe test for equality of variances (Brown & Forsythe, Journal of the American Statistical Association 1974); the negative-binomial dispersion as a measure of cell-to-cell variability beyond Poisson noise, as in differential-variability analyses of single-cell data (e.g. Eling et al., Cell Systems 2018, BASiCS). This is a minimal moment-based NumPy test, not BASiCS.
@@ -18,14 +16,15 @@ Three statistics are computed per gene between perturbed and control cells (400 
 
 Calls use Benjamini-Hochberg at q = 0.05. The data have 60 mean-only genes (1.8-fold, phi 0.1), 60 dispersion-only genes (phi 0.1 to 0.6, same mean) and 180 null genes, means between 1 and 6 UMIs per cell.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/perturbation-modelling/135-variability-not-mean/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -73,6 +72,8 @@ python3 methods-kit/perturbation-modelling/135-variability-not-mean/tool.py --se
       },
       "true_log_dispersion_ratio_disp_genes": 1.792
     }
+
+</details>
 
 ## Reading the result
 The mean test on raw counts calls all mean-only genes and only 1.7% of dispersion-only genes, as it should: their means did not move. The same test on log1p counts calls 60% of the dispersion-only genes, because a wider distribution has a lower average log (Jensen's inequality). A "mean change" found on log data can therefore be a change in variability. Brown-Forsythe on log counts finds 91.7% of dispersion-only genes but also calls 15% of mean-only genes. The count-level dispersion test finds 98.3% of dispersion-only genes, calls 1.7% of mean-only genes and no null genes. Its median log dispersion ratio is 1.796 for dispersion-only genes (true value log 6 = 1.792) and close to zero for the other two groups.

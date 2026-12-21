@@ -1,23 +1,26 @@
 # Toolkit 080 — An anonymised, evidence-graded integrity report from pairwise flags
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Integrity checks on a leaderboard produce many pairwise p-values from different sources: exact metric ties, near-duplicate rows, submission cadence, model-name templates. Turning them into something an organiser can review means combining the sources without double counting, saying how often a result this extreme would appear by chance among all the pairs searched, and writing it up without names or accusatory wording. This item does that and lints its own text. All entities and p-values are invented.
 
-## Why it matters for the next edition
+## When to use it
 Reports that list raw account names, add up bits across correlated sources, or say "caught" in a header cause harm even when the underlying numbers were fine. Searching hundreds of accounts also means that some pair will look odd by chance, and a report should say how many. The grades here rest on the expected number of chance pairs, flags are evidence for review and not proof, and public data cannot distinguish a shared recipe from a shared account. The output is a template for organisers, not a judgement about anyone.
 
-## What the tool does
+## Method
 - **Combination.** Sources in the same dependence group (scores, timing, naming) are combined conservatively: `group_p = min(1, min(p) * number of sources)`, a Bonferroni step valid under any dependence. Independent groups are combined with Fisher's method, written in bits (`bits = -log2 p`). For k independent groups with summed bits S, `fisher_bits` gives `S - log2(sum_{i<k} (S ln 2)^i / i!)`, which is at most S, so summing bits overstates the evidence.
 - **Grade on chance count.** `E = n_pairs * 2^-bits` is the expected number of pairs this extreme among all pairs searched. Strong is `E <= 0.001`, moderate `E <= 0.05`, weak `E <= 1`. Pairs above `E = 1` are counted, not listed.
 - **Pseudonyms.** `pseudonymise(ids, salt)` replaces identifiers with salted SHA-256 prefixes (`entity-xxxxxx`), lengthened until one-to-one. Keep the salt and the mapping with the organisers.
 - **Wording.** Each finding is a neutral statement that says the evidence is for review and not proof. `lint(texts, raw_ids)` checks the whole text for banned wording, raw identifiers and a missing "not proof" caveat. The report ends with fixed caveats and a note on chains: members of a linked group need not share direct evidence.
 - **Synthetic input.** `make_input(seed)` builds 40 entities, 780 pairs, uniform p-values under the null and five planted pairs (a strong multi-source pair, a moderate one, two naming-only pairs sharing an entity, and a cadence-only pair). `run` also self-checks how many planted pairs were listed.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/leaderboard/080-anonymised-integrity-report/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/leaderboard/080-anonymised-integrity-report/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -142,6 +145,8 @@ Reports that list raw account names, add up bits across correlated sources, or s
         "raw_identifiers_in_output": 0
       }
     }
+
+</details>
 
 ## Reading the result
 - **Search size is part of the grade.** 780 pairs were searched and 4 are listed; 776 are counted below the reporting threshold. Under the null, a weak-or-stronger listing is expected about once per board (`chance_listings_if_nothing_is_linked`), so weak findings are the ones most likely to be chance.

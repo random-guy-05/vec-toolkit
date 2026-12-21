@@ -1,13 +1,11 @@
 # Toolkit 090 — Identifying whether an expression matrix is raw, normalised, log-transformed or z-scored
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 An expression matrix in an h5ad does not say what state it is in. Raw counts, counts scaled to a fixed total, log1p, log2(x+1) and z-scored values are all float arrays of the same shape. This item identifies the state from exact signatures (integer-ness, constant row sums, and what remains after undoing a log).
 
-## Why it matters for the next edition
+## When to use it
 Metrics on expression are only meaningful on the expected scale. A model that predicts raw counts but is scored as if it were log-normalised (or the reverse) will look much worse or much better than it should, with no error. Detecting the state of your own file and of a reference file is a cheap check before upload. Which state the scorer expects comes from the task description and the official rules page; this tool only identifies the state.
 
-## What the tool does
+## Method
 `detect_state(X, int_thresh=0.999, cv_thresh=1e-3)` tests in order:
 
 1. Non-finite values: `non_finite`.
@@ -19,10 +17,15 @@ Metrics on expression are only meaningful on the expected scale. A model that pr
 
 The tolerance in step 3 and 5 grows with the dtype's epsilon and the magnitude, so float32 files are handled. If float rounding is too coarse to test integer-ness, the check abstains (NaN) instead of guessing.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/090-expression-state-detect/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/090-expression-state-detect/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -116,6 +119,8 @@ The tolerance in step 3 and 5 grows with the dtype's epsilon and the magnitude, 
       ],
       "all_correct": true
     }
+
+</details>
 
 ## Reading the result
 - The demo builds seven states from one synthetic count matrix and tests each in float64 and float32. All 14 detections match (`all_correct: true`).

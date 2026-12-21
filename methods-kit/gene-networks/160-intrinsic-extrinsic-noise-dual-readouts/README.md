@@ -14,14 +14,15 @@ Use this to interpret already collected, matched readout pairs with comparable m
 
 Scale each channel by its mean. The covariance of the two channels estimates shared variance. Half the variance of their difference estimates average channel-specific variance. Their sum equals the mean of the two channel variances.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/gene-networks/160-intrinsic-extrinsic-noise-dual-readouts/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -37,6 +38,8 @@ python3 methods-kit/gene-networks/160-intrinsic-extrinsic-noise-dual-readouts/to
         "total": 0.04864
       }
     }
+
+</details>
 
 ## Reading the result
 

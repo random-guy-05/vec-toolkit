@@ -1,13 +1,11 @@
 # Toolkit 083 — Mapping messy gene identifiers onto a target panel with an auditable rule per name
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Gene names arrive in several damaged forms: Ensembl IDs with a version suffix, spreadsheet-converted dates, upper-cased symbols, and old aliases. This item maps each input name to a panel gene with a named rule, and refuses to guess when two panel genes (or two inputs) compete for the same target.
 
-## Why it matters for the next edition
+## When to use it
 A name that fails to match is dropped or zero-filled downstream, so it is scored as an unmeasured gene. A name that matches the wrong gene is worse: it injects a plausible but wrong column. Per-gene and per-cell metrics both depend on the panel being mapped correctly, and the failure is invisible in the file shape. A per-name rule log lets a participant or an organiser see exactly what was changed.
 
-## What the tool does
+## Method
 `normalise_names(names, panel, aliases=None)` tries, in order, and records the first rule that fires:
 
 1. `exact` match to the panel.
@@ -18,10 +16,15 @@ A name that fails to match is dropped or zero-filled downstream, so it is scored
 
 If several panel genes fit, the rule is `ambiguous` and nothing is mapped. If two inputs land on the same panel gene, an exact match keeps it and the others become `collision` (unmapped); with no exact match, all of them are unmapped. The month-to-stem table is a short list of examples, not a nomenclature database.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/083-gene-symbol-normalise/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/083-gene-symbol-normalise/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -74,6 +77,8 @@ If several panel genes fit, the rule is `ambiguous` and nothing is mapped. If tw
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 - The synthetic panel has 65 names. 40 are exact, 11 are fixed by case, 9 by alias and 3 by the date rule. 63 map correctly and `wrong` is 0.

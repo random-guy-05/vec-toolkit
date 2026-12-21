@@ -1,7 +1,5 @@
 # Methods Kit 001 — Size factors compared: library size, median-of-ratios and pooled deconvolution
 
-**Area:** preprocessing · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A size factor says how deeply one cell was sampled relative to the others; dividing counts by it puts cells on a common scale. The simplest choice, total counts, assumes the cells differ only in depth. If one cell type expresses a large block of genes more strongly, its total goes up for biological reasons and the factor mistakes that for depth. This item implements library size, DESeq-style median-of-ratios and pooled deconvolution, and measures all three against known true factors.
 
 **Background:** Library-size scaling; median-of-ratios, Anders & Huber, Genome Biology 2010 (DESeq); pooled deconvolution, Lun, Bach & Marioni, Genome Biology 2016 (scran). This is a minimal NumPy implementation of the idea in each, not the published software (scran also clusters cells first).
@@ -18,14 +16,15 @@ Model: counts of gene g in cell c have mean `s_c * mu_g(type)`; the aim is to es
 
 The demo reports the between-type bias (zero is unbiased) and the within-type log error (noise).
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/001-size-factors-compared/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -64,6 +63,8 @@ python3 methods-kit/preprocessing/001-size-factors-compared/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 Type B raises 12% of genes 8-fold, so the closed-form library-size bias is 0.640 in log units (a factor of 1.9). In the dense regime library size shows 0.648 as predicted. Median-of-ratios still leaves a bias of 0.177, because the changed genes are not a negligible minority among the genes positive in every cell. Deconvolution leaves 0.035, at the price of a higher within-type error (0.059 against 0.036 and 0.044) because it uses pooled information. In the sparse regime only 4 genes are positive in every cell, so median-of-ratios cannot be computed; library size is again biased by 0.650 while deconvolution gives 0.055.

@@ -4,10 +4,10 @@
 
 Sometimes you need to confirm that a pipeline did not put verbatim cells from a data source into the prediction: a source the rules exclude, or a held-out split of your own validation data. This item finds exact copies by fingerprinting rounded expression rows, and near-copies by comparing each predicted cell's distance to the reference with the reference's own nearest-neighbour spacing.
 
-## Why it matters for the next edition
+## When to use it
 Resampling baselines legitimately reuse training cells. Pipelines that pull in extra atlases can also reuse cells by accident, and a held-out split that leaked into training makes a validation number meaningless. A self-audit before upload tells you what fraction of a file is verbatim reference material. Which sources are allowed is set by the official rules page, and the tool does not know that; it measures overlap with whichever reference you give it.
 
-## What the tool does
+## Method
 `copy_check(pred, ref, decimals=3, near_factor=0.25, exact_rel_tol=1e-4)`:
 - `row_fingerprints`: each row rounded to `decimals` and stored as float32 bytes (so float64 and float32 copies of the same row agree, and `-0` equals `0`).
 - `exact`: the fingerprint is in the reference, or the nearest-reference distance is at most `exact_rel_tol * scale`, which catches copies whose rounding straddled a boundary.
@@ -15,10 +15,15 @@ Resampling baselines legitimately reuse training cells. Pipelines that pull in e
 - `near`: nearest-reference distance below `near_factor * scale`, and not exact.
 - `baseline_near_frac`: the same near test between two random halves of the reference. This is how often independent cells of the same biology look near, and `near_copy_excess` subtracts it.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/io/095-reference-copy-check/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/io/095-reference-copy-check/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -60,6 +65,8 @@ Resampling baselines legitimately reuse training cells. Pipelines that pull in e
         ]
       }
     }
+
+</details>
 
 ## Reading the result
 - The synthetic prediction has 1500 cells: noisy cells generated from source A, plus 10% verbatim copies and 5% noisy copies of source B (the reference). The check reports `exact_copy_frac` 0.1 and `near_copy_frac` 0.05, and the flagged rows match the injected ones (precision 1.0 for both).

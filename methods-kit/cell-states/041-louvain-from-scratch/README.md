@@ -14,14 +14,15 @@ Group cells whose neighbours share transcriptional features and inspect whether 
 
 Move each node to a neighbouring community when doing so improves modularity. At resolution gamma, modularity subtracts gamma times the expected within-community edge weight under a degree-based null. Merge each resulting community into a weighted supernode and repeat.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/cell-states/041-louvain-from-scratch/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -64,6 +65,8 @@ python3 methods-kit/cell-states/041-louvain-from-scratch/tool.py --seed 7
         }
       }
     }
+
+</details>
 
 ## Reading the result
 

@@ -4,10 +4,10 @@
 
 You have two predictions of the same target, say a trend extrapolation and a copy-last, each as a set of cells, and you want to combine them. You can pool cells from both (a mixture) or average them cell by cell. Both give the same pseudobulk mean. They differ in spread, and the right choice depends on what the disagreement between the two predictions means. This item gives the closed forms and an exact identity that settles the choice.
 
-## Why it matters for the next edition
+## When to use it
 Hedging between baselines is common near a deadline. "Average the two files" can mean either operation, and on cell-level distribution metrics (MMD, energy distance, cell-neighbourhood statistics) the two can differ by more than the gain the ensemble was meant to buy. Averaging two files whose cells are not paired (different random draws) also narrows every cell type, and no mean-based check will show it.
 
-## What the tool does
+## Method
 Per type k, prediction A has cells `m_A + r`, prediction B has cells `m_B + r`, with residuals `r` from stage-4 training cells (covariance `S_k`) and `d = m_A - m_B`. Here A is the stage-6 trend and B the copy-last means.
 
 | ensemble (weight w on A) | mean | within-type covariance |
@@ -24,10 +24,15 @@ Two kinds of truth:
 
 Metrics are a full V-statistic energy distance, composition-weighted type-mean RMSE, and composition-weighted within-type trace (illustrative, not challenge metrics).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/baselines/126-ensemble-mixture-vs-average/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/baselines/126-ensemble-mixture-vs-average/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -167,6 +172,8 @@ Metrics are a full V-statistic energy distance, composition-weighted type-mean R
         "identity_constant_closed_form_ED_AB_over_4": 0.134134
       }
     }
+
+</details>
 
 ## Reading the result
 - **Truth between:** `paired_average` is best at every weight and matches a second true sample (energy 0.0061 vs 0.0063 for the oracle at w = 0.5). The mixture is too wide (within-trace 10.056 against 8.361; closed form 9.971) and scores 0.0154. The independent average is too narrow (4.211; closed form 4.18) and scores worst, 0.0331. The mixture's penalty is largest at w = 0.5, where `w(1-w)` peaks.

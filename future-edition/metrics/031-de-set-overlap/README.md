@@ -6,16 +6,21 @@ A DE gene set built with a hard effect threshold is unstable for genes whose tru
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition. Only the effect threshold is used here; the tool's header notes that the official DE call may also require a statistical test.
 
-## Why it matters for the next edition
+## When to use it
 For the perturbation task, set overlap with the truth DE list is an easy metric to explain, and an easy one to over-read. Two things matter for scale: even a perfect model does not score 1 because the truth set itself is noisy, and the random-guess baseline is not 0. A score should be read against both.
 
-## What the tool does
+## Method
 `de_set(delta_hat, thr=0.25)` returns genes with `|delta| >= thr`. `overlap(pred, truth)` gives Jaccard `|A n B| / |A u B|`, F1 `2|A n B| / (|A| + |B|)` (so `F1 = 2J/(1+J)`), precision and recall. The chance Jaccard for a random set of size a against a fixed set of size b among g genes is `e / (a + b - e)` with `e = ab/g`. The truth has 500 genes, 80 with a true effect in 0.05 to 1.0. Each draw re-estimates the truth set with noise (SE 0.08), then builds the prediction sets independently; results are averaged over 100 draws. A second experiment counts how often each gene falls in the estimated set over 200 draws.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/metrics/031-de-set-overlap/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/metrics/031-de-set-overlap/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -64,6 +69,8 @@ For the perturbation task, set overlap with the truth DE list is an easy metric 
       },
       "note": "illustrative reimplementation; check veckit for the official definition"
     }
+
+</details>
 
 ## Reading the result
 - A perfect model's independent replicate has Jaccard 0.8923 (F1 0.9428) against the truth set: that is the ceiling at this noise level. Sets have about 67 genes.

@@ -1,13 +1,11 @@
 # Toolkit 114 — Detect and correct z-sectioning artefacts in serial-section 3D data
 
-**Area:** geometry · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Serial-section 3D reconstructions put every cell of a section at the same z, lose some sections, and give each section a small xy registration offset. This item simulates those three artefacts on a continuous synthetic cloud. It detects them from the coordinates alone, corrects what can be corrected, and measures which geometry summaries actually notice them.
 
-## Why it matters for the next edition
+## When to use it
 3D MERFISH-style hearts and embryos for interpolation and extrapolation tasks can be built from stacked sections, while predictions are often generated as continuous clouds, or the other way round. If one side is quantised in z and the other is not, local structure differs at the scale of the section thickness. A neighbourhood or fine-voxel metric can then reward or punish that instead of biology. Before comparing or training on such data, you want to know the section spacing, whether sections are missing, and whether per-section offsets are large enough to matter.
 
-## What the tool does
+## Method
 - `section(X, h, ...)`: assigns cells to slabs of thickness h, sets z to the slab centre, drops a fraction of slabs, and adds per-slab xy offsets. Offsets are either independent N(0, sd^2) (registration jitter) or a random walk (slow drift).
 - `detect_sections(z)`: z is "sectioned" when there are at least 20 cells per distinct z level. The spacing is the least-squares fit to the gaps between levels, h = sum(gap) / sum(round(gap / h0)) with h0 the smallest gap. Missing sections = sum(round(gap / h) - 1).
 - `estimate_section_drift`: section centroid minus a running median of centroids over 5 neighbouring sections. This only identifies offsets that change from section to section.
@@ -15,10 +13,15 @@ Serial-section 3D reconstructions put every cell of a section at the same z, los
 - Variance facts. For a smooth density, slab centres have Var(z) inflated by h^2/12 (Sheppard). Uniform dequantisation adds another h^2/12.
 - Diagnostics against an independent continuous "truth": mean |cos| between each cell's nearest-neighbour vector and the z axis (0.5 for isotropic local structure), median nearest-neighbour distance next to the Poisson value (3 ln 2 / (4 pi rho))^(1/3), D2-style W1 between pair-distance distributions, and occupancy Dice at 8 µm and 25 µm voxels. These metrics are illustrative reimplementations; check veckit for the official definitions.
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/geometry/114-z-section-artifacts/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/geometry/114-z-section-artifacts/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -104,6 +107,8 @@ Serial-section 3D reconstructions put every cell of a section at the same z, los
         }
       }
     }
+
+</details>
 
 ## Reading the result
 - Detection is exact here. The continuous cloud is not flagged. The sectioned one is, with spacing 12.0 µm and 2 of 2 missing sections found.

@@ -1,7 +1,5 @@
 # Methods Kit 002 — Analytic Pearson residuals for negative-binomial counts
 
-**Area:** preprocessing · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 Log-normalisation leaves the variance of a gene dependent on how highly it is expressed, and it leaves some depth signal in the data. Analytic Pearson residuals replace it: the expected count of gene g in cell c is estimated from the margins of the matrix, and the observed count is standardised against a negative-binomial variance. There is nothing to fit. This item implements the residuals and tests the properties that make them useful as input to PCA or feature selection.
 
 **Background:** Analytic Pearson residuals, Lause, Berens & Kobak, Genome Biology 2021 (building on Hafemeister & Satija, Genome Biology 2019, who used regularised negative-binomial regression). This is a minimal NumPy implementation of the idea in the first paper.
@@ -16,14 +14,15 @@ With `n_c` the cell total, `g_g` the gene total and `N` the grand total, the exp
 
 where `theta` is the negative-binomial inverse dispersion (`theta = inf` is Poisson; values near 100 are a common default). Residuals are clipped at `+-sqrt(n_cells)` so that a few extreme cells cannot dominate a gene. The choice of `theta` matters little for genes with low mean and more for highly expressed genes.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/preprocessing/002-analytic-pearson-residuals/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -65,6 +64,8 @@ python3 methods-kit/preprocessing/002-analytic-pearson-residuals/tool.py --seed 
       "max_abs_residual_clipped": 10.799,
       "max_abs_residual_unclipped": 10.799
     }
+
+</details>
 
 ## Reading the result
 For null genes, residual variance by expression quartile is 1.006, 1.016, 1.041 and 1.119, so it is close to 1 at every level. Log-normalised variance for the same genes is 1.058, 0.971, 0.602 and 0.187, which falls steeply with expression. The correlation between a cell's mean value over null genes and its log depth is -0.013 for residuals and 0.749 for log-normalised data. The 20 planted marker genes have mean residual variance 4.494 against 1.045 for null genes, and a mean residual of 2.538 inside the subpopulation against -1.135 outside it. Using theta = 100 or Poisson instead of the true 50 raises the mean null variance to 1.111 and 1.206 from 1.045, so residual variance above 1 on its own is weak evidence of structure when theta is underestimated. Nothing was clipped here (maximum 10.8 against a limit of 31.6).

@@ -14,14 +14,15 @@ Use this check when aggregating imaging-derived cell measurements into tiles for
 
 Square labels come from flooring scaled coordinates. Hex labels come from rounding pointy-top lattice coordinates with their cube-coordinate sum constrained to zero. Set hex cell area equal to square cell area and compare cell-count-weighted bin means and their variability.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/spatial-methods/097-square-hex-binning-maup/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -95,6 +96,8 @@ python3 methods-kit/spatial-methods/097-square-hex-binning-maup/tool.py --seed 7
         }
       ]
     }
+
+</details>
 
 ## Reading the result
 

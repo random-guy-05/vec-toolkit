@@ -1,13 +1,11 @@
 # Toolkit 008 — The sampling noise floor of a local proxy truth
 
-**Area:** Local validation and score prediction · **Kind:** build · **Runtime:** ~1 s · **Dependencies:** NumPy
-
 A local proxy truth is a finite sample of cells, so two candidates' score difference has sampling noise from the truth alone, even if the proxy is otherwise right. This item estimates that noise by splitting the proxy truth into disjoint halves, checks the estimate against an exact closed form and a Monte Carlo over fresh truths, and says how many truth cells are needed to resolve a given difference.
 
-## Why it matters for the next edition
+## When to use it
 Temporal scRNA and perturbation tasks have few cells per held-out condition, and teams often compare candidates on a small local truth. A 0.003 difference on 400 cells may be pure sampling. A split-half estimate costs nothing and shows it.
 
-## What the tool does
+## Method
 For two candidates `c1, c2` and a statistic whose variance scales as `1/N`:
 
     sd(Delta at N) = sd(Delta_halfA - Delta_halfB) / 2
@@ -18,10 +16,15 @@ with random disjoint halves of size N/2 (`split_half_sd`). For the illustrative 
 
 where `Sigma` is the cell covariance. `required_n` returns the truth size at which `|Delta| = z * sd`, using `sd ~ 1/sqrt(N)`. The population is 4 cell types over 40 genes; the truth has 400 cells. Illustrative; this is not the official metric (see veckit).
 
-## Run
-    git clone https://github.com/random-guy-05/vec-toolkit.git
-    cd vec-toolkit && python3 -m pip install -r future-edition/requirements.txt
-    python3 future-edition/validation/008-split-half-noise-floor/tool.py --seed 7
+## Run from the repository root
+
+```sh
+python3 -m pip install -r future-edition/requirements.txt
+python3 future-edition/validation/008-split-half-noise-floor/tool.py --seed 7
+```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
     {
@@ -35,6 +38,8 @@ where `Sigma` is the cell covariance. `required_n` returns the truth size at whi
       "z_observed": -1.39475,
       "truth_cells_needed_for_z2": 823
     }
+
+</details>
 
 ## Reading the result
 - Three independent estimates of the sampling sd of the difference agree: split halves 0.002025, closed form 0.002004, Monte Carlo over 300 fresh truths 0.001981.

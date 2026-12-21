@@ -17,14 +17,15 @@ A variational autoencoder (VAE) gives the autoencoder of item 106 a probabilisti
 - Loss (negative ELBO per cell) = -sum_g log NB(x_g | mu_g, theta_g) + beta KL(q || N(0, I)), with KL = 0.5 sum (m^2 + v - 1 - log v). Training starts with beta ramping from 0 to 1 over 100 epochs.
 - Gradients: d(-log NB)/d(log mu) = -theta (x - mu) / (theta + mu); d(-log NB)/d(log theta) = -theta [psi(x + theta) - psi(theta) + log theta + 1 - log(theta + mu) - (x + theta)/(theta + mu)]. These feed the hand-written MLP backward pass; the reparameterisation adds eps sqrt(v)/2 for the variance branch.
 
-## Run
-
-From the repository root, install NumPy and run the example.
+## Run from the repository root
 
 ```sh
 python3 -m pip install -r methods-kit/requirements.txt
 python3 methods-kit/generative/107-vae-negative-binomial/tool.py --seed 7
 ```
+
+<details>
+<summary>Show JSON output for seed 7</summary>
 
 ## Reference output (seed 7)
 
@@ -45,6 +46,8 @@ python3 methods-kit/generative/107-vae-negative-binomial/tool.py --seed 7
         "gene_variance_correlation": 0.991
       }
     }
+
+</details>
 
 ## Reading the result
 The data are 300 cells and 20 genes from three planted cell types with NB noise (size 6) and varying depth.
