@@ -13,7 +13,7 @@ import unicodedata
 
 import numpy as np
 
-INVISIBLE = {"​": "ZERO WIDTH SPACE", "‌": "ZWNJ", "‍": "ZWJ", "⁠": "WORD JOINER",
+INVISIBLE = {"\u200b": "ZERO WIDTH SPACE", "‌": "ZWNJ", "‍": "ZWJ", "⁠": "WORD JOINER",
              "﻿": "BOM / ZERO WIDTH NO-BREAK SPACE"}
 SPACES = {" ": "NO-BREAK SPACE", " ": "THIN SPACE", "　": "IDEOGRAPHIC SPACE"}
 DASHES = {"‐": "HYPHEN", "‑": "NON-BREAKING HYPHEN", "‒": "FIGURE DASH",

@@ -163,12 +163,8 @@
     return value;
   }
   function mean(xs) { return xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : NaN; }
-  function variance(xs) { const m = mean(xs); return xs.length ? xs.reduce((s, x) => s + (x - m) ** 2, 0) / xs.length : NaN; }
   function fmt(x, digits) { return Number.isFinite(x) ? x.toFixed(digits === undefined ? 4 : digits) : "undefined"; }
   function tableResult(summary, headers, rows, note) { return { summary, headers, rows, note }; }
-  function finiteRows(data, columns) {
-    return data.rows.map((row, i) => columns.map((column) => number(row, column, i)));
-  }
   function skillValue(raw, floor, ceiling, direction) {
     if (![raw, floor, ceiling].every(Number.isFinite)) return 0;
     let x = raw, f = floor, c = ceiling, mode = direction;

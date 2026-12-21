@@ -133,7 +133,7 @@ def rank_corr(a, b):
 def run_demo(seed):
     rng = np.random.default_rng(seed)
     x, t = make_trajectory(rng)
-    xtr, xte, ttr, tte = x[:300], x[300:], t[:300], t[300:]
+    xtr, xte, tte = x[:300], x[300:], t[300:]
     ae = Autoencoder(x.shape[1], 1, 16, rng)
     hist = train(ae, xtr)
     test_loss = float(0.5 * np.sum((ae.decode(ae.encode(xte)) - xte) ** 2) / len(xte))

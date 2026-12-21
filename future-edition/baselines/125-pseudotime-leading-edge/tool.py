@@ -18,7 +18,7 @@ import numpy as np  # noqa: E402
 import devsim as ds  # noqa: E402
 
 
-# ---------- normal helpers (stdlib only) ----------
+# normal helpers (stdlib only)
 def phi(z):
     return math.exp(-0.5 * z * z) / math.sqrt(2 * math.pi)
 
@@ -50,7 +50,7 @@ def truncated_var_ratio(q):
     return 1 + z * lam - lam * lam
 
 
-# ---------- simulator with per-cell maturity ----------
+# simulator with per-cell maturity
 def sample_jittered(w, t, n, rng, s_c, labels=None):
     """Cells whose maturity is t + N(0, s_c^2); composition held at stage t."""
     if labels is None:
@@ -62,7 +62,7 @@ def sample_jittered(w, t, n, rng, s_c, labels=None):
     return labels, tau, X
 
 
-# ---------- pseudotime ----------
+# pseudotime
 def fit_pseudotime(lab_prev, X_prev, lab_last, X_last, K, t_last, dt=1.0, ridge=1e-3):
     """Per type: drift d_k = (m_last - m_prev)/dt, GLS direction Sigma^-1 d_k (Sigma from the last stage)."""
     models = {}
@@ -101,7 +101,7 @@ def spearman(x, y):
     return float(np.corrcoef(rx, ry)[0, 1])
 
 
-# ---------- predictors ----------
+# predictors
 def leading_edge(models, labels, X, h, rng, min_cells=10):
     """Per type, keep the largest top-pseudotime set whose mean pseudotime gain is >= h
     (at least `min_cells` cells), and resample it back to the type's cell count."""
@@ -126,7 +126,7 @@ def mean_shift(models, labels, X, h):
     return out
 
 
-# ---------- evaluation (illustrative) ----------
+# evaluation (illustrative)
 def energy_full(A, B):
     def md(P, Q):
         return np.sqrt(ds.sqdist(P, Q)).mean()

@@ -41,9 +41,9 @@ def _r(x, d=4):
     return float(round(float(x), d))
 
 
-# --------------------------------------------------------------------------
+# -
 # explicit trees
-# --------------------------------------------------------------------------
+# -
 class Node:
     __slots__ = ("label", "children")
 
@@ -129,9 +129,9 @@ def stochastic_commitment_tree(rng, q, max_depth=200):
     return root
 
 
-# --------------------------------------------------------------------------
+# -
 # fast population counts
-# --------------------------------------------------------------------------
+# -
 def stem_counts(rng, p_ss, p_as, p_dd, generations, n_lineages):
     """Stem and differentiated counts per lineage, generation by generation.
     Returns (S, D) arrays of shape (generations + 1, n_lineages)."""

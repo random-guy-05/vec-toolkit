@@ -115,7 +115,6 @@ def simulate(alpha, gamma, t_on, t_off, n, rng, noise=0.03):
     """Cells at uniform random times on the loop (beta = 1), with additive noise; returns true time too."""
     curve, times = model_curve(alpha, gamma, t_on, t_off, n_grid=4000)
     t = rng.random(n) * (t_on + t_off)
-    idx = np.searchsorted(times[:4000], np.minimum(t, t_on), side="left").clip(0, 3999)
     u1, s1 = curve[3999]
     ui, si = kinetics(alpha, 1.0, gamma, np.minimum(t, t_on))
     ur, sr = kinetics(0.0, 1.0, gamma, np.maximum(t - t_on, 0.0), u1, s1)

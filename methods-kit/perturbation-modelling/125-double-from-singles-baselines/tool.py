@@ -61,7 +61,7 @@ def simulate(rng, interaction="smooth", n_perts=12, n_modules=3, P=30, noise=0.1
     K = rng.normal(0, int_scale, (n_modules, n_modules, P))
     K = (K + K.transpose(1, 0, 2)) / 2
     pairs = [(a, b) for a in range(n_perts) for b in range(a + 1, n_perts)]
-    D_true, add = [], []
+    D_true = []
     for a, b in pairs:
         delta = K[module[a], module[b]] if interaction == "smooth" else rng.normal(0, int_scale / 2, P)
         D_true.append(S_true[a] + S_true[b] + delta)

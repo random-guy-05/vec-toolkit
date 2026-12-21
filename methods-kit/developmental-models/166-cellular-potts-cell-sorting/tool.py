@@ -119,7 +119,6 @@ def adhesion_matrix(j_like, j_unlike):
 
 
 def run_demo(seed=7):
-    rng = np.random.default_rng(seed)
     cells, side, V, lam, T = 7, 4, 16, 2.0, 3.0
     out = {"item": "166-cellular-potts-cell-sorting", "seed": seed, "cells": cells * cells, "lattice": cells * side,
            "target_volume": V, "lambda": lam, "temperature": T, "mcs": 300}

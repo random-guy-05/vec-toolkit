@@ -1,6 +1,5 @@
 import gzip
 import importlib.util
-import io
 import pathlib
 import sys
 import tarfile

@@ -110,7 +110,7 @@ def summarise(findings: list[dict]) -> dict:
 
 def make_project(root: pathlib.Path, seed: int, ids: dict) -> list[str]:
     rng = np.random.default_rng(seed)
-    stage, spec = ids["stage"][0], ids["specimen"][0]
+    spec = ids["specimen"][0]
     bc = ids["barcode"][int(rng.integers(len(ids["barcode"])))]
     (root / "code").mkdir(parents=True)
     (root / "logs").mkdir()

@@ -64,7 +64,7 @@ def run_demo(seed=7):
     rng = np.random.default_rng(seed)
     rows = []
     for fn in (0.0, 0.3, 1.0, 3.0, 100.0):
-        errs, base_err = [], []
+        errs = []
         for _ in range(10):
             E, F, _ = simulate(rng, feature_noise=fn)
             tr, te = np.arange(90), np.arange(90, 120)

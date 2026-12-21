@@ -134,7 +134,7 @@ def sample_spatial(w, t, n, rng, n_bands=None):
     return pos, labels, X
 
 
-# ---------- illustrative evaluation helpers (not an official scorer) ----------
+# illustrative evaluation helpers (not an official scorer)
 
 def fractions(labels, K):
     return np.bincount(np.asarray(labels), minlength=K) / max(len(labels), 1)

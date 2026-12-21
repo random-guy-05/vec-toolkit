@@ -22,7 +22,7 @@ class TestStorey(unittest.TestCase):
         self.assertAlmostEqual(tool.storey_pi0(p, 0.5), min(1.0, expected))
 
     def test_conservative_and_better_than_bh_count(self):
-        ests, bh = [], []
+        ests = []
         for seed in range(6):
             rng = np.random.default_rng(seed)
             p, nn = tool.simulate_pvalues(rng)

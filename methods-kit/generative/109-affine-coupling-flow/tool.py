@@ -190,7 +190,7 @@ def run_demo(seed):
     xtr, xte = moons(rng, 500), moons(rng, 500)
     flow = Flow(2, 6, 32, rng)
     nll0 = float(-flow.log_prob(xte).mean())
-    hist = train(flow, xtr)
+    train(flow, xtr)
     nll1 = float(-flow.log_prob(xte).mean())
     xs = flow.sample(1000, rng)
     # distance of generated points to the nearest real training point, against real-to-real

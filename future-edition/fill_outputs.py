@@ -4,7 +4,6 @@ A README marks the block with a line containing only `<!-- REFERENCE_OUTPUT -->`
 has a "## Reference output (seed 7)" section whose indented block is regenerated.
 Usage: python3 future-edition/fill_outputs.py [item_dir ...]   (default: every item)
 """
-import re
 import subprocess
 import sys
 from pathlib import Path

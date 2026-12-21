@@ -228,7 +228,6 @@ def random_noisy_graph(rng, n=150):
 
 
 def run_demo(seed=7):
-    rng = np.random.default_rng(seed)
     A, lab0 = bridge_graph()
     lab = lab0.copy()
     local_moving(A, lab, 1.0, np.random.default_rng(seed))

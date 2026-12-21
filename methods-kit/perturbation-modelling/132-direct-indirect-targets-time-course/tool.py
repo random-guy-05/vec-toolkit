@@ -58,7 +58,6 @@ def simulate_cascade(times, k_direct, k_indirect, effect_direct, effect_indirect
     Euler integration on a fine grid, sampled at `times`."""
     T = times.max()
     steps = int(T / dt) + 1
-    grid = np.arange(steps) * dt
     xd = np.zeros((steps, len(k_direct)))
     xi = np.zeros((steps, len(k_indirect)))
     for s in range(1, steps):

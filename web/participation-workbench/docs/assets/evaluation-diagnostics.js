@@ -4,7 +4,6 @@
   const round = (x) => Number.isFinite(x) ? Number(x.toFixed(5)) : "NA";
   const mean = (xs) => xs.reduce((s, x) => s + x, 0) / xs.length;
   const variance = (xs, m = mean(xs), sample = true) => xs.reduce((s, x) => s + (x - m) ** 2, 0) / Math.max(1, xs.length - (sample ? 1 : 0));
-  const quantile = (xs, p) => { const a = xs.slice().sort((x, y) => x - y), h = (a.length - 1) * p, i = Math.floor(h), f = h - i; return a[i] + (a[Math.min(i + 1, a.length - 1)] - a[i]) * f; };
   function parseCSV(text) {
     const matrix = []; let row = [], cell = "", quoted = false;
     for (let i = 0; i < text.length; i++) {

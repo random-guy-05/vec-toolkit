@@ -7,7 +7,6 @@ virtualembryo.ai/challenge and in veckit; check those, not this file.
 """
 import argparse
 import json
-import os
 
 import numpy as np
 

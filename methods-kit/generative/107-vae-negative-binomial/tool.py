@@ -275,7 +275,7 @@ def run_demo(seed):
     vae = NBVAE(x.shape[1], 3, 24, rng)
     eps = rng.normal(size=(len(x), 3))
     loss0 = vae.elbo_and_grads(x, size, eps)[0]
-    hist = train(vae, x, size, rng)
+    train(vae, x, size, rng)
     loss1 = vae.elbo_and_grads(x, size, rng.normal(size=(len(x), 3)))[0]
     z = vae.encode(x, size)
     xs = vae.sample(len(x), rng, size=size)

@@ -97,7 +97,7 @@ def run_demo(seed=7):
     s_set, g_set = groups["S"][:30], groups["G2M"][:30]          # the routine uses a partial marker list
     sc_s = module_score(Y, s_set, seed=seed, exclude=np.r_[groups["S"], groups["G2M"]])
     sc_g = module_score(Y, g_set, seed=seed, exclude=np.r_[groups["S"], groups["G2M"]])
-    raw_s, raw_g = Y[:, s_set].mean(1), Y[:, g_set].mean(1)
+    raw_s = Y[:, s_set].mean(1)
     called = assign_phase(sc_s, sc_g)
     truth = np.array(["G1", "S", "G2M"])[phase]
     Yc, beta = regress_out(Y, [sc_s, sc_g])

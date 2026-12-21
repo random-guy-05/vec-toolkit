@@ -37,9 +37,9 @@ def _r(x, d=4):
     return float(round(float(x), d))
 
 
-# --------------------------------------------------------------------------
+# -
 # 1. critical birth-death clones
-# --------------------------------------------------------------------------
+# -
 def clone_size_pmf(n, x):
     """Closed-form P(n | x = r t) for a critical birth-death clone from one cell."""
     n = np.asarray(n)
@@ -100,9 +100,9 @@ def clone_statistics(sizes, x):
             "cv_surviving_sizes_theory": float(np.sqrt(x / (1.0 + x)))}
 
 
-# --------------------------------------------------------------------------
+# -
 # 2. Moran ring of stem cells
-# --------------------------------------------------------------------------
+# -
 def moran_ring(rng, n_crypts, n_stem, max_events, record_every):
     """Neutral Moran dynamics on a ring of n_stem stem cells in each of n_crypts.
 

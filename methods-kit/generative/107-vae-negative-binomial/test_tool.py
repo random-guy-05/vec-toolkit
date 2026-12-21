@@ -28,7 +28,6 @@ def max_rel_grad_err(loss_fn, params, grads, n_check=40, eps=1e-5, seed=0):
         ana = grads[k][idx]
         worst = max(worst, abs(num - ana) / max(1e-7, abs(num) + abs(ana)))
     return worst
-import math
 
 
 class TestNBVAE(unittest.TestCase):

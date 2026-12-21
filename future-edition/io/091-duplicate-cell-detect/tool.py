@@ -74,7 +74,7 @@ def make_prediction(rng, n=3000, g=50, k_copy=150, k_jit=60, k_coord=40, k_full=
     X = rng.gamma(1.0, 1.0, (n, g)).round(4)
     C = rng.normal(0, 200, (n, 3)).round(3)
     src = rng.permutation(n)
-    a, b = 0, 0
+    a = 0
     tgt = src[::-1]
     def take(k):
         nonlocal a

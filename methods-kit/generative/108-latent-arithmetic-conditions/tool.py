@@ -100,7 +100,6 @@ class AE:
 
     def train(self, x, epochs=1200, lr=0.01):
         params = self.enc + self.dec
-        ne = len(self.enc)
         opt = Adam(params, lr=lr)
         n = len(x)
         for _ in range(epochs):

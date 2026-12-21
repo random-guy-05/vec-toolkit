@@ -58,7 +58,7 @@ def deconvolve(Y, S, weighted=True, floor=None):
     weighted: refit once with row weights 1 / (fitted mean + floor), the
     Poisson-like mean-variance relation. Returns (proportions, coefficients).
     """
-    n_s, n_t = len(Y), S.shape[1]
+    n_t = S.shape[1]
     floor = 0.1 / S.shape[0] if floor is None else floor
     coef = np.array([nnls(S, y) for y in Y])
     if weighted:

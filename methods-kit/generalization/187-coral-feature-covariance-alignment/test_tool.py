@@ -34,7 +34,7 @@ class TestCoral(unittest.TestCase):
         self.assertTrue(np.allclose(Xa, X, atol=1e-6))
 
     def test_improves_target_accuracy(self):
-        gains, before, after = [], [], []
+        before, after = [], []
         for seed in range(12):
             rng = np.random.default_rng(seed)
             (Xs, ys), (Xt, yt) = tool.make_domains(rng, n=600, d=12, K=3, strength=1.5)
