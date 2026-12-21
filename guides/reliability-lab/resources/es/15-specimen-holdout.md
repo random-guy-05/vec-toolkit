@@ -2,21 +2,13 @@
 
 **Español · Reliability Lab 15 · Ejercicio de fiabilidad con solución**
 
-Este ejercicio utiliza datos sintéticos para estudiar un fallo concreto del modelado o de la evaluación de datos unicelulares y espaciales. No necesita datos del concurso, no calcula una puntuación oficial y no predice resultados de muestras ocultas.
-
 Una división aleatoria de células puede colocar células del mismo embrión en entrenamiento y prueba. Los efectos compartidos del espécimen no quedan separados aunque las filas sean distintas.
 
 ## Ejecutar el ejemplo
 
-Cree un entorno nuevo, clone el repositorio e instale la dependencia indicada. Ejecute el comando desde la raíz del repositorio. Lea primero el resultado sin modificar el código. Las claves JSON y los comandos son identificadores literales compartidos por todas las ediciones.
+[Setup and editions](../../README.md)
 
 ```sh
-git clone https://github.com/random-guy-05/vec-toolkit.git
-cd vec-toolkit/guides/reliability-lab
-python3 -m venv .venv
-# macOS/Linux; Windows: .venv\Scripts\activate
-. .venv/bin/activate
-python3 -m pip install -r requirements.txt
 python3 tools/experiments.py --lesson 15 --seed 7
 ```
 
@@ -48,4 +40,4 @@ El ejemplo aísla un mecanismo numérico. No demuestra su importancia en un conj
 
 Edición adaptada con asistencia automática, sin revisión certificada de un hablante nativo. Se agradecen correcciones. El inglés es la fuente factual de referencia; el código y los valores matemáticos se conservan.
 
-[Source code](../../tools/experiments.py) · [Canonical English](../en/15-specimen-holdout.md) · [Sources and scope](../../SOURCES.md) · [All editions](../../README.md)
+[Source code](../../tools/experiments.py) · [Canonical English](../en/15-specimen-holdout.md) · [Sources and scope](../../SOURCES.md)

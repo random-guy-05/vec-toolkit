@@ -1,10 +1,6 @@
-# Novelty and scope map
+# Choosing a tool
 
-The 29 original analysis pages are separate jobs with independent inputs and outputs. They use small user-supplied CSV/JSON extracts so a participant can explore a concrete question without installing a notebook stack or sharing the data. Eight paired prediction diagnostics and eight spatial graph diagnostics are mapped separately below; none of these pages replaces specialist statistical packages or official Challenge services.
-
-The community already has substantial resources for onboarding, score calculation, submission validation, broad data inspection, and geometric sanity checks. The distinctions below are the intended boundaries of this new set.
-
-| New build | Related existing resource | Distinct job |
+| Tool | Related resource | When to use it |
 |---|---|---|
 | Pseudobulk Aggregator | [VEC Cohort Audit](https://github.com/random-guy-05/vec-toolkit/tree/main/tools/cohort-audit) profiles metadata only. | Aggregate numeric cell measurements within sample and cell-state groups before downstream comparisons. |
 | Sparse Matrix Footprint Estimator | Compute Budget Estimator estimates a dense prediction array; VEC Profile measures an actual scoring run. | Compare raw dense, CSR, CSC, and COO payload arithmetic for a user-supplied matrix shape, nonzero count, dtypes, and copy scenario; it omits object/AnnData overhead and does not predict peak RAM. |
@@ -139,6 +135,11 @@ The [Task Metric Lab](docs/metric-lab/index.html) adds small browser-local calcu
 ## Language access
 
 The 29 original analysis pages share a client-side language selector for English, Spanish, and Simplified Chinese. The workbench index translates cards for the 21 core analysis tools; the eight additional audit cards are labeled in English and link to pages with translated tool descriptions, labels, and input guidance. The eight paired prediction diagnostics, eight spatial graph diagnostics, and Task Metric Lab are currently English-only. Calculation summaries, validation messages, table columns, and data values remain in English so machine-readable identifiers stay stable. Language selection is kept in the URL only; pasted inputs are not stored or transmitted.
+
+## Data and study design
+
+| Tool | Related resource | When to use it |
+|---|---|---|
 | External Data Eligibility Checker | Data-use Readiness Checklist | Applies task-specific stage intervals and held-out genotype prompts to external-source screening; the existing checklist records broad obligations but does not evaluate those boundaries. |
 | Permutation Monte Carlo Precision Planner | Spatial Label Mixing Permutation Explorer | Estimates Monte Carlo error from an observed number of independent random shuffles and plans a future draw count; it does not define a spatial statistic, shuffle scheme, or test assumptions. |
 | Sample-Level Pseudobulk Matrix Builder | Pseudoreplication Visualizer and Cohort Audit | Performs cell-by-gene value aggregation within each sample, rejects duplicate sample–cell–gene records, and makes optional zero filling an explicit assumption; existing tools explain replicate structure or summarize metadata, not expression aggregation. |

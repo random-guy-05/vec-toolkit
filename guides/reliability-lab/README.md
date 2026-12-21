@@ -1,16 +1,30 @@
 # VEC Reliability Lab
 
-Twenty synthetic, runnable reliability lessons in 15 language editions. **300 reading resources share twenty experiments. They are not 300 independent software implementations, and award acceptance is not assured.**
+20 experiments in 15 languages. Each lesson uses synthetic data and shows the expected output for seed 7. All editions share the same code.
 
-Independent community teaching material. No official affiliation or endorsement. All experiments use invented data; none computes a hidden score or uses challenge datasets.
+Independent community project. No official affiliation or endorsement.
 
-## Start
+## Setup
 
-Python 3.10+ and NumPy are required. From the repository root, run `cd guides/reliability-lab`, create a virtual environment and install `requirements.txt`. Run `python3 tools/experiments.py --lesson 01 --seed 7`. Full setup instructions, a worked reference output and an interpretation appear in each edition.
+Use Python 3.10 or later. Run these commands once, then run each lesson from `guides/reliability-lab`.
+
+```sh
+git clone https://github.com/random-guy-05/vec-toolkit.git
+cd vec-toolkit/guides/reliability-lab
+python3 -m venv .venv
+# Windows: .venv\Scripts\activate
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 tools/experiments.py --lesson 01 --seed 7
+```
 
 ## Editions
 
 ### العربية
+
+تستخدم هذه التجربة بيانات اصطناعية لشرح مشكلة في نمذجة تنبؤات الخلية المفردة والبيانات المكانية أو تقييمها. لا تقرأ بيانات المسابقة، ولا تحسب درجة رسمية، ولا تتنبأ بنتائج عينات مخفية. وهي مادة تعليمية مستقلة وليست موردا رسميا.
+
+أنشئ بيئة جديدة، واستنسخ المستودع، وثبّت المكتبة المحددة. نفّذ الأمر من المجلد الرئيسي للمستودع. اقرأ النتيجة قبل تعديل الشيفرة. الأوامر ومفاتيح JSON معرّفات برمجية مشتركة بين النسخ، ولذلك تبقى كما هي.
 
 - [01. متى لا يمكن استعادة عدد الجزيئات من التعبير المطبّع](resources/ar/01-count-recovery.md)
 - [02. التقريب العشوائي للأعداد الكسرية](resources/ar/02-fractional-rounding.md)
@@ -35,6 +49,10 @@ Python 3.10+ and NumPy are required. From the repository root, run `cd guides/re
 
 ### Deutsch
 
+Dieses Experiment erklärt anhand synthetischer Daten ein Problem bei der Modellierung oder Bewertung von Einzelzell- und räumlichen Vorhersagen. Es liest keine Wettbewerbsdaten, berechnet keinen offiziellen Score und sagt keine Ergebnisse verborgener Proben voraus.
+
+Erstellen Sie eine neue Umgebung, klonen Sie das Repository und installieren Sie die angegebene Abhängigkeit. Führen Sie den Befehl im Hauptverzeichnis aus. Lesen Sie zuerst die unveränderte Ausgabe. Befehle und JSON-Schlüssel sind in allen Sprachausgaben dieselben Code-Bezeichner.
+
 - [01. Wann normalisierte Expression Molekülzahlen nicht bestimmt](resources/de/01-count-recovery.md)
 - [02. Stochastisches Runden gebrochener Zählwerte](resources/de/02-fractional-rounding.md)
 - [03. Verzerrung durch Abschneiden additiver Verschiebungen](resources/de/03-clipping-bias.md)
@@ -57,6 +75,10 @@ Python 3.10+ and NumPy are required. From the repository root, run `cd guides/re
 - [20. Gen-Gen-Struktur und räumliche Struktur sind verschiedene Fragen](resources/de/20-gene-versus-spatial-structure.md)
 
 ### English
+
+This is a small, synthetic experiment for participants who build single-cell or spatial predictions. It explains a modeling or evaluation failure without reading challenge data. It is an independent teaching resource, not an official scorer or a prediction of a leaderboard score.
+
+Use a fresh environment. Clone the repository, install the stated dependency, and run this lesson from `guides/reliability-lab/`. Read the output before changing anything. The JSON keys are literal code identifiers shared across language editions.
 
 - [01. When normalized expression cannot recover molecule counts](resources/en/01-count-recovery.md)
 - [02. Stochastic rounding without systematic molecule loss](resources/en/02-fractional-rounding.md)
@@ -81,6 +103,10 @@ Python 3.10+ and NumPy are required. From the repository root, run `cd guides/re
 
 ### Español
 
+Este ejercicio utiliza datos sintéticos para estudiar un fallo concreto del modelado o de la evaluación de datos unicelulares y espaciales. No necesita datos del concurso, no calcula una puntuación oficial y no predice resultados de muestras ocultas.
+
+Cree un entorno nuevo, clone el repositorio e instale la dependencia indicada. Ejecute el comando desde la raíz del repositorio. Lea primero el resultado sin modificar el código. Las claves JSON y los comandos son identificadores literales compartidos por todas las ediciones.
+
 - [01. Cuándo no se pueden recuperar moléculas de la expresión normalizada](resources/es/01-count-recovery.md)
 - [02. Redondeo estocástico de recuentos fraccionarios](resources/es/02-fractional-rounding.md)
 - [03. El sesgo al recortar un desplazamiento aditivo](resources/es/03-clipping-bias.md)
@@ -103,6 +129,10 @@ Python 3.10+ and NumPy are required. From the repository root, run `cd guides/re
 - [20. La estructura entre genes difiere de la estructura espacial](resources/es/20-gene-versus-spatial-structure.md)
 
 ### Français
+
+Ce petit exercice utilise des données synthétiques pour expliquer un problème de modélisation ou d'évaluation des prédictions unicellulaires et spatiales. Il ne lit aucune donnée du concours et ne calcule ni score officiel ni prévision sur une cible cachée.
+
+Créez un environnement neuf, clonez le dépôt et installez la dépendance indiquée. Lancez la commande depuis la racine du dépôt. Lisez d'abord le résultat sans modifier le code. Les commandes et les clés JSON sont des identifiants littéraux communs aux éditions.
 
 - [01. Quand l'expression normalisée ne permet pas de retrouver les molécules](resources/fr/01-count-recovery.md)
 - [02. Arrondir des comptes fractionnaires sans perte systématique](resources/fr/02-fractional-rounding.md)
@@ -127,6 +157,10 @@ Python 3.10+ and NumPy are required. From the repository root, run `cd guides/re
 
 ### हिन्दी
 
+यह अभ्यास कृत्रिम डेटा से एकल-कोशिका और स्थानिक पूर्वानुमान के मॉडल या मूल्यांकन की एक समस्या समझाता है। यह प्रतियोगिता का डेटा नहीं पढ़ता, आधिकारिक स्कोर नहीं निकालता और छिपे नमूनों के परिणाम नहीं बताता। यह स्वतंत्र शिक्षण सामग्री है।
+
+नया परिवेश बनाएँ, रिपॉज़िटरी क्लोन करें और बताई गई निर्भरता स्थापित करें। आदेश रिपॉज़िटरी के मुख्य फ़ोल्डर से चलाएँ। पहले बिना बदलाव का परिणाम पढ़ें, फिर प्रयोग बदलें। आदेश और JSON कुंजियाँ सभी भाषा संस्करणों में समान कोड पहचानकर्ता हैं।
+
 - [01. कब सामान्यीकृत अभिव्यक्ति से अणु संख्या वापस नहीं मिलती](resources/hi/01-count-recovery.md)
 - [02. भिन्नात्मक गिनतियों का यादृच्छिक पूर्णांकन](resources/hi/02-fractional-rounding.md)
 - [03. जोड़ने के बाद शून्य पर काटने से उत्पन्न पक्षपात](resources/hi/03-clipping-bias.md)
@@ -149,6 +183,10 @@ Python 3.10+ and NumPy are required. From the repository root, run `cd guides/re
 - [20. जीनों के बीच संरचना और स्थानिक संरचना अलग प्रश्न हैं](resources/hi/20-gene-versus-spatial-structure.md)
 
 ### Bahasa Indonesia
+
+Latihan ini memakai data sintetis untuk menjelaskan masalah pemodelan atau evaluasi prediksi sel tunggal dan spasial. Tidak membaca data kompetisi, menghitung skor resmi, atau memprediksi hasil sampel tersembunyi.
+
+Buat lingkungan baru, klon repositori, dan pasang dependensi yang disebutkan. Jalankan perintah dari direktori utama repositori. Baca keluaran sebelum mengubah kode. Perintah dan kunci JSON adalah pengenal kode yang sama pada semua edisi.
 
 - [01. Kapan ekspresi ternormalisasi tidak memulihkan jumlah molekul](resources/id/01-count-recovery.md)
 - [02. Pembulatan stokastik untuk hitungan pecahan](resources/id/02-fractional-rounding.md)
@@ -173,6 +211,10 @@ Python 3.10+ and NumPy are required. From the repository root, run `cd guides/re
 
 ### Italiano
 
+Questo esercizio usa dati sintetici per spiegare un problema di modellazione o valutazione di previsioni unicellulari e spaziali. Non legge dati della competizione, non calcola punteggi ufficiali e non prevede risultati su campioni nascosti.
+
+Create un ambiente nuovo, clonate il repository e installate la dipendenza indicata. Eseguite il comando dalla radice del repository. Leggete prima il risultato senza modificare il codice. Comandi e chiavi JSON sono identificatori letterali condivisi dalle edizioni.
+
 - [01. Quando l'espressione normalizzata non recupera le molecole](resources/it/01-count-recovery.md)
 - [02. Arrotondamento stocastico dei conteggi frazionari](resources/it/02-fractional-rounding.md)
 - [03. Il bias introdotto dal taglio a zero](resources/it/03-clipping-bias.md)
@@ -195,6 +237,10 @@ Python 3.10+ and NumPy are required. From the repository root, run `cd guides/re
 - [20. Struttura tra geni e struttura spaziale sono diverse](resources/it/20-gene-versus-spatial-structure.md)
 
 ### 日本語
+
+この教材は合成データを使い、単一細胞・空間予測のモデル化や評価における問題を一つずつ説明します。大会データを読み込まず、公式スコアや隠された試料の結果も予測しません。公式教材ではありません。
+
+新しい環境を作り、リポジトリをクローンして指定の依存関係を導入してください。コマンドはリポジトリ直下で実行します。まず変更前の出力を読み、次に条件を変えます。コマンドと JSON のキーは各言語で共通のコード識別子です。
 
 - [01. 正規化発現から分子数を復元できない場合](resources/ja/01-count-recovery.md)
 - [02. 小数カウントを確率的に丸める](resources/ja/02-fractional-rounding.md)
@@ -219,6 +265,10 @@ Python 3.10+ and NumPy are required. From the repository root, run `cd guides/re
 
 ### 한국어
 
+이 실습은 합성 데이터로 단일세포 및 공간 예측의 모델링·평가 문제를 설명합니다. 대회 데이터를 읽지 않고 공식 점수를 계산하거나 숨겨진 표본의 결과를 예측하지도 않습니다. 주최 측의 공식 교재가 아닙니다.
+
+새 환경을 만들고 저장소를 복제한 뒤 지정된 의존성을 설치하세요. 저장소 최상위 디렉터리에서 명령을 실행합니다. 먼저 코드를 바꾸지 않은 출력을 읽고, 이후 조건을 바꾸세요. 명령과 JSON 키는 모든 언어판이 공유하는 코드 식별자입니다.
+
 - [01. 정규화 발현으로 분자 수를 복원할 수 없는 경우](resources/ko/01-count-recovery.md)
 - [02. 분수 계수의 확률적 반올림](resources/ko/02-fractional-rounding.md)
 - [03. 가산 이동을 영에서 자르면 생기는 편향](resources/ko/03-clipping-bias.md)
@@ -241,6 +291,10 @@ Python 3.10+ and NumPy are required. From the repository root, run `cd guides/re
 - [20. 유전자 간 구조와 공간 구조는 서로 다른 질문이다](resources/ko/20-gene-versus-spatial-structure.md)
 
 ### Português brasileiro
+
+Este exercício usa dados sintéticos para explicar uma falha de modelagem ou avaliação de previsões unicelulares e espaciais. Não lê dados do desafio, não calcula pontuação oficial e não prevê resultados de amostras ocultas.
+
+Crie um ambiente novo, clone o repositório e instale a dependência indicada. Execute o comando na raiz do repositório. Leia primeiro o resultado sem alterar o código. Comandos e chaves JSON são identificadores literais compartilhados pelas edições.
 
 - [01. Quando a expressão normalizada não recupera moléculas](resources/pt/01-count-recovery.md)
 - [02. Arredondamento aleatório de contagens fracionárias](resources/pt/02-fractional-rounding.md)
@@ -265,6 +319,10 @@ Python 3.10+ and NumPy are required. From the repository root, run `cd guides/re
 
 ### Русский
 
+Упражнение на синтетических данных объясняет одну проблему моделирования или оценки предсказаний для отдельных клеток и пространственных данных. Оно не читает данные конкурса, не вычисляет официальный балл и не предсказывает результаты скрытых образцов.
+
+Создайте новое окружение, клонируйте репозиторий и установите указанную зависимость. Выполните команду из корня репозитория. Сначала изучите вывод неизмененного кода. Команды и ключи JSON — общие для всех изданий идентификаторы кода.
+
 - [01. Когда нормализованная экспрессия не восстанавливает число молекул](resources/ru/01-count-recovery.md)
 - [02. Стохастическое округление дробных отсчетов](resources/ru/02-fractional-rounding.md)
 - [03. Смещение из-за отсечения аддитивного сдвига у нуля](resources/ru/03-clipping-bias.md)
@@ -287,6 +345,10 @@ Python 3.10+ and NumPy are required. From the repository root, run `cd guides/re
 - [20. Межгенная и пространственная структуры — разные вопросы](resources/ru/20-gene-versus-spatial-structure.md)
 
 ### Türkçe
+
+Bu çalışma, tek hücreli ve uzamsal tahminlerdeki bir modelleme veya değerlendirme sorununu sentetik verilerle açıklar. Yarışma verilerini okumaz, resmî puan hesaplamaz ve gizli örnek sonuçlarını tahmin etmez.
+
+Yeni bir ortam oluşturun, depoyu klonlayın ve belirtilen bağımlılığı kurun. Komutu depo kökünde çalıştırın. Önce kodu değiştirmeden çıktıyı okuyun. Komutlar ve JSON anahtarları bütün dil sürümlerinde ortak kod tanımlayıcılarıdır.
 
 - [01. Normalize ifadeden molekül sayısı her zaman bulunamaz](resources/tr/01-count-recovery.md)
 - [02. Kesirli sayımları yanlılık oluşturmadan yuvarlama](resources/tr/02-fractional-rounding.md)
@@ -311,6 +373,10 @@ Python 3.10+ and NumPy are required. From the repository root, run `cd guides/re
 
 ### Tiếng Việt
 
+Bài này dùng dữ liệu tổng hợp để giải thích một vấn đề mô hình hóa hoặc đánh giá dự đoán đơn bào và không gian. Không đọc dữ liệu cuộc thi, không tính điểm chính thức và không dự đoán kết quả của mẫu bị ẩn.
+
+Tạo môi trường mới, sao chép kho mã và cài thư viện được chỉ định. Chạy lệnh từ thư mục gốc của kho. Đọc kết quả trước khi sửa mã. Lệnh và khóa JSON là định danh mã dùng chung giữa các phiên bản ngôn ngữ.
+
 - [01. Khi biểu hiện chuẩn hóa không khôi phục được số phân tử](resources/vi/01-count-recovery.md)
 - [02. Làm tròn ngẫu nhiên số đếm phân số](resources/vi/02-fractional-rounding.md)
 - [03. Sai lệch khi chặn phép dịch cộng tại số không](resources/vi/03-clipping-bias.md)
@@ -333,6 +399,10 @@ Python 3.10+ and NumPy are required. From the repository root, run `cd guides/re
 - [20. Cấu trúc giữa gen khác với cấu trúc không gian](resources/vi/20-gene-versus-spatial-structure.md)
 
 ### 简体中文
+
+本练习用合成数据解释单细胞或空间预测中的一个建模与评估问题。不读取比赛数据，不计算官方分数，也不预测隐藏样本的结果。它是独立的教学材料，不代表主办方认可。
+
+新建环境、克隆仓库并安装指定依赖。在仓库根目录执行命令。先阅读未修改代码的输出，再尝试扩展实验。命令和 JSON 键是各语言版本共用的代码标识符，不应翻译。
 
 - [01. 为什么归一化表达不能总是恢复分子计数](resources/zh/01-count-recovery.md)
 - [02. 对小数计数进行随机舍入](resources/zh/02-fractional-rounding.md)
@@ -366,4 +436,4 @@ python3 tools/experiments.py --all --out examples/your_results.json
 python3 -m unittest discover -s tests -v
 ```
 
-The catalog records the topic, edition, shared-code relationship and content digest for every resource. Seed 7 outputs are saved in `examples/expected_seed7.json`. Numeric random results may differ across NumPy releases; mathematical assertions are the primary checks. See `SOURCES.md` for related work, scope, and primary documentation. MIT licensed. No audience size, acceptance or award amount is claimed.
+The catalog records the topic, edition, shared-code relationship and content digest for every resource. Seed 7 outputs are saved in `examples/expected_seed7.json`. Numeric random results may differ across NumPy releases; mathematical assertions are the primary checks. See `SOURCES.md` for related work, scope, and primary documentation. MIT licensed.

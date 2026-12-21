@@ -2,21 +2,13 @@
 
 **한국어 · Reliability Lab 18 · 풀이가 있는 신뢰성 실험**
 
-이 실습은 합성 데이터로 단일세포 및 공간 예측의 모델링·평가 문제를 설명합니다. 대회 데이터를 읽지 않고 공식 점수를 계산하거나 숨겨진 표본의 결과를 예측하지도 않습니다. 주최 측의 공식 교재가 아닙니다.
-
 값이 같은 행렬도 메모리 순서가 다를 수 있습니다. 자료형과 연속 순서를 표준화하면 배치에 의존하지 않는 다이제스트를 계산할 수 있습니다.
 
 ## 예제 실행
 
-새 환경을 만들고 저장소를 복제한 뒤 지정된 의존성을 설치하세요. 저장소 최상위 디렉터리에서 명령을 실행합니다. 먼저 코드를 바꾸지 않은 출력을 읽고, 이후 조건을 바꾸세요. 명령과 JSON 키는 모든 언어판이 공유하는 코드 식별자입니다.
+[Setup and editions](../../README.md)
 
 ```sh
-git clone https://github.com/random-guy-05/vec-toolkit.git
-cd vec-toolkit/guides/reliability-lab
-python3 -m venv .venv
-# macOS/Linux; Windows: .venv\Scripts\activate
-. .venv/bin/activate
-python3 -m pip install -r requirements.txt
 python3 tools/experiments.py --lesson 18 --seed 7
 ```
 
@@ -49,4 +41,4 @@ python3 tools/experiments.py --lesson 18 --seed 7
 
 기계의 도움으로 각색한 판본이며, 원어민의 검증된 교정을 받지 않았습니다. 수정을 환영합니다. 사실관계의 기준은 영어판이고 코드와 수치는 유지됩니다. 자동 검사는 언어 품질을 보증하지 않습니다.
 
-[Source code](../../tools/experiments.py) · [Canonical English](../en/18-semantic-array-hash.md) · [Sources and scope](../../SOURCES.md) · [All editions](../../README.md)
+[Source code](../../tools/experiments.py) · [Canonical English](../en/18-semantic-array-hash.md) · [Sources and scope](../../SOURCES.md)

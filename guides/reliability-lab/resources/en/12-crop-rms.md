@@ -2,21 +2,13 @@
 
 **English · Reliability Lab 12 · Worked reliability exercise**
 
-This is a small, synthetic experiment for participants who build single-cell or spatial predictions. It explains a modeling or evaluation failure without reading challenge data. It is an independent teaching resource, not an official scorer or a prediction of a leaderboard score.
-
 RMS radius summarizes the observed cloud around its own centroid. A central crop removes distant points and reduces that radius even if every retained position is unchanged. A size trajectory fitted across specimens with different fields of view may partly describe observation rather than growth.
 
 ## Run the exercise
 
-Use a fresh environment. Clone the repository, install the stated dependency, and run this lesson from `guides/reliability-lab/`. Read the output before changing anything. The JSON keys are literal code identifiers shared across language editions.
+[Setup and editions](../../README.md)
 
 ```sh
-git clone https://github.com/random-guy-05/vec-toolkit.git
-cd vec-toolkit/guides/reliability-lab
-python3 -m venv .venv
-# macOS/Linux; Windows: .venv\Scripts\activate
-. .venv/bin/activate
-python3 -m pip install -r requirements.txt
 python3 tools/experiments.py --lesson 12 --seed 7
 ```
 
@@ -49,4 +41,4 @@ A central spherical crop is an illustrative mechanism, not a reconstruction of a
 
 English is the canonical factual source. Other language editions share this executable experiment. They are machine-assisted and have not been certified by native speakers. Corrections are welcome.
 
-[Source code](../../tools/experiments.py) · [Canonical English](../en/12-crop-rms.md) · [Sources and scope](../../SOURCES.md) · [All editions](../../README.md)
+[Source code](../../tools/experiments.py) · [Canonical English](../en/12-crop-rms.md) · [Sources and scope](../../SOURCES.md)

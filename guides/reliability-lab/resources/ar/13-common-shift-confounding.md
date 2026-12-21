@@ -2,21 +2,13 @@
 
 **العربية · Reliability Lab 13 · تجربة موثوقية مع شرح الحل**
 
-تستخدم هذه التجربة بيانات اصطناعية لشرح مشكلة في نمذجة تنبؤات الخلية المفردة والبيانات المكانية أو تقييمها. لا تقرأ بيانات المسابقة، ولا تحسب درجة رسمية، ولا تتنبأ بنتائج عينات مخفية. وهي مادة تعليمية مستقلة وليست موردا رسميا.
-
 يفصل الوسيط عبر الأنواع مكونا مشتركا وبواقي خاصة بكل نوع. تسميته تقنيا تتطلب افتراضا إضافيا، إذ قد يظهر رد بيولوجي مشترك بالشكل نفسه.
 
 ## تشغيل المثال
 
-أنشئ بيئة جديدة، واستنسخ المستودع، وثبّت المكتبة المحددة. نفّذ الأمر من المجلد الرئيسي للمستودع. اقرأ النتيجة قبل تعديل الشيفرة. الأوامر ومفاتيح JSON معرّفات برمجية مشتركة بين النسخ، ولذلك تبقى كما هي.
+[Setup and editions](../../README.md)
 
 ```sh
-git clone https://github.com/random-guy-05/vec-toolkit.git
-cd vec-toolkit/guides/reliability-lab
-python3 -m venv .venv
-# macOS/Linux; Windows: .venv\Scripts\activate
-. .venv/bin/activate
-python3 -m pip install -r requirements.txt
 python3 tools/experiments.py --lesson 13 --seed 7
 ```
 
@@ -78,4 +70,4 @@ python3 tools/experiments.py --lesson 13 --seed 7
 
 نسخة مكيّفة بمساعدة آلية، لم تحصل على مراجعة معتمدة من متحدث أصلي. نرحب بالتصحيحات. الإنجليزية هي المرجع للحقائق، مع الحفاظ على الشيفرة والقيم الرياضية. الاختبارات الآلية لا تضمن جودة اللغة.
 
-[Source code](../../tools/experiments.py) · [Canonical English](../en/13-common-shift-confounding.md) · [Sources and scope](../../SOURCES.md) · [All editions](../../README.md)
+[Source code](../../tools/experiments.py) · [Canonical English](../en/13-common-shift-confounding.md) · [Sources and scope](../../SOURCES.md)

@@ -2,21 +2,13 @@
 
 **हिन्दी · Reliability Lab 01 · समाधान सहित विश्वसनीयता प्रयोग**
 
-यह अभ्यास कृत्रिम डेटा से एकल-कोशिका और स्थानिक पूर्वानुमान के मॉडल या मूल्यांकन की एक समस्या समझाता है। यह प्रतियोगिता का डेटा नहीं पढ़ता, आधिकारिक स्कोर नहीं निकालता और छिपे नमूनों के परिणाम नहीं बताता। यह स्वतंत्र शिक्षण सामग्री है।
-
 CP10K प्रत्येक पंक्ति का कुल हटाता है। यदि धनात्मक गिनतियों में साझा पूर्णांक गुणक है, तो सबसे छोटा धनात्मक सामान्यीकृत मान जरूरी नहीं कि एक अणु दर्शाए।
 
 ## उदाहरण चलाएँ
 
-नया परिवेश बनाएँ, रिपॉज़िटरी क्लोन करें और बताई गई निर्भरता स्थापित करें। आदेश रिपॉज़िटरी के मुख्य फ़ोल्डर से चलाएँ। पहले बिना बदलाव का परिणाम पढ़ें, फिर प्रयोग बदलें। आदेश और JSON कुंजियाँ सभी भाषा संस्करणों में समान कोड पहचानकर्ता हैं।
+[Setup and editions](../../README.md)
 
 ```sh
-git clone https://github.com/random-guy-05/vec-toolkit.git
-cd vec-toolkit/guides/reliability-lab
-python3 -m venv .venv
-# macOS/Linux; Windows: .venv\Scripts\activate
-. .venv/bin/activate
-python3 -m pip install -r requirements.txt
 python3 tools/experiments.py --lesson 01 --seed 7
 ```
 
@@ -71,4 +63,4 @@ python3 tools/experiments.py --lesson 01 --seed 7
 
 यह मशीन की सहायता से अनुकूलित संस्करण है; किसी मूल भाषी की प्रमाणित समीक्षा नहीं हुई है। सुधारों का स्वागत है। तथ्यों का संदर्भ अंग्रेज़ी संस्करण है; कोड और गणितीय मान समान रहते हैं। स्वचालित परीक्षण भाषा की गुणवत्ता प्रमाणित नहीं करते।
 
-[Source code](../../tools/experiments.py) · [Canonical English](../en/01-count-recovery.md) · [Sources and scope](../../SOURCES.md) · [All editions](../../README.md)
+[Source code](../../tools/experiments.py) · [Canonical English](../en/01-count-recovery.md) · [Sources and scope](../../SOURCES.md)

@@ -2,21 +2,13 @@
 
 **English · Reliability Lab 11 · Worked reliability exercise**
 
-This is a small, synthetic experiment for participants who build single-cell or spatial predictions. It explains a modeling or evaluation failure without reading challenge data. It is an independent teaching resource, not an official scorer or a prediction of a leaderboard score.
-
 Two endpoint sizes do not uniquely identify an intermediate growth law. Linear interpolation in radius and linear interpolation in log radius both fit the endpoints, but produce different middle values. Choosing one is a model assumption and should not be mistaken for information about an unseen specimen.
 
 ## Run the exercise
 
-Use a fresh environment. Clone the repository, install the stated dependency, and run this lesson from `guides/reliability-lab/`. Read the output before changing anything. The JSON keys are literal code identifiers shared across language editions.
+[Setup and editions](../../README.md)
 
 ```sh
-git clone https://github.com/random-guy-05/vec-toolkit.git
-cd vec-toolkit/guides/reliability-lab
-python3 -m venv .venv
-# macOS/Linux; Windows: .venv\Scripts\activate
-. .venv/bin/activate
-python3 -m pip install -r requirements.txt
 python3 tools/experiments.py --lesson 11 --seed 7
 ```
 
@@ -49,4 +41,4 @@ Published score anchors must not be inverted to recover a hidden size. This exer
 
 English is the canonical factual source. Other language editions share this executable experiment. They are machine-assisted and have not been certified by native speakers. Corrections are welcome.
 
-[Source code](../../tools/experiments.py) · [Canonical English](../en/11-growth-law.md) · [Sources and scope](../../SOURCES.md) · [All editions](../../README.md)
+[Source code](../../tools/experiments.py) · [Canonical English](../en/11-growth-law.md) · [Sources and scope](../../SOURCES.md)

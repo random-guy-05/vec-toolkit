@@ -2,21 +2,13 @@
 
 **Русский · Reliability Lab 14 · Практикум по надежности с разбором**
 
-Упражнение на синтетических данных объясняет одну проблему моделирования или оценки предсказаний для отдельных клеток и пространственных данных. Оно не читает данные конкурса, не вычисляет официальный балл и не предсказывает результаты скрытых образцов.
-
 Локальный суррогат помогает выбирать модель, если его порядок переносится на нужную оценку. Высокие локальные баллы этого не доказывают; совпадающим значениям нужны связанные ранги.
 
 ## Запустить пример
 
-Создайте новое окружение, клонируйте репозиторий и установите указанную зависимость. Выполните команду из корня репозитория. Сначала изучите вывод неизмененного кода. Команды и ключи JSON — общие для всех изданий идентификаторы кода.
+[Setup and editions](../../README.md)
 
 ```sh
-git clone https://github.com/random-guy-05/vec-toolkit.git
-cd vec-toolkit/guides/reliability-lab
-python3 -m venv .venv
-# macOS/Linux; Windows: .venv\Scripts\activate
-. .venv/bin/activate
-python3 -m pip install -r requirements.txt
 python3 tools/experiments.py --lesson 14 --seed 7
 ```
 
@@ -59,4 +51,4 @@ python3 tools/experiments.py --lesson 14 --seed 7
 
 Адаптированное издание подготовлено с машинной помощью, без подтвержденной проверки носителем языка. Исправления приветствуются. Английский текст служит фактическим эталоном; код и математические значения сохранены.
 
-[Source code](../../tools/experiments.py) · [Canonical English](../en/14-proxy-rank-reversal.md) · [Sources and scope](../../SOURCES.md) · [All editions](../../README.md)
+[Source code](../../tools/experiments.py) · [Canonical English](../en/14-proxy-rank-reversal.md) · [Sources and scope](../../SOURCES.md)
