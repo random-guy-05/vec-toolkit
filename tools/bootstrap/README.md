@@ -28,4 +28,4 @@ Outputs:
 
 The default 95% percentile intervals describe cell sampling for a fixed model and split. They exclude training and split variability. A high win fraction cannot predict a hidden leaderboard rank.
 
-See the [scorer snapshot](docs/SOURCES.md).
+See the [scorer snapshot](../challenge-reference.md).

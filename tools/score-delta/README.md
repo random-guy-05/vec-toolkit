@@ -35,4 +35,4 @@ With `--board`, the board must belong to the selected task and one of the curren
 - Missing official metrics count as skill 0 in board-score reproduction, matching the published scoring rule.
 - Validation-board aggregate deltas are reproducible from published anchors; they are **not** forecasts of hidden P3 test scores.
 
-Official source snapshot: [docs/SOURCES.md](docs/SOURCES.md).
+Official source snapshot: [challenge reference](../challenge-reference.md).

@@ -23,6 +23,8 @@ python3 methods-kit/preprocessing/001-size-factors-compared/tool.py --seed 7
 
 ## Python tools
 
+[Scoring reference](tools/challenge-reference.md) · [Tests](tools/CONTRIBUTING.md) · [Release history](tools/CHANGELOG.md)
+
 Each [tool](tools/) installs separately. To test the H5AD file reducer, run
 
 ```sh

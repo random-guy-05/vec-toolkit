@@ -53,4 +53,4 @@ docker run --rm vec-reprobox:local python scripts/versions.py
 
 **No VEC data is included.** Mount or download your own authorized files. ReproBox does not alter Challenge access rules and does not contain validation/test targets.
 
-See `docs/SOURCES.md` for the official source snapshot.
+See [challenge reference](../challenge-reference.md) for the official source snapshot.

@@ -41,4 +41,4 @@ A high integer fraction plus large counts is strong evidence for raw counts. A l
 - `4`: likely raw counts
 - `2`: invalid input / read failure
 
-See `docs/SOURCES.md` for the official statement that raw counts can pass validation and still score incorrectly.
+See [challenge reference](../challenge-reference.md) for the official statement that raw counts can pass validation and still score incorrectly.

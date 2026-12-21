@@ -59,4 +59,4 @@ Each fold contains:
 
 A pseudo-target is released/local data and is **not a preview of the hidden leaderboard**. SplitForge is designed to make local model selection less ad hoc and less leakage-prone, not to infer hidden answers.
 
-See `docs/SOURCES.md` for the official split/rules snapshot.
+See [challenge reference](../challenge-reference.md) for the official split/rules snapshot.

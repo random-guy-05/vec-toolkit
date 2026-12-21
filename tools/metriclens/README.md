@@ -43,4 +43,4 @@ The report also gives global change MAE/RMSE, predicted-vs-true change correlati
 
 For T2/T3, geometry summaries use only the first three `spatial_3D` columns and center each cloud, so arbitrary translations do not contaminate the diagnostics. The lens reports overall scale and anisotropy-like eigenvalue structure; the official scorer remains the authority for the actual spatial metrics.
 
-See `docs/SOURCES.md` for the official metric/anchor snapshot.
+See [challenge reference](../challenge-reference.md) for the official metric/anchor snapshot.
