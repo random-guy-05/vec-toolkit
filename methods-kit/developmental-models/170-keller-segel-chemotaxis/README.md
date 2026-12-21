@@ -1,7 +1,5 @@
 # Methods Kit 170 — Chemotaxis toward a gradient: a Keller–Segel toy
 
-**Area:** Developmental models · **Kind:** teach · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Simulate a cell density that diffuses and drifts up the gradient of a diffusible cue. A conservative face-flux update makes it possible to distinguish redistribution from a change in total cell number.
 
 **Background** Keller & Segel, Journal of Theoretical Biology (1971), reduced to a periodic one-dimensional teaching model.

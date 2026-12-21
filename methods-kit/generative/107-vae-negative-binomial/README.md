@@ -1,7 +1,5 @@
 # Methods Kit 107 — A tiny variational autoencoder with a negative-binomial decoder
 
-**Area:** generative · **Kind:** build · **Runtime:** ~6 s · **Dependencies:** NumPy
-
 A variational autoencoder (VAE) gives the autoencoder of item 106 a probabilistic latent space, so that new cells can be sampled from the prior. For counts the decoder outputs a negative-binomial mean with a learned per-gene size, and the size factor of each cell is an offset. This item writes the whole model and its backward pass by hand, including the digamma term of the NB size gradient, and checks them against finite differences.
 
 **Background:** Variational autoencoders (Kingma & Welling, ICLR 2014) with a negative-binomial likelihood for single-cell counts, as in scVI (Lopez et al., Nature Methods 2018). This is a minimal NumPy implementation of those ideas; it has no batch covariates or library-size model, and is not equivalent to scVI.

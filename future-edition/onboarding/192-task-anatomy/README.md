@@ -1,7 +1,5 @@
 # Toolkit 192 — Anatomy of the three task types on toy data: what you get, what you predict
 
-**Area:** onboarding · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 The challenge has three task families: temporal scRNA, 3D spatial (heart and whole embryo) and perturbation. Each gives you different arrays and asks for a different kind of prediction. This item builds tiny toy stand-ins, prints what is given and what is asked with array shapes, classifies each target (interpolation, forward or backward extrapolation, perturbation transfer), and proposes local validation splits of the same kind using only training data.
 
 ## When to use it

@@ -1,7 +1,5 @@
 # Toolkit 186 — Heart development primer with a toy two-field lineage model
 
-**Area:** onboarding · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 The mouse heart is built from two broad progenitor sources. First heart field (FHF) cells differentiate early and form much of the early heart tube and later the left ventricle. Second heart field (SHF) cells stay proliferative longer, outside the heart, and are added later at both poles, contributing to the outflow tract, right ventricle and parts of the atria. This item gives a short primer and a toy two-pool model that shows the consequence for prediction: the source mix of cardiomyocytes keeps changing with stage.
 
 ## When to use it

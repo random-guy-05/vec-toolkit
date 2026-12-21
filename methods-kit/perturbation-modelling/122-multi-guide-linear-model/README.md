@@ -1,7 +1,5 @@
 # Methods Kit 122 — Separating effects of multiple guides per cell with a linear model
 
-**Area:** Perturbation modelling · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 At high multiplicity of infection each cell carries several guides, so the cells that have guide A also carry other guides more often than average. The simple contrast between cells with and without A then contains the effects of those other guides. A linear model that includes every guide indicator separates them and gives a standard error for each effect.
 
 **Background:** linear-model deconvolution of multiple perturbations per cell, as used for high-MOI Perturb-seq (Dixit et al., Cell 2016). This is a minimal NumPy least-squares version, not their pipeline.

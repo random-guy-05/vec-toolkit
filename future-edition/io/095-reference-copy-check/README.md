@@ -1,7 +1,5 @@
 # Toolkit 095 — Checking whether predicted cells are copies or near-copies of a reference set
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 Sometimes you need to confirm that a pipeline did not put verbatim cells from a data source into the prediction: a source the rules exclude, or a held-out split of your own validation data. This item finds exact copies by fingerprinting rounded expression rows, and near-copies by comparing each predicted cell's distance to the reference with the reference's own nearest-neighbour spacing.
 
 ## When to use it

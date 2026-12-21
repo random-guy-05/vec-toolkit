@@ -1,7 +1,5 @@
 # Methods Kit 188 — Fine-tuning toward source weights with few target samples
 
-**Area:** generalization · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Adapt a linear prediction model to a small labelled target dataset by shrinking coefficients toward source weights. Exact leave-one-out calculations select the strength of that shrinkage.
 
 **Background:** Ridge regression, Hoerl & Kennard, Technometrics 1970. Shrinkage toward an external coefficient vector follows by fitting ridge to residuals after the source prediction.

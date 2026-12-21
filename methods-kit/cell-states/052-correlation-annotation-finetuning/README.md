@@ -1,7 +1,5 @@
 # Methods Kit 052 — Correlation-to-reference annotation with fine-tuning
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example labels cells by Spearman correlation with reference profiles. Near-tied labels trigger additional rounds using genes that distinguish only the remaining candidate types.
 
 **Background:** Reference correlation and fine-tuning, Aran et al., Nature Immunology 2019 (SingleR). This example implements the core ideas in NumPy.

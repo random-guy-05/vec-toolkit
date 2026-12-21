@@ -1,7 +1,5 @@
 # Methods Kit 133 — Estimating treatment effects with controls shared across batches
 
-**Area** Perturbation modelling · **Kind** teach · **Dependencies** NumPy
-
 Compare pooled and within-batch treatment effects when existing control and treatment observations are unevenly distributed. The example uses synthetic readouts with a known effect.
 
 **Background** Fisher, The Design of Experiments, 1935, developed blocking. Frisch & Waugh, Econometrica, 1933, described partial regression for a fixed-effect adjustment.
@@ -58,6 +56,8 @@ python3 methods-kit/perturbation-modelling/133-within-batch-treatment-effects/to
 </details>
 
 ## Reading the result
+
+The saved run used Python 3.12 and NumPy 2.3.5. For the 70/10/10/10 split, the pooled RMSE was 0.5316. With Python 3.14 and NumPy 2.5.3, the same seed gave 0.5272. Both runs gave 0.0639 for the within-batch estimate. Use the original versions for an exact comparison.
 
 The pooled estimate can absorb batch offsets when the batch distributions differ. The within-batch estimate uses the overlapping batches, and its uncertainty grows as overlap shrinks.
 

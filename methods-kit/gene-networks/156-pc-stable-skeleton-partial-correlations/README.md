@@ -1,7 +1,5 @@
 # Methods Kit 156 — The PC algorithm skeleton with partial-correlation tests
 
-**Area** Gene networks · **Kind** build · **Dependencies** NumPy
-
 Infer an undirected dependency skeleton by deleting edges whose endpoints become conditionally independent. The synthetic example checks when a correlation disappears after accounting for a shared neighbour.
 
 **Background** Spirtes, Glymour & Scheines, Causation, Prediction, and Search, 1993, introduced the PC framework. Colombo & Maathuis, Journal of Machine Learning Research, 2014, described the order-independent skeleton variant.

@@ -1,7 +1,5 @@
 # Methods Kit 009 — Cell-cycle scoring and what regressing it out removes
 
-**Area:** Preprocessing · **Kind:** build · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Summarize cell-cycle expression with abundance-matched controls, then remove the measured linear association with those scores. The simulation exposes when cell-type differences also change.
 
 **Background** Marker-based cell-cycle scoring with expression-matched control genes follows Tirosh et al., Science (2016).

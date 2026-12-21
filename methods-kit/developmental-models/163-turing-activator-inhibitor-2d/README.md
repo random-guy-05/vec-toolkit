@@ -1,7 +1,5 @@
 # Methods Kit 163 — Turing patterns from an activator–inhibitor system in 2D
 
-**Area:** Developmental models · **Kind:** teach · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 Two interacting species that are stable on their own can form spots or stripes once they diffuse at different rates. This item does the linear-stability analysis of a two-species reaction–diffusion system (conditions, unstable band, fastest-growing wavelength) and then simulates it on a periodic 2D grid to see how the prediction compares with the pattern that actually forms.
 
 **Background:** Turing, Philosophical Transactions of the Royal Society B, 1952 (the chemical basis of morphogenesis); activator–inhibitor formulation by Gierer and Meinhardt, Kybernetik, 1972. The reaction terms are the Schnakenberg kinetics (Schnakenberg, Journal of Theoretical Biology, 1979), a common textbook example. This is a minimal NumPy implementation of the idea, not of any published code.

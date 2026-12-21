@@ -1,7 +1,5 @@
 # Methods Kit 050 — Count splitting for inference after clustering
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example divides a count matrix into one copy for clustering and one for inference. It compares binomial thinning with a negative-binomial-aware split under known dispersion.
 
 **Background:** Count splitting, Neufeld et al., Biostatistics 2024. Data thinning, Neufeld, Dharamshi, Gao & Witten, JMLR 2024. This example implements the core ideas in NumPy.

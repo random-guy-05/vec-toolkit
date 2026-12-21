@@ -1,7 +1,5 @@
 # Methods Kit 069 — Estimating proliferation and death rates from gene signatures for growth terms
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Population models and transport between time points need a growth rate for every cell. A practical estimate scores each cell on a proliferation signature and an apoptosis signature, maps the scores to bounded birth and death rates, and uses `exp((birth - death) dt)` as the expected number of descendants. This item implements the control-matched signature score, the rate map and the multiplier, and checks them on synthetic counts with planted dividing and dying cells.
 
 **Background:** Signature scoring with expression-matched control genes, Tirosh et al., Science 2016 (the scheme behind Seurat's AddModuleScore and scanpy's score_genes); signature-derived birth and death rates as a growth prior for transport, Schiebinger et al., Cell 2019. This is a minimal NumPy implementation of the idea, not the published software.

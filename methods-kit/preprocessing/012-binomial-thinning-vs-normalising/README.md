@@ -1,7 +1,5 @@
 # Methods Kit 012 — Binomial thinning to equal depth versus normalising for depth
 
-**Area:** preprocessing · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Scaling counts by library size and taking `log1p` equalises cells on average, but not in distribution: at the same true level, a shallow cell has more zeros and a lower mean of the log values. Two groups sequenced to different depths then differ in hundreds of genes that do not change. Binomial thinning instead throws reads away at random until every cell has the same expected depth, which makes the count distributions match exactly. This item implements thinning and exact downsampling, computes the depth bias of log normalisation from the count distribution, and compares false and true differential calls under both.
 
 **Background:** Depth bias of log-transformed normalised counts, Lun, bioRxiv 2018 ("Overcoming systematic errors caused by log-transformation of normalized single-cell RNA sequencing data"); binomial thinning of count data as a tool, Gerard, BMC Bioinformatics 2020; downsampling libraries to equal depth is also offered when combining runs in 10x Genomics' Cell Ranger (`aggr`). This is a minimal NumPy implementation of the idea, not any of those tools.

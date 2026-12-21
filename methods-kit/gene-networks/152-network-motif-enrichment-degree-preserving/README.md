@@ -1,7 +1,5 @@
 # Methods Kit 152 — Network motif enrichment against degree-preserving randomisation
 
-**Area:** Gene regulatory networks · **Kind:** build · **Runtime:** ~1.5 s · **Dependencies:** NumPy
-
 A network motif is a small wiring pattern, such as the feed-forward loop, that appears more often than in comparable random networks. Whether a pattern is "enriched" depends almost entirely on what counts as comparable. This item counts three directed patterns exactly, builds the standard degree-preserving null by edge swaps, and shows on synthetic networks that hubs alone can make feed-forward loops look highly enriched against a naive null.
 
 **Background:** Network motifs, Milo, Shen-Orr, Itzkovitz, Kashtan, Chklovskii & Alon, Science 2002; degree-preserving edge-swap randomisation, Maslov & Sneppen, Science 2002. A minimal NumPy implementation of those ideas.

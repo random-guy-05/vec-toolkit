@@ -1,7 +1,5 @@
 # Methods Kit 150 — Boolean-network attractors for a toy developmental circuit
 
-**Area:** Gene regulatory networks · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A Boolean network treats each gene as ON or OFF and updates it with a logical rule of its regulators. Its attractors, the fixed points and cycles the dynamics settle into, are read as stable cell states, and their basins say how many starting states lead to each fate. This item finds every attractor and basin exactly for small circuits, under both synchronous and asynchronous updating, and applies it to an invented signal-biased fate choice.
 
 **Background:** Random Boolean network models of gene regulation, Kauffman, Journal of Theoretical Biology 1969; asynchronous logical models, Thomas, Journal of Theoretical Biology 1973. A minimal NumPy implementation of those ideas.

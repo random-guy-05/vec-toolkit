@@ -1,7 +1,5 @@
 # Toolkit 190 — Translating a 50–100 skill score back into raw-metric terms
 
-**Area:** onboarding · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Many benchmark scores rescale a raw metric so that a reference floor scores 50 and a split-half ceiling scores 100. A skill number then hides how big a raw change it represents, and that differs between metrics. This item inverts the map, shows the raw cost of one skill point on metrics with wide and narrow floor-ceiling gaps, and shows with a toy how a prediction can score above 100.
 
 ## When to use it

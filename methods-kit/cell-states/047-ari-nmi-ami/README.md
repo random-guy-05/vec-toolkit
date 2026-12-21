@@ -1,7 +1,5 @@
 # Methods Kit 047 — Comparing clusterings with ARI, NMI and AMI
 
-**Area:** Clustering and annotation · **Kind:** teach · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example compares partitions of the same cells by pair agreement and mutual information. The simulations show how adjusting for chance changes the interpretation as the candidate partition gets finer.
 
 **Background:** Adjusted Rand index, Hubert & Arabie, Journal of Classification 1985. Adjusted mutual information, Vinh, Epps & Bailey, JMLR 2010. This example implements the core ideas in NumPy.

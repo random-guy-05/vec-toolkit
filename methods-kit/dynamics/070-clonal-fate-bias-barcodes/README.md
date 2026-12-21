@@ -1,7 +1,5 @@
 # Methods Kit 070 — Clonal fate bias from lineage barcodes shared across time points
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Heritable barcodes let you sample the same clone twice: once while its cells are still progenitors, and again after they have matured. The late cells tell you which fates the clone made, and the early sisters tell you what the progenitor state looked like. This item turns a late-cell barcode table into a clonal fate bias per clone and per early cell, shrinks small clones with an empirical-Bayes beta-binomial model, and flags significantly biased clones with an exact binomial test and Benjamini–Hochberg control.
 
 **Background:** Clonal fate bias from barcodes sampled across time points, Weinreb, Rodriguez-Fraticelli, Camargo & Klein, Science 2020 (LARRY); the beta-binomial empirical-Bayes estimate is standard (e.g. Efron, *Large-Scale Inference*, 2010); multiple testing by Benjamini & Hochberg, JRSS B 1995. This is a minimal NumPy implementation of the idea, not the published analysis.

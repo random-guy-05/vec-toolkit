@@ -1,7 +1,5 @@
 # Methods Kit 119 — Gibbs sampling for a Dirichlet-multinomial composition model
 
-**Area** Generative · **Kind** build · **Dependencies** NumPy
-
 Infer mixture membership of specimens with composition counts using a collapsed Gibbs sampler. Each component is a Dirichlet-multinomial distribution with fixed concentration parameters.
 
 **Background** Mosimann, Biometrika, 1962, described the compound multinomial distribution. Gelfand & Smith, Journal of the American Statistical Association, 1990, developed Gibbs sampling applications.

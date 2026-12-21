@@ -1,7 +1,5 @@
 # Methods Kit 158 — Differential co-expression between two cell types
 
-**Area** Gene networks · **Kind** build · **Dependencies** NumPy
-
 Test whether a feature pair’s Pearson association differs between groups. Compare Fisher-transformed correlations and adjust the full set of pairwise tests for multiplicity.
 
 **Background** Fisher, Biometrika, 1921, developed the correlation transform. Benjamini & Hochberg, Journal of the Royal Statistical Society Series B, 1995, developed the false discovery rate procedure.

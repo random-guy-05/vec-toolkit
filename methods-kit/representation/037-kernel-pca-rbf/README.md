@@ -1,7 +1,5 @@
 # Methods Kit 037 — Kernel PCA with an RBF kernel
 
-**Area:** representation · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Kernel PCA is PCA in a feature space that is never built explicitly: everything is computed from the n x n matrix of kernel values between cells. With a Gaussian (RBF) kernel it can represent curved or nested structure that linear PCA flattens onto overlapping axes. This item implements kernel PCA with correct feature-space centring and out-of-sample projection, verifies it against two exact references, and shows how strongly the result depends on the RBF bandwidth.
 
 **Background:** kernel principal component analysis; Schölkopf, Smola & Müller, Neural Computation 1998. A minimal NumPy implementation of the method in that paper.

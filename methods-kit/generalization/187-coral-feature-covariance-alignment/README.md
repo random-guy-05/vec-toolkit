@@ -1,7 +1,5 @@
 # Methods Kit 187 — CORAL: aligning feature covariances across domains
 
-**Area:** generalization · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Align covariance across two expression datasets with CORAL. The example shows how a source-trained classifier responds to a simulated difference in feature covariance.
 
 **Background:** Correlation Alignment, Sun, Feng & Saenko, AAAI 2016. This example also supports optional mean matching.

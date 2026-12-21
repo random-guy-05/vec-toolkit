@@ -1,7 +1,5 @@
 # Methods Kit 073 — Testing genes for association with pseudotime using splines
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example fits smooth expression curves along a single ordered lineage. Repeated permutations estimate whether the observed variance explained is unusually large.
 
 **Background:** Spline-based trajectory expression analysis, Van den Berge et al., Nature Communications 2020 (tradeSeq). This example implements the core ideas in NumPy.

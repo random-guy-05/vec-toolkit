@@ -1,7 +1,5 @@
 # Methods Kit 080 — Waddington-style landscape from stochastic activities
 
-**Area:** Trajectories, velocity and fate · **Kind:** teach · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example estimates a two-dimensional developmental landscape from the occupancy of a noisy two-activity model. Its known double well makes the inferred barrier directly testable.
 
 **Background:** Waddington’s developmental landscape, The Strategy of the Genes, 1957. Potential landscapes of regulatory dynamics, Ferrell, Current Biology 2012. This example implements the core ideas in NumPy.

@@ -1,7 +1,5 @@
 # Methods Kit 053 — Hierarchical annotation with fallback to parent cell types
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 Hierarchical annotation represents cell identity at multiple levels of specificity. This example stops at a parent label when the posterior among its children is too diffuse.
 
 **Background:** Hierarchical reference classification, Lin et al., Molecular Systems Biology 2020 (scClassify). This example implements the core ideas in NumPy.

@@ -1,7 +1,5 @@
 # Methods Kit 197 — Open-set rejection: refusing to label cells of an unseen type
 
-**Area:** generalization · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Give an atlas annotator an explicit unknown-type outcome. Two novelty scores illustrate complementary failure modes when a query class lies between known types or beyond them.
 
 **Background:** Open-set recognition, Scheirer et al., IEEE TPAMI 2013. Mahalanobis novelty scoring, Lee et al., NeurIPS 2018. This example fits an LDA classifier and thresholds novelty on held-out known cells.

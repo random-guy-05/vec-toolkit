@@ -1,7 +1,5 @@
 # Toolkit 107 — Entropic optimal transport between cell clouds: choosing epsilon and debiasing the cost
 
-**Area:** geometry · **Kind:** build · **Runtime:** ~3 s · **Dependencies:** NumPy
-
 Two specimens never share cells, so a cell-level displacement from one stage to the next has to come from a matching, and entropic optimal transport (Sinkhorn) is the common choice. Its smoothing parameter epsilon decides whether the matching is noisy or blurred, and the raw transport cost is positive even between two samples of the same shape. This item provides a log-domain Sinkhorn solver, a barycentric displacement map, and the debiased Sinkhorn divergence, and shows how epsilon trades noise against shrinkage.
 
 ## When to use it

@@ -1,7 +1,5 @@
 # Methods Kit 017 — PCA on sparse counts without densifying: implicit centring
 
-**Area:** Preprocessing · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 Calculate centered principal components of a sparse cell-by-gene matrix by applying the centering correction inside matrix products. The example checks the leading singular values and subspace against a dense reference.
 
 **Background** Implicit centering is a rank-one operator identity. Randomized subspace iteration follows Halko, Martinsson & Tropp, SIAM Review (2011).

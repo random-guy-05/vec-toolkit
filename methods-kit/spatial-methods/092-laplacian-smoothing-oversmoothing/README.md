@@ -1,7 +1,5 @@
 # Methods Kit 092 — Graph-Laplacian smoothing of spatial expression and detecting over-smoothing
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Smooth spatial expression by penalising differences between neighbouring observations. A planted boundary shows how denoising and preserving local contrast can favour different smoothing strengths.
 
 **Background:** Graph Laplacian regularisation, Belkin, Niyogi & Sindhwani, JMLR 2006. This example implements a quadratic objective on a spatial graph.

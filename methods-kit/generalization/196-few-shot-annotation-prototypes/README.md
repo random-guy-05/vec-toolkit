@@ -1,7 +1,5 @@
 # Methods Kit 196 — Few-shot annotation with class prototypes
 
-**Area:** generalization · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Annotate new cell types from a small labelled support set using class prototypes. The example tests whether whitening variation within established types improves annotation of held-out types.
 
 **Background:** Prototypical networks, Snell, Swersky & Zemel, NeurIPS 2017. This example uses mean prototypes and a covariance transform in place of a neural embedding.

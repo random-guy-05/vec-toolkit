@@ -1,7 +1,5 @@
 # Methods Kit 171 — Nodal–Lefty reaction–diffusion and left–right symmetry breaking
 
-**Area:** Developmental models · **Kind:** teach · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Test whether a transient lateral cue leaves an asymmetric response in a self-activating, self-inhibiting developmental circuit. The reflecting model also shows what happens with mirrored and symmetric inputs.
 
 **Background** Nakamura et al., Developmental Cell (2006), demonstrated how self-enhancement and lateral inhibition can produce asymmetric Nodal activity. This is a phenomenological two-field model.

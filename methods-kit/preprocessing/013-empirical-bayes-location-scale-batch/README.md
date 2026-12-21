@@ -1,7 +1,5 @@
 # Methods Kit 013 — Location/scale batch correction with empirical-Bayes shrinkage
 
-**Area:** Preprocessing · **Kind:** build · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Estimate batch-level location and scale shifts and stabilize small-batch estimates by pooling across genes. The synthetic example compares retaining a biological covariate in the correction to leaving it out.
 
 **Background** ComBat parametric empirical Bayes, Johnson, Li & Rabinovic, Biostatistics (2007).

@@ -1,7 +1,5 @@
 # Toolkit 189 — Reading per-metric leaderboard columns: which defect moves which column
 
-**Area:** onboarding · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A leaderboard row often shows several metric columns, such as expression distribution, composition, spatial organisation and differential expression. When one column is low, newcomers usually assume the matching part of their model is broken. This item plants one known defect at a time in a synthetic spatial prediction and measures how far each of four toy metrics moves. The resulting fingerprint shows that some defects stay in one column and others spill into several.
 
 ## When to use it

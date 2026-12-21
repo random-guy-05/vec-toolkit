@@ -1,7 +1,5 @@
 # Toolkit 072 — Model each team's score trajectory and flag steps it cannot explain
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~3 s · **Dependencies:** NumPy
-
 Teams that iterate usually improve with diminishing returns. A step far above the curve a team has been following can mean a new method, new data, a lucky draw, or a file from somewhere else. This item fits a saturating curve to each team's submissions, forecasts the deadline score and flags one-step-ahead surprises. Teams are invented.
 
 ## When to use it

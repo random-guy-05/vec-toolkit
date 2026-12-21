@@ -1,7 +1,5 @@
 # Toolkit 032 — Severity slope: why a perfect prediction can score below 1
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A severity slope asks whether a predicted perturbation has the right overall size: the regression slope of predicted per-gene change on true per-gene change. This item shows two effects that pull the slope below 1 even for an exact prediction: noise in the truth estimate (regression dilution) and choosing genes by their noisy truth values (selection).
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.

@@ -1,7 +1,5 @@
 # Toolkit 102 — Rigid ICP for cell clouds: multi-start, trimming for debris and a runner-up ambiguity check
 
-**Area:** geometry · **Kind:** build · **Runtime:** ~5 s · **Dependencies:** NumPy
-
 When two cell clouds have no shared cell identities, a rigid alignment has to come from nearest-neighbour matching, and plain ICP from the identity start can land half a turn away from the right answer. This item builds a trimmed point-to-point ICP with many starting rotations, and reports how close the second-best distinct pose comes, so a pose the data cannot pin down is flagged instead of silently returned.
 
 ## When to use it

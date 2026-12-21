@@ -1,7 +1,5 @@
 # Methods Kit 183 — Label shift: re-estimating class priors in a new dataset with EM
 
-**Area:** generalization · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Estimate changes in cell-type proportions from classifier outputs on unlabelled cells. The example compares EM prior adjustment with a confusion-matrix estimate.
 
 **Background:** Prior probability adjustment by EM, Saerens, Latinne & Decaestecker, Neural Computation 2002. Black-box shift estimation, Lipton, Wang & Smola, ICML 2018.

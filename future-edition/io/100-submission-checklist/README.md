@@ -1,7 +1,5 @@
 # Toolkit 100 — One-command pre-submission checklist built from the other io items
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~3 s · **Dependencies:** NumPy
-
 Seven small checks cover most avoidable file problems: array validity, gene panel order, expression state, coordinate unit, row alignment, duplicates and size. This item runs them together on your arrays and returns a pass, warn or fail row for each. Nothing is uploaded anywhere.
 
 ## When to use it

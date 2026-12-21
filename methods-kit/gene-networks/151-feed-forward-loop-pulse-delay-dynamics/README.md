@@ -1,7 +1,5 @@
 # Methods Kit 151 — Feed-forward loop motifs: pulse and delay dynamics
 
-**Area:** Gene regulatory networks · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 The feed-forward loop, in which a regulator X controls a target Z both directly and through an intermediate Y, is one of the most common small circuits in transcription networks. Its two main forms do different jobs: the coherent loop with AND logic delays switch-on and ignores brief input pulses, and the incoherent loop makes a pulse and speeds up the response. This item simulates both exactly in the logic approximation and checks every delay and peak against its closed form.
 
 **Background:** The feed-forward loop network motif and its functions, Mangan & Alon, PNAS 2003 (see also Shen-Orr, Milo, Mangan & Alon, Nature Genetics 2002). A minimal NumPy implementation of the logic-approximation model used there.

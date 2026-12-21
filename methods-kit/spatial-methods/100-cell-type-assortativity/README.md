@@ -1,7 +1,5 @@
 # Methods Kit 100 — Cell-type assortativity on a spatial graph
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Measure whether cells of the same type share spatial edges more often than expected from the types found at edge ends. Compare local enrichment with shuffles that preserve how often each type occurs at each node degree.
 
 **Background:** Categorical assortativity on networks, Newman, Physical Review Letters 2002. Spatial neighbourhood enrichment by label permutation, Palla et al., Nature Methods 2022.

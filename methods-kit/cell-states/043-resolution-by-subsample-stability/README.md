@@ -1,7 +1,5 @@
 # Methods Kit 043 — Choosing a clustering resolution by subsample stability
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 Repeated cell subsampling measures how sensitive a graph partition is to imperfect sampling. The example compares candidate resolutions on planted groups and a single smooth population.
 
 **Background:** Subsampling for clustering stability, Ben-Hur, Elisseeff & Guyon, Pacific Symposium on Biocomputing 2002. This example implements the core ideas in NumPy.

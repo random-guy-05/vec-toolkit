@@ -1,7 +1,5 @@
 # Toolkit 026 — Variogram distance: separating amplitude (sill) from spatial scale (range)
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A variogram summarises how similar a gene's expression is between cells at a given distance. A raw difference between two variograms mixes how large the variation is (amplitude, the sill) with how far it correlates (the range). This item computes empirical semivariograms in 3D and shows that dividing by the sample variance separates the two.
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.

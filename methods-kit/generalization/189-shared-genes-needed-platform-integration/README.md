@@ -1,7 +1,5 @@
 # Methods Kit 189 — How many shared genes do you need to integrate two platforms?
 
-**Area:** generalization · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Measure how the size and composition of a shared gene panel affect cell-type transfer between platforms. Synthetic panels contrast random selection with ranking genes on the labelled reference.
 
 **Background:** Cross-dataset cell-type transfer, Stuart et al., Cell 2019. This example uses a nearest-centroid baseline and an empirical saturation curve.

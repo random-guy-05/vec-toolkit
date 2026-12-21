@@ -1,7 +1,5 @@
 # Methods Kit 184 — Split-conformal prediction intervals for expression regression
 
-**Area:** generalization · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Construct split-conformal intervals for a continuous expression prediction. The synthetic time course compares constant-width intervals with widths that adapt to changes in measurement variability.
 
 **Background:** Inductive conformal prediction, Papadopoulos et al., ECML 2002. Split-conformal regression, Lei et al., JASA 2018.

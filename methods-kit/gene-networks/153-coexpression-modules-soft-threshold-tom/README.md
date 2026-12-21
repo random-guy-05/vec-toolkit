@@ -1,7 +1,5 @@
 # Methods Kit 153 — Co-expression modules with a soft threshold and topological overlap
 
-**Area** Gene networks · **Kind** build · **Dependencies** NumPy
-
 Group co-expressed features using a soft-powered correlation graph and topological overlap. The example illustrates the sensitivity of module recovery to the graph power.
 
 **Background** Zhang & Horvath, Statistical Applications in Genetics and Molecular Biology, 2005, described weighted gene co-expression network analysis and soft thresholding.

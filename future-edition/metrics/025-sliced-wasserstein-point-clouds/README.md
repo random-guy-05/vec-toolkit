@@ -1,7 +1,5 @@
 # Toolkit 025 — Sliced Wasserstein distance between 3D point clouds, and what it needs from the coordinate frame
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Pairwise-distance summaries ignore where a cloud sits and how it is oriented. A sliced Wasserstein distance does not. This item implements it for 3D cell coordinates, checks it against closed forms, and shows how it responds to translation, rotation, scale and different sample sizes.
 
 This is an illustrative diagnostic and not an implementation of any official challenge metric; check veckit (github.com/aristoteleo/veckit) for the official definitions.

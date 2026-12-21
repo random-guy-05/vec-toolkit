@@ -1,7 +1,5 @@
 # Methods Kit 164 — Clock and wavefront: somite size from clock period and wavefront speed
 
-**Area:** Developmental models · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Vertebrate segments (somites) form one after another as a determination front moves down the body axis while cells carry an oscillating clock. This item simulates a row of clocks and a moving front, freezes each cell's phase when the front passes, and shows that segment length is clock period times front speed, how a phase wave along the axis changes that, and how noise in individual clocks makes boundaries ragged when cells are not coupled.
 
 **Background:** The clock and wavefront model; Cooke and Zeeman, Journal of Theoretical Biology, 1976. The oscillator itself was found later (for example Palmeirim et al., Cell, 1997, cyclic gene expression in chick presomitic mesoderm). This is a minimal NumPy toy of the idea, not a model of a gene network.

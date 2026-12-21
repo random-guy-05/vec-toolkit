@@ -1,7 +1,5 @@
 # Methods Kit 140 — Bliss independence and synergy for combination perturbations
 
-**Area** Perturbation modelling · **Kind** build · **Dependencies** NumPy
-
 Estimate departure from Bliss independence for two observed fractional responses. The example resamples paired replicates to retain shared variation across conditions.
 
 **Background** Bliss, Annals of Applied Biology, 1939, introduced the independent-action model.

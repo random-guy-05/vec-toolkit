@@ -1,7 +1,5 @@
 # Toolkit 024 — Which genes a distance-based metric actually listens to
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Squared Euclidean distance between cells is a sum of per-gene terms, so a gene's share of the variance is its share of the distance budget. This item measures that share for raw counts, log1p and z-scored data, and shows the choice reversing which of two predictions an MMD calls worse.
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.

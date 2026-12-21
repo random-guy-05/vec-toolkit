@@ -1,7 +1,5 @@
 # Toolkit 029 — Radius-neighbourhood composition: what it sees and what density changes do to it
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A neighbourhood-composition score compares, for each cell type, what types of cells surround it. This item implements one version, shows what it detects (shuffled labels, a changed arrangement of tissue bands), and shows that it is nearly insensitive to cell density, which is useful in some settings and a blind spot in others.
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.

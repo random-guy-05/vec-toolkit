@@ -1,7 +1,5 @@
 # Methods Kit 172 — Pattern scaling with tissue size: the expansion-repression model
 
-**Area:** Developmental models · **Kind:** teach · **Runtime:** ~3 s · **Dependencies:** NumPy
-
 A plain diffusion–degradation gradient has a fixed decay length, so boundaries read from it sit at fixed distances, not at fixed fractions of the tissue (item 161). The expansion–repression mechanism makes the gradient scale: the morphogen represses an "expander" that widens the morphogen gradient, and a stable expander turns the loop into integral feedback. This item simulates that loop in 1D, compares it with the same gradient without the expander, and shows what breaks scaling.
 
 **Background:** Expansion–repression integral feedback; Ben-Zvi and Barkai, PNAS 2010, motivated by BMP gradient scaling in Xenopus embryos (Ben-Zvi, Shilo, Fainsod and Barkai, Nature 2008). This is a minimal NumPy implementation of the idea, with illustrative parameters.

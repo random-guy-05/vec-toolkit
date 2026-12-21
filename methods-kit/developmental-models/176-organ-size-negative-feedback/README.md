@@ -1,7 +1,5 @@
 # Methods Kit 176 — Organ size control by negative feedback on proliferation
 
-**Area:** Developmental models · **Kind:** teach · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Model a tissue population whose proliferation rate falls as it grows. The same feedback law moves differently sized initial populations toward a predictable equilibrium.
 
 **Background** A Hill-feedback growth law for a population, motivated by the organ-size control discussion in Conlon & Raff, Cell (1999).

@@ -1,7 +1,5 @@
 # Toolkit 184 — What 3D MERFISH-style data look like: a synthetic generator and a describer
 
-**Area:** onboarding · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 MERFISH (multiplexed error-robust fluorescence in situ hybridisation) images a chosen panel of genes directly in tissue. Each segmented cell gets counts for the panel genes and a position; stacking serial sections gives a 3D embryo or organ. People coming from scRNA are often surprised by how different these tables look. This item generates a small synthetic dataset with the same broad features and gives a describer you can run on real arrays.
 
 ## When to use it

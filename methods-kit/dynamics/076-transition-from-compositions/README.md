@@ -1,7 +1,5 @@
 # Methods Kit 076 — Estimating a state-transition matrix from compositions over time
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 Adjacent abundance profiles can constrain a common transition matrix. This example estimates the matrix under row-sum and positivity constraints and checks whether the observed series provides enough independent compositions.
 
 **Background:** Aggregate transition estimation, Kalbfleisch & Lawless, Canadian Journal of Statistics 1984. Simplex projection follows Duchi et al., ICML 2008. This example implements the core ideas in NumPy.

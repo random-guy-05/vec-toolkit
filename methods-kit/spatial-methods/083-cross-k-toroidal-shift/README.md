@@ -1,7 +1,5 @@
 # Methods Kit 083 — Cross-type K function with a toroidal-shift null
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** ~6 s · **Dependencies:** NumPy
-
 Are cells of type A found near cells of type B more or less often than chance? The answer depends on the null. Shuffling type labels is the common choice, but when each type is clustered on its own it rejects independence far too often. This item computes the cross-type K function on a torus and tests it with the toroidal shift, which keeps each type's own pattern intact, and compares the two nulls on independent, attracting and avoiding types.
 
 **Background:** Cross-type K function and the toroidal-shift test of independence, Lotwick & Silverman, J. Royal Statistical Society B 1982; see also Diggle, *Statistical Analysis of Spatial and Spatio-Temporal Point Patterns* (CRC 2013). A minimal NumPy implementation of the idea.

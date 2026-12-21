@@ -1,7 +1,5 @@
 # Methods Kit 042 — Leiden refinement and disconnected communities
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 A local modularity move can leave the previous community disconnected. This example shows how the Leiden refinement stage rebuilds connected groups inside a provisional partition.
 
 **Background:** Leiden, Traag, Waltman & van Eck, Scientific Reports 2019. This example implements the core ideas in NumPy.

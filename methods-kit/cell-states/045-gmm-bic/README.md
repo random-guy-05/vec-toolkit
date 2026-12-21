@@ -1,7 +1,5 @@
 # Methods Kit 045 — Gaussian mixture models for cell states with BIC
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example fits Gaussian mixtures with spherical, diagonal and full covariance. The BIC scan shows how the chosen number of components depends on covariance assumptions.
 
 **Background:** Mixture fitting by EM, Dempster, Laird & Rubin, JRSS B 1977. BIC, Schwarz, Annals of Statistics 1978. This example implements the core ideas in NumPy.

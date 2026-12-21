@@ -1,7 +1,5 @@
 # Methods Kit 195 — Controlled shift sweeps for stress-testing your own model
 
-**Area:** generalization · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Measure how a fixed cell-type classifier responds to controlled changes in expression data. Severity sweeps and reference comparisons reveal which shifts matter for an intended use.
 
 **Background:** Controlled distribution-shift evaluation in a related setting, Hendrycks & Dietterich, ICLR 2019. This example applies the idea to synthetic gene gain, missing measurements, noise, offsets and composition changes.

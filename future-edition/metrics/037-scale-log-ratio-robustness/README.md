@@ -1,7 +1,5 @@
 # Toolkit 037 — Scale log ratio: which size estimator, and how outliers move it
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A scale log ratio compares the overall size of a predicted point cloud with the truth: `|log(s(pred) / s(truth))|`. Which size estimator `s` is used matters once the cloud has a few stray cells. This item compares four estimators on a pure enlargement, on outliers, and on a hollow shell.
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.

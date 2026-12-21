@@ -1,7 +1,5 @@
 # Methods Kit 078 — Population balance on pseudotime with density, drift and birth–death
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example evolves a density along a synthetic developmental coordinate with prescribed drift and local growth or loss. It contrasts mass-conserving transport with changing population mass.
 
 **Background:** Population-balance analysis for snapshot data, Weinreb et al., PNAS 2018. The numerical step is the conservative first-order finite-volume upwind method. This example implements the core ideas in NumPy.

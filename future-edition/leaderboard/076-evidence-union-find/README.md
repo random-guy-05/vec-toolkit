@@ -1,7 +1,5 @@
 # Toolkit 076 — Cluster accounts by pooled evidence with an explicit bit threshold
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 Evidence that two accounts are linked comes from several sources: exact ties on continuous metrics, submission cadence, name templates. This item sums the evidence in bits for each account pair, links accounts with union-find when a pair reaches a threshold, and reports how strong each cluster really is, including when a cluster is a chain. Accounts here are invented.
 
 ## When to use it

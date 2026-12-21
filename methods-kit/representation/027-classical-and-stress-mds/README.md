@@ -1,7 +1,5 @@
 # Methods Kit 027 — Classical and stress-majorisation MDS
 
-**Area:** representation · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Multidimensional scaling turns a matrix of dissimilarities between cells, samples or states into coordinates whose distances approximate them. Two solutions are standard: classical MDS, a single eigendecomposition that is exact for Euclidean input, and stress majorisation (SMACOF), an iteration that directly minimises the mismatch of distances and handles input that is not Euclidean. This item implements both and shows when the iteration is worth its cost.
 
 **Background:** classical scaling, Torgerson, Psychometrika 1952 (and Gower, Biometrika 1966); stress majorisation (SMACOF), de Leeuw, 1977, with the Guttman transform. A minimal NumPy implementation of these ideas.

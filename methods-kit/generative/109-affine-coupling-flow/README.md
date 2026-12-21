@@ -1,7 +1,5 @@
 # Methods Kit 109 — A small affine-coupling normalising flow
 
-**Area:** generative · **Kind:** build · **Runtime:** ~5 s · **Dependencies:** NumPy
-
 A normalising flow is a generative model with an exact likelihood and exact sampling. This item builds the standard affine-coupling flow from scratch: layers that leave half of the coordinates alone and scale and shift the other half using a small neural net, stacked with alternating halves. Backprop through the log-determinant and through the coupling is written by hand and checked numerically.
 
 **Background:** Normalising flows with affine coupling layers: NICE (Dinh, Krueger & Bengio, 2014, arXiv) and RealNVP (Dinh, Sohl-Dickstein & Bengio, ICLR 2017). This is a minimal NumPy implementation of the idea, with a bounded scale and no batch-norm layers.

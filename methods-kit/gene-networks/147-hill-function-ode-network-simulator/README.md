@@ -1,7 +1,5 @@
 # Methods Kit 147 — Simulating expression from a regulatory network with Hill-function ODEs
 
-**Area:** Gene regulatory networks · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 A regulatory network drawn as arrows says little about the levels it produces. Writing one ordinary differential equation per gene, with Hill functions for regulation, turns the wiring into predicted expression, knockouts and time courses. This item gives a small, readable simulator with AND or OR logic, a Runge-Kutta integrator and checks against closed forms.
 
 **Background:** Hill-type dynamical models of gene regulation, as in Alon, "An Introduction to Systems Biology" (Chapman & Hall/CRC, 2006); the Hill equation is from A. V. Hill (1910). A minimal NumPy implementation of that modelling idea.

@@ -1,7 +1,5 @@
 # Methods Kit 117 — Interpolating a generative model across a continuous condition
 
-**Area** Generative · **Kind** build · **Dependencies** NumPy
-
 Interpolate the full mean and covariance of a Gaussian model between measured conditions using Gaussian optimal transport. The two endpoints describe distributions of synthetic cell measurements.
 
 **Background** Gelbrich, Mathematische Nachrichten, 1990, derived the Gaussian Wasserstein distance. McCann, Advances in Mathematics, 1997, introduced displacement interpolation.

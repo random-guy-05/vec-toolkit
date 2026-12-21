@@ -1,7 +1,5 @@
 # Toolkit 193 — Four modelling mistakes newcomers make, each with a check that catches it
 
-**Area:** onboarding · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Some mistakes produce predictions that look fine on the obvious summary (the mean) and are badly wrong elsewhere. This catalogue plants four common ones in synthetic predictions, shows the symptom in numbers, and gives a small check function for each that you can run on your own arrays.
 
 ## When to use it

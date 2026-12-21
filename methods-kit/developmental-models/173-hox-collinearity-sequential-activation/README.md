@@ -1,7 +1,5 @@
 # Methods Kit 173 — Hox-like collinearity: sequential activation becoming spatial order
 
-**Area:** Developmental models · **Kind:** teach · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Place cells along a growing axis while recording which sequentially activated genes were already on when each cell left the growth zone. The model predicts how elongation rate and timing variability affect the spatial code.
 
 **Background** Temporal-to-spatial Hox collinearity is motivated by Iimura & Pourquié, Nature (2006). This model freezes activation state at growth-zone exit.

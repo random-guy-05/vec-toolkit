@@ -1,7 +1,5 @@
 # Methods Kit 046 — Consensus clustering with a co-association matrix
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 A consensus matrix tracks how often a pair clusters together when both cells appear in a subsample. This example uses the matrix to spot ambiguous group assignments and obtain a final partition.
 
 **Background:** Consensus clustering, Monti et al., Machine Learning 2003. Proportion of ambiguous clustering, Şenbabaoğlu et al., Scientific Reports 2014. This example implements the core ideas in NumPy.

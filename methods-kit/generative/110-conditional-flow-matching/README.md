@@ -1,7 +1,5 @@
 # Methods Kit 110 — Conditional flow matching in low dimensions
 
-**Area:** generative · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 Flow matching trains a velocity field that carries Gaussian noise to the data along an ordinary differential equation, using nothing more than a regression loss. This item implements the simplest version (straight-line paths between independent noise and data points) with a small MLP and hand-written backprop, samples by integrating the ODE, and checks the method against the closed-form optimal field for a Gaussian target.
 
 **Background:** Flow matching (Lipman, Chen, Ben-Hamu, Nickel & Le, ICLR 2023); the closely related rectified flow (Liu, Gong & Liu, ICLR 2023); conditional flow matching with minibatch couplings (Tong et al., TMLR 2024). This is a minimal NumPy implementation of the basic conditional flow matching objective with independent couplings.

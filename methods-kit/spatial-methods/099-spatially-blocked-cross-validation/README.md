@@ -1,7 +1,5 @@
 # Methods Kit 099 — Spatially blocked cross-validation against spatial autocorrelation leakage
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Compare random cell folds with contiguous and buffered spatial folds. A synthetic expression field illustrates how nearby observations change estimates of out-of-region prediction error.
 
 **Background:** Cross-validation for indexed data, Burman, Chow & Nolan, Biometrika 1994. Spatial validation strategies, Roberts et al., Ecography 2017.

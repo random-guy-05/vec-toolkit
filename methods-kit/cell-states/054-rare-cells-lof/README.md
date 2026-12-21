@@ -1,7 +1,5 @@
 # Methods Kit 054 — Finding rare cell states with local outlier scores
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 Local outlier factor compares a cell’s local density with the densities of its neighbours. This example shows how the choice of neighbourhood size changes sensitivity to a small, internally dense group.
 
 **Background:** Local outlier factor, Breunig et al., ACM SIGMOD 2000. This example implements the core ideas in NumPy.

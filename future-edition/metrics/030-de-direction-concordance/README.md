@@ -1,7 +1,5 @@
 # Toolkit 030 — DE direction concordance: how zeros are scored, and the ceiling from finite cells
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A direction score asks, for genes the truth calls differentially expressed, whether the predicted change has the same sign. A prediction with exactly zero change on a gene has no sign, and different conventions give very different scores. This item scores four predictions under three conventions, and computes the score a perfect model would get from a finite number of cells.
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.

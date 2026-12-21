@@ -1,7 +1,5 @@
 # Methods Kit 018 — Scaling and clipping genes before PCA: what it does to rare-cell genes
 
-**Area:** preprocessing · **Kind:** teach · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 Before PCA, log-normalised expression is centred, often scaled so that every gene has unit variance, and in some pipelines clipped at a maximum scaled value (10 by default in Seurat's `ScaleData`). Each step changes which genes the principal components listen to. This item plants a rare cell type that differs from its parent type by four marker genes and shows, with closed forms and a sweep over the rare type's size, when the rare type is visible in the top PCs and when scaling or clipping hides it.
 
 **Background:** Standardising variables before PCA, Jolliffe, *Principal Component Analysis*, Springer 2002; scaling with a maximum value as in Seurat (Satija et al., Nature Biotechnology 2015) and Scanpy's `pp.scale(max_value=...)` (Wolf, Angerer & Theis, Genome Biology 2018); the bound on a standardised value is Samuelson's inequality (Samuelson, JASA 1968). This is a teaching demonstration, not a reimplementation of either package.

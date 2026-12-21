@@ -1,7 +1,5 @@
 # Methods Kit 072 — Continuous cell-cycle position on a circle
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 Two phase-associated activity scores can define a circular coordinate when their peaks are approximately a quarter cycle apart. This example reconstructs an angle and reports radial support.
 
 **Background:** Circular latent coordinates for cell-cycle expression, Liang et al., Nature Communications 2020 (Cyclum). This implementation uses a direct trigonometric projection of paired programme scores. This example implements the core ideas in NumPy.

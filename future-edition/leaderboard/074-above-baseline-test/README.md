@@ -1,7 +1,5 @@
 # Toolkit 074 — Which teams are really above the baseline row?
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~3 s · **Dependencies:** NumPy
-
 Organisers post a baseline file (for example "copy the nearest training stage"). A team shows its best of k submissions. Is that best really above the baseline, or just the maximum of k noisy draws? This item compares three tests and controls the family-wise error across teams with Holm's step-down. Teams are invented.
 
 ## When to use it

@@ -1,7 +1,5 @@
 # Methods Kit 024 — Shared-nearest-neighbour (Jaccard) graph weighting
 
-**Area:** representation · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A kNN graph gives every edge the same weight, and edge lengths cannot be compared between dense and diffuse populations. Shared-nearest-neighbour (SNN) weighting scores each kNN edge by the Jaccard overlap of the two cells' neighbour sets. The weight is a rank-based quantity in [0, 1] that does not depend on the scale of the distances. This item builds the SNN graph, checks it against a set-based reference, and shows what the weights can and cannot do when populations differ in density.
 
 **Background:** SNN graph weighting; Jarvis & Patrick, IEEE Transactions on Computers 1973 (shared-neighbour similarity); used for single-cell clustering with Jaccard weights in PhenoGraph, Levine et al., Cell 2015. A minimal NumPy implementation of the idea.

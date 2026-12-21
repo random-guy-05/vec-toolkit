@@ -1,7 +1,5 @@
 # Toolkit 183 — What an embryonic-day label does and does not tell you
 
-**Area:** onboarding · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Mouse embryos are labelled by embryonic day (E-day), counted from the day a mating plug is found (noon of that day is often taken as E0.5). Embryos with the same label are not at the same developmental age: litters differ, and so do embryos within a litter. This toy model shows how large that spread is relative to quarter-day steps, and how a morphological clock (somite number) stages embryos more finely.
 
 ## When to use it

@@ -1,7 +1,5 @@
 # Toolkit 022 — Which differences an MMD kernel can and cannot see
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 An MMD score is only as informative as its kernel. This item builds three predictions (mean shift, variance change, and a shape-only change with matched mean and covariance) and shows which of four kernels detects each one against a noise threshold.
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.

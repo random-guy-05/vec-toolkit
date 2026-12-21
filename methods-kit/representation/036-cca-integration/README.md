@@ -1,7 +1,5 @@
 # Methods Kit 036 — Canonical correlation analysis to integrate two datasets
 
-**Area:** representation · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Canonical correlation analysis (CCA) finds directions in two datasets whose projections are maximally correlated. It keeps what the datasets share and down-weights what only one of them has, which makes it a natural first step for putting two batches, two technologies or two modalities into one space. This item implements classical CCA for paired measurements and the "diagonal" CCA used to integrate single-cell datasets that share genes but not cells, with a check that tells real shared components apart from a programme that only one dataset carries.
 
 **Background:** canonical correlation analysis, Hotelling, Biometrika 1936. Diagonal CCA on shared genes for single-cell integration: Butler et al., Nature Biotechnology 2018. A minimal NumPy implementation of these ideas, without the neighbour-matching and correction steps that follow CCA in published integration pipelines.

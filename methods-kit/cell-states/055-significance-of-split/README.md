@@ -1,7 +1,5 @@
 # Methods Kit 055 — Detecting over-clustering with a significance-of-split test
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 A significance-of-split test asks whether two-means finds a stronger partition than expected from one Gaussian population. This example contrasts spherical and covariance-aware null distributions.
 
 **Background:** SigClust, Liu et al., JASA 2008. This example implements the core ideas in NumPy.

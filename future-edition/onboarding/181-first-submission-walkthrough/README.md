@@ -1,7 +1,5 @@
 # Toolkit 181 — A first submission, end to end, on a toy embryo
 
-**Area:** onboarding · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Most first-week time is lost on workflow, not modelling: which array goes where, which checks to run before saving, and how to tell whether a baseline is any good. This item walks through the whole loop once on an invented challenge (load training stages, build a baseline, self-check, score locally, save), so the steps are familiar before you touch real data.
 
 ## When to use it

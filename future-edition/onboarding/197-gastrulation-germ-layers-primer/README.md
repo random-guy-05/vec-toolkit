@@ -1,7 +1,5 @@
 # Toolkit 197 — Gastrulation and germ layers primer with a toy Markov model
 
-**Area:** onboarding · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 In the mouse, gastrulation begins around E6.5, when the primitive streak forms at the posterior side of the epiblast. Epiblast cells ingress through the streak and leave it as mesoderm or definitive endoderm; epiblast cells that do not ingress become ectoderm (neural and surface). Over roughly the next two days the three germ layers are laid down and early organ primordia, such as the cardiac crescent and the first somites, appear. This item gives a short primer and a toy Markov model of that flow.
 
 ## When to use it

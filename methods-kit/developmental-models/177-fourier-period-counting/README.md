@@ -1,7 +1,5 @@
 # Methods Kit 177 — Counting periodic structures in a 1D expression profile by Fourier analysis
 
-**Area:** Developmental models · **Kind:** build · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Estimate the spacing of recurring structures from an equally sampled expression profile. A Fourier peak identifies the strongest periodic component after a linear trend is removed.
 
 **Background** Discrete Fourier analysis computed by the FFT, as in Cooley & Tukey, Mathematics of Computation (1965). The optional taper is a Hann window.

@@ -1,7 +1,5 @@
 # Methods Kit 058 — Hierarchical clustering by linkage and tree cuts
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example constructs agglomerative trees by single, complete and average linkage. A chain between two dense groups illustrates how linkage changes the cut.
 
 **Background:** Hierarchical linkage updates, Lance & Williams, The Computer Journal 1967. This example implements the core ideas in NumPy.

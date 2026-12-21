@@ -1,7 +1,5 @@
 # Methods Kit 044 — Spectral clustering with eigengap selection
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example clusters a kNN graph in the coordinates of its smallest Laplacian eigenvectors. A gap in the eigenvalues suggests a plausible number of communities.
 
 **Background:** Normalised graph-Laplacian clustering, Ng, Jordan & Weiss, NeurIPS 2001. This example implements the core ideas in NumPy.

@@ -1,7 +1,5 @@
 # Methods Kit 057 — Metacells and the bias–variance trade-off
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 Metacells average comparable cell profiles to reduce sampling noise. This example separates noise variance from the signal distortion introduced when pooling across a state boundary.
 
 **Background:** Metacells, Baran et al., Genome Biology 2019. This example implements the core ideas in NumPy.

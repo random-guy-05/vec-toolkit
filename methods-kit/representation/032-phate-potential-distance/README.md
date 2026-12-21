@@ -1,7 +1,5 @@
 # Methods Kit 032 — Potential-distance embedding of a branching process (PHATE-style)
 
-**Area:** Representation · **Kind:** build · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Build a diffusion representation from local distances, transform transition probabilities into potentials, and embed the resulting distances. Synthetic chain and branching examples show how diffusion time changes the geometry.
 
 **Background** PHATE follows Moon et al., Nature Biotechnology (2019). This teaching version uses a dense adaptive kernel and metric scaling.

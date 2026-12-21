@@ -1,7 +1,5 @@
 # Methods Kit 174 — A 2D vertex model of an epithelium
 
-**Area:** Developmental models · **Kind:** teach · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Represent a flat epithelial sheet as polygons with shared vertices and relax a simple mechanical energy. The demo compares the energy and force residual before and after moving a small patch of cells.
 
 **Background** Farhadifar et al., Current Biology (2007), simplified to a target-area and target-perimeter energy on fixed connectivity.

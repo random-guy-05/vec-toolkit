@@ -1,7 +1,5 @@
 # Methods Kit 008 — Calling cells versus empty droplets: knee point and a Dirichlet-multinomial test
 
-**Area:** preprocessing · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 Most barcodes in a droplet run contain no cell. A cut on total counts keeps cells with plenty of RNA but discards small cells such as little or quiescent cells, and some RNA-rich empty droplets get through. Testing each barcode's profile against the ambient profile can tell a small cell from an empty droplet with the same total. This item implements the knee, a Dirichlet-multinomial Monte Carlo test and BH control, and measures both on planted barcodes.
 
 **Background:** Knee-point filtering as in the rank plot used by Cell Ranger and DropletUtils (barcodeRanks); empty-droplet test, Lun et al., Genome Biology 2019 (EmptyDrops). A minimal NumPy implementation of the idea, not their software; the ambient profile smoothing and the Dirichlet concentration fit are simpler.

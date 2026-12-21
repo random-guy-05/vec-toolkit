@@ -1,7 +1,5 @@
 # Methods Kit 169 — Persistent random walks and mean-squared displacement of migrating cells
 
-**Area:** Developmental models · **Kind:** build · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Simulate fixed-speed tracks whose directions persist across steps. Compare motion over different time lags with the exact mean-squared displacement of the walk.
 
 **Background** Correlated random walks following Kareiva & Shigesada, Oecologia (1983).

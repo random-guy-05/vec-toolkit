@@ -1,7 +1,5 @@
 # Methods Kit 102 — Zero inflation: a likelihood-ratio test of ZINB against NB
 
-**Area:** generative · **Kind:** build · **Runtime:** ~6 s · **Dependencies:** NumPy
-
 Single-cell and spot-based counts contain many zeros, and a common question is whether a gene needs a zero-inflation term. This item fits a zero-inflated negative binomial (ZINB) by EM, compares it with the plain NB by a likelihood-ratio test, and uses the correct boundary null distribution. The point is to tell "many zeros because the mean is low" from "more zeros than any NB can give".
 
 **Background:** Zero-inflated count models (Lambert, Technometrics 1992) and the likelihood-ratio test for a parameter on the boundary (Self & Liang, JASA 1987). This is a minimal NumPy implementation of those ideas; it is not the model of any single-cell package.

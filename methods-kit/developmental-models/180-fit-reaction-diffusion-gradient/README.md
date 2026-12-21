@@ -1,7 +1,5 @@
 # Methods Kit 180 — Fitting a reaction–diffusion model's parameters to a measured gradient
 
-**Area:** Developmental models · **Kind:** build · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Estimate the decay length of a steady one-dimensional diffusion–degradation gradient with a constant measurement background. With an independent diffusion estimate, the fitted length determines the corresponding decay rate.
 
 **Background** Steady morphogen gradient framework as discussed in Wartlick, Kicheva & González-Gaitán, Cold Spring Harbor Perspectives in Biology (2009).

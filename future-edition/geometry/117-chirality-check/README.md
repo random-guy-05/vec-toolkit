@@ -1,7 +1,5 @@
 # Toolkit 117 — Detect a mirror-image prediction without alignment or cell correspondence
 
-**Area:** geometry · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 A mirrored embryo or heart has exactly the same pairwise cell distances as the original. Every metric built only from distances (D2 shape distributions, radius-neighbourhood composition, variograms, Moran's I) therefore scores a prediction and its mirror image identically. This item gives a frame-free handedness test with a bootstrap confidence interval. It says "undecided" when the anatomy or the sample is not asymmetric enough to tell.
 
 ## When to use it

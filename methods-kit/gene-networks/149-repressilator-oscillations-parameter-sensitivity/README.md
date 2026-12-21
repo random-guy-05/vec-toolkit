@@ -1,7 +1,5 @@
 # Methods Kit 149 — Repressilator oscillations and parameter sensitivity
 
-**Area:** Gene regulatory networks · **Kind:** teach · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 Three genes that repress each other in a ring form a delayed negative feedback loop, the textbook way to build a genetic clock. This item derives exactly where the steady state gives way to oscillations (a Hopf bifurcation), confirms it by simulation, and measures how amplitude, period and phase depend on the production rate and the steepness of repression.
 
 **Background:** The repressilator, Elowitz & Leibler, Nature 2000. This item uses a simplified protein-only, dimensionless version of their model (their model also tracks mRNA); it is a minimal NumPy implementation of the idea, not of the published circuit.

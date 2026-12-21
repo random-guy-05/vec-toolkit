@@ -1,7 +1,5 @@
 # Methods Kit 065 — RNA velocity: fitting the dynamical model for one gene
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** ~7 s · **Dependencies:** NumPy
-
 The steady-state model needs genes to reach equilibrium. The dynamical model does not: it fits the whole trajectory a gene takes through the (unspliced, spliced) plane, an induction arc followed by a repression arc, and gives each cell a position on it. This item implements that fit for one gene and compares its degradation estimate with the steady-state line on a gene that is switched off before it settles.
 
 **Background:** RNA velocity, dynamical model; Bergen, Lange, Peidli, Wolf & Theis, Nature Biotechnology 2020 (scVelo). A minimal NumPy implementation of the idea (profile fit over latent time with `beta` fixed to 1), not the published software or its EM algorithm.

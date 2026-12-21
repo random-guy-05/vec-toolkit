@@ -1,7 +1,5 @@
 # Methods Kit 154 — Transcription-factor activity by regression on a prior network
 
-**Area** Gene networks · **Kind** build · **Dependencies** NumPy
-
 Infer latent activity from normalized expression and a supplied signed target matrix. This example uses a ridge fit to handle overlap between regulator footprints.
 
 **Background** Hoerl & Kennard, Technometrics, 1970, introduced ridge regression. Garcia-Alonso et al., Genome Research, 2019, benchmarked activity inference using regulons.

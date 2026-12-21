@@ -1,7 +1,5 @@
 # Methods Kit 108 — Latent arithmetic for conditions, and when it fails (teach)
 
-**Area:** generative · **Kind:** teach · **Runtime:** ~5 s · **Dependencies:** NumPy
-
 Latent arithmetic predicts what a condition does to a cell by encoding a control cell, adding the average latent difference between treated and control cells, and decoding. It is simple and often a good first model, but it rests on one assumption: the effect is the same wherever the cell sits in the latent space. This item makes that assumption visible by testing it on two synthetic cases, one where it holds and one where the effect depends on cell type.
 
 **Background:** Vector arithmetic in the latent space of generative models (for example Radford, Metz & Chintala, ICLR 2016), used for perturbation prediction in single-cell autoencoders such as scGen (Lotfollahi, Wolf & Theis, Nature Methods 2019). This is a minimal NumPy illustration of the idea, not scGen.

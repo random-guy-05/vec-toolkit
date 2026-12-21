@@ -1,7 +1,5 @@
 # Methods Kit 048 — Ranking marker genes by AUROC, effect size and specificity
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example compares four marker-ranking criteria on genes with different detection profiles. The ranking differences help distinguish candidates for identity markers from candidates for strong differential expression.
 
 **Background:** The rank interpretation of AUROC follows Mann & Whitney, Annals of Mathematical Statistics 1947. Unequal-variance t statistics follow Welch, Biometrika 1947. This example implements the core ideas in NumPy.

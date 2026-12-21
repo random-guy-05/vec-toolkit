@@ -1,7 +1,5 @@
 # Toolkit 038 — Variance collapse: the best per-cell guess is the worst population
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Predicting each cell as its expected profile (its cell-type centroid) minimises the matched per-cell squared error. It also produces cells with too little spread, so distribution metrics rank it last. This item makes that trade-off exact in closed form and shows it in numbers.
 
 MMD and energy distance here are illustrative reimplementations; check veckit (github.com/aristoteleo/veckit) for the official definitions.

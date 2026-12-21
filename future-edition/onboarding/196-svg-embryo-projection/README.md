@@ -1,7 +1,5 @@
 # Toolkit 196 — Writing a 2D SVG projection of a 3D cell cloud (no plotting library)
 
-**Area:** onboarding · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Looking at a prediction is the fastest sanity check there is. A mirrored embryo, a collapsed organ or a missing cell type is often obvious in a picture and invisible in a table. This item is a small SVG writer that projects a 3D cell cloud onto two axes, colours cells by category and writes a file any browser opens, using only NumPy and the standard library.
 
 ## When to use it

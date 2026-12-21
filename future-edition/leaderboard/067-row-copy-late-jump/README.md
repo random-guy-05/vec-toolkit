@@ -1,7 +1,5 @@
 # Toolkit 067 — Full-row copies across accounts, and late jumps onto someone's earlier row
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 Two accounts with an identical row (every metric the same to four decimals) hold the same output file or the same result of a deterministic pipeline. This item groups rows by their full metric tuple, calls the earliest row the origin, and classifies each cross-account repeat from public fields only. Accounts here are synthetic.
 
 ## When to use it

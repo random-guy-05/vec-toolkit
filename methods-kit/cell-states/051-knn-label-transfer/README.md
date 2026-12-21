@@ -1,7 +1,5 @@
 # Methods Kit 051 — kNN label transfer with confidence and rejection
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 A neighbour vote transfers cell labels from a reference embedding. This example compares rejection by vote share, reference distance and their combination.
 
 **Background:** Nearest-neighbour classification, Cover & Hart, IEEE Transactions on Information Theory 1967. Classification with rejection, Chow, IEEE Transactions on Information Theory 1970. This example implements the core ideas in NumPy.

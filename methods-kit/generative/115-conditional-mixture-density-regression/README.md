@@ -1,7 +1,5 @@
 # Methods Kit 115 — Mixture density networks for conditional outputs with several modes
 
-**Area** Generative · **Kind** build · **Dependencies** NumPy
-
 Fit two Gaussian regression components and learn how their probabilities vary with a continuous condition. The toy example recovers two responses at the same condition.
 
 **Background** Bishop, Aston University technical report, 1994, introduced mixture density networks. This example uses linear output heads, with latent assignments fitted by EM.

@@ -1,7 +1,5 @@
 # Toolkit 039 — Precision and recall for generated cell populations
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A single distribution distance such as MMD says how different two populations are, not how. This item implements a k-nearest-neighbour precision and recall (after Kynkaanniemi et al., 2019) and shows it telling apart a prediction that misses cell types from one that scatters cells into impossible states.
 
 This is a diagnostic and not a challenge metric. The MMD shown next to it is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definitions.

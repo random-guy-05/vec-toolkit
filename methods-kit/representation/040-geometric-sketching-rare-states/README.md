@@ -1,7 +1,5 @@
 # Methods Kit 040 — Geometric sketching versus uniform subsampling for rare states
 
-**Area:** Representation · **Kind:** build · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Subsample a low-dimensional cell representation by giving occupied regions an equal opportunity to contribute. Compare rare-state coverage with the same number of uniformly selected cells.
 
 **Background** Grid-based coverage inspired by geometric sketching in Hie et al., Cell Systems (2019). The example uses fixed-width boxes.

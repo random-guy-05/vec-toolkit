@@ -1,7 +1,5 @@
 # Methods Kit 129 — Donor-stratified response ratios with uncertainty
 
-**Area** Perturbation modelling · **Kind** build · **Dependencies** NumPy
-
 Estimate the geometric mean of paired treatment-to-control response ratios across donors. Each donor contributes one effect, even when the number of measured cells varies.
 
 **Background** Hedges, Gurevitch & Curtis, Ecology, 1999, discuss log response ratios. Efron & Tibshirani, An Introduction to the Bootstrap, 1993, describes resampling independent units.

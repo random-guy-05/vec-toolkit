@@ -1,7 +1,5 @@
 # Methods Kit 026 — Laplacian eigenmaps (spectral embedding) of a cell graph
 
-**Area:** representation · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Laplacian eigenmaps embed the nodes of a graph using the smallest nontrivial eigenvectors of its Laplacian, so that strongly connected cells land close together. The same eigenvectors split a graph in two (the Fiedler vector), and the number of zero eigenvalues counts its connected components. This item implements the normalised version and checks it against closed-form spectra of cycle and path graphs.
 
 **Background:** Laplacian eigenmaps; Belkin & Niyogi, Neural Computation 2003. A minimal NumPy implementation of the idea. Spectral embedding of a kNN graph is the default initialisation of UMAP.

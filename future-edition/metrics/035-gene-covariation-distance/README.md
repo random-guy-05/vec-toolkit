@@ -1,7 +1,5 @@
 # Toolkit 035 — Gene-gene co-variation: what per-gene checks cannot see
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Shuffling each gene's column independently keeps every gene's distribution exactly the same but destroys which genes go up together. Metrics that look at genes one at a time score that as perfect. This item shows that, and adds a correlation-matrix distance and a joint kernel metric that do see it.
 
 The MMD here is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.

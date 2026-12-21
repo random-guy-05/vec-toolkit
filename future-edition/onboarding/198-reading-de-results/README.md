@@ -1,7 +1,5 @@
 # Toolkit 198 — Reading a differential-expression table without fooling yourself
 
-**Area:** onboarding · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A differential-expression (DE) table lists, for each gene, how much it changes between two conditions. Sorted by fold change, the top of the list looks like the answer. It often is not: lowly expressed genes have noisy fold changes and crowd the top, and the pseudocount silently shrinks them. This item builds pseudobulk data with known true fold changes and shows three reading rules on the table a newcomer would compute.
 
 ## When to use it

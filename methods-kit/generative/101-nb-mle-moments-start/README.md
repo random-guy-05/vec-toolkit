@@ -1,7 +1,5 @@
 # Methods Kit 101 — Negative-binomial maximum likelihood per gene, with a moments start
 
-**Area:** generative · **Kind:** build · **Runtime:** ~3 s · **Dependencies:** NumPy
-
 Counts for one gene across cells of one population are over-dispersed relative to a Poisson, and the negative binomial (NB) is the standard fix. This item fits the NB mean and size for one gene with per-cell size factors, from scratch. It starts at the method-of-moments estimate and then runs Newton steps on the exact likelihood, with hand-written digamma and trigamma.
 
 **Background:** Negative-binomial gene-wise dispersion estimation as used in count-based expression models (for example Robinson & Smyth, Bioinformatics 2007; Anders & Huber, Genome Biology 2010). This is a minimal NumPy implementation of the idea, not a copy of any of those packages.

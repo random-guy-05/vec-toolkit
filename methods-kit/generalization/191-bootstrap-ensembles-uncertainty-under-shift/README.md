@@ -1,7 +1,5 @@
 # Methods Kit 191 — Bootstrap ensembles and uncertainty under shift
 
-**Area:** generalization · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Use bootstrap model ensembles to compare predictive spread inside and outside the training range. Polynomial and radial-basis models illustrate how their extrapolation assumptions affect the spread.
 
 **Background:** Nonparametric bootstrap, Efron, Annals of Statistics 1979. This example resamples training rows to estimate prediction variability.

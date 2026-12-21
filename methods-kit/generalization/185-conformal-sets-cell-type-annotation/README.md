@@ -1,7 +1,5 @@
 # Methods Kit 185 — Conformal prediction sets for cell-type annotation
 
-**Area:** generalization · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Return sets of plausible cell types with split-conformal prediction. The example compares two score rules and shows why coverage and set size both matter.
 
 **Background:** Adaptive prediction sets, Romano, Sesia & Candès, NeurIPS 2020. This example includes a deterministic cumulative-mass score alongside one minus class probability.

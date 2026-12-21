@@ -1,7 +1,5 @@
 # Methods Kit 071 — Reconstructing lineage trees from categorical readouts by neighbour joining
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example turns observed categorical readouts into pairwise dissimilarities and reconstructs an unrooted lineage tree. A synthetic clade matrix isolates the effect of missing observations on the recovered topology.
 
 **Background:** Neighbour joining, Saitou & Nei, Molecular Biology and Evolution 1987. Tree comparison, Robinson & Foulds, Mathematical Biosciences 1981. This example implements the core ideas in NumPy.

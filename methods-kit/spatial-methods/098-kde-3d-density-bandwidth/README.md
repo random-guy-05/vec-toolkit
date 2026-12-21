@@ -1,7 +1,5 @@
 # Methods Kit 098 — 3D cell density by kernel estimation with bandwidth selection
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Estimate three-dimensional cell density with Gaussian kernels and choose bandwidth by leave-one-out likelihood. The example checks whether smoothing keeps two tissue density peaks distinct.
 
 **Background:** Multivariate kernel density, Parzen, Annals of Mathematical Statistics 1962. Likelihood cross-validation for smoothing, Duin, IEEE Transactions on Computers 1976.

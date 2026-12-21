@@ -1,7 +1,5 @@
 # Toolkit 126 — Ensembling two cell-level predictions: pool the cells or average them?
 
-**Area:** baselines · **Kind:** teach · **Runtime:** ~0.1 s · **Dependencies:** NumPy
-
 You have two predictions of the same target, say a trend extrapolation and a copy-last, each as a set of cells, and you want to combine them. You can pool cells from both (a mixture) or average them cell by cell. Both give the same pseudobulk mean. They differ in spread, and the right choice depends on what the disagreement between the two predictions means. This item gives the closed forms and an exact identity that settles the choice.
 
 ## When to use it

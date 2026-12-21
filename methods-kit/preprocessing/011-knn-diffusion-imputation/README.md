@@ -1,7 +1,5 @@
 # Methods Kit 011 — kNN diffusion imputation and the false gene–gene correlations it creates
 
-**Area:** preprocessing · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Diffusion imputation replaces each cell's expression by a weighted average over its neighbours in a kNN graph, repeated `t` times. It removes much of the sampling noise in sparse counts, and genes that follow the cell state come out cleaner. It also makes every gene a smooth function on the same graph, and smooth functions correlate with each other by chance. This item implements MAGIC-style imputation, gives a formula for the false correlation between independent genes, and measures signal recovery and false correlation side by side.
 
 **Background:** Markov affinity-based graph imputation of cells (MAGIC), van Dijk et al., Cell 2018. The diffusion operator follows diffusion maps (Coifman & Lafon, Applied and Computational Harmonic Analysis 2006). This is a minimal NumPy implementation of the idea in MAGIC, not the published software.

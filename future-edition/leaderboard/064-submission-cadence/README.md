@@ -1,7 +1,5 @@
 # Toolkit 064 — Do two accounts submit minutes apart, in a fixed order, again and again?
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~3 s · **Dependencies:** NumPy
-
 If account B keeps starting a submission session a few minutes after account A, in that order and on many occasions, the timing is unlikely to be chance. This item tests every ordered pair of accounts with an exact binomial null, with a Bonferroni correction over all pairs. Accounts here are synthetic.
 
 ## When to use it

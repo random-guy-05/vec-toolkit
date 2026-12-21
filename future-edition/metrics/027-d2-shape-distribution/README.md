@@ -1,7 +1,5 @@
 # Toolkit 027 — The D2 shape distribution: what it is blind to by construction
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 D2 is a histogram of pairwise distances between cells. It is invariant to rotation, translation and mirroring, and it uses no expression. This item measures how large the invariances are, how much the scale normalisation matters, how large the replicate floor is at different cell counts, and shows two different point sets with exactly the same D2.
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.

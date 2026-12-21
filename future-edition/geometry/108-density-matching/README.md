@@ -1,7 +1,5 @@
 # Toolkit 108 — Filling a predicted shape with the local cell density of a reference specimen
 
-**Area:** geometry · **Kind:** build · **Runtime:** ~3 s · **Dependencies:** NumPy
-
 A predicted organ with the right outline but cells scattered uniformly has the wrong density field when real tissue is denser in some regions. That changes the spacing between nearest neighbours and the number of neighbours within a radius, both of which neighbourhood-style metrics can see. This item estimates density from a reference specimen with k-nearest neighbours and thins a uniform candidate pool to match it, and shows a boundary bias that makes the obvious version of this fail.
 
 ## When to use it

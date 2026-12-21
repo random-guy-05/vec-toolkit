@@ -1,7 +1,5 @@
 # Methods Kit 182 — Importance weighting for covariate shift with a logistic density ratio
 
-**Area:** generalization · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Fit a model for a target dataset by weighting labelled source cells according to their density in the target. The example reports both target prediction error and the effective size of the weighted source sample.
 
 **Background:** Importance weighting under covariate shift, Shimodaira, Journal of Statistical Planning and Inference 2000. Density ratios from probabilistic classification are an application of Bayes' rule.

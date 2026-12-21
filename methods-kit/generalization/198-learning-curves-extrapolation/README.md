@@ -1,7 +1,5 @@
 # Methods Kit 198 — Learning curves: fitting and extrapolating performance versus data size
 
-**Area:** generalization · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Estimate how prediction error changes with the number of labelled observations. Two examples compare power-law fits with and without an irreducible error floor.
 
 **Background:** Learning-curve models in practice, Viering & Loog, IEEE TPAMI 2023. The irreducible floor is illustrated with analytically characterised ordinary least squares and two-class Gaussian classification.

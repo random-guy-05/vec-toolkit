@@ -1,7 +1,5 @@
 # Methods Kit 120 — Denoising score matching on a toy density
 
-**Area** Generative · **Kind** build · **Dependencies** NumPy
-
 Learn the gradient of a smoothed, synthetic point density by predicting Gaussian noise. The density has a known analytic gradient, which lets you check the model before sampling.
 
 **Background** Vincent, Neural Computation, 2011, connected denoising and score matching. Song & Ermon, NeurIPS, 2019, used noise-conditional scores and annealed Langevin dynamics.

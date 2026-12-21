@@ -1,7 +1,5 @@
 # Methods Kit 138 — Flagging predicted perturbation responses that leave the data manifold
 
-**Area** Perturbation modelling · **Kind** build · **Dependencies** NumPy
-
 Compare a candidate response profile with measured reference profiles along the reference subspace and off it. The example distinguishes novel directions from unusual positions in familiar directions.
 
 **Background** Jackson & Mudholkar, Technometrics, 1979, developed residual diagnostics for PCA. This example pairs a reconstruction residual with local neighbour distance.

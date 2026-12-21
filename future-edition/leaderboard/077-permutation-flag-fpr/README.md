@@ -1,7 +1,5 @@
 # Toolkit 077 — Set the flag threshold from a permutation null, not by intuition
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~10 s · **Dependencies:** NumPy
-
 The flag statistic for a pair of rows from different teams is the tie evidence in bits (the sum of `log2(N / multiplicity)` over metrics where they tie exactly). What threshold is "high"? This item sets it from a permutation null: shuffle the metric columns, recompute the maximum pair score, and take the 95th percentile of that maximum as a threshold with about a 5% family-wise false-flag rate for the whole board. Teams are invented.
 
 ## When to use it

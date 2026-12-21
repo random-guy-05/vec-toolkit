@@ -1,7 +1,5 @@
 # Methods Kit 093 — Imputing unmeasured genes in spatial data from a single-cell reference
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Predict unmeasured spatial genes from a transcriptomic reference linked by shared panel genes. The example uses masked measured genes to check how much the panel supports.
 
 **Background:** Reference-based transcript prediction, Abdelaal et al., Genome Research 2020. This example implements Gaussian-weighted nearest-neighbour regression in a shared expression space.

@@ -1,7 +1,5 @@
 # Methods Kit 104 — Gaussian mixture in PCA space, decoded back to genes
 
-**Area:** generative · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 A population of cells is often well described by a few clusters, each roughly Gaussian in a low-dimensional PCA space. This item fits a full-covariance Gaussian mixture there with EM, samples new points, decodes them back to gene-level expected expression through the PCA loadings, and draws counts with a per-gene negative-binomial size. It keeps gene-gene correlation, which an independent per-gene model loses.
 
 **Background:** Gaussian mixture models fitted by EM (Dempster, Laird & Rubin, Journal of the Royal Statistical Society B 1977) on principal components (Pearson 1901; Hotelling 1933). This is a minimal NumPy implementation of the classical recipe, not a copy of any package.

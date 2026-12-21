@@ -1,7 +1,5 @@
 # Methods Kit 025 — Diffusion maps with density normalisation
 
-**Area:** representation · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A diffusion map embeds cells with the leading eigenvectors of a random walk on a similarity graph. Whether those eigenvectors describe the shape of the trajectory or the uneven way cells were sampled along it depends on one parameter, the density normalisation alpha. This item implements the construction, and tests it on a curve sampled with a steep density gradient, where the correct first coordinate is known in closed form.
 
 **Background:** diffusion maps; Coifman & Lafon, Applied and Computational Harmonic Analysis 2006. Use for single-cell trajectories and pseudotime: Haghverdi, Buettner & Theis, Bioinformatics 2015 (diffusion maps for single-cell data). A minimal NumPy implementation of the idea.

@@ -1,7 +1,5 @@
 # Methods Kit 155 — Time-lagged dependence along pseudotime for edge direction
 
-**Area** Gene networks · **Kind** build · **Dependencies** NumPy
-
 Compare directional lagged prediction after conditioning on the past of the response itself. Ordered synthetic profiles show the difference between direction-sensitive prediction and simultaneous correlation.
 
 **Background** Granger, Econometrica, 1969, formalized a directional test based on gains in prediction from historical observations.

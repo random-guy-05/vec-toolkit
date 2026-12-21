@@ -1,7 +1,5 @@
 # Methods Kit 039 — Isomap geodesics and short-circuit edges
 
-**Area:** Representation · **Kind:** build · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Embed samples using shortest-path distances through a neighbour graph. A folded synthetic trajectory demonstrates how a graph shortcut can collapse the distance between different ends.
 
 **Background** Tenenbaum, de Silva & Langford, Science (2000), with a dense graph and classical metric scaling.

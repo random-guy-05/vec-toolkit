@@ -1,7 +1,5 @@
 # Methods Kit 029 — Force-directed layout of a kNN graph
 
-**Area:** Representation · **Kind:** build · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Draw a cell-neighbour graph with a force-directed layout and check the forces against an energy gradient. Diagnostics characterize local edge lengths and agreement with graph distances.
 
 **Background** The attractive and repulsive force law follows Fruchterman & Reingold, Software: Practice and Experience (1991).

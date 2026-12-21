@@ -1,7 +1,5 @@
 # Toolkit 195 — Anatomical axes primer: find anterior-posterior, dorsal-ventral and left-right from genes
 
-**Area:** onboarding · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Coordinates in a spatial dataset come in an arbitrary instrument frame. Biology is described in anatomical terms: anterior-posterior (AP, head to tail), dorsal-ventral (DV, back to belly) and left-right (LR). This item builds a toy embryo in a random rotated, shifted frame, with a posterior-high gene, a ventral gene and a left-sided gene, recovers each axis from expression, and shows how to tell left from right.
 
 ## When to use it

@@ -1,7 +1,5 @@
 # Methods Kit 181 — Classifier two-sample test for dataset shift
 
-**Area:** generalization · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Test whether expression profiles from two datasets are distinguishable with held-out predictions. Mean and variance shifts show which patterns a linear or quadratic classifier can detect.
 
 **Background:** Classifier two-sample test, Lopez-Paz & Oquab, ICLR 2017. This example uses a logistic classifier and randomisation inference.

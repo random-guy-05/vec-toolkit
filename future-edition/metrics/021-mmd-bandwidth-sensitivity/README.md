@@ -1,7 +1,5 @@
 # Toolkit 021 — Which prediction is "worse" under MMD can depend on the Gaussian bandwidth
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A Gaussian-kernel MMD needs a bandwidth, and the ranking of two imperfect predictions can change with that choice. This item builds two predictions with different kinds of error (a fine-scale one and a coarse one), sweeps the bandwidth, and shows where the ranking flips. It also checks the large-bandwidth limit in closed form.
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.

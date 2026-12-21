@@ -1,7 +1,5 @@
 # Methods Kit 038 — Intrinsic dimension: maximum-likelihood and two-nearest-neighbour estimators
 
-**Area:** Representation · **Kind:** build · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Estimate how many local coordinates describe a sampled manifold using nearest-neighbour distance ratios. Examples compare the effect of noise, neighbourhood size and finite sampling.
 
 **Background** Levina & Bickel, Advances in Neural Information Processing Systems (2004), and TwoNN from Facco et al., Scientific Reports (2017).

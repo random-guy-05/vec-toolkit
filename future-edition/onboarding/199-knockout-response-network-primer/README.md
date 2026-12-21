@@ -1,7 +1,5 @@
 # Toolkit 199 — Why two knockouts share (or don't share) responses: a toy linear network
 
-**Area:** onboarding · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A perturbation task can ask you to predict the effect of one knockout from data on another. Whether that can work depends on how much the two genes' downstream networks overlap. This item uses a toy linear gene-regulatory network to show the exact facts behind that intuition: genes not downstream of the knocked-out gene do not move, and the similarity of two knockout responses grows with their regulatory overlap.
 
 ## When to use it

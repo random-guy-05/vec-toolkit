@@ -1,7 +1,5 @@
 # Methods Kit 114 — Held-out likelihood for comparing count models
 
-**Area** Generative · **Kind** build · **Dependencies** NumPy
-
 Compare Poisson and negative-binomial mixtures by their log likelihood on cells set aside before fitting. The example reports paired differences for models evaluated on the same synthetic cells.
 
 **Background** Dempster, Laird & Rubin, Journal of the Royal Statistical Society Series B, 1977, for EM. Stone, Journal of the Royal Statistical Society Series B, 1974, for cross-validatory assessment.

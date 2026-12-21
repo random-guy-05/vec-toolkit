@@ -1,7 +1,5 @@
 # Methods Kit 130 — Comparing fixed and random effects when cohorts disagree
 
-**Area** Perturbation modelling · **Kind** build · **Dependencies** NumPy
-
 Pool independent cohort effect estimates with common-effect and random-effects models. The example shows how disagreement changes weighting and uncertainty.
 
 **Background** DerSimonian & Laird, Controlled Clinical Trials, 1986, introduced the method-of-moments variance estimate. Higgins & Thompson, Statistics in Medicine, 2002, developed I².

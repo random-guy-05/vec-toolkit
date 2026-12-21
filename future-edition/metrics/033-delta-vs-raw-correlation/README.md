@@ -1,7 +1,5 @@
 # Toolkit 033 — Correlating perturbation changes, not raw profiles
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Correlation between a predicted and a true mean expression profile is dominated by how much baseline expression varies across genes. A prediction that does nothing to the control can correlate at about 0.98 with the perturbed truth. This item shows the raw correlation staying high for every prediction, and the correlation of the change relative to control (delta) separating them.
 
 This is an illustrative reimplementation of the idea, not of any official metric; check veckit (github.com/aristoteleo/veckit) for the official definitions.

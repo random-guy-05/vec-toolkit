@@ -1,7 +1,5 @@
 # Methods Kit 160 — Intrinsic versus extrinsic expression noise from dual reporters
 
-**Area** Gene networks · **Kind** teach · **Dependencies** NumPy
-
 Decompose observed variance from paired readouts into shared and readout-specific components. A synthetic example shows how the decomposition behaves when both measurements share a cell-level effect.
 
 **Background** Elowitz, Levine, Siggia & Swain, Science, 2002, introduced the dual-reporter decomposition of expression noise.

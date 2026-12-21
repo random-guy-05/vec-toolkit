@@ -1,7 +1,5 @@
 # Methods Kit 179 — Planar cell polarity by local feedback alignment
 
-**Area:** Developmental models · **Kind:** teach · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Model how local interactions align cell orientations in the plane of a tissue. A weak directional cue can align the resulting pattern to a shared axis.
 
 **Background** A minimal angle-alignment model inspired by cell-polarity feedback in Amonlirdviman et al., Science (2005).

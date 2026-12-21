@@ -1,7 +1,5 @@
 # Methods Kit 074 — Aligning two trajectories with dynamic time warping
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 Dynamic time warping aligns comparable trajectories sampled with different timing. This example exposes the monotone path so you can inspect how much each series was stretched.
 
 **Background:** Dynamic time warping, Sakoe & Chiba, IEEE Transactions on Acoustics, Speech, and Signal Processing 1978. Single-cell trajectory alignment, Alpert et al., Cell Systems 2018. This example implements the core ideas in NumPy.

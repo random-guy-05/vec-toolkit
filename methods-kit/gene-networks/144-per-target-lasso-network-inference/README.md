@@ -1,7 +1,5 @@
 # Methods Kit 144 — Per-target lasso regression for network inference
 
-**Area:** Gene regulatory networks · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 Inferring a regulatory network can be cut into one sparse regression per target gene: which candidate regulators best predict this gene? This item implements the lasso by coordinate descent, the per-target loop with directed edges regulator to target, and stability selection to turn a fragile single fit into an edge confidence.
 
 **Background:** Neighbourhood selection by lasso, Meinshausen & Bühlmann, Annals of Statistics 2006; stability selection, Meinshausen & Bühlmann, Journal of the Royal Statistical Society B 2010. The one-regression-per-target scheme is also the idea behind tree-based GENIE3 (Huynh-Thu et al., PLoS ONE 2010). A minimal NumPy implementation of the lasso version.

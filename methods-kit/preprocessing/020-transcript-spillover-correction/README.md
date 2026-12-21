@@ -1,7 +1,5 @@
 # Methods Kit 020 — Transcript spillover between neighbouring cells in imaging data: simulate and correct
 
-**Area:** Preprocessing · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 Model transcript sharing across neighbouring segmented cells and estimate a global sharing rate from type-specific markers. Given that rate, undo the expected mixing through nonnegative least squares.
 
 **Background** The nonnegative mixture fit uses accelerated projected gradient following Beck & Teboulle, SIAM Journal on Imaging Sciences (2009).

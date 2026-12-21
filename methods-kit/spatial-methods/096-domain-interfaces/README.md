@@ -1,7 +1,5 @@
 # Methods Kit 096 — Detecting the interfaces between spatial domains
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Locate internal interfaces in a segmented tissue and measure physical contact lengths between region labels. An anisotropic grid shows why edge direction and spacing matter.
 
 **Background:** Digital boundary geometry and topology, Rosenfeld, JACM 1970. This example sums shared pixel faces on a rectangular grid.

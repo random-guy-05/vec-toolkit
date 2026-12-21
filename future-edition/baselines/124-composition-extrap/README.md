@@ -1,7 +1,5 @@
 # Toolkit 124 — Extrapolating cell-type composition: raw fractions, log-ratios or multinomial likelihood
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~0.4 s · **Dependencies:** NumPy
-
 Cell-type fractions change over development, and an extrapolated stage needs a composition as well as expression. A straight line through the raw fractions is the obvious baseline. It sums to one but goes negative a few stages out. A line through log-ratios stays on the simplex but needs a pseudocount wherever a type has zero cells, and that pseudocount pulls rare types up. A multinomial-logit trend fitted by maximum likelihood on the counts needs neither. This item compares the three, with closed-form checks.
 
 ## When to use it

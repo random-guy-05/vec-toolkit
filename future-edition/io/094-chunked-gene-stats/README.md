@@ -1,7 +1,5 @@
 # Toolkit 094 — Exact per-gene statistics over a matrix too large for memory
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 Per-gene means, variances, minima, maxima and non-zero counts are the first thing to compute on a large prediction or reference, and the `sum(x^2)/n - mean^2` shortcut fails in float32 when a column has a large offset. This item computes these statistics one row-chunk at a time with a stable merge formula and checks them against a full-matrix computation.
 
 ## When to use it

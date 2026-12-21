@@ -1,7 +1,5 @@
 # Methods Kit 190 — Applicability domain: flagging inputs outside the training data
 
-**Area:** generalization · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Flag query cells outside the support of the reference used to train a model. The example contrasts per-gene ranges, linear leverage and neighbourhood distance when expression correlations change.
 
 **Background:** Model applicability domains and distance-based rules, Sahigara et al., Molecules 2012. This example implements range, leverage and neighbour-distance checks.

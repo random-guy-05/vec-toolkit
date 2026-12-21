@@ -1,7 +1,5 @@
 # Toolkit 182 — A glossary of challenge terms, each with a runnable demo
 
-**Area:** onboarding · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Newcomers meet a lot of vocabulary at once: library size, gene panel, pseudobulk, split-half ceiling, conditional knockout. A definition alone is easy to misread. This glossary gives each of 14 terms a plain definition, a few lines of NumPy that show it on synthetic data, and a check of the property the definition claims.
 
 ## When to use it

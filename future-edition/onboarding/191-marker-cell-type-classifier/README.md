@@ -1,7 +1,5 @@
 # Toolkit 191 — A marker-gene cell-type classifier, and when it fails
 
-**Area:** onboarding · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Labelling cells by a few known marker genes is usually the first thing a newcomer does with a measured or predicted embryo. It works well with enough markers and enough counts, and fails quietly otherwise, especially for a cell type that is not in your marker list. This item implements the standard recipe and measures on synthetic data how accuracy depends on markers per type, counts per cell and the unassigned threshold.
 
 ## When to use it

@@ -1,7 +1,5 @@
 # Methods Kit 075 — Mapping pseudotime to developmental time with monotone regression
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example uses the pool-adjacent-violators algorithm to fit a nondecreasing map from pseudotime to measured time. The synthetic case illustrates a nonlinear map and gives a check on held-out observations.
 
 **Background:** Pool-adjacent-violators isotonic regression, Ayer et al., Annals of Mathematical Statistics 1955. This example implements the core ideas in NumPy.

@@ -1,7 +1,5 @@
 # Methods Kit 116 — Hierarchical model of cells within specimens: generating specimen variation
 
-**Area** Generative · **Kind** build · **Dependencies** NumPy
-
 Estimate between-specimen and within-specimen variance with a Gaussian random-intercept model. Then simulate specimens whose cells share the same specimen effect.
 
 **Background** Fisher, Statistical Methods for Research Workers, 1925, for analysis of variance. Searle, Casella & McCulloch, Variance Components, 1992.

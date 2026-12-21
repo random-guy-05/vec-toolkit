@@ -1,7 +1,5 @@
 # Methods Kit 165 — Notch–Delta lateral inhibition and salt-and-pepper patterns
 
-**Area:** Developmental models · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Lateral inhibition lets a sheet of identical cells pick out isolated cells with a different fate, as in neural precursor selection or hair-cell patterning. Each cell sends Delta to its neighbours and Notch signalling in the receiving cell lowers its own Delta. This item simulates that feedback on a hexagonal lattice, predicts from the loop gain when the uniform state becomes unstable, and checks the salt-and-pepper pattern that results.
 
 **Background:** Collier, Monk, Maini and Lewis, Journal of Theoretical Biology, 1996, "Pattern formation by lateral inhibition with feedback". This is a minimal NumPy implementation of the idea in that model, not of any published code.

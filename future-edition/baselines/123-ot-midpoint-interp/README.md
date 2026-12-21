@@ -1,7 +1,5 @@
 # Toolkit 123 — Interpolating a middle stage with optimal-transport midpoints, and what they shrink
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~2.5 s · **Dependencies:** NumPy
-
 A simple way to predict cells at a stage between two measured stages is to pool the two (a mixture). When expression drifts a lot between them, the pool is bimodal and the truth sits between its two modes. Optimal-transport (OT) midpoints fix the location: pair the cells of the two stages and put each pair at its midpoint. This item shows that the fix has three costs that are easy to miss (spread shrinkage, entropic blur and forced cross-type pairs) and gives a type-aware variant that removes them.
 
 ## When to use it

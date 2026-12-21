@@ -1,7 +1,5 @@
 # Methods Kit 094 — Placing dissociated cells into a tissue with entropic transport on expression similarity
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Place dissociated cells probabilistically into a tissue using shared expression and a capacity constraint. The coupling records how much cell mass is assigned to each candidate location.
 
 **Background:** Entropic optimal transport, Cuturi, NeurIPS 2013. Expression-guided cell placement, Biancalani et al., Nature Methods 2021. This example solves a balanced transport problem with a fixed expression cost.

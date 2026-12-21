@@ -1,7 +1,5 @@
 # Toolkit 023 — Energy distance versus Gaussian MMD: scale, bandwidth and saturation
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Energy distance and Gaussian MMD are both distribution distances, but they respond differently to how far off a prediction is. This item shows that energy distance is an MMD^2 with a distance-based kernel, has no bandwidth, scales linearly with the data, and keeps growing for far-off predictions, while a fixed-bandwidth Gaussian MMD saturates.
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.

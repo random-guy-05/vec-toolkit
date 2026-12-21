@@ -1,7 +1,5 @@
 # Toolkit 119 — How much coordinate jitter can a 3D prediction take?
 
-**Area:** geometry · **Kind:** teach · **Runtime:** ~3 s · **Dependencies:** NumPy
-
 Cell positions in a predicted 3D embryo or heart are often noisy: they are resampled from a reference with added noise, interpolated between stages, or inherited from a noisy registration. Isotropic Gaussian jitter has exact, simple effects on some geometry summaries and erases structure below its own scale on others. This item measures both on a synthetic hollow organ and reports the largest jitter that stays inside a stated tolerance for each summary.
 
 ## When to use it

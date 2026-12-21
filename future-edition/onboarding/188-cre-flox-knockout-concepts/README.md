@@ -1,7 +1,5 @@
 # Toolkit 188 — Cre/loxP conditional knockouts: who is actually knocked out
 
-**Area:** onboarding · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A conditional knockout deletes a gene only in chosen cells. The gene is "floxed" (flanked by loxP sites), and a Cre recombinase expressed from a lineage-specific driver cuts out the flanked DNA. Recombination is not perfect: not every Cre-expressing cell recombines both alleles, recombination happens at different times, and protein made before the cut lingers (perdurance). This toy simulation shows how those facts dilute the effect you measure.
 
 ## When to use it

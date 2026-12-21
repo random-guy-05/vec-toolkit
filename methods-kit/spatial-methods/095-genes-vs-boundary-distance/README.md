@@ -1,7 +1,5 @@
 # Methods Kit 095 — Genes that change with distance to a tissue boundary
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Test for spatial expression trends toward or away from a segmented tissue boundary. The example fits within-specimen slopes and separates them from specimen-level shifts.
 
 **Background:** Partial regression by residualisation, Frisch & Waugh, Econometrica 1933. Permutation inference with exchangeability blocks, Winkler et al., NeuroImage 2014. This example uses nearest polyline segments and a specimen fixed-effect model.

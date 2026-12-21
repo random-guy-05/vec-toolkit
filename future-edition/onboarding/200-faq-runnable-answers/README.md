@@ -1,7 +1,5 @@
 # Toolkit 200 — A newcomer FAQ where every answer is a runnable check
 
-**Area:** onboarding · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 First-week questions tend to be the same every year: does cell order matter, does gene order matter, what about depth, why is a perfect model not at distance zero. Answers in a forum thread are easy to misremember. Here each answer comes with a small synthetic experiment whose numbers support it, and an `answer_holds` flag that tests the property the answer claims.
 
 ## When to use it

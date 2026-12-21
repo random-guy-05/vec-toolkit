@@ -1,7 +1,5 @@
 # Toolkit 040 — Metric response curves: which metric can see which error
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 This item degrades a synthetic 3D embryo along one axis at a time (expression noise, wrong composition, spatial shuffling of expression, coordinate scaling) and records how six metrics respond, in units of their replicate-to-replicate noise. The result is a map of which metric can see which kind of error, and which ones cannot.
 
 The metrics are illustrative reimplementations; check veckit (github.com/aristoteleo/veckit) for the official definitions.

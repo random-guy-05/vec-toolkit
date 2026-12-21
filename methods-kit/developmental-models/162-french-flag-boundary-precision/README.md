@@ -1,7 +1,5 @@
 # Methods Kit 162 — The French flag model and boundary precision under noise
 
-**Area:** Developmental models · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 In the French flag model, cells read the local concentration of a morphogen and adopt blue, white or red fate by comparing it with two thresholds. This item simulates that read-out with two kinds of noise, embryo-to-embryo variation in the source and cell-to-cell noise in the reading, and shows how each sets how sharply a boundary is placed, with closed-form predictions that the simulation reproduces.
 
 **Background:** The French flag model of positional information; Wolpert, Journal of Theoretical Biology, 1969. Precision of read-out of an exponential gradient is discussed in, for example, Gregor, Tank, Wieschaus and Bialek, Cell, 2007 (Bicoid) — this item is a minimal NumPy toy and does not reproduce that analysis.

@@ -1,7 +1,5 @@
 # Methods Kit 178 — Noise propagation in gene expression cascades
 
-**Area:** Developmental models · **Kind:** teach · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Simulate fluctuations around the operating point of a two-stage expression cascade. The exact Gaussian transition makes it possible to separate the upstream noise that propagates downstream from fluctuations introduced in the second stage.
 
 **Background** Linear noise propagation in biochemical networks as in Paulsson, Nature (2004). This is a two-state Gaussian approximation.

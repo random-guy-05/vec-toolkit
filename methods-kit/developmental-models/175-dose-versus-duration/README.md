@@ -1,7 +1,5 @@
 # Methods Kit 175 — Dose versus duration: temporal integration of morphogen signals
 
-**Area:** Developmental models · **Kind:** teach · **Runtime:** < 1 s · **Dependencies:** NumPy
-
 Compare a short high cue and a prolonged weaker cue with equal total exposure. A saturating response with memory can distinguish their duration above a response threshold.
 
 **Background** A minimal first-order temporal response motivated by work on morphogen dynamics in Dessaud et al., Nature (2007).

@@ -1,7 +1,5 @@
 # Methods Kit 010 — Regressing out a covariate that is confounded with biology
 
-**Area:** preprocessing · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Regressing every gene on a technical covariate (log total counts, mitochondrial fraction, a batch or stress score) and keeping the residuals is a routine preprocessing step. When that covariate also differs between cell types, the regression takes part of the type difference with it. This item derives exactly how much is lost, checks the formula on simulated cells over a sweep of confounding strengths, and shows the fix: put the biology in the design matrix and remove only the covariate's column.
 
 **Background:** Covariate regression of expression as offered in Seurat's scaling step (Satija et al., Nature Biotechnology 2015); the algebra is the Frisch–Waugh–Lovell theorem (Frisch & Waugh, Econometrica 1933; Lovell, JASA 1963). The related danger of correcting with an unbalanced design is discussed by Nygaard, Rødland & Hovig, Biostatistics 2016. This is a minimal NumPy illustration, not any package's code.

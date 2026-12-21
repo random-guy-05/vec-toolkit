@@ -1,7 +1,5 @@
 # Methods Kit 079 — Metastable macrostates from a cell-state Markov chain
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example uses slow modes of a reversible graph walk to identify two metastable sets. It measures how much stationary probability leaks out of either set in one step.
 
 **Background:** Perron cluster analysis, Deuflhard & Weber, Linear Algebra and its Applications 2005. Cell-state transition aggregation, Lange et al., Nature Methods 2022 (CellRank). This example implements the core ideas in NumPy.

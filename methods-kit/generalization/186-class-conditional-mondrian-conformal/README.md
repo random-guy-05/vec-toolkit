@@ -1,7 +1,5 @@
 # Methods Kit 186 — Class-conditional (Mondrian) conformal coverage
 
-**Area:** generalization · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Calibrate conformal prediction sets separately for each cell type. A rare-class example shows how good average coverage can coexist with poor coverage of one type.
 
 **Background:** Mondrian conformal prediction, Vovk, Gammerman & Shafer, Algorithmic Learning in a Random World, Springer 2005. This example uses type-specific calibration strata.

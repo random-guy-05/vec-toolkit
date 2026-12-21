@@ -1,7 +1,5 @@
 # Toolkit 089 — Guessing the unit of 3D cell coordinates from nearest-neighbour spacing
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 Coordinates in `obsm['spatial_3D']` have a unit that the array itself does not record. A file in millimetres or in pixels looks like a valid float array. This item estimates the unit from the median nearest-neighbour distance and flags odd axes: a constant axis, or a z axis that is really a section index.
 
 ## When to use it

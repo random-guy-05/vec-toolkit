@@ -1,7 +1,5 @@
 # Methods Kit 200 — Removing features that identify the batch: a domain-classifier screen
 
-**Area:** generalization · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Screen individual features for their ability to identify an acquisition batch. The example shows how filtering affects both batch prediction and cell-state information under balanced and confounded designs.
 
 **Background:** Contrast of technical effects and biological groups, Nygaard, Rødland & Hovig, Biostatistics 2016. This example uses held-out nearest-centroid batch classification as a feature audit.

@@ -1,7 +1,5 @@
 # Toolkit 125 — Within-stage pseudotime and the "leading-edge cells" extrapolation
 
-**Area:** baselines · **Kind:** teach · **Runtime:** ~0.2 s · **Dependencies:** NumPy
-
 Cells collected at one stage are not equally mature, and a pseudotime can order them. A tempting extrapolation then copies the most advanced cells of the last stage as the prediction for the next stage. This item shows, with closed forms, what that does. For Gaussian cell types it is a mean shift along the drift direction in disguise: it moves the mean correctly whether or not the pseudotime measures real maturity, it collapses the spread along the drift, and how far it can reach is limited by how few cells you are willing to keep.
 
 ## When to use it

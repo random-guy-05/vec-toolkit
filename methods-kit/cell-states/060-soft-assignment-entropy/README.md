@@ -1,7 +1,5 @@
 # Methods Kit 060 — Soft assignments and entropy for annotation uncertainty
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example normalises centroid similarities into model-based class assignments. Entropy flags ambiguous assignments, and reference distance exposes a confidently assigned query far from every centroid.
 
 **Background:** Shannon entropy, Shannon, Bell System Technical Journal 1948. The soft assignments use Gaussian class likelihoods with equal priors. This example implements the core ideas in NumPy.

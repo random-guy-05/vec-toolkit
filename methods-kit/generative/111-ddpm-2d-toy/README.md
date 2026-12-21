@@ -1,7 +1,5 @@
 # Methods Kit 111 — A denoising diffusion model on a 2D toy population
 
-**Area:** generative · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 A denoising diffusion model generates data by learning to undo a gradual noising process. This item implements the full DDPM loop from scratch: a linear noise schedule, the closed-form forward noising, a small noise-prediction MLP with hand-written backprop, and ancestral sampling. It runs on a 2D bifurcating cell population and checks the sampler against the exact noise predictor for Gaussian data.
 
 **Background:** Diffusion probabilistic models (Sohl-Dickstein, Weiss, Maheswaranathan & Ganguli, ICML 2015) and denoising diffusion probabilistic models with the noise-prediction loss (Ho, Jain & Abbeel, NeurIPS 2020). This is a minimal NumPy implementation of the DDPM training and sampling algorithms, with an MLP in place of a U-Net.

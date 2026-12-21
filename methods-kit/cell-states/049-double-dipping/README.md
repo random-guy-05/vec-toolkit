@@ -1,7 +1,5 @@
 # Methods Kit 049 — Double dipping in marker tests after clustering
 
-**Area:** Clustering and annotation · **Kind:** teach · **Runtime:** <10 s · **Dependencies:** NumPy
-
 Clustering and marker tests on the same measurements can manufacture low p-values in a homogeneous population. This simulation contrasts data-derived labels with independent labels and a feature split.
 
 **Background:** Inference after clustering for single-cell measurements, Zhang, Kamath & Tse, Cell Systems 2019. This example implements the core ideas in NumPy.

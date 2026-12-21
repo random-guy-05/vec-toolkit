@@ -1,7 +1,5 @@
 # Methods Kit 105 — Poisson PCA (GLM-PCA) for count data
 
-**Area:** generative · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 PCA assumes Gaussian noise of constant size; counts are neither. GLM-PCA fits a low-rank model directly to the counts with a Poisson likelihood and a log link, with cell size factors as offsets. This item implements it with alternating damped Newton steps and compares it with PCA of normalised and of raw counts on sparse synthetic data with widely varying library sizes.
 
 **Background:** Generalised PCA for exponential-family data (Collins, Dasgupta & Schapire, NIPS 2001) applied to single-cell counts as GLM-PCA (Townes, Hicks, Aryee & Irizarry, Genome Biology 2019). This is a minimal NumPy implementation of the Poisson case, not the published software.

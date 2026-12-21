@@ -1,7 +1,5 @@
 # Toolkit 187 — Wnt/β-catenin primer with a toy pathway model
 
-**Area:** onboarding · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Canonical Wnt signalling is one of the main pathways patterning the early embryo, including mesoderm and heart development. Without Wnt ligand, a destruction complex (Axin, APC, GSK3, CK1) marks β-catenin for degradation. Wnt binding to Frizzled and LRP5/6 receptors inhibits that complex, β-catenin accumulates, enters the nucleus and, with TCF/LEF factors, activates target genes. Axin2 is a widely used target readout, and because Axin2 is itself part of the destruction complex, it also feeds back negatively. This item turns that logic into a two-variable toy model.
 
 ## When to use it

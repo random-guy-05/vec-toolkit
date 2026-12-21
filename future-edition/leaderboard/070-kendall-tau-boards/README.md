@@ -1,7 +1,5 @@
 # Toolkit 070 — Do two boards rank teams the same way?
 
-**Area:** Leaderboard analytics and integrity · **Kind:** build · **Runtime:** ~3 s · **Dependencies:** NumPy
-
 Boards in one challenge share teams but not metrics. Whether a team that is strong on one board is also strong on another is a question about rank agreement. This item gives Kendall's tau-b (which handles ties from lattice-valued scores), a permutation p-value, a team-bootstrap interval and top-k overlap for every pair of boards. Teams are invented.
 
 ## When to use it

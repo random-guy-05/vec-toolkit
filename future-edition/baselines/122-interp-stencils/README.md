@@ -1,7 +1,5 @@
 # Toolkit 122 — Choosing an interpolation stencil for an unseen middle stage
 
-**Area:** baselines · **Kind:** build · **Runtime:** ~0.3 s · **Dependencies:** NumPy
-
 To predict a stage that falls between measured stages, the usual baseline is the straight line between the two bracketing stages. That line is biased wherever expression curves, and a higher-order stencil (quadratic or cubic through more stages) removes the bias but amplifies the sampling noise of every stage mean it uses. Both effects have closed forms. This item computes them and chooses a stencil per gene from the data.
 
 ## When to use it

@@ -1,7 +1,5 @@
 # Toolkit 085 — Reducing a prediction to a cell cap while keeping cell-type composition and spatial density
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~3 s · **Dependencies:** NumPy
-
 A file with more cells than the cap has to be cut down. Uniform random subsampling is the default, and it loses rare cell types and thins dense regions by chance. This item does a two-level stratified cut: cell types first, then spatial voxels, then random cells inside each voxel.
 
 ## When to use it

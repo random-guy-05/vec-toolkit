@@ -1,7 +1,5 @@
 # Methods Kit 059 — Choosing the cluster count by the gap statistic
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 The gap statistic compares clustering dispersion with dispersion in a reference cloud. This example uses a uniform cloud aligned to the data’s principal axes and implements the one-standard-error rule.
 
 **Background:** Gap statistic, Tibshirani, Walther & Hastie, JRSS B 2001. This example implements the core ideas in NumPy.

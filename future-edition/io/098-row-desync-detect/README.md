@@ -1,7 +1,5 @@
 # Toolkit 098 — Detecting when expression rows and coordinate rows have fallen out of alignment
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~3 s · **Dependencies:** NumPy
-
 After subsetting, sorting or concatenating, the expression matrix and `obsm['spatial_3D']` can end up in different row orders. Shapes still match, so nothing complains, but every cell now has another cell's position. This item tests whether neighbours in space are more similar in expression than random pairs, and locates a block of rows where that fails.
 
 ## When to use it

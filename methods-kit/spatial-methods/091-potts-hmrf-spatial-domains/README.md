@@ -1,7 +1,5 @@
 # Methods Kit 091 — Spatial domains with a Potts-model (HMRF) smoothing of labels
 
-**Area:** spatial-methods · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Segment noisy spatial observations into coherent regions with a Gaussian Potts hidden Markov random field. Compare how weak and strong neighbour agreement penalties affect domain recovery.
 
 **Background:** Fixed-neighbour Gibbs image models, Besag, JRSS B 1986. Spatial transcriptomic domains with HMRFs, Zhu et al., Nature Biotechnology 2018. This example implements fixed unary costs and iterated conditional modes.

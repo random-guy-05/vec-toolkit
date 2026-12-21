@@ -1,7 +1,5 @@
 # Toolkit 011 — When to spend a scarce submission slot
 
-**Area:** Local validation and score prediction · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 If a challenge allows only a few scored submissions, each slot is an option. Spending it on the first decent file wastes it; saving every slot for the last day wastes the information it would have given. This item solves a small dynamic programme for the submit rule and compares it with simple policies by simulation.
 
 ## When to use it

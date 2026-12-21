@@ -1,7 +1,5 @@
 # Methods Kit 077 — The telegraph model of bursty transcription
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example draws stationary expression counts for a two-state promoter model. It uses the sample mean and variance to recover switching rates when synthesis and decay are treated as known.
 
 **Background:** Markovian gene-product synthesis, Peccoud & Ycart, Theoretical Population Biology 1995. This example implements the core ideas in NumPy.

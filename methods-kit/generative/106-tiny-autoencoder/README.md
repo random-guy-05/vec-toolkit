@@ -1,7 +1,5 @@
 # Methods Kit 106 — A tiny autoencoder in NumPy with hand-written backprop
 
-**Area:** generative · **Kind:** build · **Runtime:** ~3 s · **Dependencies:** NumPy
-
 An autoencoder squeezes expression into a short code and rebuilds it. With a nonlinear hidden layer it can follow curved structure that PCA needs several axes for. This item writes the whole thing by hand (forward pass, backpropagation, Adam), shows the gradient check, and compares a one-dimensional autoencoder with one-dimensional PCA on a bent trajectory.
 
 **Background:** Autoencoders as nonlinear dimension reduction (Hinton & Salakhutdinov, Science 2006; the earlier linear-case link to PCA is Baldi & Hornik, Neural Networks 1989). This is a minimal NumPy implementation of the idea, not a copy of any single-cell autoencoder package.

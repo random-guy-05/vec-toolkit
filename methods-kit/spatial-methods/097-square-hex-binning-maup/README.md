@@ -1,7 +1,5 @@
 # Methods Kit 097 — Square versus hexagonal binning and the modifiable areal unit problem
 
-**Area:** spatial-methods · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Compare how square and hexagonal grids change spatial summaries of the same tissue cells. The example varies bin size and alignment while keeping the underlying measurements fixed.
 
 **Background:** The modifiable areal unit problem, Openshaw, Concepts and Techniques in Modern Geography 1984. This toy experiment implements two equal-area tessellations.

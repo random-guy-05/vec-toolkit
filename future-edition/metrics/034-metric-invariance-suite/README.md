@@ -1,7 +1,5 @@
 # Toolkit 034 — An invariance test suite for spatial-transcriptomics metrics
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Before relying on a metric you should know what changes it ignores. This item applies ten controlled transformations to a prediction (cell reorder, rotation, translation, mirror, coordinate scale, expression scale and shift, gene reorder) and reports for each metric whether its value stays fixed. You can plug in your own metric functions.
 
 The nine built-in metrics are illustrative reimplementations; check veckit (github.com/aristoteleo/veckit) for the official definitions.

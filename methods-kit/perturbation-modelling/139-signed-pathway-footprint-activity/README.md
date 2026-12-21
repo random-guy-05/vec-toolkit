@@ -1,7 +1,5 @@
 # Methods Kit 139 — Pathway-footprint activity scores for perturbations
 
-**Area** Perturbation modelling · **Kind** build · **Dependencies** NumPy
-
 Summarize observed response effects using a signed prior footprint and a stratified gene-label null. Positive and negative footprint weights represent expected directions of change.
 
 **Background** Schubert et al., Nature Communications, 2018, developed pathway responsive genes for activity inference (PROGENy). This example uses the idea of signed footprints with a simple permutation diagnostic.

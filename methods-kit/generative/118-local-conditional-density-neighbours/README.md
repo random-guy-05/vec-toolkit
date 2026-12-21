@@ -1,7 +1,5 @@
 # Methods Kit 118 — Conditional density by nearest neighbours in condition space
 
-**Area** Generative · **Kind** build · **Dependencies** NumPy
-
 Estimate a local conditional distribution by fitting a Gaussian kernel density estimate to outcomes at nearby conditions. The density and interval capture uncertainty or multiple responses at the same condition.
 
 **Background** Rosenblatt, Annals of Mathematical Statistics, 1956, for kernel density estimation. Hyndman, Bashtannyk & Grunwald, Journal of Computational and Graphical Statistics, 1996, for conditional density displays.

@@ -1,7 +1,5 @@
 # Toolkit 093 — Planning the on-disk size of a prediction and the largest cell count that fits
 
-**Area:** Submission tooling and data hygiene · **Kind:** build · **Runtime:** ~2 s · **Dependencies:** NumPy
-
 A size limit on the upload makes the number of cells a function of gene count, density, dtype and storage layout. This item gives exact byte formulas for dense and CSR storage, the dense/CSR break-even density, a measured zlib compression ratio on a sample of your own matrix, and the largest cell count under a budget.
 
 ## When to use it

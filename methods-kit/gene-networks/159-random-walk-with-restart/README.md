@@ -1,7 +1,5 @@
 # Methods Kit 159 — Random walk with restart for gene prioritisation
 
-**Area** Gene networks · **Kind** build · **Dependencies** NumPy
-
 Rank nodes by stationary proximity to a supplied set of seed nodes in a developmental co-expression graph. A restart step keeps probability centred on the supplied seeds.
 
 **Background** Page et al., Stanford InfoLab technical report, 1999, described PageRank with teleportation. Köhler et al., American Journal of Human Genetics, 2008, used network walks for gene prioritization.

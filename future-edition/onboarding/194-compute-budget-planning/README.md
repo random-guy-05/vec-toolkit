@@ -1,7 +1,5 @@
 # Toolkit 194 — Planning memory and compute before you run
 
-**Area:** onboarding · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A newcomer's laptop usually fails on the third step, not the first: the dense matrix loads, PCA is slow but fine, and then an all-pairs distance matrix asks for more memory than the machine has. This planning sheet computes memory and an operation count for the usual steps before you run them, flags what will not fit, and gives the largest chunk or subsample that does.
 
 ## When to use it

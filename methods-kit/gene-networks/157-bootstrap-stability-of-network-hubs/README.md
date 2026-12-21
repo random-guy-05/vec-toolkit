@@ -1,7 +1,5 @@
 # Methods Kit 157 — Hub genes: centrality measures and their bootstrap stability
 
-**Area** Gene networks · **Kind** build · **Dependencies** NumPy
-
 Measure degree and eigenvector centrality and estimate how often each feature ranks as a hub after resampling observations. The example includes one planted highly connected feature.
 
 **Background** Bonacich, Journal of Mathematical Sociology, 1972, described eigenvector centrality. Efron, Annals of Statistics, 1979, introduced the bootstrap.

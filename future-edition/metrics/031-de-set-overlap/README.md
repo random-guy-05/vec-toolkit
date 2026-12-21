@@ -1,7 +1,5 @@
 # Toolkit 031 — DE gene-set overlap: ceiling, chance level and threshold flips
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A DE gene set built with a hard effect threshold is unstable for genes whose true effect sits near the threshold. This item measures the overlap (Jaccard, F1, precision, recall) between a truth set and the sets a perfect model, an inflating model, a shrinking model and a random guess would produce, and shows which genes flip.
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition. Only the effect threshold is used here; the tool's header notes that the official DE call may also require a statistical test.

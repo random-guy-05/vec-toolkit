@@ -1,7 +1,5 @@
 # Toolkit 036 — Cell-state composition distance (Jensen-Shannon) and its resolution floor
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Comparing predicted and true cell-state proportions with a Jensen-Shannon (JS) divergence has a floor: two finite samples from the same composition do not give zero, and the floor rises as states are split more finely. This item shows how the number of states K decides whether a real composition shift can be seen.
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition of any composition metric.

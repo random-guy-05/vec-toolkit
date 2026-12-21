@@ -1,7 +1,5 @@
 # Methods Kit 056 — Differential abundance on kNN neighbourhoods
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example tests sample-level cell frequencies in overlapping neighbourhoods of a cell graph. It shows how changes localised to one end of a state can be diluted in whole-cluster comparisons.
 
 **Background:** Neighbourhood differential abundance, Dann et al., Nature Biotechnology 2022 (Milo). Spatial FDR weighting, Lun, Richard & Marioni, Nature Methods 2017. This example implements the core ideas in NumPy.

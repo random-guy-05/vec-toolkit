@@ -1,7 +1,5 @@
 # Toolkit 185 — Reading a scRNA counts matrix: depth, detection and where the zeros come from
 
-**Area:** onboarding · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 A single-cell RNA counts matrix is mostly zeros, and cells differ several-fold in total counts. Newcomers often read the zeros as "gene off" and the depth differences as biology. This item shows, on synthetic negative-binomial counts, that genes detected per cell tracks depth and that the zero fraction of each gene is largely predicted by sampling at that gene's mean.
 
 ## When to use it

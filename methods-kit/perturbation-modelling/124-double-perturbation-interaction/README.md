@@ -1,7 +1,5 @@
 # Methods Kit 124 — Additive versus epistatic double perturbations: fitting the interaction term
 
-**Area:** Perturbation modelling · **Kind:** build · **Runtime:** <1 s · **Dependencies:** NumPy
-
 When two genes are perturbed together, the response is either the sum of the two single responses or something else. This item fits d_AB = c1 d_A + c2 d_B over genes and reads the genetic interaction from the coefficients and the residual, with bootstrap standard errors from resampling genes.
 
 **Background:** a minimal NumPy implementation of the per-pair regression used to characterise genetic interactions in combinatorial Perturb-seq (Norman et al., Science 2019). It is not their full analysis.

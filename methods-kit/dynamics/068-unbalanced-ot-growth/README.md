@@ -1,7 +1,5 @@
 # Methods Kit 068 — Unbalanced optimal transport with growth rates between time points
 
-**Area:** Trajectories, velocity and fate · **Kind:** build · **Runtime:** ~3 s · **Dependencies:** NumPy
-
 Optimal transport links cells sampled at one time point to cells at the next by moving mass as cheaply as possible. If one state divides faster than another, balanced transport cannot represent it, because each ancestor must send out exactly its own mass. Unbalanced transport softens the marginal constraints, and the mass an ancestor ends up sending is an estimate of its growth. This item implements entropic unbalanced transport with a separate penalty on each side and shows which penalty setting recovers a planted growth difference.
 
 **Background:** Entropic unbalanced optimal transport and its scaling algorithm, Chizat, Peyré, Schmitzer & Vialard, Mathematics of Computation 2018; applied to developmental time courses with growth in Waddington-OT, Schiebinger et al., Cell 2019. This is a minimal NumPy implementation of the idea, not the published software.

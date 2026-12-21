@@ -1,7 +1,5 @@
 # Methods Kit 041 — Louvain modularity optimisation from scratch
 
-**Area:** Clustering and annotation · **Kind:** build · **Runtime:** <10 s · **Dependencies:** NumPy
-
 This example clusters a weighted cell graph by optimising modularity. A ring of cliques shows how changing the resolution can recover smaller connected groups.
 
 **Background:** Louvain community detection, Blondel et al., Journal of Statistical Mechanics 2008. The modularity resolution limit was formalised by Fortunato & Barthélemy, PNAS 2007. This example implements the core ideas in NumPy.

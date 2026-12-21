@@ -1,7 +1,5 @@
 # Toolkit 028 — Occupancy Dice depends on voxel size and grid origin
 
-**Area:** Metric reimplementations and their behaviour · **Kind:** teach · **Runtime:** <1 s · **Dependencies:** NumPy
-
 Occupancy Dice scores how much two cell clouds fill the same voxels. The answer depends on the voxel size, and for fine voxels two independent samples of the same shape barely overlap. This item sweeps the voxel size, averages over random grid origins, and shows where the metric can tell a wrong shape from a right one.
 
 This is an illustrative reimplementation; check veckit (github.com/aristoteleo/veckit) for the official definition.
