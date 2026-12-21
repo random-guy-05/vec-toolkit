@@ -1,8 +1,6 @@
 # VEC Cohort Audit
 
-An offline, metadata-only cohort profile for comparing released training AnnData files across stages, conditions, batches, or embryos. It helps a participant notice a missing metadata column, an unrepresented cell label, a sample with very few cells, or a large shift in observed label proportions before building a model.
-
-The audit reads AnnData observation metadata and observation names only. It opens each file in backed read mode and does not load the expression matrix or spatial coordinates. It never downloads data, guesses which split a file belongs to, or decides whether a shift is biologically correct.
+Compare cell counts, missing labels and label proportions across stages, conditions, batches or embryos. The audit reads observation names and metadata from local AnnData files in backed mode. Expression and spatial coordinates stay on disk.
 
 ## Install
 

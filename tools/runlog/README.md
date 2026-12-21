@@ -1,16 +1,6 @@
 # VEC RunLog
 
-A small, append-only provenance ledger for VEC experiments and submission artifacts.
-
-The useful question after a promising local score is often not "what model was this?" but:
-
-- which exact file was scored?
-- what command produced it?
-- which Git commit was checked out?
-- what was the artifact SHA-256?
-- did the file change after it was logged?
-
-RunLog records those facts in JSONL and can render a human-readable Markdown table or re-hash every artifact later.
+Append the command, Git commit, board and artifact hash to a JSONL file. Render the log as a Markdown table or verify that the files still match their recorded hashes.
 
 ## Usage
 

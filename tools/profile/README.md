@@ -1,6 +1,6 @@
 # VEC Profile
 
-A small process-tree profiler for planning local VEC scoring runs.
+Measure runtime and peak memory across the process tree of a trusted local command. The profiler does not read Challenge data.
 
 ```bash
 pip install -e .
@@ -20,12 +20,6 @@ For each run it records:
 - bounded stdout/stderr tails.
 
 The summary reports median/min/max runtime and peak memory.
-
-## Why
-
-Task, gene width, cell count and metric choice can change local scoring cost sharply. Profiling one representative command before launching a large checkpoint sweep is cheaper than discovering a RAM limit halfway through it.
-
-VEC Profile works with any trusted local command and reads no Challenge data itself.
 
 ## Safety / implementation
 

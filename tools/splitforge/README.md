@@ -1,10 +1,6 @@
 # VEC SplitForge
 
-**Build task-shaped pseudo-validation splits without accidentally leaking official held-out data.**
-
-`veckit` can score any prediction against a local target you provide, but that makes local evaluation only as good as the holdout you design. SplitForge turns a small manifest of released/local stages into reproducible pseudo-holdout recipes and audits the manifest against the current P2/P3 held-out restrictions.
-
-It **does not copy data** and **does not know hidden answers**. It writes fold metadata, training-file lists, and the exact local `veckit` command to use after your model generates `prediction.h5ad`.
+Build local holdouts from a manifest of available stages. SplitForge checks P2/P3 restrictions and writes fold metadata, training paths and a `veckit` command for `prediction.h5ad`. It leaves the data in place.
 
 ## What it can forge
 

@@ -1,29 +1,10 @@
 # VEC BatchRank
 
-**Batch model selection for the Virtual Embryo Challenge.** Score many candidate `.h5ad` predictions with [`veckit`](https://github.com/aristoteleo/veckit), measure seed sensitivity, reproduce the published validation-board aggregate when applicable, identify Pareto-optimal candidates, and produce a decision-ready report.
+Rank local H5AD predictions across multiple [veckit](https://github.com/aristoteleo/veckit) seeds. Supply files, directories or globs. Use published anchors for supported validation boards or rank candidates relative to each other.
 
-> Independent community tool. Not an official Virtual Embryo Challenge package and not affiliated with the organizers.
+BatchRank reports the Pareto frontier and a configurable stability score (`mean − λ × SD`). Only primary metrics affect selection. The full results go to `scores_long.csv`. By default, failed candidates are logged and unchanged candidate/seed pairs are cached.
 
-## Why
-
-`veckit` answers: **how does this prediction score against a local target?**
-
-VEC BatchRank answers the next development question: **I have 5–100 checkpoints / methods / hyperparameter settings; which one should I trust?**
-
-This matters especially in the final test phase, where the Challenge rules currently allow only **two official submissions per board for the whole phase**. BatchRank does not touch hidden data; it only uses files you explicitly provide.
-
-## Features
-
-- Batch-discover `.h5ad` candidates from files, directories, or globs.
-- Run the canonical `veckit.score(...)` Python API across multiple scorer seeds.
-- **Official validation-score reproduction** for currently published boards using the organizers' hyperbolic skill transform, anchors, and metric weights.
-- **Candidate-relative consensus ranking** when an official board/anchor set is not appropriate.
-- Mean, SD, minimum, maximum, and a configurable **robust score** (`mean - λ·SD`).
-- **Pareto frontier** across the official primary metrics.
-- Preserves every `veckit` metric in `scores_long.csv`; only official primary metrics enter selection scores.
-- Incremental cache so interrupted or expanded tournaments do not rescore unchanged candidate/seed combinations.
-- Continues past individual failed candidates by default and records errors.
-- CSV, JSON, Markdown, and terminal outputs.
+Independent community tool. It scores only the files you supply.
 
 ## Install
 

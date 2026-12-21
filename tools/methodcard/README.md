@@ -1,8 +1,6 @@
 # VEC MethodCard
 
-A structured, hash-backed reproducibility record for VEC methods.
-
-Instead of maintaining a prose methods note and a separate pile of artifact hashes, VEC MethodCard keeps one JSON source of truth and renders a readable Markdown card.
+Record the method and artifact hashes in one JSON file, then render the record as Markdown.
 
 ## Workflow
 

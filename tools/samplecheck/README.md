@@ -1,8 +1,6 @@
 # VEC SampleCheck
 
-The official VEC documentation says cell count is a **sample size, not a scored biological quantity**, and that the heaviest metrics subsample roughly 1,500-2,000 cells. `vec-samplecheck` lets a team verify that statement on its own model output before choosing how many generated cells to export.
-
-It deterministically downsamples one prediction to several candidate sizes, scores each subsample with `veckit` across one or more seeds, and reports metric mean/SD by cell count.
+Downsample one prediction to several cell counts and compare the mean and standard deviation of each `veckit` metric across seeds. The heaviest metrics subsample roughly 1,500–2,000 cells.
 
 ## Example
 

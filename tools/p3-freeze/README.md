@@ -1,8 +1,6 @@
 # VEC P3 Freeze
 
-P3 changes the cost of a mistake: the current rules allow **two official submissions per board for the whole final phase**, each scored immediately and not withdrawable.
-
-`vec-p3-freeze` creates an immutable local submission bundle for those scarce slots. It does not choose models or score them; it prevents "wrong file", "file changed after selection", and "which slot was this?" mistakes.
+Freeze a local copy of a prediction, record its hash and track the submission slot. The P3 rules allowed two submissions per board. Each was scored immediately and could not be withdrawn.
 
 ## Usage
 

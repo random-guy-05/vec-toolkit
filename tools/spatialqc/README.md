@@ -1,8 +1,6 @@
 # VEC SpatialQC
 
-**Pre-submission geometry diagnostics for Task 2 / Task 3 prediction clouds.**
-
-A T2/T3 H5AD can satisfy the basic coordinate contract while still containing a degenerate point cloud: all points on a line, huge exact duplication, extreme anisotropy, or severe radial outliers. SpatialQC detects those obvious export/model failures without comparing to hidden data.
+Check T2 and T3 coordinates for duplicate points, nearly one-dimensional clouds, extreme anisotropy and radial outliers.
 
 ## Checks
 

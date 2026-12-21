@@ -1,6 +1,6 @@
 # VEC EnvCheck
 
-A dependency-light first diagnostic for "why doesn't the VEC tooling run on this machine?"
+Check whether the local Python environment has the dependencies required by the VEC tools.
 
 ```bash
 pip install -e .

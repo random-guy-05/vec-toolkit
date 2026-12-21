@@ -1,8 +1,6 @@
 # VEC Score Delta
 
-Compare two `veckit` result JSON files without misreading metric direction.
-
-VEC metrics do **not** all move the same way:
+Compare two `veckit` JSON files. The direction of improvement depends on the metric.
 
 - higher is better: `de_score`, `de_direction`, `occupancy_dice`;
 - lower is better: `mmd_u`, `variogram`, `d2_shape`, `neighborhood_mmd`;

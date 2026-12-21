@@ -1,8 +1,6 @@
 # VEC Slim
 
-`vec-slim` rewrites a VEC prediction into a **compact conservative AnnData representation that preserves what the current scorer reads**.
-
-The official contract says the scorer uses `.X`, `var_names`, and for T2/T3 the first three columns of `obsm["spatial_3D"]`. Submitted cell-type labels are ignored. Experiment files often carry PCA/UMAP embeddings, layers, raw counts, large `uns`, extra `obs` metadata, and float64 arrays that add upload/storage cost without changing the score.
+Reduce an H5AD prediction to the fields the scorer reads. Keep `.X`, `var_names` and, for T2/T3, the first three columns of `obsm["spatial_3D"]`. Removing unused embeddings, layers and metadata can help meet the 1,200 MB upload limit.
 
 ## Quick start
 
@@ -22,11 +20,6 @@ The tool:
 - prints before/after bytes and reduction percentage.
 
 This is not a validator. Run the official/local format checker after slimming too.
-
-## Why useful
-
-The Challenge caps a prediction file at 1200 MB, and Task 1 can be especially large. Slimming also makes final-artifact hashing, uploads, backups and reproducibility bundles cheaper.
-
 
 ## Safety notes
 

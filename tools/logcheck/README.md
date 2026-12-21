@@ -1,8 +1,6 @@
 # VEC LogCheck
 
-A small pre-submission guardrail for a gap the official structural validator cannot close: **raw counts are finite and non-negative, so they can pass format validation and then be scored as if they were log-normalized**.
-
-`vec-logcheck` inspects the value distribution in `.X` and reports whether a file looks like raw integer counts, a suspiciously count-like matrix, or a matrix that is not obviously raw. It is deliberately a **heuristic**, not a proof of normalization.
+Raw counts can pass format validation and still be scored as log-normalized expression. `vec-logcheck` flags count-like values in `.X`. A clean result cannot confirm normalization.
 
 ## Quick start
 
@@ -35,10 +33,6 @@ The heuristic uses a deterministic cell sample and measures:
 - zeros, non-finite values, and negatives.
 
 A high integer fraction plus large counts is strong evidence for raw counts. A log-normalized matrix can still contain many integer-looking zeros/ones, so LogCheck never labels a matrix "definitely normalized".
-
-## Why it is distinct
-
-The existing VEC validators correctly check shape, genes, finiteness, non-negativity, coordinates, and cell bounds. They cannot infer the semantic scale of `.X`. LogCheck targets that exact documented blind spot.
 
 ## Exit codes
 

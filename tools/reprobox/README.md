@@ -1,8 +1,6 @@
 # VEC ReproBox
 
-**A tested VEC container environment you can start before debugging Python packaging.**
-
-ReproBox packages the public local scorer and the standard scientific Python stack into a Docker image and VS Code devcontainer. The scorer is pinned to **`veckit==0.1.2`**, the current PyPI release in the 2026-10-05 source snapshot. The Python base image is also pinned by digest, and every build records its exact resolved Python packages inside the image.
+Run `veckit==0.1.2` in Docker or a VS Code dev container. The image pins the Python base by digest and records the resolved package versions.
 
 ## Fastest path
 

@@ -1,8 +1,6 @@
 # VEC Replicate Range
 
-**A small, offline report for seeing how Task 3 scores vary across the two biological validation replicates.**
-
-Task 3's Gata4 validation target has two biological replicates. The Challenge reports the same prediction against each replicate and publishes their score difference. That difference is useful context when two methods are close: it shows how much the comparison moves across these two embryos. This tool turns a hand-prepared score table into a compact, paired report.
+Compare Task 3 Gata4 scores for the same prediction across the two validation embryos. The report runs offline from a table of paired scores.
 
 ## What it does
 

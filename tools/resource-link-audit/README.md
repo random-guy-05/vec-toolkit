@@ -1,6 +1,6 @@
 # VEC Resource Link Audit
 
-A small, polite command-line link checker for the public Virtual Embryo Challenge resource catalog or another JSON list of public URLs. It helps resource maintainers find links that return clear missing-page responses while distinguishing those from sites that block automated checks or are temporarily unavailable.
+Check a JSON list of public URLs. The checker records redirects and distinguishes missing pages from blocked requests and temporary failures.
 
 The checker makes one HEAD request per HTTP(S) link, with a small byte-range GET only when the server does not support HEAD. It does not crawl pages, follow links found inside them, authenticate, or retry failures. Redirects are followed and both source and final destinations are recorded.
 

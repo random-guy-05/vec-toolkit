@@ -1,27 +1,9 @@
 # VEC Diff
 
-**Scorer-aware diff for Virtual Embryo Challenge `.h5ad` predictions.**
+Compare two H5AD predictions after casting expression to `float32`. A change in compression or metadata can change the file hash without affecting the score.
 
-`sha256sum` tells you two submission files differ. VEC Diff tells you **whether they differ in content the VEC scorer actually uses, and how**.
+This independent community tool checks the following properties.
 
-> Independent community tool. Not an official Virtual Embryo Challenge validator or scorer and not affiliated with the organizers.
-
-## Why
-
-Late in model development, directories often contain variants such as:
-
-```text
-best.h5ad
-best_fixed.h5ad
-best_v2.h5ad
-best_v2_final.h5ad
-```
-
-A byte diff is not enough. Two files may differ only in `uns`, compression, cell row order, or coordinate frame, while another pair may have nearly identical pseudobulk expression but a different single-cell distribution or expression-to-position coupling.
-
-VEC Diff follows the current VEC submission semantics:
-
-- Expression is compared after `float32` casting, matching the scorer contract.
 - Gene sets/order are audited explicitly.
 - T1 cell row order is treated as irrelevant to distributional scoring.
 - T2/T3 preserve the **pairing between each expression row and its own first three `spatial_3D` coordinates**.

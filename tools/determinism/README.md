@@ -1,8 +1,6 @@
 # VEC Determinism
 
-**Does your export pipeline actually produce the same scorer-relevant prediction twice?**
-
-File hashes alone are too strict for H5AD reproducibility: HDF5 metadata can change bytes without changing the prediction. VEC Determinism runs an exporter repeatedly and checks two levels:
+Run an exporter repeatedly and compare both the files and the arrays used for scoring. HDF5 metadata can change the first comparison without affecting the second.
 
 1. **byte identity** — SHA-256 of each output file;
 2. **scorer-content identity** — float32 expression, ordered gene names, and for T2/T3 the first three `spatial_3D` columns.
