@@ -151,7 +151,7 @@ Human Team entrants can skip this section.
 
 The Agent Team follows the same benchmark but must show that the submitted result came from the autonomous agent run. Current rules require at least two evidence types before an Agent submission is scored, and prize eligibility requires **trajectory, prompts and harness**.
 
-The upstream toolkit provides an evidence skeleton. Example:
+The upstream toolkit uses the Claude Code CLI to run a task and collect evidence.
 
 ```bash
 # Verify the evidence package on a synthetic stand-in run
@@ -160,7 +160,7 @@ python -m pytest tests/test_evidence.py -q
 # Lock a run without launching it
 python -m vec_agent_evidence lock   --task T3   --prompt vec_agent_evidence/example_prompt.md   --model <model-id>   --data-root ./data   --hours 8
 
-# Real Claude Code run: lock -> run -> postrun
+# Run the T2 heart example and collect evidence
 python -m vec_agent_evidence run   --task T2   --boards T2:heart:val_extrap   --prompt my_prompt.md   --model <model-id>   --data-root ./data   --hours 10   --max-turns 600
 
 # Build upload evidence
