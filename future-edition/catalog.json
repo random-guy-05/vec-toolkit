@@ -9,7 +9,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/001-anchor-linear-calibration",
     "run": "python3 future-edition/validation/001-anchor-linear-calibration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/001-anchor-linear-calibration -p 'test_*.py'",
-    "sha256": "bac78e0895893278b4a29a399c0f2282f64640df76b846a3bb957dd245874b0e"
+    "sha256": "bdf2961ee799b9317db9ef738bcb2c697eb9e468801030dc06cf7bd69160401f"
   },
   {
     "id": "002",
@@ -21,7 +21,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/002-isotonic-calibration",
     "run": "python3 future-edition/validation/002-isotonic-calibration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/002-isotonic-calibration -p 'test_*.py'",
-    "sha256": "5078acaef97b25bc2eb5d1ab4a77c478651f4d175c16b74a67d8a7a7ea52e466"
+    "sha256": "893a43d7a0dd133ed0421a9fe8351b84f3cd089dc94928cfe8656f11936fb1c8"
   },
   {
     "id": "003",
@@ -33,7 +33,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/003-per-metric-calibration",
     "run": "python3 future-edition/validation/003-per-metric-calibration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/003-per-metric-calibration -p 'test_*.py'",
-    "sha256": "68cbc5434c7b6c1c6b04f1ce3e96f9c7cb34ee3d8eb02c52cf3d4fbdbb7c571a"
+    "sha256": "4df3cbe02cb1e0f9a1da69675c16f206ec623f5af429eefcaef4824343b7ce5c"
   },
   {
     "id": "004",
@@ -45,7 +45,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/004-jackknife-plus-intervals",
     "run": "python3 future-edition/validation/004-jackknife-plus-intervals/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/004-jackknife-plus-intervals -p 'test_*.py'",
-    "sha256": "eef9fd3e3e79acca13b7f7726d399dd746cf42e9dfb15f9c9fa3bf97c639e73e"
+    "sha256": "7c2ac515b130f2d1087b8fe2cbf7d2592be6ed58ec1c661b6036a70dfc5727b3"
   },
   {
     "id": "005",
@@ -57,7 +57,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/005-truth-ensemble-choice",
     "run": "python3 future-edition/validation/005-truth-ensemble-choice/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/005-truth-ensemble-choice -p 'test_*.py'",
-    "sha256": "1209fc33f2e7c211d9c0ca248493e9feec61d36454a97a663a7e1d3e8eb6e671"
+    "sha256": "fe579978f3956cabaa8dcb7c04f8dea2c3f930a93d55f031e6462175c087c9ac"
   },
   {
     "id": "006",
@@ -69,7 +69,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/006-proxy-resolution",
     "run": "python3 future-edition/validation/006-proxy-resolution/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/006-proxy-resolution -p 'test_*.py'",
-    "sha256": "fba4bf774063e8c7fd998265e499eecbf5bf2bf87f393d854858abfaf9bcefce"
+    "sha256": "8283ee69fb56a99976cf10cea5cee51ea74f31be8f285bb22aa6f6a3104f414a"
   },
   {
     "id": "007",
@@ -81,7 +81,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/007-proxy-saturation",
     "run": "python3 future-edition/validation/007-proxy-saturation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/007-proxy-saturation -p 'test_*.py'",
-    "sha256": "ffaf2c669dc146ab742890ea622f5c890ed3acb594d19439a81f296390de6128"
+    "sha256": "7ec7cab37c0f08f29a56f754dd07b6b6f060c8cc78395d956198cd4ae3c97e5c"
   },
   {
     "id": "008",
@@ -93,7 +93,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/008-split-half-noise-floor",
     "run": "python3 future-edition/validation/008-split-half-noise-floor/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/008-split-half-noise-floor -p 'test_*.py'",
-    "sha256": "b9753288fe454dcf93db491fcba580f0a6dc3bbf05a076486a0192b23173f9a2"
+    "sha256": "b5d5527b2e695a768be288e710fc0c65553800dde858b1fee572bfa1dc620c24"
   },
   {
     "id": "009",
@@ -105,7 +105,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/009-calibration-drift",
     "run": "python3 future-edition/validation/009-calibration-drift/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/009-calibration-drift -p 'test_*.py'",
-    "sha256": "04d215f2ca1cecef146de1eb69cd24ade56610ae30948b4aa6697be8a46552cd"
+    "sha256": "b9c0f292ff8cd4c3dd9e5f587f3cc770d788526e99ff827b34437ab4328492ea"
   },
   {
     "id": "010",
@@ -117,7 +117,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/010-mmd-trilateration",
     "run": "python3 future-edition/validation/010-mmd-trilateration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/010-mmd-trilateration -p 'test_*.py'",
-    "sha256": "b7b9207a5607ca4db8f9ead29ba8a5255a5bcc024fa35424fefa4e3af31d7eaf"
+    "sha256": "6b84a5e5dd5946b897f02769c8ffaa9fb1d144ee696eba6eb170eae504821cf5"
   },
   {
     "id": "011",
@@ -129,7 +129,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/011-submission-slot-policy",
     "run": "python3 future-edition/validation/011-submission-slot-policy/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/011-submission-slot-policy -p 'test_*.py'",
-    "sha256": "5929f066ffa98bef155e506343e30b4f5bd3d13f4906f9de2f3192a3ba40a622"
+    "sha256": "04326c75210262dedb532fee3ddbeaf39cf2d679217be04d4671d96a2f68c91e"
   },
   {
     "id": "012",
@@ -141,7 +141,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/012-final-pick-portfolio",
     "run": "python3 future-edition/validation/012-final-pick-portfolio/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/012-final-pick-portfolio -p 'test_*.py'",
-    "sha256": "7cf12a1d1f42ec30ebea8fb72bf3f136089d1d252c3518a46f6271a0bcda8d52"
+    "sha256": "bcc4a3c4d70edeacc48b047178ff9cde720f599ba50a35d303b05738709c298a"
   },
   {
     "id": "013",
@@ -153,7 +153,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/013-best-of-n-optimism",
     "run": "python3 future-edition/validation/013-best-of-n-optimism/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/013-best-of-n-optimism -p 'test_*.py'",
-    "sha256": "32134db6320669d78f9bd2fca25894aa088b1f54a9a5d8a13ca90ef7e54569dc"
+    "sha256": "e6bb8205954f8677dfc4784d686aabd9c5fd167f69540bdfe4eff1e826491014"
   },
   {
     "id": "014",
@@ -165,7 +165,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/014-proxy-stacking",
     "run": "python3 future-edition/validation/014-proxy-stacking/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/014-proxy-stacking -p 'test_*.py'",
-    "sha256": "a3596c5e6d97d383db3f02fd8ba5ddb37a00c6a87d418bbb8e1ccfa77b9a9eb9"
+    "sha256": "b7a033ec1479d89137f831e5bcf01e79fa4c97bd03b60c9c3a60b415bcb29850"
   },
   {
     "id": "015",
@@ -177,7 +177,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/015-interpolation-backtest-gap",
     "run": "python3 future-edition/validation/015-interpolation-backtest-gap/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/015-interpolation-backtest-gap -p 'test_*.py'",
-    "sha256": "cf0125089d40ef22a30b27733c2c699a881e60e3cb3d4f73f8028f5cab36c1de"
+    "sha256": "be5248c7632507f000db2c587d09b3f3a8411061fffc1b49d62ac54327dd0063"
   },
   {
     "id": "016",
@@ -189,7 +189,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/016-rolling-origin-backtest",
     "run": "python3 future-edition/validation/016-rolling-origin-backtest/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/016-rolling-origin-backtest -p 'test_*.py'",
-    "sha256": "c2dd6c0b5d12d8be5d05a2abc138d1835dc814664f460fea288155d07a5c7e05"
+    "sha256": "76fa404cde1350a3cf7493c25fa8584fd3c6bfc7c2db25e103d4f9c89273ff5b"
   },
   {
     "id": "017",
@@ -201,7 +201,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/017-lever-interaction-check",
     "run": "python3 future-edition/validation/017-lever-interaction-check/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/017-lever-interaction-check -p 'test_*.py'",
-    "sha256": "03701978e5c6d7f9d1316eab4ed5be356639563cf1d22369fbf2074a0793baaf"
+    "sha256": "218921e31396dc52e09b3d9276a9fda6c940853d568ed074b16c12cb2fa226eb"
   },
   {
     "id": "018",
@@ -213,7 +213,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/018-known-truth-analog",
     "run": "python3 future-edition/validation/018-known-truth-analog/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/018-known-truth-analog -p 'test_*.py'",
-    "sha256": "727af8959772d3e4395e1f9415a342f57c74c5ca5dd67a54471b037f0d044e59"
+    "sha256": "41f1b21f3097f2c60028fcd4d7186def3d5bcf65009a58eb4dbbc6b0aaa2305e"
   },
   {
     "id": "019",
@@ -225,7 +225,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/019-noisy-proxy-calibration",
     "run": "python3 future-edition/validation/019-noisy-proxy-calibration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/019-noisy-proxy-calibration -p 'test_*.py'",
-    "sha256": "9e80c1c762ec2631e1549897c82101edc56d05cbb36233c369251ff8eaddd501"
+    "sha256": "3ec6e54e2f24fcaaf4faa225c3596f887a3096f084a4629c39d0d9c36a3771d8"
   },
   {
     "id": "020",
@@ -237,7 +237,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/validation/020-anchor-selection",
     "run": "python3 future-edition/validation/020-anchor-selection/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/validation/020-anchor-selection -p 'test_*.py'",
-    "sha256": "f3dc67d5bee5992051db5ec283236024554c0c94519f6d28b3a5e8ee09df35bd"
+    "sha256": "fb736361e3ba03f6a4f6c16255861e232dc837401c729c69388b60bc1f915366"
   },
   {
     "id": "021",
@@ -249,7 +249,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/021-mmd-bandwidth-sensitivity",
     "run": "python3 future-edition/metrics/021-mmd-bandwidth-sensitivity/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/021-mmd-bandwidth-sensitivity -p 'test_*.py'",
-    "sha256": "19851b91976776cb66759f213182e5cb092ee4596a842b07adef3f7acc106a15"
+    "sha256": "1ea2f15376ecb9e23543fcf7afb9fb99a6f850673f29d49fa9da3c9cf5bd23b1"
   },
   {
     "id": "022",
@@ -261,7 +261,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/022-mmd-kernel-blind-spots",
     "run": "python3 future-edition/metrics/022-mmd-kernel-blind-spots/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/022-mmd-kernel-blind-spots -p 'test_*.py'",
-    "sha256": "4c9bf8610a7cbd79ed2fd78744c1c16a5cb065f7b35a4ac1ee4ee2bec522987e"
+    "sha256": "8db2e6adddf2618897b4addb71c0998af76f0ec257a72633e4c39b75ad2f25fc"
   },
   {
     "id": "023",
@@ -273,7 +273,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/023-energy-distance-vs-mmd",
     "run": "python3 future-edition/metrics/023-energy-distance-vs-mmd/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/023-energy-distance-vs-mmd -p 'test_*.py'",
-    "sha256": "5a3b653cf80bbeb3241632c020d6f56b571ac472dd0371ff6f510eba9d1c3362"
+    "sha256": "f4542b31874e3eb55c8f802d88c71ddd8447d81e47909d25c513e31bbb516679"
   },
   {
     "id": "024",
@@ -285,7 +285,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/024-gene-scaling-in-kernels",
     "run": "python3 future-edition/metrics/024-gene-scaling-in-kernels/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/024-gene-scaling-in-kernels -p 'test_*.py'",
-    "sha256": "8b6bef81a91725cacd0fa2d4f8c789e23bea96989f3ee6584b676c31f3647781"
+    "sha256": "a752d240fc48c3edcfd675be05654da219d5b5d6927a85ae879d691349e5ba97"
   },
   {
     "id": "025",
@@ -297,7 +297,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/025-sliced-wasserstein-point-clouds",
     "run": "python3 future-edition/metrics/025-sliced-wasserstein-point-clouds/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/025-sliced-wasserstein-point-clouds -p 'test_*.py'",
-    "sha256": "6bd7cdbc3e89c52bbef74e2d547926ace5e53a229565e6fd61f2f4c2b446d2e9"
+    "sha256": "431fc3ef1eaa6751c56da598939d1101433ba1b8d4aa3fb38f77481b1810e2b6"
   },
   {
     "id": "026",
@@ -309,7 +309,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/026-variogram-sill-and-range",
     "run": "python3 future-edition/metrics/026-variogram-sill-and-range/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/026-variogram-sill-and-range -p 'test_*.py'",
-    "sha256": "d611a9bcd51814956f896ac12d12873abf22074edf3c208e696f7dbf9058eb20"
+    "sha256": "cd67b33e8bbbdb63c65a550d7b6ef7892bf53c4d6981d62622bd7961e7739784"
   },
   {
     "id": "027",
@@ -321,7 +321,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/027-d2-shape-distribution",
     "run": "python3 future-edition/metrics/027-d2-shape-distribution/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/027-d2-shape-distribution -p 'test_*.py'",
-    "sha256": "78604223e3872d285de475345f29a2ea30bcbf28e96990f2f6e369e8cd8cf330"
+    "sha256": "cfe3cd313cc56486ea2657a2d7833802601a070360efc0d017e3a42956f02c6f"
   },
   {
     "id": "028",
@@ -333,7 +333,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/028-occupancy-dice-voxel-size",
     "run": "python3 future-edition/metrics/028-occupancy-dice-voxel-size/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/028-occupancy-dice-voxel-size -p 'test_*.py'",
-    "sha256": "4134a92a6a0bd123b730f6fbade0562d08d4375bc2bf284d6aed91cdda30aff0"
+    "sha256": "e1192fb621659aacf2688bbd8a77428d6fd6dc39f7b5a2a7799567c7faf68cfa"
   },
   {
     "id": "029",
@@ -345,7 +345,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/029-radius-neighbourhood-composition",
     "run": "python3 future-edition/metrics/029-radius-neighbourhood-composition/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/029-radius-neighbourhood-composition -p 'test_*.py'",
-    "sha256": "bcb10e0a69b2645983499e1acf78628d8bcce4027a544f7f532a5eb12c3c9799"
+    "sha256": "f2ad0a2fb140cd03ad6c19dcadfbda48377c7c108bae6b36201965cc9d364dd5"
   },
   {
     "id": "030",
@@ -357,7 +357,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/030-de-direction-concordance",
     "run": "python3 future-edition/metrics/030-de-direction-concordance/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/030-de-direction-concordance -p 'test_*.py'",
-    "sha256": "d1deb828c62b3c8840108301752402b98319ed691edad0041927c2023e16c4fc"
+    "sha256": "0be6aff49ad2166c51af9f7f433cb9406579d65d2209d30c2bea432b4980881c"
   },
   {
     "id": "031",
@@ -369,7 +369,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/031-de-set-overlap",
     "run": "python3 future-edition/metrics/031-de-set-overlap/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/031-de-set-overlap -p 'test_*.py'",
-    "sha256": "7e2494f864f0b76186181c0ff77bcaceffa4cab021bbc1f21e7e9d01f40b1442"
+    "sha256": "8da7dd5f11011fc3b0acc13e9fdc11dbd4e3352f50cb37f0a8e116877bf56b78"
   },
   {
     "id": "032",
@@ -381,7 +381,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/032-severity-slope",
     "run": "python3 future-edition/metrics/032-severity-slope/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/032-severity-slope -p 'test_*.py'",
-    "sha256": "449d47514093f0822889ba670a45de6c970038828f47d402be43a0a56b8de9a8"
+    "sha256": "7615c9e8217e7436ad5193c1bd97b6e0ed952c975aef85bf5f72635483772ac5"
   },
   {
     "id": "033",
@@ -393,7 +393,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/033-delta-vs-raw-correlation",
     "run": "python3 future-edition/metrics/033-delta-vs-raw-correlation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/033-delta-vs-raw-correlation -p 'test_*.py'",
-    "sha256": "bea9f84b3e2647cc7bf1a8a8a59cedc0b95e78362237862b15b2250100db4deb"
+    "sha256": "8a077a19d7a4eeff65ee1838b60c79869721bc2ff512c9ce643f5e4f4f735fec"
   },
   {
     "id": "034",
@@ -405,7 +405,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/034-metric-invariance-suite",
     "run": "python3 future-edition/metrics/034-metric-invariance-suite/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/034-metric-invariance-suite -p 'test_*.py'",
-    "sha256": "4745b404c898ec0f02af1e6dcb972f743dc9454fea8be19c197747584c845a61"
+    "sha256": "b2a55894194665e92c93e5f59bbdc9113e30007735a35cb14e7153ea384e0692"
   },
   {
     "id": "035",
@@ -417,7 +417,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/035-gene-covariation-distance",
     "run": "python3 future-edition/metrics/035-gene-covariation-distance/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/035-gene-covariation-distance -p 'test_*.py'",
-    "sha256": "dbfdedc498974567ddb24287e332245d3b737fee476a358872ed0f19a9ae421a"
+    "sha256": "90c588e0bff98b3f9cc2de64546ff8c1e4df3c6f73680dfae309d63fad57f721"
   },
   {
     "id": "036",
@@ -429,7 +429,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/036-composition-js-distance",
     "run": "python3 future-edition/metrics/036-composition-js-distance/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/036-composition-js-distance -p 'test_*.py'",
-    "sha256": "21a311a4f39fb428600f8190f82307187ea559949b38a75d4f1214f18d67f85c"
+    "sha256": "8205a78d069473f6cec40b734c2240e2f56b12ec55e7139b4e257f69ba9647fc"
   },
   {
     "id": "037",
@@ -441,7 +441,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/037-scale-log-ratio-robustness",
     "run": "python3 future-edition/metrics/037-scale-log-ratio-robustness/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/037-scale-log-ratio-robustness -p 'test_*.py'",
-    "sha256": "2bf546575e32cb9893e1a60427764a0da69ff04c4620240b47b6d2856f890ecf"
+    "sha256": "3950264f783cd5484bdbf69755993a0807b729be49fb637e76ac589c7be1cb1f"
   },
   {
     "id": "038",
@@ -453,7 +453,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/038-variance-collapse",
     "run": "python3 future-edition/metrics/038-variance-collapse/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/038-variance-collapse -p 'test_*.py'",
-    "sha256": "7a1366a5ae684584c12e67a431b307b597c95d15ee946fcd7a9383ffc6a91440"
+    "sha256": "88521098f919facf6e6895c2963c373e445198fc0524b4d4b0ef43365f23d057"
   },
   {
     "id": "039",
@@ -465,7 +465,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/039-distribution-precision-recall",
     "run": "python3 future-edition/metrics/039-distribution-precision-recall/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/039-distribution-precision-recall -p 'test_*.py'",
-    "sha256": "819b5600e69920b2690f5a8c62169478cfe0780fcae93c66a7a2dbce794c4ee7"
+    "sha256": "e5ba810686b48193d9784720887e81f018eb7c676e26a1f9ac64671544a3bffb"
   },
   {
     "id": "040",
@@ -477,7 +477,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/metrics/040-metric-response-curves",
     "run": "python3 future-edition/metrics/040-metric-response-curves/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/metrics/040-metric-response-curves -p 'test_*.py'",
-    "sha256": "1c6fd37f44952d5fb8702476104e282f361d8769e52b72bf166693f096da062d"
+    "sha256": "d4653023c444dfbf77c9df3a6912f02689d0d5877cacb726aee3a5efd93d930d"
   },
   {
     "id": "041",
@@ -489,7 +489,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/041-fixed-seed-subsample-predictability",
     "run": "python3 future-edition/benchmark-design/041-fixed-seed-subsample-predictability/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/041-fixed-seed-subsample-predictability -p 'test_*.py'",
-    "sha256": "f2602f489957100f2f6e7727644ce706af6ae18e5d1104a4f53adb9603d1d7fc"
+    "sha256": "baa8ba42bf95fe83322b2b80a950c13b5e31b801f5027bddfb611fab648d0b7f"
   },
   {
     "id": "042",
@@ -501,7 +501,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/042-lattice-metric-ties-and-reveals",
     "run": "python3 future-edition/benchmark-design/042-lattice-metric-ties-and-reveals/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/042-lattice-metric-ties-and-reveals -p 'test_*.py'",
-    "sha256": "7583a9f1373f90ff2f1050ef33da263ee976eb664b79f88fc344b57b42bceac9"
+    "sha256": "1a1c42ac7f8fbe956fd82fbe37f0e5b25ac9fedaa1f1512f3855deff4110edd2"
   },
   {
     "id": "043",
@@ -513,7 +513,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/043-ceiling-cap-saturation",
     "run": "python3 future-edition/benchmark-design/043-ceiling-cap-saturation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/043-ceiling-cap-saturation -p 'test_*.py'",
-    "sha256": "3be2eb7167e63cc7a2cd300645daf21db2a3d280aadb85c232d967edfc4dc0f9"
+    "sha256": "c2883c336cb58687bc399a1eac44f068e8acb66ed4906e9f7878808f0150190c"
   },
   {
     "id": "044",
@@ -525,7 +525,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/044-upload-size-and-truncation-policy",
     "run": "python3 future-edition/benchmark-design/044-upload-size-and-truncation-policy/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/044-upload-size-and-truncation-policy -p 'test_*.py'",
-    "sha256": "6e99da6a933b3b52bd90c114b130a39ddbb64901ab4fbf5f0e4c371bdb1fa778"
+    "sha256": "2bc00b7b7fdc021ace798e0a824e5c91cae6647a978d8a19621311e1ccd86ef9"
   },
   {
     "id": "045",
@@ -537,7 +537,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/045-per-metric-reveal-leak",
     "run": "python3 future-edition/benchmark-design/045-per-metric-reveal-leak/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/045-per-metric-reveal-leak -p 'test_*.py'",
-    "sha256": "0f857ee93a1e85ed51b34f6d88e4439933132feb5768ccfdeebb740ec2eba247"
+    "sha256": "7da1962db34bb1f3574bf1be3844afa70519ce41e278b25b057e993f186d1513"
   },
   {
     "id": "046",
@@ -549,7 +549,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/046-quota-boosting-attack",
     "run": "python3 future-edition/benchmark-design/046-quota-boosting-attack/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/046-quota-boosting-attack -p 'test_*.py'",
-    "sha256": "82a63c2c758a3c0e91f4471072295ccfe9926206a0a065b20f0ced061789fe58"
+    "sha256": "6d5727466bfa7933df260fac9103bd0c576ca13ff87ef9a876011882cfba6e8d"
   },
   {
     "id": "047",
@@ -561,7 +561,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/047-public-private-split-fraction",
     "run": "python3 future-edition/benchmark-design/047-public-private-split-fraction/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/047-public-private-split-fraction -p 'test_*.py'",
-    "sha256": "e2bb7fc4f0acc5fda542b59e07da1451af5dc00fcbc86a1a3d970dbfcd75365d"
+    "sha256": "e76c072ad943bd89fa7ee7ab72d2825393b00b584be8b826d0ed573227488de4"
   },
   {
     "id": "048",
@@ -573,7 +573,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/048-degenerate-submission-sanity-suite",
     "run": "python3 future-edition/benchmark-design/048-degenerate-submission-sanity-suite/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/048-degenerate-submission-sanity-suite -p 'test_*.py'",
-    "sha256": "52e75713e4809413f661f123ea38cf9b13be54517cbd0b63f2e0e541208a5611"
+    "sha256": "5f5af6c687a1a8dca0aa32e504d166f35507ed656077732d9fbd841c5966b893"
   },
   {
     "id": "049",
@@ -585,7 +585,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/049-hackability-monotonicity-probes",
     "run": "python3 future-edition/benchmark-design/049-hackability-monotonicity-probes/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/049-hackability-monotonicity-probes -p 'test_*.py'",
-    "sha256": "d5ca2144019631740fd331f4c2c472ab994e9059054b288b0b2ebd8e1fe1f63b"
+    "sha256": "0692ca3f7f57a5d956c2e0ff1530309c14b8fa609d406f04f788afb16b94e57a"
   },
   {
     "id": "050",
@@ -597,7 +597,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/050-coordinate-frame-policy",
     "run": "python3 future-edition/benchmark-design/050-coordinate-frame-policy/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/050-coordinate-frame-policy -p 'test_*.py'",
-    "sha256": "d745c279b3c29cd64ee020cad2dd17430ba132270ac8e25a51b6e5815dd99a84"
+    "sha256": "557c07ee4d067a0f6ee20fad944b0cde1438bd30a8b8bf1e202ddf859a2024bd"
   },
   {
     "id": "051",
@@ -609,7 +609,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/051-scorer-noise-repeat-averaging",
     "run": "python3 future-edition/benchmark-design/051-scorer-noise-repeat-averaging/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/051-scorer-noise-repeat-averaging -p 'test_*.py'",
-    "sha256": "b00b6ecb51860a1175d2887e08e6bb001f015971c8f63086208666a83001371b"
+    "sha256": "e18fb5b81e3fa00f292d1e0dbaac789efddf2bd2fb228bbb25632322b41ae9ba"
   },
   {
     "id": "052",
@@ -621,7 +621,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/052-tie-breaking-rules",
     "run": "python3 future-edition/benchmark-design/052-tie-breaking-rules/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/052-tie-breaking-rules -p 'test_*.py'",
-    "sha256": "b57caf066769d878b8e194533adbfd47435c279a74e791fc26a8009a71c1f81f"
+    "sha256": "0d3745d634cdd6285a20bce43899d2cb93c231be800c2d35cc3e4054afbfd3ee"
   },
   {
     "id": "053",
@@ -633,7 +633,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/053-truth-collection-size-planning",
     "run": "python3 future-edition/benchmark-design/053-truth-collection-size-planning/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/053-truth-collection-size-planning -p 'test_*.py'",
-    "sha256": "716bfc1732111f0a9eb4196f298c984201c427ce82bc4aeb8aec3b93ea0d618e"
+    "sha256": "1e94ab5f1ad5fcc005158ae782678ddfc5956d2023f3b8ed7cc9c95155e7132e"
   },
   {
     "id": "054",
@@ -645,7 +645,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/054-ladder-mechanism",
     "run": "python3 future-edition/benchmark-design/054-ladder-mechanism/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/054-ladder-mechanism -p 'test_*.py'",
-    "sha256": "4f4b83bb07af965bf1baf80268748bed465872d3292b66e000cae6f2264d75e0"
+    "sha256": "79a43325218977ac8d6428fe04f739b38773d00e20d09971aa13893d577e2aae"
   },
   {
     "id": "055",
@@ -657,7 +657,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/055-score-rounding-defence",
     "run": "python3 future-edition/benchmark-design/055-score-rounding-defence/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/055-score-rounding-defence -p 'test_*.py'",
-    "sha256": "9b5d6c4ae40025814c2522f8001c79ce3e188fe05333af76d4eaba06d85e047d"
+    "sha256": "44b427665c64c391976ca45ee0d378f60aa05f4d0833f683a1469b3ad0902d7d"
   },
   {
     "id": "056",
@@ -669,7 +669,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/056-thresholdout-reusable-holdout",
     "run": "python3 future-edition/benchmark-design/056-thresholdout-reusable-holdout/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/056-thresholdout-reusable-holdout -p 'test_*.py'",
-    "sha256": "dd956d0c553bca07bd06d74c6aec74e94b98f238d683e8c4795e89e3ff01e008"
+    "sha256": "e98b6760e03f205ec0d8159163b72936fe2d019343c5ae0e062fd0167725a076"
   },
   {
     "id": "057",
@@ -681,7 +681,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/057-gene-panel-mismatch-policy",
     "run": "python3 future-edition/benchmark-design/057-gene-panel-mismatch-policy/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/057-gene-panel-mismatch-policy -p 'test_*.py'",
-    "sha256": "01e96730247a75a397c2df2e9f96772dce72392365ac8ae8e10ca4fbca99d7aa"
+    "sha256": "740370e942fbc55b75ccc3450911cfb28c5151c2ebfd981c0b3154f863f0aefd"
   },
   {
     "id": "058",
@@ -693,7 +693,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/058-versioned-scorer-regression",
     "run": "python3 future-edition/benchmark-design/058-versioned-scorer-regression/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/058-versioned-scorer-regression -p 'test_*.py'",
-    "sha256": "bd5a1a2b9588ab72205b902d58a6048c94afbd6178c7615fc907ab3d1c4464ec"
+    "sha256": "e3a3869b046206949e250469fd69f10d85f064fc2dfa39067c96d4f66a4f5296"
   },
   {
     "id": "059",
@@ -705,7 +705,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/059-anchor-choice-rank-effects",
     "run": "python3 future-edition/benchmark-design/059-anchor-choice-rank-effects/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/059-anchor-choice-rank-effects -p 'test_*.py'",
-    "sha256": "478c4d975da089d1b7e25096ce3d70a90802cde9583d67043b626d27463c7b4c"
+    "sha256": "e1b40cd84caa17515ca7064019ca505f4cfb1e3755eee05d22b624da9b371ec9"
   },
   {
     "id": "060",
@@ -717,7 +717,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/benchmark-design/060-robust-metric-aggregation",
     "run": "python3 future-edition/benchmark-design/060-robust-metric-aggregation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/benchmark-design/060-robust-metric-aggregation -p 'test_*.py'",
-    "sha256": "f4870d3b18cc39fd4ecf1b9fad758e1382398d65b0e9a965db9af7fb91e40f9e"
+    "sha256": "2c5cbf5cb41d55382ac70aec05b9396e57a01adf76f5f039f0c50bc7c9918ffb"
   },
   {
     "id": "061",
@@ -729,7 +729,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/061-rank-stability-bootstrap",
     "run": "python3 future-edition/leaderboard/061-rank-stability-bootstrap/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/061-rank-stability-bootstrap -p 'test_*.py'",
-    "sha256": "fcbf6cbcbcee76d4c5f6c921b34bc2ee3461097fa916da6848a9413a0941b0c6"
+    "sha256": "dda91fe2ea57003465e39b8a9ab226e4fe0e508bfc7ddf148653202da38fa78b"
   },
   {
     "id": "062",
@@ -741,7 +741,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/062-exact-tie-rarity",
     "run": "python3 future-edition/leaderboard/062-exact-tie-rarity/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/062-exact-tie-rarity -p 'test_*.py'",
-    "sha256": "14f072878ae4c8dc81e926f81988f3e07e38be2cce2ed37894f3be57553ac6e9"
+    "sha256": "ab8460d903867e5eab002949d16c208467345aee2a9546726cf607f901001c3a"
   },
   {
     "id": "063",
@@ -753,7 +753,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/063-tie-base-rate",
     "run": "python3 future-edition/leaderboard/063-tie-base-rate/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/063-tie-base-rate -p 'test_*.py'",
-    "sha256": "9d61a3e9243ec5e6b06d2a4ae1c15d65797692b7c187e4914b018dc50a38827b"
+    "sha256": "47ba02a76f3aa60fd73bea1d45da85866bebd956fa6b8c0d5dd1d388b3280054"
   },
   {
     "id": "064",
@@ -765,7 +765,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/064-submission-cadence",
     "run": "python3 future-edition/leaderboard/064-submission-cadence/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/064-submission-cadence -p 'test_*.py'",
-    "sha256": "49908215d1b79c28e0a6db385a68903b20bae0a850b9e507a5f604c2e34d3d04"
+    "sha256": "966941742650a033270c82aa37c56b7cebd8b917d253c88f687fecf670ebbc73"
   },
   {
     "id": "065",
@@ -777,7 +777,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/065-model-name-templates",
     "run": "python3 future-edition/leaderboard/065-model-name-templates/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/065-model-name-templates -p 'test_*.py'",
-    "sha256": "18ff52ec9e0cb754269144adf4bb25d8ec61d209e142aa6eb9d4ac7629567f58"
+    "sha256": "d7d069b852eae0f56c32b57d737d02e8a4c9af70fba2a892051b27cd21dd94ff"
   },
   {
     "id": "066",
@@ -789,7 +789,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/066-single-metric-probe",
     "run": "python3 future-edition/leaderboard/066-single-metric-probe/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/066-single-metric-probe -p 'test_*.py'",
-    "sha256": "ab91a16b27a23e2cee5b786a25dbc3c5deb8eab06e04468ebda2b258450d50d9"
+    "sha256": "14175457b2d80ea2017aa5ee70e33d06bfe5d5967521712082421d6f056c12c9"
   },
   {
     "id": "067",
@@ -801,7 +801,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/067-row-copy-late-jump",
     "run": "python3 future-edition/leaderboard/067-row-copy-late-jump/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/067-row-copy-late-jump -p 'test_*.py'",
-    "sha256": "64baee6bc345f7ffa873dcef4712d1b449f7f422d5962c0f730ad1d768eb3c42"
+    "sha256": "d6a25102e5f790ae587d89b932ebfd5429d5aff25087cb574b811656e0b89bfa"
   },
   {
     "id": "068",
@@ -813,7 +813,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/068-recipe-vs-account",
     "run": "python3 future-edition/leaderboard/068-recipe-vs-account/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/068-recipe-vs-account -p 'test_*.py'",
-    "sha256": "f19361954de52248511f0f98c99607626116bcb8a4c7d50bbe01649814407010"
+    "sha256": "1f63b3330d61864988e442d6518f3a7541a3e9ff56284329c05b94412ce09fbf"
   },
   {
     "id": "069",
@@ -825,7 +825,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/069-board-rank-aggregation",
     "run": "python3 future-edition/leaderboard/069-board-rank-aggregation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/069-board-rank-aggregation -p 'test_*.py'",
-    "sha256": "31a37fb0feb578e74e6403fd0775d806689fda7e02ac2260afae88daca1963cc"
+    "sha256": "877ca2f80a47730446668851062e3bc76eaac8627aa99856ab0d1f5d5a615906"
   },
   {
     "id": "070",
@@ -837,7 +837,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/070-kendall-tau-boards",
     "run": "python3 future-edition/leaderboard/070-kendall-tau-boards/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/070-kendall-tau-boards -p 'test_*.py'",
-    "sha256": "dcc6d52b0efe87ef9b0d81c040ce48a1c1e0a3adf92be44c26d336b2931bf7c6"
+    "sha256": "e288fd25962fc812b0ccae4696acb92cd958a43fa9568dcb684699ff42bc6d78"
   },
   {
     "id": "071",
@@ -849,7 +849,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/071-snapshot-diff",
     "run": "python3 future-edition/leaderboard/071-snapshot-diff/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/071-snapshot-diff -p 'test_*.py'",
-    "sha256": "7784ea90dae967150f7247c2f905680f40fea754a1c54408386d0a6bfa29b4a7"
+    "sha256": "b5755cfab1a9b9b4579d6d1d1169ce6d38bfd5bd6bfd57aff3d705dae4d7c171"
   },
   {
     "id": "072",
@@ -861,7 +861,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/072-score-trajectory",
     "run": "python3 future-edition/leaderboard/072-score-trajectory/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/072-score-trajectory -p 'test_*.py'",
-    "sha256": "e615d3e8549dc920ccf2a00512dc83b826eb93cc6cb553b602f68ddeb83762fb"
+    "sha256": "c9ed64dcea0359c21f769d05019ac4599eeb31272bd58138b98331d05a969557"
   },
   {
     "id": "073",
@@ -873,7 +873,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/073-best-of-k-inflation",
     "run": "python3 future-edition/leaderboard/073-best-of-k-inflation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/073-best-of-k-inflation -p 'test_*.py'",
-    "sha256": "c4e411ba0f11bacc815abf26f55676c950ff5405ab80f4fe6958033b63e1467a"
+    "sha256": "bf52fc9e309ee37b8a3d8387d1b2d6176cc9b5aebcc4c88b1ea3385000abbcdc"
   },
   {
     "id": "074",
@@ -885,7 +885,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/074-above-baseline-test",
     "run": "python3 future-edition/leaderboard/074-above-baseline-test/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/074-above-baseline-test -p 'test_*.py'",
-    "sha256": "a28a5062f90ada784a166432ef2bc9f5fdbf5e12d605d2ec62f7508abfabc424"
+    "sha256": "5289be3eb64eef82b4e796a9bc7da51d0130e7697d6b6bde7c48a681dfe4f5ad"
   },
   {
     "id": "075",
@@ -897,7 +897,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/075-pareto-front",
     "run": "python3 future-edition/leaderboard/075-pareto-front/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/075-pareto-front -p 'test_*.py'",
-    "sha256": "853578e94232719c599f465ec0bd419764a305855a60e591fe582b3fa87f2906"
+    "sha256": "7386d2de65c7b2212d90b82ca0ddb523689ac01edac91ec6c053726bbb98be1b"
   },
   {
     "id": "076",
@@ -909,7 +909,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/076-evidence-union-find",
     "run": "python3 future-edition/leaderboard/076-evidence-union-find/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/076-evidence-union-find -p 'test_*.py'",
-    "sha256": "d0c2fe812f48c6d66ede0cfac2e772613fd8dd6380225b3a220806281a1dc699"
+    "sha256": "ff45ec5cb0de82bc4b1f87b52d32df4a150fb82bebec33fd9404ef1594e60492"
   },
   {
     "id": "077",
@@ -921,7 +921,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/077-permutation-flag-fpr",
     "run": "python3 future-edition/leaderboard/077-permutation-flag-fpr/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/077-permutation-flag-fpr -p 'test_*.py'",
-    "sha256": "744679c6479266518643553e69c6873739a8709c64c8a17dc967adad4142d28b"
+    "sha256": "d71e656330948cf4e383c7da16134f7dce7328b9fb8cac3c0bfa8e3405351e84"
   },
   {
     "id": "078",
@@ -933,7 +933,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/078-svg-leaderboard-plot",
     "run": "python3 future-edition/leaderboard/078-svg-leaderboard-plot/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/078-svg-leaderboard-plot -p 'test_*.py'",
-    "sha256": "e445072f34aa1427c3ff7711dc93deee03cd5dfaed01f755e66c97698d1f3235"
+    "sha256": "781ecdb5e0cd2b615880ca7dd836267ab99cd42ab950e0b4970acb77b4b7ea13"
   },
   {
     "id": "079",
@@ -945,7 +945,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/079-prize-tier-sensitivity",
     "run": "python3 future-edition/leaderboard/079-prize-tier-sensitivity/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/079-prize-tier-sensitivity -p 'test_*.py'",
-    "sha256": "5c3dfec4eb625ae4b0e836a82ab07e8d0e9f74c60f02cbfe4acd9075194edd4e"
+    "sha256": "00cfd86f2074b1787e012a013bce34a665426cdcc8a44ce488c0d5f29777af11"
   },
   {
     "id": "080",
@@ -957,7 +957,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/leaderboard/080-anonymised-integrity-report",
     "run": "python3 future-edition/leaderboard/080-anonymised-integrity-report/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/leaderboard/080-anonymised-integrity-report -p 'test_*.py'",
-    "sha256": "9f32e29357bef1d0dd7432d5c55c4cd75d71057c7ce8d9c6abfe9429445f8c92"
+    "sha256": "867e23223c7dda2328332024f46b5e61d8b903ea5afebb01c41a4451a465c0ba"
   },
   {
     "id": "081",
@@ -969,7 +969,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/081-submission-array-validator",
     "run": "python3 future-edition/io/081-submission-array-validator/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/081-submission-array-validator -p 'test_*.py'",
-    "sha256": "b4d2fb5421ebc9ce748bf28b7d2e54faf104deb42f3f13407cacb7b6774d8712"
+    "sha256": "f78ef68a9f217f2c925e6daa55e5e033746819cec41a07ac647355a3dd0b5cdb"
   },
   {
     "id": "082",
@@ -981,7 +981,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/082-gene-panel-align",
     "run": "python3 future-edition/io/082-gene-panel-align/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/082-gene-panel-align -p 'test_*.py'",
-    "sha256": "64c273494ef0368609eccde9b5aab39beb5eab0c0925604013c4d4b1664e1e7c"
+    "sha256": "a906b62b7ad118b4745720254b75ed39378286695d7fcb2782a5e58c4722bc73"
   },
   {
     "id": "083",
@@ -993,7 +993,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/083-gene-symbol-normalise",
     "run": "python3 future-edition/io/083-gene-symbol-normalise/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/083-gene-symbol-normalise -p 'test_*.py'",
-    "sha256": "f68bcca1ca58ac8fb557cbbc7aa81847d99f84658db93b470795e3969f2c2647"
+    "sha256": "9359fb8058f425efd4c62ceec9145265f5baf9c0d59ed22579d6f5f4cb4ba200"
   },
   {
     "id": "084",
@@ -1005,7 +1005,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/084-table-schema-validator",
     "run": "python3 future-edition/io/084-table-schema-validator/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/084-table-schema-validator -p 'test_*.py'",
-    "sha256": "ad4374673bf5494110d6b89bd0f91700342991229a56deaa32aa740bdce596d5"
+    "sha256": "4c9aa4a9b73f031a3bc9937204390d15e870521b2290c10e38271929ce5a6553"
   },
   {
     "id": "085",
@@ -1017,7 +1017,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/085-stratified-cell-cap",
     "run": "python3 future-edition/io/085-stratified-cell-cap/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/085-stratified-cell-cap -p 'test_*.py'",
-    "sha256": "8dd2edba3e0f731a20f0f5248c2fa548cfe8e39204b4712ab8a039ba6fe1c03f"
+    "sha256": "13180cf3586ad77c045559f331f6c4b0abbfb293456adc658bc60f67b4743299"
   },
   {
     "id": "086",
@@ -1029,7 +1029,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/086-hash-stable-subsample",
     "run": "python3 future-edition/io/086-hash-stable-subsample/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/086-hash-stable-subsample -p 'test_*.py'",
-    "sha256": "eea0924ff8a81c96e7c4a79e2eca3afaec98b8421831ebacf4a6a4a049bd091b"
+    "sha256": "b1989ed9d2668fee79a16d407f2ad63bb3bfd3e52e7a2718d3d94cbeda1ae6f4"
   },
   {
     "id": "087",
@@ -1041,7 +1041,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/087-precision-downcast",
     "run": "python3 future-edition/io/087-precision-downcast/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/087-precision-downcast -p 'test_*.py'",
-    "sha256": "7fd26f87230b01e1492de7ae9f369adc8573c9b7a5d0c4d110e0e31e483528b4"
+    "sha256": "cc7fc2a023dfbd5618e235c64b4e84daa4a927d8f037d5cecdb03962493c7c80"
   },
   {
     "id": "088",
@@ -1053,7 +1053,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/088-csr-structure-check",
     "run": "python3 future-edition/io/088-csr-structure-check/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/088-csr-structure-check -p 'test_*.py'",
-    "sha256": "3afadc99da64d2735ee6b98d7141018865ec0338c7c5cd6130b4f47b91d6d406"
+    "sha256": "c661aa7275c649c6f6e76fb4a643482cabc99a7082beb6b9cc6c31c9d39e768e"
   },
   {
     "id": "089",
@@ -1065,7 +1065,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/089-coord-unit-detect",
     "run": "python3 future-edition/io/089-coord-unit-detect/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/089-coord-unit-detect -p 'test_*.py'",
-    "sha256": "a0b4b5295fed43619d8be9e8891305a1908d13c44ea6c50c735d8b125fcbb958"
+    "sha256": "b2d4329ad5a4b8d5c5949d6412945b6ef92d2922b59ecc642d44e8e444bfe518"
   },
   {
     "id": "090",
@@ -1077,7 +1077,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/090-expression-state-detect",
     "run": "python3 future-edition/io/090-expression-state-detect/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/090-expression-state-detect -p 'test_*.py'",
-    "sha256": "5f99dfa587dde2fe07219601692b6c139ce37b9eb64313c3b4b3698b22ccce4a"
+    "sha256": "473604f5207ae281a8b16609a212f4f26bd8ec7631ace9cf3a979537150f1160"
   },
   {
     "id": "091",
@@ -1089,7 +1089,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/091-duplicate-cell-detect",
     "run": "python3 future-edition/io/091-duplicate-cell-detect/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/091-duplicate-cell-detect -p 'test_*.py'",
-    "sha256": "6d052295da61ad491a1f2783b8fe5910a05bf47c6484278442b05946e1783b9d"
+    "sha256": "5057970d0fc411702f5b75dd7f3f12b6c9a8bc6542bbd88086781f3ebebea89d"
   },
   {
     "id": "092",
@@ -1101,7 +1101,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/092-stage-label-parse",
     "run": "python3 future-edition/io/092-stage-label-parse/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/092-stage-label-parse -p 'test_*.py'",
-    "sha256": "6db8f386123e42b56bd4922e75fd25191bb44a5d7e36623676a241da0536ccfa"
+    "sha256": "9ce571b3532560fc72cccded66e908c161d6d80389279e9fad82a6283f39d851"
   },
   {
     "id": "093",
@@ -1113,7 +1113,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/093-size-budget-planner",
     "run": "python3 future-edition/io/093-size-budget-planner/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/093-size-budget-planner -p 'test_*.py'",
-    "sha256": "30da02ca7195f4f55fe216ab9a32d42ecf85b617d61e2f3fc0639e0cd31e2c42"
+    "sha256": "6b7609351f24b270d6376f3081a824b9b924b47294807d7119cc8b452d05a72c"
   },
   {
     "id": "094",
@@ -1125,7 +1125,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/094-chunked-gene-stats",
     "run": "python3 future-edition/io/094-chunked-gene-stats/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/094-chunked-gene-stats -p 'test_*.py'",
-    "sha256": "fcc80f53ecfa1efabd9dfeef2e1c97675df178e36dc1eaa4235507a93c8e3711"
+    "sha256": "77a3087f9678dcdd82731c90bc5ec11c63adbcd83e22aa465e3721063da9f02e"
   },
   {
     "id": "095",
@@ -1137,7 +1137,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/095-reference-copy-check",
     "run": "python3 future-edition/io/095-reference-copy-check/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/095-reference-copy-check -p 'test_*.py'",
-    "sha256": "a458b4db15ee49ed793624dd21df8499555a8322c87a7e7f11c7497aa09f1299"
+    "sha256": "53c3cd6760061364b9cdc19105aafc174ae5a2721f4f380ecef10f3cab04ab61"
   },
   {
     "id": "096",
@@ -1149,7 +1149,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/096-submission-diff",
     "run": "python3 future-edition/io/096-submission-diff/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/096-submission-diff -p 'test_*.py'",
-    "sha256": "862937b75a0986a2aaf9df307bff608adab9b9d0c0a8c9eb05750dc4f8707048"
+    "sha256": "b0a2ad4fcd33f838dec73cca0901b0dc15fedc904428231b2c882a5676707be4"
   },
   {
     "id": "097",
@@ -1161,7 +1161,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/097-npz-bundle-schema",
     "run": "python3 future-edition/io/097-npz-bundle-schema/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/097-npz-bundle-schema -p 'test_*.py'",
-    "sha256": "601869e5a11643ab3af0aa0df93d0c0aa461aa39fc3946d4ceae39e3634c46c4"
+    "sha256": "f096eb18090ef112271cd0fc3fe445e7f27384c073b882117cbbefef899d8964"
   },
   {
     "id": "098",
@@ -1173,7 +1173,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/098-row-desync-detect",
     "run": "python3 future-edition/io/098-row-desync-detect/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/098-row-desync-detect -p 'test_*.py'",
-    "sha256": "7c4e9659d4caefd11facd1cba11d1644b7a21f352578dbafbff86cfc6e9ee73e"
+    "sha256": "2f523dbae6c0bc7c7a1c18fda73e638e07786e571f18bfbf7856419ddfce1eb5"
   },
   {
     "id": "099",
@@ -1185,7 +1185,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/099-string-column-hygiene",
     "run": "python3 future-edition/io/099-string-column-hygiene/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/099-string-column-hygiene -p 'test_*.py'",
-    "sha256": "c0e620937429a882155587fb48f5e76a23c64b1c111b4f6e617860b830613cfa"
+    "sha256": "559d6f16a8cdcb275558dedf455593f79de203506046513d60d20c0bae0413c9"
   },
   {
     "id": "100",
@@ -1197,7 +1197,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/io/100-submission-checklist",
     "run": "python3 future-edition/io/100-submission-checklist/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/io/100-submission-checklist -p 'test_*.py'",
-    "sha256": "bfefe1915f5ffd44c8a24d5ae09a56123e5cc4bf4db98d977209fecfd546950d"
+    "sha256": "89888c50e5ebb65f6d00f27135cbfa335d5aa398e05dd16528cfdca5cc5a9315"
   },
   {
     "id": "101",
@@ -1209,7 +1209,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/101-umeyama-alignment-report",
     "run": "python3 future-edition/geometry/101-umeyama-alignment-report/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/101-umeyama-alignment-report -p 'test_*.py'",
-    "sha256": "a0403df951c4eef33d2447286cb2e979ce568f38c7f6b4ac9bc3062a7ff2615f"
+    "sha256": "b4888349c5720eef995cb96f5ccfd3ffb4292ac03c79b991f9f6e9e8b306454b"
   },
   {
     "id": "102",
@@ -1221,7 +1221,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/102-trimmed-icp",
     "run": "python3 future-edition/geometry/102-trimmed-icp/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/102-trimmed-icp -p 'test_*.py'",
-    "sha256": "0fceaa8924c1b7e560cb303d9ef1a7251e41fd42199fe446d09e661e14839c7f"
+    "sha256": "769eb0c3aca4fc1747aec3a78709e4abeca751702f5d544d2dbcb2d463c0799a"
   },
   {
     "id": "103",
@@ -1233,7 +1233,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/103-robust-scale-estimators",
     "run": "python3 future-edition/geometry/103-robust-scale-estimators/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/103-robust-scale-estimators -p 'test_*.py'",
-    "sha256": "af0dc8d99fa76c411eee95ac9963526d4f2216061bdf3d1904d218f99c1d4cde"
+    "sha256": "e85b338f336d631bfce9f992e312877b05cf87753c3e26da700054ca04f33fba"
   },
   {
     "id": "104",
@@ -1245,7 +1245,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/104-axis-sign-resolution",
     "run": "python3 future-edition/geometry/104-axis-sign-resolution/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/104-axis-sign-resolution -p 'test_*.py'",
-    "sha256": "e12e2df6b949d920855a6138fd6079d228a78da07aec4bb4792ac4b914776560"
+    "sha256": "dafd9fc44b0f394bc72cff8bc3d9b1d177a216d0a2aae12ca542f5331bb2f646"
   },
   {
     "id": "105",
@@ -1257,7 +1257,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/105-consensus-occupancy",
     "run": "python3 future-edition/geometry/105-consensus-occupancy/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/105-consensus-occupancy -p 'test_*.py'",
-    "sha256": "8b71556bad4a1df0955f17d4324a6d3b58af8c58b0bb40b73db16fc470779c02"
+    "sha256": "77fbf05b7812653bd26f2a46a5c6e91e8bf65959d6daecf74e9f74eb5b562061"
   },
   {
     "id": "106",
@@ -1269,7 +1269,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/106-hull-volume",
     "run": "python3 future-edition/geometry/106-hull-volume/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/106-hull-volume -p 'test_*.py'",
-    "sha256": "6a0014998d9071d9b4b0b96b9cd8df13c18c966ee38e7168943c3f5e076c2e9b"
+    "sha256": "d7de5afc297d6d68b3bf32d10cdf621d9c4b847c3c3b880cfedf9dd84dcb276f"
   },
   {
     "id": "107",
@@ -1281,7 +1281,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/107-sinkhorn-matching",
     "run": "python3 future-edition/geometry/107-sinkhorn-matching/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/107-sinkhorn-matching -p 'test_*.py'",
-    "sha256": "8c9c3d76a6af20142d7ab19f22e60dd8f7a53820ffdde9bc922a33cb3589daf3"
+    "sha256": "f7baa709d7e735c3a5f93915016ef7c8e2e786f61a3c6b0c7b4de8cd0c425621"
   },
   {
     "id": "108",
@@ -1293,7 +1293,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/108-density-matching",
     "run": "python3 future-edition/geometry/108-density-matching/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/108-density-matching -p 'test_*.py'",
-    "sha256": "b69f055575e633925d127b055fc8660719fb3374ff76ccf89937c81787019038"
+    "sha256": "ab6c5827c3f6ecafefa54d413133269400dd3fbbaf17c9dea5333e5673d43132"
   },
   {
     "id": "109",
@@ -1305,7 +1305,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/109-boundary-cells",
     "run": "python3 future-edition/geometry/109-boundary-cells/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/109-boundary-cells -p 'test_*.py'",
-    "sha256": "dc21e049f4a5480e47d89565ac2148a3a1f13ab4baecce2a9d086fa536d07e80"
+    "sha256": "494721f9a9a12ee1ad490cca7d51057c4e0c9b1d4276f1ade362a980b0b1841d"
   },
   {
     "id": "110",
@@ -1317,7 +1317,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/110-uniform-ellipsoid-sampling",
     "run": "python3 future-edition/geometry/110-uniform-ellipsoid-sampling/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/110-uniform-ellipsoid-sampling -p 'test_*.py'",
-    "sha256": "4372f1a4b08bfb1059df3f205867e3322f0597cb40e071b48ef150d94f5b3cc2"
+    "sha256": "a580d16271804d76ee2ef0e3b740a9741a9f25219fde2785a067f9911c42dd69"
   },
   {
     "id": "111",
@@ -1329,7 +1329,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/111-displacement-interpolation",
     "run": "python3 future-edition/geometry/111-displacement-interpolation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/111-displacement-interpolation -p 'test_*.py'",
-    "sha256": "be83412f09c7e9df8d72765f6c747e030543d3bab64b360519b576d9e7394109"
+    "sha256": "9ec3e7fe9ec46e468cde0f6294295acf68cbc99830cfa584b396b26c5592b7b5"
   },
   {
     "id": "112",
@@ -1341,7 +1341,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/112-matrix-power-extrapolation",
     "run": "python3 future-edition/geometry/112-matrix-power-extrapolation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/112-matrix-power-extrapolation -p 'test_*.py'",
-    "sha256": "754091b36b51ec7e8d8c113090a2686e1f9db56e03a465a73f7ff8632589bb92"
+    "sha256": "a31827ab6d0a23936eba5d824d3f3a6cd422092c556bfbaeca567f1fb27fe7bb"
   },
   {
     "id": "113",
@@ -1353,7 +1353,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/113-local-strain-field",
     "run": "python3 future-edition/geometry/113-local-strain-field/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/113-local-strain-field -p 'test_*.py'",
-    "sha256": "1d969cf84d83d169b1ab42540a4d75131f4605876425557b2188f90dc97b790c"
+    "sha256": "8fb661305ee87f1108c3348ee50c00c0da6290ff3a9650cdacf776f851b9df04"
   },
   {
     "id": "114",
@@ -1365,7 +1365,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/114-z-section-artifacts",
     "run": "python3 future-edition/geometry/114-z-section-artifacts/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/114-z-section-artifacts -p 'test_*.py'",
-    "sha256": "1b607dabb104a400592678b7f398b79b194c07ea8edb8e8df71eeea7692c2d0c"
+    "sha256": "b82363004679ca20078d4a62c23b17522fc252cff1b5a87c6ff7af065440e3c3"
   },
   {
     "id": "115",
@@ -1377,7 +1377,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/115-grid-hash-radius-graph",
     "run": "python3 future-edition/geometry/115-grid-hash-radius-graph/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/115-grid-hash-radius-graph -p 'test_*.py'",
-    "sha256": "17f657cd7afc73508f4559c7794cd9b132098edee66eaf259a709d725c041ab5"
+    "sha256": "7cedb01c861691f1b4a037610fc3e276c8f09c7fd1405634552517896b7146f9"
   },
   {
     "id": "116",
@@ -1389,7 +1389,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/116-morans-i",
     "run": "python3 future-edition/geometry/116-morans-i/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/116-morans-i -p 'test_*.py'",
-    "sha256": "eae9f8367a21ef1439de86f8ba92da951185f99d44af5e7df191372687315fdb"
+    "sha256": "b9f532bd9988557d3bf273ae2d0c03ce9d4182dec7acb2916335119aeebf44a2"
   },
   {
     "id": "117",
@@ -1401,7 +1401,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/117-chirality-check",
     "run": "python3 future-edition/geometry/117-chirality-check/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/117-chirality-check -p 'test_*.py'",
-    "sha256": "86dd929b7596b12db51f7d07fa32284ede5a152bc789d84b2f08a698baa242c0"
+    "sha256": "a9ffbbad407c6a40d3418139b5ea598611323e1127ca4122014c7d697c760750"
   },
   {
     "id": "118",
@@ -1413,7 +1413,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/118-registration-error-tre",
     "run": "python3 future-edition/geometry/118-registration-error-tre/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/118-registration-error-tre -p 'test_*.py'",
-    "sha256": "3dea23ee641237166f5473dc1abd26c8754f8f40cf85126fadeed32a2a736757"
+    "sha256": "08665f60fec4f8058e9c9251486e71ab9284a7cd52cf4e58d384120aa48249cc"
   },
   {
     "id": "119",
@@ -1425,7 +1425,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/119-coordinate-jitter",
     "run": "python3 future-edition/geometry/119-coordinate-jitter/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/119-coordinate-jitter -p 'test_*.py'",
-    "sha256": "4fee648e906ac60fb936e5105d004198197b09c349371811ab2557274f28afef"
+    "sha256": "c0212f6b2450e7d2741604af7852dda6cb30f2f85ce98b687a3aa5712507fc38"
   },
   {
     "id": "120",
@@ -1437,7 +1437,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/geometry/120-procrustes-mean-shape",
     "run": "python3 future-edition/geometry/120-procrustes-mean-shape/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/geometry/120-procrustes-mean-shape -p 'test_*.py'",
-    "sha256": "382ddc7fa9ed9b2a0ce8a0863bb789fa93267c6324dbeb085ca37887de9d5ec1"
+    "sha256": "9f935e509840354344b8ba4c687fa6ea7156f73b987cd4e6d52cdfa261450b65"
   },
   {
     "id": "121",
@@ -1449,7 +1449,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/121-trivial-floors",
     "run": "python3 future-edition/baselines/121-trivial-floors/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/121-trivial-floors -p 'test_*.py'",
-    "sha256": "d81d26a764e5bbe0ec2d9bfb9d468344ea062dc79ad18fd30f061cb32b455826"
+    "sha256": "fdfef9cfdad622f578401504d78b2297cb5db229f82dbb719b1dd90ee9396f3c"
   },
   {
     "id": "122",
@@ -1461,7 +1461,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/122-interp-stencils",
     "run": "python3 future-edition/baselines/122-interp-stencils/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/122-interp-stencils -p 'test_*.py'",
-    "sha256": "cfea1df11cff672394afe8d8e17c6228b3048edc52eb1bd3db1daacdab7a1baf"
+    "sha256": "1f878223ea47b0742616048733ecf7106d43e7a16659ffc17546106eaee37d0e"
   },
   {
     "id": "123",
@@ -1473,7 +1473,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/123-ot-midpoint-interp",
     "run": "python3 future-edition/baselines/123-ot-midpoint-interp/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/123-ot-midpoint-interp -p 'test_*.py'",
-    "sha256": "78b19ad252405e31a3adab35d4a0c195928649f25a134beb8221aac4ac511019"
+    "sha256": "d774c4caa4c5f98c3e9df59f81f4512c67dbf812539feb904a1a2d8c06118509"
   },
   {
     "id": "124",
@@ -1485,7 +1485,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/124-composition-extrap",
     "run": "python3 future-edition/baselines/124-composition-extrap/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/124-composition-extrap -p 'test_*.py'",
-    "sha256": "c55c271eff75be295af467b5e192dc5ff66170b5bb92a98afecbb5d7b5a9f871"
+    "sha256": "b736aa1017f35c8bc953e19c7d672718ab182fcc05f10cf838802c84e61e81ff"
   },
   {
     "id": "125",
@@ -1497,7 +1497,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/125-pseudotime-leading-edge",
     "run": "python3 future-edition/baselines/125-pseudotime-leading-edge/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/125-pseudotime-leading-edge -p 'test_*.py'",
-    "sha256": "5101dad7d88333437b9cfe0c3bc62f7f25586c7808c2d47859c0869374c49b23"
+    "sha256": "f9a20dddb47466545676f8149bf837da32b2e29b15f5f760d1b60f0de426aa0a"
   },
   {
     "id": "126",
@@ -1509,7 +1509,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/126-ensemble-mixture-vs-average",
     "run": "python3 future-edition/baselines/126-ensemble-mixture-vs-average/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/126-ensemble-mixture-vs-average -p 'test_*.py'",
-    "sha256": "15b3d7a087fdbcc5a20142108e2a564f675a24ee3531c4fe3130404977a8964f"
+    "sha256": "3fb4adf28f7f6bb5a8ade379e55f08233c989ec0f05771ffb5f80499f2d073c2"
   },
   {
     "id": "127",
@@ -1521,7 +1521,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/127-stage-calibration",
     "run": "python3 future-edition/baselines/127-stage-calibration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/127-stage-calibration -p 'test_*.py'",
-    "sha256": "3a9a120b6bdd5e1f6177bc5d292e3b13b29b227c4c0be11ebfa2e1b79813c40a"
+    "sha256": "46e440956c8d28a80945cc596c75e9232ac4f4b5a45888a082d5a2fcdff47b98"
   },
   {
     "id": "128",
@@ -1533,7 +1533,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/128-typewise-ko-transfer",
     "run": "python3 future-edition/baselines/128-typewise-ko-transfer/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/128-typewise-ko-transfer -p 'test_*.py'",
-    "sha256": "20f09149d9add861145849ab5c8b13af057e4ccc1d021653a5303efc3d7ab55c"
+    "sha256": "366890042a57b62acc0763d66572d15d4812604d8e83e231a575cbbecca0276e"
   },
   {
     "id": "129",
@@ -1545,7 +1545,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/129-module-ko-transfer",
     "run": "python3 future-edition/baselines/129-module-ko-transfer/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/129-module-ko-transfer -p 'test_*.py'",
-    "sha256": "61b976bd0dfddc63b911ffa722d84ba0699b3469c23a5745c771b30a9bae466a"
+    "sha256": "3e9279b00a5dc9c649bd76f038adb8e90ac49bbd0ba35c7c2212561c1c8d2873"
   },
   {
     "id": "130",
@@ -1557,7 +1557,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/130-ko-dose-scaling",
     "run": "python3 future-edition/baselines/130-ko-dose-scaling/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/130-ko-dose-scaling -p 'test_*.py'",
-    "sha256": "df1816c5347ae7ff49e7202413442a68ab3522db9b7f965e4715f03cd0ec504f"
+    "sha256": "33a03824160a0a78b7f0d3301fc2e763b90599997f3c2388a2410ce32a6a42c1"
   },
   {
     "id": "131",
@@ -1569,7 +1569,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/131-mosaic-ko-transfer",
     "run": "python3 future-edition/baselines/131-mosaic-ko-transfer/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/131-mosaic-ko-transfer -p 'test_*.py'",
-    "sha256": "0316c5af02413824c75d9379336763f20b6617455bfae4d678b94aeee1d0a799"
+    "sha256": "8213304ba7624ac0e499efa6d97d8c7992c132a48f9527b708127eed0aaaac6c"
   },
   {
     "id": "132",
@@ -1581,7 +1581,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/132-velocity-transport-extrap",
     "run": "python3 future-edition/baselines/132-velocity-transport-extrap/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/132-velocity-transport-extrap -p 'test_*.py'",
-    "sha256": "0c763b48e40d443a38cbb94adf1ecba8ee95b031a763815a3ef5a0fc86699cef"
+    "sha256": "8b5dc1bca795a496fa1e36cb1ce331c59143d80125362931836900a7c73ccd5b"
   },
   {
     "id": "133",
@@ -1593,7 +1593,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/133-local-linear-time-kernel",
     "run": "python3 future-edition/baselines/133-local-linear-time-kernel/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/133-local-linear-time-kernel -p 'test_*.py'",
-    "sha256": "f403e307e5c89bf8dd75d8fed9fd805fd66177a79c6652734a3abb708873a7fe"
+    "sha256": "9002f8ae7dfe6ca35ac2385a296914ac4a2b86f5401432f19f94251aa4f684dc"
   },
   {
     "id": "134",
@@ -1605,7 +1605,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/134-lowrank-temporal",
     "run": "python3 future-edition/baselines/134-lowrank-temporal/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/134-lowrank-temporal -p 'test_*.py'",
-    "sha256": "6bb7aece76ec00f6b3da1c41cd31e6be3e03e70d6bb6018cc3683c8bb123cc95"
+    "sha256": "d0f812b4793bd5381adddeb5dc614ef3eb86eb26043bef10b7ca4d65893b190d"
   },
   {
     "id": "135",
@@ -1617,7 +1617,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/135-stage-jitter-integration",
     "run": "python3 future-edition/baselines/135-stage-jitter-integration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/135-stage-jitter-integration -p 'test_*.py'",
-    "sha256": "90795aaea2384232edd45bc054e1e942d33dda8396069f4fe764421e769e3ca8"
+    "sha256": "7b474c3d36698d93efdbbda5439191e3654e06341975d4cfc671bdf16659c62b"
   },
   {
     "id": "136",
@@ -1629,7 +1629,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/136-residual-resampling-generator",
     "run": "python3 future-edition/baselines/136-residual-resampling-generator/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/136-residual-resampling-generator -p 'test_*.py'",
-    "sha256": "4e005eee6aa6d18337c44328675a901333636dfbd507f792a04c37da6418adad"
+    "sha256": "23a7c8d6594ee4c2896fdde21fdeee695f52e0ec9b43239139d2e09b1a1ffa60"
   },
   {
     "id": "137",
@@ -1641,7 +1641,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/137-nb-dropout-sampler",
     "run": "python3 future-edition/baselines/137-nb-dropout-sampler/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/137-nb-dropout-sampler -p 'test_*.py'",
-    "sha256": "efe9ea5e80c12d0969e325202c7314cf10b49a902595ce72074617b62d03c8b6"
+    "sha256": "476c439a2aa24d246c29f70c94750f9cf8280e015162040a0e410763bf97cdef"
   },
   {
     "id": "138",
@@ -1653,7 +1653,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/138-spatial-expression-transfer",
     "run": "python3 future-edition/baselines/138-spatial-expression-transfer/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/138-spatial-expression-transfer -p 'test_*.py'",
-    "sha256": "9a8077b5878c905ef44bc17110bd91d3825804507683aa88d80a08366df6b119"
+    "sha256": "570811bf92de3fef68d5f2fb900f98143c768145017cedc756d74823bf64dc82"
   },
   {
     "id": "139",
@@ -1665,7 +1665,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/139-composite-error-budget",
     "run": "python3 future-edition/baselines/139-composite-error-budget/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/139-composite-error-budget -p 'test_*.py'",
-    "sha256": "9e3b642af081fd34b6a2d9519d87da7c2f4de3d7dc8ff0d8b3f1cb23fb7028ed"
+    "sha256": "ee8e3d221a9d6f5d1d9794e9cb72cd8db935e8b97e3da51b05eb3457fa8c961f"
   },
   {
     "id": "140",
@@ -1677,7 +1677,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/140-baseline-harness",
     "run": "python3 future-edition/baselines/140-baseline-harness/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/140-baseline-harness -p 'test_*.py'",
-    "sha256": "ac4292bf6cb8c014ff5a64137828697320f1f511a7f056e3ac4d5adc3f80ec8b"
+    "sha256": "97d5875db7cc8c963feafffece6536325c0035c7083bb1b0a022da070dbf0c86"
   },
   {
     "id": "141",
@@ -1689,7 +1689,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/141-mwu-tie-correction",
     "run": "python3 future-edition/statistics/141-mwu-tie-correction/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/141-mwu-tie-correction -p 'test_*.py'",
-    "sha256": "5eeff63f2a8b2c241ecfda201060fb12bdd72b0e750094f2791989551ef4e087"
+    "sha256": "9fa53075960d4d9df592ce1c8ad81fd46a9994ae96f6c9befebc13b52ffec480"
   },
   {
     "id": "142",
@@ -1701,7 +1701,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/142-mwu-is-not-a-mean-test",
     "run": "python3 future-edition/statistics/142-mwu-is-not-a-mean-test/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/142-mwu-is-not-a-mean-test -p 'test_*.py'",
-    "sha256": "82ba697752b7b90b4ec48ad4ed8860235a0a728e66c5b9ebf4500e7e9c062be3"
+    "sha256": "51635f9fe5af3570bf920e1f818709dd4dce315e575b302198823507b5fec33d"
   },
   {
     "id": "143",
@@ -1713,7 +1713,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/143-bh-step-up",
     "run": "python3 future-edition/statistics/143-bh-step-up/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/143-bh-step-up -p 'test_*.py'",
-    "sha256": "f72bb62b3ef370bfde2bf32ee99054d1cecf7958c8d61a3f579df97d92445497"
+    "sha256": "87000ec4bd1e34728c27f95782994c7957e20c27ee8823389fa6dbb06b296211"
   },
   {
     "id": "144",
@@ -1725,7 +1725,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/144-storey-null-fraction",
     "run": "python3 future-edition/statistics/144-storey-null-fraction/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/144-storey-null-fraction -p 'test_*.py'",
-    "sha256": "bd1179e77d39f9086383312bdadd93365306359f040d0ef5446847f1aa85ff44"
+    "sha256": "853ea0138f80243a082aebcf0be1967b0dc0dc2f2085919dbbf593f04d5a2e4f"
   },
   {
     "id": "145",
@@ -1737,7 +1737,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/145-de-power-analysis",
     "run": "python3 future-edition/statistics/145-de-power-analysis/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/145-de-power-analysis -p 'test_*.py'",
-    "sha256": "12d0b8d04cad127bb3bf611e01ad0f1cbcf026bcc77d5e07ddc66ebc1fa0dc47"
+    "sha256": "1271eddcd4dbaa09e7b274271edd33813857ebe0c7a75bf1deadac882bf7267c"
   },
   {
     "id": "146",
@@ -1749,7 +1749,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/146-threshold-call-stability",
     "run": "python3 future-edition/statistics/146-threshold-call-stability/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/146-threshold-call-stability -p 'test_*.py'",
-    "sha256": "27553d0404856570fdfe0c981e0b9817aafce21c6e39e395ade7f52541c84bc4"
+    "sha256": "2313ced3968ee84f431b73961e6172f0b34812c196b9bfb5d30abb642aada131"
   },
   {
     "id": "147",
@@ -1761,7 +1761,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/147-pseudoreplication-cells-vs-specimens",
     "run": "python3 future-edition/statistics/147-pseudoreplication-cells-vs-specimens/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/147-pseudoreplication-cells-vs-specimens -p 'test_*.py'",
-    "sha256": "5aa4c687386b54cbc8bc41effe6d4cc5472144308b6c27bea899bc81227d41fa"
+    "sha256": "6a22cd17ff6d4eff86c5fe7d85c4c05031af2d83331b634a49e14e2a3d927977"
   },
   {
     "id": "148",
@@ -1773,7 +1773,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/148-permutation-test-exchangeability",
     "run": "python3 future-edition/statistics/148-permutation-test-exchangeability/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/148-permutation-test-exchangeability -p 'test_*.py'",
-    "sha256": "696f1dab842b0fa2b34dbfdc0a20e3e8c954af4cd14f0ac94cfae66468ae22c2"
+    "sha256": "22a0819e1699c181f011918fba3b5e88bc56a0a32e5a9b1a8c8f6ac6ca4d4ca9"
   },
   {
     "id": "149",
@@ -1785,7 +1785,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/149-pvalue-calibration-diagnostics",
     "run": "python3 future-edition/statistics/149-pvalue-calibration-diagnostics/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/149-pvalue-calibration-diagnostics -p 'test_*.py'",
-    "sha256": "4276971e7560d4d1810b8bb9eb4d876ce89b7edd753d3d8df976da62afc234b0"
+    "sha256": "4b033cd8f133da1bb930146689afbadeeab925fc8339e52460bc8e5edee4256c"
   },
   {
     "id": "150",
@@ -1797,7 +1797,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/150-paired-seed-comparison",
     "run": "python3 future-edition/statistics/150-paired-seed-comparison/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/150-paired-seed-comparison -p 'test_*.py'",
-    "sha256": "f825da5c29e48391765d336311cc7d1fc0d7a75fcaf7b5885fc3bb40a7ff6969"
+    "sha256": "0e581748cf4d973d408addffee5432461dd88c104842be571ab71c97b0b67a9d"
   },
   {
     "id": "151",
@@ -1809,7 +1809,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/151-paired-bootstrap-score-difference",
     "run": "python3 future-edition/statistics/151-paired-bootstrap-score-difference/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/151-paired-bootstrap-score-difference -p 'test_*.py'",
-    "sha256": "57d2ed2ecbe47d4c95ff30c2605fe3eb1a8e9ac7015dce414b60d29d0ccaebc3"
+    "sha256": "42f10e93cf52cc13651f0e041f12804c4d55b2b7c5558ab4b23cf6c99e8768e7"
   },
   {
     "id": "152",
@@ -1821,7 +1821,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/152-small-n-interval-coverage",
     "run": "python3 future-edition/statistics/152-small-n-interval-coverage/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/152-small-n-interval-coverage -p 'test_*.py'",
-    "sha256": "467a30f412bd20d6c0b5b11575d812a06989b0f340a50cc112bc04042e76ec1d"
+    "sha256": "ca567e8eab17467efda280ec8d6586edde60f5c30f9019a0748aa8cf3ce1123b"
   },
   {
     "id": "153",
@@ -1833,7 +1833,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/153-variance-components-allocation",
     "run": "python3 future-edition/statistics/153-variance-components-allocation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/153-variance-components-allocation -p 'test_*.py'",
-    "sha256": "863e193399250ee24448adc27c016a5d3b04ade7201e93f3a6efdf83e7d35b47"
+    "sha256": "fb9909066de0644c8f1024fe6e693fd3802149261cc1ca09301cd01007090ccb"
   },
   {
     "id": "154",
@@ -1845,7 +1845,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/154-noisy-hill-climb-ratchet",
     "run": "python3 future-edition/statistics/154-noisy-hill-climb-ratchet/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/154-noisy-hill-climb-ratchet -p 'test_*.py'",
-    "sha256": "6e76a28bacafb475100632ba3a1b73d5be9a7a707847705d68f6833f9fdb7ecd"
+    "sha256": "2c4380c50a6298079a8e4389bee07edb484d5075214b504719c03e3f02ee8015"
   },
   {
     "id": "155",
@@ -1857,7 +1857,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/155-forking-paths-maxt",
     "run": "python3 future-edition/statistics/155-forking-paths-maxt/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/155-forking-paths-maxt -p 'test_*.py'",
-    "sha256": "4a957bf2e8e77e01ffc2745b285cb26d24bdc3c2c0887a2a4e58e444e9108fc2"
+    "sha256": "590f83e00ca752b64c33fa8074bc553d68e26dd351e141addce3bf51bb6f79c3"
   },
   {
     "id": "156",
@@ -1869,7 +1869,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/156-sequential-peeking-boundaries",
     "run": "python3 future-edition/statistics/156-sequential-peeking-boundaries/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/156-sequential-peeking-boundaries -p 'test_*.py'",
-    "sha256": "9d63aed94050b6e8fc5b56f63968b2b93889459fc194c031a840ea7b57df9ee0"
+    "sha256": "5352d2fdea84981f53b0ea3fe08d04cda6d0e61b8e80fe76b584a73d2c4bad4d"
   },
   {
     "id": "157",
@@ -1881,7 +1881,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/157-effective-number-of-metrics",
     "run": "python3 future-edition/statistics/157-effective-number-of-metrics/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/157-effective-number-of-metrics -p 'test_*.py'",
-    "sha256": "c804db5969ff740364cd15d66d712741ec61690763fb402903546c0f9d330cb3"
+    "sha256": "033ab274bc4747946d98b4821c33a568e36666cecc29e1df7bb880faad875602"
   },
   {
     "id": "158",
@@ -1893,7 +1893,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/158-empirical-bayes-gene-effects",
     "run": "python3 future-edition/statistics/158-empirical-bayes-gene-effects/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/158-empirical-bayes-gene-effects -p 'test_*.py'",
-    "sha256": "172043d1361d04dadbc7868f77c7ad34dac725c9267ee835f428e2d055f3c08b"
+    "sha256": "cc617d3ec050055dfbf82e3a730fc8d0f6ca48dd83fe8a1fb4452570f537c8c6"
   },
   {
     "id": "159",
@@ -1905,7 +1905,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/159-nested-cross-validation",
     "run": "python3 future-edition/statistics/159-nested-cross-validation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/159-nested-cross-validation -p 'test_*.py'",
-    "sha256": "73d6818300a3cab3454a0e97b38001fc77f55700e384659f2f1f2689a0c2fc00"
+    "sha256": "8f1a55e9bc739a988e5303b1849c0c56e4e52d15cdf99826bca5917f8e80609d"
   },
   {
     "id": "160",
@@ -1917,7 +1917,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/statistics/160-factorial-ablation-design",
     "run": "python3 future-edition/statistics/160-factorial-ablation-design/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/statistics/160-factorial-ablation-design -p 'test_*.py'",
-    "sha256": "98b36b868ec72d789a2d92f3b6c57a5a23f6b9a415300dfa448e222a9fa19d9d"
+    "sha256": "02210916f9347c2a6598e77412f1b2dd347421b867ec95ec1728e93f37982a52"
   },
   {
     "id": "161",
@@ -1929,7 +1929,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/161-seed-every-source",
     "run": "python3 future-edition/reproducibility/161-seed-every-source/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/161-seed-every-source -p 'test_*.py'",
-    "sha256": "538033e895105b371f1d2b8bfd4441306c349cf2af24f0bc7cdaf3f8d950b95d"
+    "sha256": "ab5dfa07041f4f189579f771d70847fc83adbebae6956dcda56988416d34436a"
   },
   {
     "id": "162",
@@ -1941,7 +1941,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/162-environment-fingerprint",
     "run": "python3 future-edition/reproducibility/162-environment-fingerprint/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/162-environment-fingerprint -p 'test_*.py'",
-    "sha256": "6eebc1eb57ddcc56c79c5fd59a28d24039d723286bd786fa08c1752b2135be81"
+    "sha256": "b3834a51a755ea699301411fa89400517fdeac558c7baf406ff1acb44d8cd0b5"
   },
   {
     "id": "163",
@@ -1953,7 +1953,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/163-run-manifest",
     "run": "python3 future-edition/reproducibility/163-run-manifest/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/163-run-manifest -p 'test_*.py'",
-    "sha256": "7081c69bd9b37eac57fada43c6944a1a3d22a4eab31f0d4207039c8f139343b6"
+    "sha256": "c7cb44423852ccce2a5de62ab3dd04a46a4977ffa599f0388d46fda5d8c4d477"
   },
   {
     "id": "164",
@@ -1965,7 +1965,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/164-byte-identical-rebuild",
     "run": "python3 future-edition/reproducibility/164-byte-identical-rebuild/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/164-byte-identical-rebuild -p 'test_*.py'",
-    "sha256": "5130913cc2c77e43011a833af9c399c0e5048cf5d7f9710ecddecebc88b06552"
+    "sha256": "0fdb3e89066e6d57aec02d7c6ae2bb1237e501759c7fd9c2553193f8b1fda873"
   },
   {
     "id": "165",
@@ -1977,7 +1977,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/165-locked-prompt-check",
     "run": "python3 future-edition/reproducibility/165-locked-prompt-check/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/165-locked-prompt-check -p 'test_*.py'",
-    "sha256": "ea3de78a289d5102794b40a14c029806bd2eba49706aedd0b7c3057c84096c31"
+    "sha256": "9577aaf071fe0deab3f8ab50dfa78294a6e35109c2a04a8c85097fe1ee453d36"
   },
   {
     "id": "166",
@@ -1989,7 +1989,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/166-hash-chained-jsonl-log",
     "run": "python3 future-edition/reproducibility/166-hash-chained-jsonl-log/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/166-hash-chained-jsonl-log -p 'test_*.py'",
-    "sha256": "e5132fb29f7cf7d73e742813ab73a4b8a47992d8307f4618dc91ac230ef34dc6"
+    "sha256": "ca14998268e2353c5429b03550857e52dc68a0c3ad85c24bfb410eed85606fad"
   },
   {
     "id": "167",
@@ -2001,7 +2001,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/167-canonical-config-hash",
     "run": "python3 future-edition/reproducibility/167-canonical-config-hash/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/167-canonical-config-hash -p 'test_*.py'",
-    "sha256": "61fc3ad9983e474556eda929154cc7a4ddc19c4038d1c259a873930a29dea085"
+    "sha256": "1e61a2ad4fcb615b59c5d028f9dc2378f6c6a78755284228d8fd51234a14cfac"
   },
   {
     "id": "168",
@@ -2013,7 +2013,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/168-content-addressed-cache",
     "run": "python3 future-edition/reproducibility/168-content-addressed-cache/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/168-content-addressed-cache -p 'test_*.py'",
-    "sha256": "377cfbc4f4fe05c5dbfa8bfae1185556faae77e80ab0bce4a9400f7d83fc7805"
+    "sha256": "02e622365ef4cf9ad2711d06cc9df80814e7a693194b2e1e738859cb788fb1e3"
   },
   {
     "id": "169",
@@ -2025,7 +2025,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/169-summation-order-drift",
     "run": "python3 future-edition/reproducibility/169-summation-order-drift/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/169-summation-order-drift -p 'test_*.py'",
-    "sha256": "cbee6c13562aac2b27e342260c06aab8c091ff57253b0a2b6cb9a644a92c0939"
+    "sha256": "acc7fc3c092d820dd81311398e7927c44ac7687200c71037656cfa87e274b8f0"
   },
   {
     "id": "170",
@@ -2037,7 +2037,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/170-worker-count-invariance",
     "run": "python3 future-edition/reproducibility/170-worker-count-invariance/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/170-worker-count-invariance -p 'test_*.py'",
-    "sha256": "9afc9b44cf9a7f91e07affba6f0d41f47965b99d337efc4d18d53dd4acbcca30"
+    "sha256": "0d70c51cd6ae2b8548b7a9293d9a1b4fa5ffb5451faa95928193b065b244d24a"
   },
   {
     "id": "171",
@@ -2049,7 +2049,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/171-provenance-lineage",
     "run": "python3 future-edition/reproducibility/171-provenance-lineage/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/171-provenance-lineage -p 'test_*.py'",
-    "sha256": "144ab518199e21eea0b4a32b8be4325e312bb81c3c654e747e7b41986b5495d3"
+    "sha256": "8f98c7dfb627183554b39228882c8291fbef88479ce39e2636699a771e88990b"
   },
   {
     "id": "172",
@@ -2061,7 +2061,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/172-agent-action-log-validator",
     "run": "python3 future-edition/reproducibility/172-agent-action-log-validator/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/172-agent-action-log-validator -p 'test_*.py'",
-    "sha256": "a14368aace0fab89b7719362589a884e2b2793e0241ebb8b4e8b09a1dcd8d785"
+    "sha256": "a4faa29e2c0812cc097f13ad2f08f81b9e2c32806de89702ec39d4427dffecf3"
   },
   {
     "id": "173",
@@ -2073,7 +2073,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/173-stepwise-replay",
     "run": "python3 future-edition/reproducibility/173-stepwise-replay/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/173-stepwise-replay -p 'test_*.py'",
-    "sha256": "759435ec3cdfeeda55254c0df7e0c4dbae7534724feec99ee0cc7a274ef5c90d"
+    "sha256": "6512649045ec54a4afa3d5c7849ba26261129ae329c9a56dd7c22a4acaa500ee"
   },
   {
     "id": "174",
@@ -2085,7 +2085,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/174-deterministic-archives",
     "run": "python3 future-edition/reproducibility/174-deterministic-archives/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/174-deterministic-archives -p 'test_*.py'",
-    "sha256": "1566d999a60949faf2e6ec34b0a31e6f55c93150cbd1c04c29f6da4cba7e5fab"
+    "sha256": "e72cd5cd86061ccaee6dc2d7e253d4c32540c08692ac81f787988765c90dc150"
   },
   {
     "id": "175",
@@ -2097,7 +2097,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/175-agent-disclosure-bundle-check",
     "run": "python3 future-edition/reproducibility/175-agent-disclosure-bundle-check/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/175-agent-disclosure-bundle-check -p 'test_*.py'",
-    "sha256": "06d25fd48ff4924877d159034b3093bed8ba88d24ba9097d362ca3548fd9529b"
+    "sha256": "ecdab54b79e1de895718e1177f1cd27eea081321bf5b025415222ff2a917ee32"
   },
   {
     "id": "176",
@@ -2109,7 +2109,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/176-heldout-identifier-scanner",
     "run": "python3 future-edition/reproducibility/176-heldout-identifier-scanner/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/176-heldout-identifier-scanner -p 'test_*.py'",
-    "sha256": "de2863fb4eb387d01798aacaad15fda7a01447ef17b772dcdbe3a2d59a841cd8"
+    "sha256": "94aa45d7b748e87fcf5dc85908d135fd3c08c27a301c3d0e85122d6382df239a"
   },
   {
     "id": "177",
@@ -2121,7 +2121,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/177-compute-budget-guard",
     "run": "python3 future-edition/reproducibility/177-compute-budget-guard/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/177-compute-budget-guard -p 'test_*.py'",
-    "sha256": "77a50ee7855ec1667130c83764d6a31d71fb67460e40acb9257ce6e11b03cf68"
+    "sha256": "52b1ec5bcd8340f42e8e1ca5d6132392f20d856b5631dbeac6c33edf8d306f83"
   },
   {
     "id": "178",
@@ -2133,7 +2133,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/178-snapshot-store",
     "run": "python3 future-edition/reproducibility/178-snapshot-store/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/178-snapshot-store -p 'test_*.py'",
-    "sha256": "fcf21678cf91ef227a095dcf561e6380afc6a91907841e43e20aafc88ef3b9c1"
+    "sha256": "9be6d658fcaea66577d410b2588551ff48d9581e61754647328b4b5be8bb4a43"
   },
   {
     "id": "179",
@@ -2145,7 +2145,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/179-agent-code-hazard-scan",
     "run": "python3 future-edition/reproducibility/179-agent-code-hazard-scan/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/179-agent-code-hazard-scan -p 'test_*.py'",
-    "sha256": "00ab6a4df940e8e88bcbc460107c32bf180db18d0d78c9144a36dc12e9306c47"
+    "sha256": "bf272c640a1880e5666e76e47ad48fcd290da1112d75151bda498308c9f2b677"
   },
   {
     "id": "180",
@@ -2157,7 +2157,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/reproducibility/180-graded-reproduction-report",
     "run": "python3 future-edition/reproducibility/180-graded-reproduction-report/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/reproducibility/180-graded-reproduction-report -p 'test_*.py'",
-    "sha256": "f10442bc39e703eeb6405781ea7487e82fbda7b6c786a3785187f3bbc463f149"
+    "sha256": "3db9cbf8fbacddaa5d18d22af644bf5d0bcb37d8f474d440d11ff4be357c7ddb"
   },
   {
     "id": "181",
@@ -2169,7 +2169,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/181-first-submission-walkthrough",
     "run": "python3 future-edition/onboarding/181-first-submission-walkthrough/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/181-first-submission-walkthrough -p 'test_*.py'",
-    "sha256": "e28e9d149093f756103612c23fc8636240eb39bd11af07ddcdcd5b51a6523984"
+    "sha256": "9ce6e0a3f92219c9c8efe411e32b7a1b13713540724d4cc82c4c874278bc491f"
   },
   {
     "id": "182",
@@ -2181,7 +2181,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/182-glossary-with-code",
     "run": "python3 future-edition/onboarding/182-glossary-with-code/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/182-glossary-with-code -p 'test_*.py'",
-    "sha256": "f3e8c0e3fb80d5b53c29f6c3863271ce65f8d15e0520aa1a6db1326a9663f506"
+    "sha256": "15c3c4d80925d9edc2b54664b706a6bf4232450d3acfe548e65009c5e71cdece"
   },
   {
     "id": "183",
@@ -2193,7 +2193,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/183-embryonic-day-staging",
     "run": "python3 future-edition/onboarding/183-embryonic-day-staging/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/183-embryonic-day-staging -p 'test_*.py'",
-    "sha256": "955e6b9f568371f26c3e5bab2755102ae3692ea3ea167e1f6e143961c88fa8cc"
+    "sha256": "eea7bbe2658f81c630da6954a9676a1de0f0d02148b3b4a8090db2d618866211"
   },
   {
     "id": "184",
@@ -2205,7 +2205,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/184-merfish-data-anatomy",
     "run": "python3 future-edition/onboarding/184-merfish-data-anatomy/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/184-merfish-data-anatomy -p 'test_*.py'",
-    "sha256": "7a8bf4f6f2878fa51887d422658a9aef93aab26d87dba279e60f869ff8b26f6e"
+    "sha256": "8fdec822575f97d2d004f46bc96f5f395524108ebcc9f7b18e8944b086dca03a"
   },
   {
     "id": "185",
@@ -2217,7 +2217,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/185-scrna-count-basics",
     "run": "python3 future-edition/onboarding/185-scrna-count-basics/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/185-scrna-count-basics -p 'test_*.py'",
-    "sha256": "c673506c285db67c089ff419bb86a7f722a3e89efd823c680c027ba2c2efc531"
+    "sha256": "4db6e0b4d73ae1bc9ae990d50bce6ad5431ad651f3e1c8085883de75cad28885"
   },
   {
     "id": "186",
@@ -2229,7 +2229,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/186-heart-development-primer",
     "run": "python3 future-edition/onboarding/186-heart-development-primer/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/186-heart-development-primer -p 'test_*.py'",
-    "sha256": "d66dfb9b6a5f6a1cb0879913e19392cc0e587d23306ad10cd3416b4819826ed1"
+    "sha256": "a5433b1cf72ac14a7fd3624caa482f7033b84981517312c7b9be464acee188c5"
   },
   {
     "id": "187",
@@ -2241,7 +2241,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/187-wnt-beta-catenin-primer",
     "run": "python3 future-edition/onboarding/187-wnt-beta-catenin-primer/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/187-wnt-beta-catenin-primer -p 'test_*.py'",
-    "sha256": "41f509dc3ff6944fc64d6fc4e6207e24aa88bd4b498b13c0d35a5cd127fac501"
+    "sha256": "cb160690741a61f4a8f608820ae9858212a7dfa468cb2e09bcfc28247c6d8f60"
   },
   {
     "id": "188",
@@ -2253,7 +2253,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/188-cre-flox-knockout-concepts",
     "run": "python3 future-edition/onboarding/188-cre-flox-knockout-concepts/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/188-cre-flox-knockout-concepts -p 'test_*.py'",
-    "sha256": "66cf27a4773837c9713467702aeda860663e11833e913ebb087cfcc5fff84f0a"
+    "sha256": "deed0750cb473e72ac2c1b24d01c8708eedd0e9e5ed2e906deed762062745252"
   },
   {
     "id": "189",
@@ -2265,7 +2265,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/189-reading-per-metric-columns",
     "run": "python3 future-edition/onboarding/189-reading-per-metric-columns/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/189-reading-per-metric-columns -p 'test_*.py'",
-    "sha256": "48b93e2b609bd6014d5af24489528b09e67a5eed69518528bfc031ed77cade2a"
+    "sha256": "238fe685bbac226ab18d2a58f706fd1318515d8480c52a78f48efd8249971142"
   },
   {
     "id": "190",
@@ -2277,7 +2277,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/190-skill-score-translation",
     "run": "python3 future-edition/onboarding/190-skill-score-translation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/190-skill-score-translation -p 'test_*.py'",
-    "sha256": "2ef011c21047734ed76cfbef20ec487bebb9a5112f571d88c3e0f95cf314be0a"
+    "sha256": "98cca11dd37700211926a83745c81470a867a9339f343d525c03e1f995c90468"
   },
   {
     "id": "191",
@@ -2289,7 +2289,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/191-marker-cell-type-classifier",
     "run": "python3 future-edition/onboarding/191-marker-cell-type-classifier/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/191-marker-cell-type-classifier -p 'test_*.py'",
-    "sha256": "0ea86f8529b2d228b7c4f08941c4b52b9da6aaa59dd3cbcd70244cee9b0ecb1e"
+    "sha256": "ef635d37deb0c05c04ebeb8ed1d88f7aa87a425d0a92904947fd1fa57712de3a"
   },
   {
     "id": "192",
@@ -2301,7 +2301,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/192-task-anatomy",
     "run": "python3 future-edition/onboarding/192-task-anatomy/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/192-task-anatomy -p 'test_*.py'",
-    "sha256": "f0aaacf6308a7abfeee56789a5ed79e28728afad1b213bebb76f152655904b11"
+    "sha256": "f7d9507ec78a43ee77298d8aadd238e7dad2afbfb44edd28a479f933d8318afc"
   },
   {
     "id": "193",
@@ -2313,7 +2313,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/193-modelling-mistakes-catalogue",
     "run": "python3 future-edition/onboarding/193-modelling-mistakes-catalogue/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/193-modelling-mistakes-catalogue -p 'test_*.py'",
-    "sha256": "2723ee5050325a1d1ff19972bda73c2229e229bcdc58c224775559c8ac69762a"
+    "sha256": "418ee6e3fdc297fad18157ac312052cc900e5d7de54e1a20b1699eb4f544311c"
   },
   {
     "id": "194",
@@ -2325,7 +2325,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/194-compute-budget-planning",
     "run": "python3 future-edition/onboarding/194-compute-budget-planning/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/194-compute-budget-planning -p 'test_*.py'",
-    "sha256": "3384d81d588701f3139c48b59fe824aca1e8b5581984ce18f77e83d7eff23e31"
+    "sha256": "442e4e568f60627af7a6f35dfa1f665c728145a0291ccd4be72a05d21935d1cf"
   },
   {
     "id": "195",
@@ -2337,7 +2337,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/195-anatomical-axes-primer",
     "run": "python3 future-edition/onboarding/195-anatomical-axes-primer/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/195-anatomical-axes-primer -p 'test_*.py'",
-    "sha256": "bf206d107feaea8b34cbff3adce303261bceba51173ed4964496113c07f26a23"
+    "sha256": "c0c75ae3c212372fdd1ae77e3dcb56eb26dea6805adebea409fc289adf5ca8a6"
   },
   {
     "id": "196",
@@ -2349,7 +2349,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/196-svg-embryo-projection",
     "run": "python3 future-edition/onboarding/196-svg-embryo-projection/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/196-svg-embryo-projection -p 'test_*.py'",
-    "sha256": "4831d445e21ba80a674663f19e59b7bae7d3e02b2a5925d8826489f59605344a"
+    "sha256": "1cbad33ad86304fe56fcb13e19620bdb1376aeee2b67c371c4b0d0ad14f5dcf3"
   },
   {
     "id": "197",
@@ -2361,7 +2361,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/197-gastrulation-germ-layers-primer",
     "run": "python3 future-edition/onboarding/197-gastrulation-germ-layers-primer/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/197-gastrulation-germ-layers-primer -p 'test_*.py'",
-    "sha256": "1deadbd5903adf3868182847c636671ad6f510a759d714e1c8f1fe3105a19537"
+    "sha256": "4bc152ffd5ed3097e8880fd3401dcc18fd9d6a8d37cb8726175972ea05f7670f"
   },
   {
     "id": "198",
@@ -2373,7 +2373,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/198-reading-de-results",
     "run": "python3 future-edition/onboarding/198-reading-de-results/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/198-reading-de-results -p 'test_*.py'",
-    "sha256": "dff6e89cd970bbfcbf49f408f26a79fd4c493cd746a7e542bfa176b1c6ea68d6"
+    "sha256": "19671a278505fbdfe41332fca63e2b5aefe37999c5a2d55ef0a044f06e67ca37"
   },
   {
     "id": "199",
@@ -2385,7 +2385,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/199-knockout-response-network-primer",
     "run": "python3 future-edition/onboarding/199-knockout-response-network-primer/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/199-knockout-response-network-primer -p 'test_*.py'",
-    "sha256": "f52d59fd2408407ab4887b1fa595a32365337f3697a8d86ba74720ee67bd86f5"
+    "sha256": "bb36c6e1d7a6ddf7179126d9e1075aac872f604682dec4afeb9c3ba97827dca4"
   },
   {
     "id": "200",
@@ -2397,6 +2397,6 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/onboarding/200-faq-runnable-answers",
     "run": "python3 future-edition/onboarding/200-faq-runnable-answers/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/onboarding/200-faq-runnable-answers -p 'test_*.py'",
-    "sha256": "04c9ff311a2c5f9bafd12785834f636869341b64e5b1c8b3fc25e89319377001"
+    "sha256": "50e7fba089ac9bfcb83eba569498a2a15b4a26e51a9c783339e0325530fe48c8"
   }
 ]
