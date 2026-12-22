@@ -1,11 +1,7 @@
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np  # noqa: E402
-import devsim as ds  # noqa: E402
-import tool  # noqa: E402
+import numpy as np
+import tool
 
 SEEDS = (1, 2, 3, 7)
 TS = (0, 1, 2, 3, 4, 5)
@@ -27,7 +23,7 @@ class TestLowRankTemporal(unittest.TestCase):
             self.assertLess(nl["independent_curvature_world"]["rank2_quadratic_max_error_t8"], 1e-9)
 
     def test_full_rank_equals_per_gene_fit(self):
-        w = ds.make_world(3, curvature=0.05)
+        w = tool.ds.make_world(3, curvature=0.05)
         M, sd = tool.stage_means(w, TS, 80, np.random.default_rng(3))
         for deg in (1, 2):
             a = tool.lowrank_extrap(TS, M, 7.5, len(TS), deg, sd)

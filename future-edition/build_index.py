@@ -14,6 +14,8 @@ def items():
             d = meta.parent
             rel = d.relative_to(ROOT.parent).as_posix()
             files = sorted(p for p in d.iterdir() if p.is_file() and p.suffix in ('.py', '.md', '.json'))
+            if area == "baselines":
+                files.insert(0, d.parent / "devsim.py")
             digest = hashlib.sha256()
             for p in files:
                 digest.update(p.name.encode() + b'\0' + p.read_bytes())

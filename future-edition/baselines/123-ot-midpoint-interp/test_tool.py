@@ -1,11 +1,7 @@
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np  # noqa: E402
-import devsim as ds  # noqa: E402
-import tool  # noqa: E402
+import numpy as np
+import tool
 
 SEEDS = (1, 3, 7)
 
@@ -26,15 +22,15 @@ class TestOTMidpoint(unittest.TestCase):
     def test_sinkhorn_marginals_and_limits(self):
         rng = np.random.default_rng(0)
         X = rng.normal(size=(50, 4)); Y = rng.normal(size=(40, 4)) + 1
-        C = ds.sqdist(X, Y)
+        C = tool.ds.sqdist(X, Y)
         P = tool.sinkhorn_plan(C, 0.05 * np.median(C))
         np.testing.assert_allclose(P.sum(0), 1 / 40, atol=1e-12)
         np.testing.assert_allclose(P.sum(1), 1 / 50, atol=1e-4)
         Pbig = tool.sinkhorn_plan(C, 1e6 * np.median(C), n_iter=50)
         np.testing.assert_allclose(tool.barycentric_map(Pbig, Y), np.tile(Y.mean(0), (50, 1)), atol=1e-4)
         Ys = Y[:50] if len(Y) >= 50 else np.concatenate([Y, Y[:10]])
-        Cs = ds.sqdist(X, Ys)
-        exact = Cs[np.arange(50), ds.lap(Cs)].mean()
+        Cs = tool.ds.sqdist(X, Ys)
+        exact = Cs[np.arange(50), tool.ds.lap(Cs)].mean()
         Ps = tool.sinkhorn_plan(Cs, 0.002 * np.median(Cs), n_iter=2000)
         self.assertLess((Ps * Cs).sum() - exact, 0.02 * exact)
 

@@ -1,12 +1,8 @@
 import math
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np  # noqa: E402
-import devsim as ds  # noqa: E402
-import tool  # noqa: E402
+import numpy as np
+import tool
 
 SEEDS = (1, 2, 3, 7)
 
@@ -23,7 +19,7 @@ class TestPseudotimeLeadingEdge(unittest.TestCase):
         self.assertAlmostEqual(tool.truncated_var_ratio(1 - 1e-12), 1.0, places=6)
 
     def test_pseudotime_is_affine_along_drift(self):
-        w = ds.make_world(4, comp_slope_sd=0.0)
+        w = tool.ds.make_world(4, comp_slope_sd=0.0)
         rng = np.random.default_rng(4)
         lp, _, Xp = tool.sample_jittered(w, 3.0, 2000, rng, 0.3)
         ll, _, Xl = tool.sample_jittered(w, 4.0, 2000, rng, 0.3)

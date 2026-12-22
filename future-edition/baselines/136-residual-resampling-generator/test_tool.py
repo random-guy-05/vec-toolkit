@@ -1,11 +1,7 @@
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np  # noqa: E402
-import devsim as ds  # noqa: E402
-import tool  # noqa: E402
+import numpy as np
+import tool
 
 SEEDS = (1, 2, 3, 4, 7)
 
@@ -14,9 +10,9 @@ class TestResidualResampling(unittest.TestCase):
     def test_residuals_preserve_covariance_and_means_exactly(self):
         for s in SEEDS:
             rng = np.random.default_rng(s)
-            w = ds.make_world(s)
-            tl, tX = ds.sample_cells(w, 2.0, 400, rng)
-            pm = ds.type_means(w, 3.0)
+            w = tool.ds.make_world(s)
+            tl, tX = tool.ds.sample_cells(w, 2.0, 400, rng)
+            pm = tool.ds.type_means(w, 3.0)
             labels_out = rng.permutation(tl)
             X = tool.residual_resample(pm, tl, tX, labels_out, rng, replace=False)
             for k in range(w.K):
@@ -27,8 +23,8 @@ class TestResidualResampling(unittest.TestCase):
                 np.testing.assert_allclose(np.cov(X[m], rowvar=False), np.cov(tX[mt], rowvar=False), atol=1e-10)
 
     def test_at_mean_has_exact_means_and_no_spread(self):
-        w = ds.make_world(3)
-        pm = ds.type_means(w, 1.0)
+        w = tool.ds.make_world(3)
+        pm = tool.ds.type_means(w, 1.0)
         L = np.array([0, 1, 1, 2, 3, 3])
         X = tool.at_mean(pm, L)
         np.testing.assert_array_equal(X, pm[L])

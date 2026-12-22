@@ -7,10 +7,10 @@ KO effect transferred from another stage. With e1 = control error and e2 = effec
 """
 import argparse
 import json
-import os
+from pathlib import Path
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np  # noqa: E402
 import devsim as ds  # noqa: E402
 

@@ -1,11 +1,7 @@
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np  # noqa: E402
-import devsim as ds  # noqa: E402
-import tool  # noqa: E402
+import numpy as np
+import tool
 
 SEEDS = (1, 2, 3, 7)
 _CACHE = {}
@@ -21,9 +17,9 @@ class TestSpatialTransfer(unittest.TestCase):
     def test_normalised_transfer_invariant_to_scale_and_translation(self):
         for s in SEEDS:
             rng = np.random.default_rng(s)
-            w = ds.make_world(s)
-            rp, rl, rX = ds.sample_spatial(w, 1.0, 600, rng)
-            tp, _, _ = ds.sample_spatial(w, 2.0, 400, rng)
+            w = tool.ds.make_world(s)
+            rp, rl, rX = tool.ds.sample_spatial(w, 1.0, 600, rng)
+            tp, _, _ = tool.ds.sample_spatial(w, 2.0, 400, rng)
             a = tool.knn_transfer(rp, rl, rX, tp, 7, "rms", w.K)
             b = tool.knn_transfer(rp, rl, rX, tp * 3.7 + np.array([5.0, -2.0, 1.0]), 7, "rms", w.K)
             np.testing.assert_array_equal(a[0], b[0])

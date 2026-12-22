@@ -1449,7 +1449,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/121-trivial-floors",
     "run": "python3 future-edition/baselines/121-trivial-floors/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/121-trivial-floors -p 'test_*.py'",
-    "sha256": "2862174ee00402b223dc2a73b48cea6e3fff6d5a2f92bf2af56cc4e46c7de275"
+    "sha256": "d81d26a764e5bbe0ec2d9bfb9d468344ea062dc79ad18fd30f061cb32b455826"
   },
   {
     "id": "122",
@@ -1461,7 +1461,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/122-interp-stencils",
     "run": "python3 future-edition/baselines/122-interp-stencils/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/122-interp-stencils -p 'test_*.py'",
-    "sha256": "08a455045f3bbb6afe27efae88772eae993e2574c52629ba88f5acc484cfd5e1"
+    "sha256": "cfea1df11cff672394afe8d8e17c6228b3048edc52eb1bd3db1daacdab7a1baf"
   },
   {
     "id": "123",
@@ -1473,7 +1473,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/123-ot-midpoint-interp",
     "run": "python3 future-edition/baselines/123-ot-midpoint-interp/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/123-ot-midpoint-interp -p 'test_*.py'",
-    "sha256": "a38597c8b7b8d046bb5fe33b95a680560fe086a3a6bddebb29bba7475a14d8a9"
+    "sha256": "78b19ad252405e31a3adab35d4a0c195928649f25a134beb8221aac4ac511019"
   },
   {
     "id": "124",
@@ -1485,7 +1485,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/124-composition-extrap",
     "run": "python3 future-edition/baselines/124-composition-extrap/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/124-composition-extrap -p 'test_*.py'",
-    "sha256": "732c768bdaef8dd38185350b4a8239eb32678b9fc5ae63ed1674e0aeeae9607c"
+    "sha256": "c55c271eff75be295af467b5e192dc5ff66170b5bb92a98afecbb5d7b5a9f871"
   },
   {
     "id": "125",
@@ -1497,7 +1497,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/125-pseudotime-leading-edge",
     "run": "python3 future-edition/baselines/125-pseudotime-leading-edge/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/125-pseudotime-leading-edge -p 'test_*.py'",
-    "sha256": "9f16673e5a0d4dfad7a0434d3e41cd23deda15583d52df538bd7475338eaf549"
+    "sha256": "5101dad7d88333437b9cfe0c3bc62f7f25586c7808c2d47859c0869374c49b23"
   },
   {
     "id": "126",
@@ -1509,7 +1509,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/126-ensemble-mixture-vs-average",
     "run": "python3 future-edition/baselines/126-ensemble-mixture-vs-average/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/126-ensemble-mixture-vs-average -p 'test_*.py'",
-    "sha256": "5b2699a95618f85994b0864f7b07fb29882eea0d5df938e2f7087c226b095520"
+    "sha256": "15b3d7a087fdbcc5a20142108e2a564f675a24ee3531c4fe3130404977a8964f"
   },
   {
     "id": "127",
@@ -1521,7 +1521,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/127-stage-calibration",
     "run": "python3 future-edition/baselines/127-stage-calibration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/127-stage-calibration -p 'test_*.py'",
-    "sha256": "ea8e9d9f93408b9cd8bb727e60f52b47defd3a8cf2f1ca323e0e08f1d2a92736"
+    "sha256": "3a9a120b6bdd5e1f6177bc5d292e3b13b29b227c4c0be11ebfa2e1b79813c40a"
   },
   {
     "id": "128",
@@ -1533,7 +1533,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/128-typewise-ko-transfer",
     "run": "python3 future-edition/baselines/128-typewise-ko-transfer/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/128-typewise-ko-transfer -p 'test_*.py'",
-    "sha256": "8cf89139663af25ddc8d5227caf6bd5f0a7a0741e39dd3386f3cae522ad5285b"
+    "sha256": "20f09149d9add861145849ab5c8b13af057e4ccc1d021653a5303efc3d7ab55c"
   },
   {
     "id": "129",
@@ -1545,7 +1545,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/129-module-ko-transfer",
     "run": "python3 future-edition/baselines/129-module-ko-transfer/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/129-module-ko-transfer -p 'test_*.py'",
-    "sha256": "77fc729ea275b54edd6950c56a55c4b60b3274622b75eb015cc5c217d73bcafb"
+    "sha256": "61b976bd0dfddc63b911ffa722d84ba0699b3469c23a5745c771b30a9bae466a"
   },
   {
     "id": "130",
@@ -1557,7 +1557,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/130-ko-dose-scaling",
     "run": "python3 future-edition/baselines/130-ko-dose-scaling/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/130-ko-dose-scaling -p 'test_*.py'",
-    "sha256": "c4d4b5a2a93e3f6b6c20976dca6d3332bcff1d44a6cbdd90a47a8ad0a05201e2"
+    "sha256": "df1816c5347ae7ff49e7202413442a68ab3522db9b7f965e4715f03cd0ec504f"
   },
   {
     "id": "131",
@@ -1569,7 +1569,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/131-mosaic-ko-transfer",
     "run": "python3 future-edition/baselines/131-mosaic-ko-transfer/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/131-mosaic-ko-transfer -p 'test_*.py'",
-    "sha256": "ec6fba3e5e5244cf858a2312d3bd32ae1642067b726568ab7b6ac38d2c481eeb"
+    "sha256": "0316c5af02413824c75d9379336763f20b6617455bfae4d678b94aeee1d0a799"
   },
   {
     "id": "132",
@@ -1581,7 +1581,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/132-velocity-transport-extrap",
     "run": "python3 future-edition/baselines/132-velocity-transport-extrap/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/132-velocity-transport-extrap -p 'test_*.py'",
-    "sha256": "28d076520a010c570143a6519de09debf246698dc89ac9e2364636dfd13c4c76"
+    "sha256": "0c763b48e40d443a38cbb94adf1ecba8ee95b031a763815a3ef5a0fc86699cef"
   },
   {
     "id": "133",
@@ -1593,7 +1593,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/133-local-linear-time-kernel",
     "run": "python3 future-edition/baselines/133-local-linear-time-kernel/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/133-local-linear-time-kernel -p 'test_*.py'",
-    "sha256": "6c7041d12ac58e52e183447639fb775ea5f445bf55d7d72c44d459279fc0f979"
+    "sha256": "f403e307e5c89bf8dd75d8fed9fd805fd66177a79c6652734a3abb708873a7fe"
   },
   {
     "id": "134",
@@ -1605,7 +1605,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/134-lowrank-temporal",
     "run": "python3 future-edition/baselines/134-lowrank-temporal/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/134-lowrank-temporal -p 'test_*.py'",
-    "sha256": "8d6c1b47cfabca607f00c0a1ab3f98406f753fc9e24a987294a8dd27fae6212c"
+    "sha256": "6bb7aece76ec00f6b3da1c41cd31e6be3e03e70d6bb6018cc3683c8bb123cc95"
   },
   {
     "id": "135",
@@ -1617,7 +1617,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/135-stage-jitter-integration",
     "run": "python3 future-edition/baselines/135-stage-jitter-integration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/135-stage-jitter-integration -p 'test_*.py'",
-    "sha256": "ee2f6de75f5ad2f8fb2569b5ad0f7db4e32ed98afce58283229cdf2f917a93b8"
+    "sha256": "90795aaea2384232edd45bc054e1e942d33dda8396069f4fe764421e769e3ca8"
   },
   {
     "id": "136",
@@ -1629,7 +1629,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/136-residual-resampling-generator",
     "run": "python3 future-edition/baselines/136-residual-resampling-generator/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/136-residual-resampling-generator -p 'test_*.py'",
-    "sha256": "4575b8de1f647940e4c633a134e14bc0498213b94763d8293298c7031fd540a4"
+    "sha256": "4e005eee6aa6d18337c44328675a901333636dfbd507f792a04c37da6418adad"
   },
   {
     "id": "137",
@@ -1641,7 +1641,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/137-nb-dropout-sampler",
     "run": "python3 future-edition/baselines/137-nb-dropout-sampler/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/137-nb-dropout-sampler -p 'test_*.py'",
-    "sha256": "fa5274e59d19488ab16afb4855b16780126479f87218393f1484ccaa5a1d2236"
+    "sha256": "efe9ea5e80c12d0969e325202c7314cf10b49a902595ce72074617b62d03c8b6"
   },
   {
     "id": "138",
@@ -1653,7 +1653,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/138-spatial-expression-transfer",
     "run": "python3 future-edition/baselines/138-spatial-expression-transfer/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/138-spatial-expression-transfer -p 'test_*.py'",
-    "sha256": "1297e48f47fb62acbea16cbbcd0cb80e22f629853d63a80ac3d6fd554fea9122"
+    "sha256": "9a8077b5878c905ef44bc17110bd91d3825804507683aa88d80a08366df6b119"
   },
   {
     "id": "139",
@@ -1665,7 +1665,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/139-composite-error-budget",
     "run": "python3 future-edition/baselines/139-composite-error-budget/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/139-composite-error-budget -p 'test_*.py'",
-    "sha256": "c32cabd0990d8da4ecd42846f539dd240b457b09e1b53bf98c0556710615ea1e"
+    "sha256": "9e3b642af081fd34b6a2d9519d87da7c2f4de3d7dc8ff0d8b3f1cb23fb7028ed"
   },
   {
     "id": "140",
@@ -1677,7 +1677,7 @@
     "url": "https://github.com/random-guy-05/vec-toolkit/tree/main/future-edition/baselines/140-baseline-harness",
     "run": "python3 future-edition/baselines/140-baseline-harness/tool.py --seed 7",
     "test": "python3 -m unittest discover -s future-edition/baselines/140-baseline-harness -p 'test_*.py'",
-    "sha256": "9df6c2d8c9fd53344af59aa07cd870461b3543ac160c5a4dbc8e69e7b25a3103"
+    "sha256": "ac4292bf6cb8c014ff5a64137828697320f1f511a7f056e3ac4d5adc3f80ec8b"
   },
   {
     "id": "141",

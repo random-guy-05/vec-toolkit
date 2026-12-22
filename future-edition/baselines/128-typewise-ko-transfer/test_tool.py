@@ -1,11 +1,7 @@
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np  # noqa: E402
-import devsim as ds  # noqa: E402
-import tool  # noqa: E402
+import numpy as np
+import tool
 
 SEEDS = (1, 2, 3, 7)
 
@@ -23,19 +19,19 @@ class TestTypewiseKOTransfer(unittest.TestCase):
         rng = np.random.default_rng(1)
         for _ in range(20):
             base_a, base_b, shift = rng.normal(size=(3, 4))
-            pa, pb = ds.softmax(base_a), ds.softmax(base_b)
-            dlogit = np.log(ds.softmax(base_a + shift)) - np.log(pa)
-            np.testing.assert_allclose(tool.logodds_transfer(pb, dlogit), ds.softmax(base_b + shift), atol=1e-12)
+            pa, pb = tool.ds.softmax(base_a), tool.ds.softmax(base_b)
+            dlogit = np.log(tool.ds.softmax(base_a + shift)) - np.log(pa)
+            np.testing.assert_allclose(tool.logodds_transfer(pb, dlogit), tool.ds.softmax(base_b + shift), atol=1e-12)
 
     def test_noiseless_transfer_exact_when_dose_frozen(self):
         for s in SEEDS:
-            w = tool.freeze_dose(ds.make_world(s), 4)
+            w = tool.freeze_dose(tool.ds.make_world(s), 4)
             m, p = tool.population_transfer(w, 4, 1.0, 4.0)
-            np.testing.assert_allclose(m, ds.true_means(w, 4.0, 4), atol=1e-12)
-            np.testing.assert_allclose(p, ds.composition(w, 4.0, 4), atol=1e-12)
-            w2 = ds.make_world(s)
+            np.testing.assert_allclose(m, tool.ds.true_means(w, 4.0, 4), atol=1e-12)
+            np.testing.assert_allclose(p, tool.ds.composition(w, 4.0, 4), atol=1e-12)
+            w2 = tool.ds.make_world(s)
             m2, _ = tool.population_transfer(w2, 4, 1.0, 4.0)
-            self.assertGreater(np.abs(m2 - ds.true_means(w2, 4.0, 4)).max(), 1e-3)
+            self.assertGreater(np.abs(m2 - tool.ds.true_means(w2, 4.0, 4)).max(), 1e-3)
 
     def test_proportion_difference_can_go_negative(self):
         q = tool.proportion_difference_transfer([0.05, 0.45, 0.5], [0.1, 0.4, 0.5], [0.3, 0.2, 0.5])
@@ -46,9 +42,9 @@ class TestTypewiseKOTransfer(unittest.TestCase):
 
     def test_pooled_shift_split_is_exact(self):
         for s in SEEDS:
-            w = ds.make_world(s)
+            w = tool.ds.make_world(s)
             e, c = tool.pooled_shift_parts(w, 2, 1.0)
-            total = ds.population_mean(w, 1.0, 2) - ds.population_mean(w, 1.0)
+            total = tool.ds.population_mean(w, 1.0, 2) - tool.ds.population_mean(w, 1.0)
             np.testing.assert_allclose(e + c, total, atol=1e-12)
 
     def test_typewise_beats_pooled_and_no_effect(self):

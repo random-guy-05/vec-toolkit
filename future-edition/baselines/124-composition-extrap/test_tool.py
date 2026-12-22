@@ -1,11 +1,7 @@
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np  # noqa: E402
-import devsim as ds  # noqa: E402
-import tool  # noqa: E402
+import numpy as np
+import tool
 
 SEEDS = (1, 2, 3, 4, 7)
 
@@ -31,17 +27,17 @@ class TestCompositionExtrap(unittest.TestCase):
 
     def test_ml_score_equations(self):
         for s in SEEDS:
-            w = ds.make_world(s, n_types=6, comp_slope_sd=0.6)
+            w = tool.ds.make_world(s, n_types=6, comp_slope_sd=0.6)
             st = np.arange(5.0)
             C = tool.counts_at(w, st, 300, np.random.default_rng(s))
             th = tool.multinomial_logit_fit(st, C, ridge=0.0)
-            P = np.stack([ds.softmax(th[0] + th[1] * t) for t in st])
+            P = np.stack([tool.ds.softmax(th[0] + th[1] * t) for t in st])
             E = C.sum(1, keepdims=True) * P
             np.testing.assert_allclose(E.sum(0), C.sum(0), atol=1e-6)
             np.testing.assert_allclose(st @ E, st @ C, atol=1e-6)
 
     def test_ml_invariant_to_reference_and_type_order(self):
-        w = ds.make_world(3, n_types=6, comp_slope_sd=0.6)
+        w = tool.ds.make_world(3, n_types=6, comp_slope_sd=0.6)
         st = np.arange(5.0)
         C = tool.counts_at(w, st, 200, np.random.default_rng(0))
         p0 = tool.multinomial_logit(st, C, 8.0)

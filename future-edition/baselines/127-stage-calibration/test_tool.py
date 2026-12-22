@@ -1,11 +1,7 @@
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np  # noqa: E402
-import devsim as ds  # noqa: E402
-import tool  # noqa: E402
+import numpy as np
+import tool
 
 SEEDS = (1, 2, 3, 4, 7)
 
@@ -26,7 +22,7 @@ class TestStageCalibration(unittest.TestCase):
                                  r["time_rmse_vs_truth"]["calibrated"] + 1e-9)
 
     def test_affine_equivariance_and_gene_permutation(self):
-        w = ds.make_world(5)
+        w = tool.ds.make_world(5)
         rng = np.random.default_rng(5)
         labels, t_true, M = tool.make_specimens(w, rng)
         t1, _ = tool.calibrate(M, labels)

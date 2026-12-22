@@ -1,11 +1,7 @@
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np  # noqa: E402
-import devsim as ds  # noqa: E402
-import tool  # noqa: E402
+import numpy as np
+import tool
 
 SEEDS = (1, 2, 3, 4, 7)
 
@@ -13,16 +9,16 @@ SEEDS = (1, 2, 3, 4, 7)
 class TestDoseScaling(unittest.TestCase):
     def test_noiseless_scaling_exact(self):
         for s in SEEDS:
-            w = ds.make_world(s)
+            w = tool.ds.make_world(s)
             for gene in (0, 5, 17):
                 pred, _ = tool.population_scaled(w, gene, 0.0, 5.0)
-                np.testing.assert_allclose(pred, ds.ko_delta(w, gene, 5.0), atol=1e-12)
+                np.testing.assert_allclose(pred, tool.ds.ko_delta(w, gene, 5.0), atol=1e-12)
 
     def test_unscaled_bias_identity(self):
         for s in SEEDS:
-            w = ds.make_world(s)
+            w = tool.ds.make_world(s)
             g = 3
-            d1, d2 = ds.ko_delta(w, g, 1.0), ds.ko_delta(w, g, 4.0)
+            d1, d2 = tool.ds.ko_delta(w, g, 1.0), tool.ds.ko_delta(w, g, 4.0)
             _, ratio = tool.population_scaled(w, g, 1.0, 4.0)
             mask = np.arange(w.G) != g
             np.testing.assert_allclose((d1 - d2)[:, mask], ((1 - ratio)[:, None] * d1)[:, mask], atol=1e-12)

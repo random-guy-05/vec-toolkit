@@ -1,10 +1,6 @@
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import devsim as ds  # noqa: E402
-import tool  # noqa: E402
+import tool
 
 SEEDS = (1, 2, 3, 7)
 
@@ -32,9 +28,9 @@ class TestTrivialFloors(unittest.TestCase):
                 self.assertAlmostEqual(got, cf, delta=0.12 * cf + 0.03, msg=(s, h))
 
     def test_centre_bias_comes_only_from_composition_drift(self):
-        w = ds.make_world(3, comp_slope_sd=0.0)
+        w = tool.ds.make_world(3, comp_slope_sd=0.0)
         self.assertLess(tool.closed_form_pooled_rmse(w, 2.0, [0, 1, 3, 4]), 1e-12)
-        w2 = ds.make_world(3)
+        w2 = tool.ds.make_world(3)
         self.assertGreater(tool.closed_form_pooled_rmse(w2, 2.0, [0, 1, 3, 4]), 1e-3)
         for s in SEEDS:
             it = tool.run(s)["interpolation"]

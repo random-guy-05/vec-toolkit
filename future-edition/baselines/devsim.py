@@ -1,7 +1,6 @@
 """devsim: a small synthetic developmental simulator (NumPy only).
 
-Copied verbatim into every `baselines` item folder so each item is
-self-contained. Everything here is invented; nothing is read from disk.
+All data are synthetic.
 
 Model (natural-log "log-rate" expression space):
   type mean       mu_k(t)  = a_k + b_k * t + c_k * t**2           (K x G)

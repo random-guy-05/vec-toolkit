@@ -1,11 +1,7 @@
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np  # noqa: E402
-import devsim as ds  # noqa: E402
-import tool  # noqa: E402
+import numpy as np
+import tool
 
 SEEDS = (1, 2, 3, 4, 7)
 
@@ -24,18 +20,18 @@ class TestMosaicKOTransfer(unittest.TestCase):
         for rho in (0.2, 0.45, 0.85):
             for s in (1, 2):
                 rng = np.random.default_rng(s)
-                w = ds.make_world(s)
+                w = tool.ds.make_world(s)
                 g = int(np.argmax(w.a.mean(0)))
-                ctrl = ds.sample_cells(w, 2.0, 1500, rng)
+                ctrl = tool.ds.sample_cells(w, 2.0, 1500, rng)
                 L, X, _ = tool.mosaic_ko(w, 2.0, 1500, rng, g, rho)
                 rho_hat, _, _ = tool.estimate_mosaic(ctrl, (L, X), g, w.K)
                 self.assertAlmostEqual(rho_hat, rho, delta=0.05)
 
     def test_same_mean_both_transfers(self):
         rng = np.random.default_rng(3)
-        w = ds.make_world(3)
+        w = tool.ds.make_world(3)
         g = int(np.argmax(w.a.mean(0)))
-        ctrl = ds.sample_cells(w, 2.0, 3000, rng)
+        ctrl = tool.ds.sample_cells(w, 2.0, 3000, rng)
         L, X, _ = tool.mosaic_ko(w, 2.0, 3000, rng, g, 0.5)
         rho_hat, _, d_full = tool.estimate_mosaic(ctrl, (L, X), g, w.K)
         d_mean = tool.mean_shift_effect(ctrl, (L, X), w.K)

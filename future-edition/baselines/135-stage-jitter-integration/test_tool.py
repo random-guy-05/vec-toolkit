@@ -1,12 +1,8 @@
 import math
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np  # noqa: E402
-import devsim as ds  # noqa: E402
-import tool  # noqa: E402
+import numpy as np
+import tool
 
 SEEDS = (1, 2, 3, 7)
 
@@ -24,7 +20,7 @@ class TestStageJitter(unittest.TestCase):
         for s in SEEDS:
             r = self.R[s]
             k = r["main_type"]
-            w = ds.make_world(s, comp_slope_sd=0.1)
+            w = tool.ds.make_world(s, comp_slope_sd=0.1)
             for key, v in r["results"].items():
                 spread = float(key.split("=")[1])
                 m = v["main_type_mean_gene_variance"]

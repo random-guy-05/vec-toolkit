@@ -1,11 +1,7 @@
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np  # noqa: E402
-import devsim as ds  # noqa: E402
-import tool  # noqa: E402
+import numpy as np
+import tool
 
 SEEDS = (1, 2, 3, 7)
 
@@ -28,10 +24,10 @@ class TestVelocityTransport(unittest.TestCase):
         np.testing.assert_array_equal(np.argsort(np.argsort(a[:, 0])), np.argsort(np.argsort(b[col, 0])))
 
     def test_all_neighbours_reduces_to_global_shift(self):
-        w = ds.make_world(4, comp_slope_sd=0.0)
+        w = tool.ds.make_world(4, comp_slope_sd=0.0)
         rng = np.random.default_rng(4)
-        _, X0 = ds.sample_cells(w, 1.0, 120, rng)
-        _, X1 = ds.sample_cells(w, 2.0, 120, rng)
+        _, X0 = tool.ds.sample_cells(w, 1.0, 120, rng)
+        _, X1 = tool.ds.sample_cells(w, 2.0, 120, rng)
         np.testing.assert_allclose(tool.velocity_transport(X0, X1, 2.0, k=120),
                                    tool.global_shift(X0, X1, 2.0), atol=1e-10)
 

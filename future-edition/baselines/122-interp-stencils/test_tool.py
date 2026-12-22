@@ -1,11 +1,7 @@
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np  # noqa: E402
-import devsim as ds  # noqa: E402
-import tool  # noqa: E402
+import numpy as np
+import tool
 
 SEEDS = (1, 2, 3, 7)
 
@@ -48,7 +44,7 @@ class TestInterpStencils(unittest.TestCase):
                 ne = sc["noiseless_max_abs_error"]
                 self.assertLess(ne["quadratic"], 1e-9)
                 self.assertLess(ne["cubic"], 1e-9)
-                c_max = np.abs(ds.make_world(s, curvature=sc["curvature_sd"]).c).max()
+                c_max = np.abs(tool.ds.make_world(s, curvature=sc["curvature_sd"]).c).max()
                 self.assertAlmostEqual(ne["linear"], round(c_max * 0.25, 6), places=5)
 
     def test_closed_form_mse_tracks_empirical(self):
