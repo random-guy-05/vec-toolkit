@@ -1,13 +1,9 @@
-import importlib.util
-import os
 import unittest
 
 import numpy as np
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-_SPEC = importlib.util.spec_from_file_location("preprocessing_%s_tool" % os.path.basename(_HERE).split("-")[0], os.path.join(_HERE, "tool.py"))
-tool = importlib.util.module_from_spec(_SPEC)
-_SPEC.loader.exec_module(tool)
+import tool
+
 
 class TestVST(unittest.TestCase):
     def test_pmf_is_a_negative_binomial(self):

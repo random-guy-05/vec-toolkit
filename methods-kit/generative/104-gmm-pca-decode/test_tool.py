@@ -1,14 +1,8 @@
-import importlib.util
-import os
 import unittest
 
 import numpy as np
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-_SPEC = importlib.util.spec_from_file_location("generative_tool_%s" % os.path.basename(_HERE).split("-")[0],
-                                               os.path.join(_HERE, "tool.py"))
-tool = importlib.util.module_from_spec(_SPEC)
-_SPEC.loader.exec_module(tool)
+import tool
 
 
 def max_rel_grad_err(loss_fn, params, grads, n_check=40, eps=1e-5, seed=0):

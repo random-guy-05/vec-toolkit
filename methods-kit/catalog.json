@@ -8,7 +8,7 @@
     "path": "methods-kit/preprocessing/001-size-factors-compared",
     "run": "python3 methods-kit/preprocessing/001-size-factors-compared/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/001-size-factors-compared -p 'test_*.py'",
-    "sha256": "ddb8c2a38b88fc8070e31490e1a2a572d32f5ea9acd4479abc58800cb2347bfa"
+    "sha256": "4d5c0e99a47005c0370e02c6c175308014aaecdf28bf08f2390805b0db4d3177"
   },
   {
     "id": "002",
@@ -19,7 +19,7 @@
     "path": "methods-kit/preprocessing/002-analytic-pearson-residuals",
     "run": "python3 methods-kit/preprocessing/002-analytic-pearson-residuals/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/002-analytic-pearson-residuals -p 'test_*.py'",
-    "sha256": "90b4345e5f2ff73bb30058502b617b0450184e4b9a119dcc54766f2bc711f6b8"
+    "sha256": "e163f2da5bc6e20689ddf4fa2ae0b4f388a79bf802566e3c00585ff68e20e23e"
   },
   {
     "id": "003",
@@ -30,7 +30,7 @@
     "path": "methods-kit/preprocessing/003-variance-stabilising-transforms",
     "run": "python3 methods-kit/preprocessing/003-variance-stabilising-transforms/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/003-variance-stabilising-transforms -p 'test_*.py'",
-    "sha256": "6a25abe24142623e6023ff7ddfd819f1994b7b81e34525fe2c821a110749a2f7"
+    "sha256": "38200b9a9e27001f10c0af9fa21d8cd923bdfad570051682269f06651cbe6578"
   },
   {
     "id": "004",
@@ -41,7 +41,7 @@
     "path": "methods-kit/preprocessing/004-highly-variable-genes",
     "run": "python3 methods-kit/preprocessing/004-highly-variable-genes/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/004-highly-variable-genes -p 'test_*.py'",
-    "sha256": "6504f90861b88de5a2e2a60b1ea8398d891d3c497d73307b0f6c515b446a238d"
+    "sha256": "36e6b4893a6e5b3b7261faf865bf21e15e2f216fc630bd8da346d511cbef5fe6"
   },
   {
     "id": "005",
@@ -52,7 +52,7 @@
     "path": "methods-kit/preprocessing/005-binomial-deviance-feature-selection",
     "run": "python3 methods-kit/preprocessing/005-binomial-deviance-feature-selection/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/005-binomial-deviance-feature-selection -p 'test_*.py'",
-    "sha256": "880991bfe33585e2959a29200f77d1810afa19d1605549e481ea9f6203ffd571"
+    "sha256": "18c215210449280f7bbd9fb46613183e5ebf99e4cfcb17121b305468f7f3b6d3"
   },
   {
     "id": "006",
@@ -63,7 +63,7 @@
     "path": "methods-kit/preprocessing/006-simulated-doublets-knn-score",
     "run": "python3 methods-kit/preprocessing/006-simulated-doublets-knn-score/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/006-simulated-doublets-knn-score -p 'test_*.py'",
-    "sha256": "756782a04ed09ae9fe54e94395910379354b03109d10c56360823fd5f918644a"
+    "sha256": "fffd12943c6873fb4da72bb264e61c6b9d224a69063be6f20d7682346d1e8687"
   },
   {
     "id": "007",
@@ -74,7 +74,7 @@
     "path": "methods-kit/preprocessing/007-ambient-rna-profile-and-subtraction",
     "run": "python3 methods-kit/preprocessing/007-ambient-rna-profile-and-subtraction/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/007-ambient-rna-profile-and-subtraction -p 'test_*.py'",
-    "sha256": "c86b071f51887cc639a5d865cb0fc657846c0b0e8411f7246690fb492e4a5fd1"
+    "sha256": "139ef2ffc5900653bc99da95dec71fd9220a2e91464c1838bc1d160b0a5782df"
   },
   {
     "id": "008",
@@ -85,7 +85,7 @@
     "path": "methods-kit/preprocessing/008-calling-cells-vs-empty-droplets",
     "run": "python3 methods-kit/preprocessing/008-calling-cells-vs-empty-droplets/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/008-calling-cells-vs-empty-droplets -p 'test_*.py'",
-    "sha256": "fce7b8348aff8d752628192621bca3a2530a1a420050850d2205d961ba1a15e1"
+    "sha256": "39c94c7182380bef047aca62f3bdc0bf4701b57cdca31b581c62b5363ce8e731"
   },
   {
     "id": "009",
@@ -107,7 +107,7 @@
     "path": "methods-kit/preprocessing/010-regressing-confounded-covariate",
     "run": "python3 methods-kit/preprocessing/010-regressing-confounded-covariate/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/010-regressing-confounded-covariate -p 'test_*.py'",
-    "sha256": "afd23f06b9f20e1966e6987ad956cdea25cfc9073b27214daf9104faf16b858f"
+    "sha256": "a0ac0970f6734e0d8a095f79e23f5eead54f8475b23a85eaad72c09168c473a9"
   },
   {
     "id": "011",
@@ -118,7 +118,7 @@
     "path": "methods-kit/preprocessing/011-knn-diffusion-imputation",
     "run": "python3 methods-kit/preprocessing/011-knn-diffusion-imputation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/011-knn-diffusion-imputation -p 'test_*.py'",
-    "sha256": "8b989d31cf8402a0b73d73180cce9acec7f659a2c93798b056354e63dcd3814c"
+    "sha256": "16ed9719e560841268192125679b5c30c97d29a3080f71a43c0a5432441b6ea6"
   },
   {
     "id": "012",
@@ -129,7 +129,7 @@
     "path": "methods-kit/preprocessing/012-binomial-thinning-vs-normalising",
     "run": "python3 methods-kit/preprocessing/012-binomial-thinning-vs-normalising/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/012-binomial-thinning-vs-normalising -p 'test_*.py'",
-    "sha256": "05c5e115093d28b9f0dc1110cba6754781ec01f183d08683c38213cfdec83976"
+    "sha256": "8bdf9cad45041c060b6f97c0a81ad48d11d0cdc6b3fe0ab79827dda88a3c11bb"
   },
   {
     "id": "013",
@@ -140,7 +140,7 @@
     "path": "methods-kit/preprocessing/013-empirical-bayes-location-scale-batch",
     "run": "python3 methods-kit/preprocessing/013-empirical-bayes-location-scale-batch/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/013-empirical-bayes-location-scale-batch -p 'test_*.py'",
-    "sha256": "fc82664302dd4da99295f69dcb481108cb86cf11a608740ad05748f80f48a472"
+    "sha256": "f38c50b28964f73a7300bbaf3cfe876f4a0fb7723c8e876dfddb42402fc229e0"
   },
   {
     "id": "014",
@@ -151,7 +151,7 @@
     "path": "methods-kit/preprocessing/014-mutual-nearest-neighbour-correction",
     "run": "python3 methods-kit/preprocessing/014-mutual-nearest-neighbour-correction/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/014-mutual-nearest-neighbour-correction -p 'test_*.py'",
-    "sha256": "74c7f34e9f3706a40ae4963ca7478391ed2a71e73468581bbea1dc5e7e4ac682"
+    "sha256": "43a29feaa1dee784f7ae48e7671740980be3fd59be1cff34bffb68f5a69412e6"
   },
   {
     "id": "015",
@@ -162,7 +162,7 @@
     "path": "methods-kit/preprocessing/015-iterative-soft-cluster-integration",
     "run": "python3 methods-kit/preprocessing/015-iterative-soft-cluster-integration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/015-iterative-soft-cluster-integration -p 'test_*.py'",
-    "sha256": "72407850ad481f02188ffbd79b064b58a7b24154cfb914f492e09e61203bcd33"
+    "sha256": "d36879ac9f4515b74c2b3880a4fb413892a5b42f308010edac4478ae2ed59e85"
   },
   {
     "id": "016",
@@ -173,7 +173,7 @@
     "path": "methods-kit/preprocessing/016-batch-mixing-kbet-and-lisi",
     "run": "python3 methods-kit/preprocessing/016-batch-mixing-kbet-and-lisi/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/016-batch-mixing-kbet-and-lisi -p 'test_*.py'",
-    "sha256": "eef2e49356336865c1d7618c683e220b6e178ae5ca2bc047e1c8358e75f42bea"
+    "sha256": "5ad6d71feaf229d91276d29996f632c656a0a52b772844539f77a52c99cf98e1"
   },
   {
     "id": "017",
@@ -195,7 +195,7 @@
     "path": "methods-kit/preprocessing/018-scaling-and-clipping-before-pca",
     "run": "python3 methods-kit/preprocessing/018-scaling-and-clipping-before-pca/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/018-scaling-and-clipping-before-pca -p 'test_*.py'",
-    "sha256": "ffff1c059288330d64e2bb0093a483ce3b2262ad31bddba4c4a9c75d45ea7b0b"
+    "sha256": "fe87cd24fe299f99d758da518f4a64205deb916d72b5fe89041a9492cb073e8e"
   },
   {
     "id": "019",
@@ -206,7 +206,7 @@
     "path": "methods-kit/preprocessing/019-cell-volume-normalisation-imaging",
     "run": "python3 methods-kit/preprocessing/019-cell-volume-normalisation-imaging/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/019-cell-volume-normalisation-imaging -p 'test_*.py'",
-    "sha256": "fa5f393e21097ababf4a180eb379acb45822d9f36b174aeb65a33c91cbfb7a87"
+    "sha256": "d0f6dc6fef77c783a133f4f493d2698369da5442220caf0a57181b139273eb6a"
   },
   {
     "id": "020",
@@ -228,7 +228,7 @@
     "path": "methods-kit/representation/021-randomised-svd",
     "run": "python3 methods-kit/representation/021-randomised-svd/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/021-randomised-svd -p 'test_*.py'",
-    "sha256": "8b9bf89dd6cff26a2b2a32fddf9ac42b01d2232ceeffc76cc2b4d685268f96c4"
+    "sha256": "e54a3d1285ffe541da5a2e6f455988bc3f992ecf00c320c8f8890c0e217d27a3"
   },
   {
     "id": "022",
@@ -239,7 +239,7 @@
     "path": "methods-kit/representation/022-pca-dimension-parallel-analysis-mp",
     "run": "python3 methods-kit/representation/022-pca-dimension-parallel-analysis-mp/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/022-pca-dimension-parallel-analysis-mp -p 'test_*.py'",
-    "sha256": "cc6f9eecbdd044bd4e824e46cb749ee8da1d32f9f5ede0225f446b2c450c98c6"
+    "sha256": "71b6f3dfb2be236012cb0d022e07916da06deedd8843856622f0bc640106ab2c"
   },
   {
     "id": "023",
@@ -250,7 +250,7 @@
     "path": "methods-kit/representation/023-random-projection-tree-knn",
     "run": "python3 methods-kit/representation/023-random-projection-tree-knn/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/023-random-projection-tree-knn -p 'test_*.py'",
-    "sha256": "6ffd9fcdc96627affa193d6d3cd407edaee41c386c6c47e539d39038df89c15c"
+    "sha256": "e04144066a6edfea2f76ddf247c583121ed1e35d32b139fbd5e2cd3716872f42"
   },
   {
     "id": "024",
@@ -261,7 +261,7 @@
     "path": "methods-kit/representation/024-snn-jaccard-graph",
     "run": "python3 methods-kit/representation/024-snn-jaccard-graph/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/024-snn-jaccard-graph -p 'test_*.py'",
-    "sha256": "3c3d464f8cb5ba42b04cdd8ce72d78c13fd9e49ffa4410a8866aa8b862c6adc8"
+    "sha256": "ad34529022c53f920d9de6e232523eb633a801bad3f5ded9112241ab3a4a537b"
   },
   {
     "id": "025",
@@ -272,7 +272,7 @@
     "path": "methods-kit/representation/025-diffusion-maps-density-normalised",
     "run": "python3 methods-kit/representation/025-diffusion-maps-density-normalised/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/025-diffusion-maps-density-normalised -p 'test_*.py'",
-    "sha256": "02ce47aca96fad4a864d985ce12c8535a2bdea526a26eff8752a3fdb23078086"
+    "sha256": "2aa4491a80cb34edee57033fc964ebb931feb9bb8032056d7f3fb7ee7df9afd2"
   },
   {
     "id": "026",
@@ -283,7 +283,7 @@
     "path": "methods-kit/representation/026-laplacian-eigenmaps",
     "run": "python3 methods-kit/representation/026-laplacian-eigenmaps/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/026-laplacian-eigenmaps -p 'test_*.py'",
-    "sha256": "dce36a51e0916dae534b043f66db4d21d1834dc9eda0ddb1a5a20d7afce97b89"
+    "sha256": "f6abeb81c81917ad5a6c29b03eb7fa96dcb2059670a4f1aaabefdf08e7229af4"
   },
   {
     "id": "027",
@@ -294,7 +294,7 @@
     "path": "methods-kit/representation/027-classical-and-stress-mds",
     "run": "python3 methods-kit/representation/027-classical-and-stress-mds/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/027-classical-and-stress-mds -p 'test_*.py'",
-    "sha256": "e8dd54ad960a3c7408d8b1681f3f3dc3908bbf37235113ab607d022b2054ac81"
+    "sha256": "3450645ab9629b06c6d944cb9a4fca47afed3b69a2ce39df6d13ebf298a92b33"
   },
   {
     "id": "028",
@@ -305,7 +305,7 @@
     "path": "methods-kit/representation/028-exact-tsne-perplexity",
     "run": "python3 methods-kit/representation/028-exact-tsne-perplexity/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/028-exact-tsne-perplexity -p 'test_*.py'",
-    "sha256": "2a48335344b820005f1b8eb2ddfde938b45491099a1daefe20485806e58bf4fb"
+    "sha256": "5220ef15f006fff3ba199fb36a9c8ef4745fb8d62f133c30576291cd761a0eee"
   },
   {
     "id": "029",
@@ -327,7 +327,7 @@
     "path": "methods-kit/representation/030-trustworthiness-continuity",
     "run": "python3 methods-kit/representation/030-trustworthiness-continuity/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/030-trustworthiness-continuity -p 'test_*.py'",
-    "sha256": "fd6cafa98ed7936d6a337d8e87c3973e632a1b65ac2546e110ad131b25c13199"
+    "sha256": "9bad3c87e53c5a5fbc9ea74a155f18da5606b8bb799a99157e9c7fc57339128f"
   },
   {
     "id": "031",
@@ -338,7 +338,7 @@
     "path": "methods-kit/representation/031-embedding-distortions",
     "run": "python3 methods-kit/representation/031-embedding-distortions/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/031-embedding-distortions -p 'test_*.py'",
-    "sha256": "68531c38d409f482a5c5507da8f1bd226e14eede9f8ce84ee6d967ffd75ed326"
+    "sha256": "5c510bdf65b5c87e5bd2f7a33763f55c8ae39c9df16d5dd1ceb7e0534af8e3d1"
   },
   {
     "id": "032",
@@ -349,7 +349,7 @@
     "path": "methods-kit/representation/032-phate-potential-distance",
     "run": "python3 methods-kit/representation/032-phate-potential-distance/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/032-phate-potential-distance -p 'test_*.py'",
-    "sha256": "ebe5ac3dad167c82bcfcb3f255a422106d5586a8ac941ce7e217cebf9882c9f1"
+    "sha256": "fb262676673799318cbc286d6a46c5b9acc8ddfc77fce52d84350d9f1484eecc"
   },
   {
     "id": "033",
@@ -360,7 +360,7 @@
     "path": "methods-kit/representation/033-nmf-programmes-stability",
     "run": "python3 methods-kit/representation/033-nmf-programmes-stability/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/033-nmf-programmes-stability -p 'test_*.py'",
-    "sha256": "5c1fe4d722f4be9a1606f35141c37744eb37fdedf91902bd20e88ef3d7897da7"
+    "sha256": "ee6ab35469f934cc8ed87ecf0dd0afa1358601be9ab1c8ca3a07cd4487bd97d3"
   },
   {
     "id": "034",
@@ -371,7 +371,7 @@
     "path": "methods-kit/representation/034-fastica-gene-programmes",
     "run": "python3 methods-kit/representation/034-fastica-gene-programmes/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/034-fastica-gene-programmes -p 'test_*.py'",
-    "sha256": "1e070616cb788928b55de62b805fd8fb3719bbcf926e99ab1031ac3f083ce490"
+    "sha256": "4073626a22ef70b1084b9d546ab1d697259ce7958310ebbb3e90ba821899df06"
   },
   {
     "id": "035",
@@ -382,7 +382,7 @@
     "path": "methods-kit/representation/035-factor-analysis-vs-pca",
     "run": "python3 methods-kit/representation/035-factor-analysis-vs-pca/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/035-factor-analysis-vs-pca -p 'test_*.py'",
-    "sha256": "fa608cf77bfd1d0d8bce5f5295ebb63c99c7bbae6b6194164408a75ae8894dd2"
+    "sha256": "bf5befc914bfe516b25eb8256cd659a5c538497035995b6b239adc1cbcfdc942"
   },
   {
     "id": "036",
@@ -393,7 +393,7 @@
     "path": "methods-kit/representation/036-cca-integration",
     "run": "python3 methods-kit/representation/036-cca-integration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/036-cca-integration -p 'test_*.py'",
-    "sha256": "02fd3941ec7894cf8b6507ffb44f62d202128e1cec8cc4fcae09914ab90682e9"
+    "sha256": "f4b156871f7dedf0ca4d458e33655d0b945dea7096d69f831a6b97da173c65c3"
   },
   {
     "id": "037",
@@ -404,7 +404,7 @@
     "path": "methods-kit/representation/037-kernel-pca-rbf",
     "run": "python3 methods-kit/representation/037-kernel-pca-rbf/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/037-kernel-pca-rbf -p 'test_*.py'",
-    "sha256": "8a00a1e88b3c9edb58d0d1b023913077d0fdf8ea4a3e7081e96b82d9cdd094b0"
+    "sha256": "57e4468ebef928d4a2cf79cd66b85b4ec770ac1f8aef9e919a9e268812e1602a"
   },
   {
     "id": "038",
@@ -448,7 +448,7 @@
     "path": "methods-kit/cell-states/041-louvain-from-scratch",
     "run": "python3 methods-kit/cell-states/041-louvain-from-scratch/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/041-louvain-from-scratch -p 'test_*.py'",
-    "sha256": "0ecf27ff64767200defe079eecb522b8d6eb6a74594a8a065eebf54bbefaaa89"
+    "sha256": "ba4e162549360f8e11c6eed8b048925e232910fc87e60c368b6b1b9f2d5c448d"
   },
   {
     "id": "042",
@@ -459,7 +459,7 @@
     "path": "methods-kit/cell-states/042-leiden-refinement",
     "run": "python3 methods-kit/cell-states/042-leiden-refinement/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/042-leiden-refinement -p 'test_*.py'",
-    "sha256": "1b4a84dd1bb13f740efe52200aa470ba1a2efd8f4fa32dc8e492bd1f89fac931"
+    "sha256": "9ba7484106fa0ca505b85432790c847b27581a162f2514338cc24afe78762393"
   },
   {
     "id": "043",
@@ -470,7 +470,7 @@
     "path": "methods-kit/cell-states/043-resolution-by-subsample-stability",
     "run": "python3 methods-kit/cell-states/043-resolution-by-subsample-stability/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/043-resolution-by-subsample-stability -p 'test_*.py'",
-    "sha256": "a4d4c0888743d06b91bfb1be5f325f3f03b80779711f4d9012366fc23c55a726"
+    "sha256": "1bef9a948ad94eaf0a379045030b689d97c4f115432da50c60dc7dffae6027a9"
   },
   {
     "id": "044",
@@ -481,7 +481,7 @@
     "path": "methods-kit/cell-states/044-spectral-eigengap",
     "run": "python3 methods-kit/cell-states/044-spectral-eigengap/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/044-spectral-eigengap -p 'test_*.py'",
-    "sha256": "33af87579b9a4d43eb1f5c526f3f238620754e066c75723708d8cb727c4397f0"
+    "sha256": "5b3ca4463a27e96edcc5668d03f180f4cf7975f604b5db659258be7c2d9ddfd1"
   },
   {
     "id": "045",
@@ -492,7 +492,7 @@
     "path": "methods-kit/cell-states/045-gmm-bic",
     "run": "python3 methods-kit/cell-states/045-gmm-bic/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/045-gmm-bic -p 'test_*.py'",
-    "sha256": "9c8438105df77aac221241112e8ff9fa9b0640b249b4b4eccf360f1b790706be"
+    "sha256": "e389e86c3b691665279b6ca73743362737a2dbf2a2ee3fc564d6e573a43d2b7a"
   },
   {
     "id": "046",
@@ -503,7 +503,7 @@
     "path": "methods-kit/cell-states/046-consensus-clustering",
     "run": "python3 methods-kit/cell-states/046-consensus-clustering/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/046-consensus-clustering -p 'test_*.py'",
-    "sha256": "e9a4ff5ec3a35d6910dc76886b7914b1e403c46caa385eabafb5098803549c8b"
+    "sha256": "db8b94bdd0b48d4f87cb3a28afcf1c55f3c7cd1b9413343151e1601278d6a283"
   },
   {
     "id": "047",
@@ -514,7 +514,7 @@
     "path": "methods-kit/cell-states/047-ari-nmi-ami",
     "run": "python3 methods-kit/cell-states/047-ari-nmi-ami/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/047-ari-nmi-ami -p 'test_*.py'",
-    "sha256": "d55b711a8a51d0b78a419ae89393892ff5004dc16ade54792786735a46fc826f"
+    "sha256": "601a1d22ee3e84aa58cc1b636f5104fe01dd376ca5afbeb7f1e3227b12a70fa8"
   },
   {
     "id": "048",
@@ -525,7 +525,7 @@
     "path": "methods-kit/cell-states/048-marker-gene-ranking",
     "run": "python3 methods-kit/cell-states/048-marker-gene-ranking/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/048-marker-gene-ranking -p 'test_*.py'",
-    "sha256": "8d591c5ce6cfd94a18cdbf1cc3b078ff44a042eb4747248ba6eedc9727b2a880"
+    "sha256": "09c87682a43eccdb5ea201f6a818ba84870b5974264fd19c4256d6d1d52b70d1"
   },
   {
     "id": "049",
@@ -536,7 +536,7 @@
     "path": "methods-kit/cell-states/049-double-dipping",
     "run": "python3 methods-kit/cell-states/049-double-dipping/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/049-double-dipping -p 'test_*.py'",
-    "sha256": "7c0e74530cb2c2d4e48f37a776b5896045def683bd39cd852e5cc5d2175c37aa"
+    "sha256": "8a7e189b95db1d60721386d09578cf08b43799342271b62953d7a1fd7169dca4"
   },
   {
     "id": "050",
@@ -547,7 +547,7 @@
     "path": "methods-kit/cell-states/050-count-splitting",
     "run": "python3 methods-kit/cell-states/050-count-splitting/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/050-count-splitting -p 'test_*.py'",
-    "sha256": "cb8d063335803f0d8e06301b89828fcddd4251ffecc431d521daa2f89cf8429e"
+    "sha256": "dbcaca4e672322bd59b35a4557a5450661ba49f3539d9875d67be2aa1696d6f0"
   },
   {
     "id": "051",
@@ -558,7 +558,7 @@
     "path": "methods-kit/cell-states/051-knn-label-transfer",
     "run": "python3 methods-kit/cell-states/051-knn-label-transfer/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/051-knn-label-transfer -p 'test_*.py'",
-    "sha256": "a657caa9fea72301405718867810c409768f56c0ef72f7acb488bc84d8a2bbd0"
+    "sha256": "10463e75efcefd1560e74160c286ed7152319da8421fa116a278fc0d13985466"
   },
   {
     "id": "052",
@@ -569,7 +569,7 @@
     "path": "methods-kit/cell-states/052-correlation-annotation-finetuning",
     "run": "python3 methods-kit/cell-states/052-correlation-annotation-finetuning/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/052-correlation-annotation-finetuning -p 'test_*.py'",
-    "sha256": "9738216a3d71394c329424f47da1bee65d8472789669b2e438105986a51f33e2"
+    "sha256": "d55bd73179184476e85816ef4f266c298810ea891dba9bc60fb121912042b54b"
   },
   {
     "id": "053",
@@ -580,7 +580,7 @@
     "path": "methods-kit/cell-states/053-hierarchical-annotation",
     "run": "python3 methods-kit/cell-states/053-hierarchical-annotation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/053-hierarchical-annotation -p 'test_*.py'",
-    "sha256": "8ef4e7e24e229079518ba97b87e23b4d70c3fe2025afa2cbd30c1090ccae2c9c"
+    "sha256": "9b8f505f8532ae59ef7a9254e3b896bba164115a98075d14396bf3605f9c8402"
   },
   {
     "id": "054",
@@ -591,7 +591,7 @@
     "path": "methods-kit/cell-states/054-rare-cells-lof",
     "run": "python3 methods-kit/cell-states/054-rare-cells-lof/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/054-rare-cells-lof -p 'test_*.py'",
-    "sha256": "c0791a4f49afd6874980b2a7bba6c5a12b4f95263567a8e582fdb414fb12024a"
+    "sha256": "78fbf782ebc1b3c912ae420ea511d07c918c6fbd6b8d4f5c48e0c96fbaefe52f"
   },
   {
     "id": "055",
@@ -602,7 +602,7 @@
     "path": "methods-kit/cell-states/055-significance-of-split",
     "run": "python3 methods-kit/cell-states/055-significance-of-split/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/055-significance-of-split -p 'test_*.py'",
-    "sha256": "385744035e4874811489298df25873fe548c87077a332eb83d7560a1fec00e0a"
+    "sha256": "5adb800dc0fbfe474a6e10a7aeea6ea650b021e0a919f6e2ff17821090ab1483"
   },
   {
     "id": "056",
@@ -668,7 +668,7 @@
     "path": "methods-kit/dynamics/061-diffusion-pseudotime",
     "run": "python3 methods-kit/dynamics/061-diffusion-pseudotime/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/061-diffusion-pseudotime -p 'test_*.py'",
-    "sha256": "48bf5a8e2de42083edfafa42a06da43cb47b4e9a4931babe65b82b168abb3856"
+    "sha256": "c4fc9e71a00b83b57ccfbb4f660b27ccdd53e89368379e33acf9874e4ba9b24f"
   },
   {
     "id": "062",
@@ -679,7 +679,7 @@
     "path": "methods-kit/dynamics/062-principal-curve",
     "run": "python3 methods-kit/dynamics/062-principal-curve/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/062-principal-curve -p 'test_*.py'",
-    "sha256": "11a8edfa3dfeaf869620abb2972419abf85b9bb1b9bdf51f6d73eef6ad759336"
+    "sha256": "1e93d7926d9886dfd709e1c171b2b51a082422ad69b1dd817dd8041fc20968ef"
   },
   {
     "id": "063",
@@ -690,7 +690,7 @@
     "path": "methods-kit/dynamics/063-branch-points-knn-graph",
     "run": "python3 methods-kit/dynamics/063-branch-points-knn-graph/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/063-branch-points-knn-graph -p 'test_*.py'",
-    "sha256": "eb1d96eba315f6889673d1731dcd83b3114b45878cb7eb462a504a7463d67fea"
+    "sha256": "5345ddeed475fb8fa2773dba68509378d88d3131acbab3bab45797f8348ce81c"
   },
   {
     "id": "064",
@@ -701,7 +701,7 @@
     "path": "methods-kit/dynamics/064-rna-velocity-steady-state",
     "run": "python3 methods-kit/dynamics/064-rna-velocity-steady-state/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/064-rna-velocity-steady-state -p 'test_*.py'",
-    "sha256": "5cab84c804064b4fd85be8c89caa37a1f7cc38036b78c6d7d334127418843509"
+    "sha256": "1b26f6215d0f85c5542cac2767d6d8fc917543ac62544d30328fc42bec35ed5e"
   },
   {
     "id": "065",
@@ -712,7 +712,7 @@
     "path": "methods-kit/dynamics/065-rna-velocity-dynamical-model",
     "run": "python3 methods-kit/dynamics/065-rna-velocity-dynamical-model/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/065-rna-velocity-dynamical-model -p 'test_*.py'",
-    "sha256": "96c154d934cad5ef5dccde1d6cdbbcf852feee20eb4c803cdb99e548187cbdc5"
+    "sha256": "6902d7b08b918bcb21ee217a17a90983848f649c76454803682cc4ef20766abf"
   },
   {
     "id": "066",
@@ -723,7 +723,7 @@
     "path": "methods-kit/dynamics/066-velocity-embedding-artefacts",
     "run": "python3 methods-kit/dynamics/066-velocity-embedding-artefacts/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/066-velocity-embedding-artefacts -p 'test_*.py'",
-    "sha256": "84c590cc0916e189b1b985307c2c0ab2a3c08bcaf9b15fedf9109787905b6293"
+    "sha256": "baaaadbc92ebe479c90e544ee1e1eb1d53bb1c83a7eaeef3f2418006efc18583"
   },
   {
     "id": "067",
@@ -734,7 +734,7 @@
     "path": "methods-kit/dynamics/067-fate-probabilities-absorbing-chain",
     "run": "python3 methods-kit/dynamics/067-fate-probabilities-absorbing-chain/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/067-fate-probabilities-absorbing-chain -p 'test_*.py'",
-    "sha256": "51395ffbef13addd58de4e3e31ee46a34526fc8e0b887a3b648615cbbf9790b0"
+    "sha256": "5cbd5ae76ca7ac5d71b21cedba40002dc10fd5fe1980ad23f2d7132a20376da5"
   },
   {
     "id": "068",
@@ -745,7 +745,7 @@
     "path": "methods-kit/dynamics/068-unbalanced-ot-growth",
     "run": "python3 methods-kit/dynamics/068-unbalanced-ot-growth/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/068-unbalanced-ot-growth -p 'test_*.py'",
-    "sha256": "fb57d0aec28534faef0f0ba0c9c40752676d62b6d1263ec8d2959a839ec57a88"
+    "sha256": "04796e93cb63e5b281bbba2226e6cf3d915072fffd21a4dda085a4540d8d3adb"
   },
   {
     "id": "069",
@@ -756,7 +756,7 @@
     "path": "methods-kit/dynamics/069-growth-rates-from-signatures",
     "run": "python3 methods-kit/dynamics/069-growth-rates-from-signatures/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/069-growth-rates-from-signatures -p 'test_*.py'",
-    "sha256": "dd38f2e69e955b61eca928b97a96bbb79d4b39bd51ac437cde71a46a7d0bf32d"
+    "sha256": "6e867e1e6a4cd1846716a426fdac1ff3df36b8929d0104851feb61c3cc81c00b"
   },
   {
     "id": "070",
@@ -767,7 +767,7 @@
     "path": "methods-kit/dynamics/070-clonal-fate-bias-barcodes",
     "run": "python3 methods-kit/dynamics/070-clonal-fate-bias-barcodes/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/070-clonal-fate-bias-barcodes -p 'test_*.py'",
-    "sha256": "6d7e1dcede44d87823e83941c16666ab5915340c423b47660172b89201aa5b5d"
+    "sha256": "de05d19080c765bca47c9aedf5a962d2356a95f175df1173d462857d4988e1f7"
   },
   {
     "id": "071",
@@ -778,7 +778,7 @@
     "path": "methods-kit/dynamics/071-lineage-neighbour-joining",
     "run": "python3 methods-kit/dynamics/071-lineage-neighbour-joining/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/071-lineage-neighbour-joining -p 'test_*.py'",
-    "sha256": "6fb2544d64d01a14d993c06b9a15526e7a09bc1242b1fa8cfa9e70116a349da7"
+    "sha256": "ed464ad77af562ef85ddac6d488ad1548c24859ab5b5351810f86fc3266899f1"
   },
   {
     "id": "072",
@@ -888,7 +888,7 @@
     "path": "methods-kit/spatial-methods/081-ripley-k-l-envelopes",
     "run": "python3 methods-kit/spatial-methods/081-ripley-k-l-envelopes/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/081-ripley-k-l-envelopes -p 'test_*.py'",
-    "sha256": "1ac46455cb85e4fec1b6623fd695a28b06a78ab1ed84f2071bcf57e09c9ab67f"
+    "sha256": "6f1475d677c6adbc3dc9580873af4d96efc64317240db59031f455c274c95bd1"
   },
   {
     "id": "082",
@@ -899,7 +899,7 @@
     "path": "methods-kit/spatial-methods/082-pair-correlation-colocalisation",
     "run": "python3 methods-kit/spatial-methods/082-pair-correlation-colocalisation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/082-pair-correlation-colocalisation -p 'test_*.py'",
-    "sha256": "0f03a478437f7a5bfc293b847b73da917d60be8a9f84a4dc03ac127144e7cca0"
+    "sha256": "96539782b66de5847e089b748d0adae068dff85a86ebcbe56338fc2c137af6f5"
   },
   {
     "id": "083",
@@ -910,7 +910,7 @@
     "path": "methods-kit/spatial-methods/083-cross-k-toroidal-shift",
     "run": "python3 methods-kit/spatial-methods/083-cross-k-toroidal-shift/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/083-cross-k-toroidal-shift -p 'test_*.py'",
-    "sha256": "d7a62c4e6a5687a5e245c0d0c83866353f4d7c87598baf4cc17891486f5ef746"
+    "sha256": "6d49203e69e76af4eecbc57303d0bd869d2c0bff794ead80f3091b20398a368b"
   },
   {
     "id": "084",
@@ -921,7 +921,7 @@
     "path": "methods-kit/spatial-methods/084-svg-kernel-covariance-test",
     "run": "python3 methods-kit/spatial-methods/084-svg-kernel-covariance-test/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/084-svg-kernel-covariance-test -p 'test_*.py'",
-    "sha256": "cb12e7278b4a99a6017fb17e45ed3e1ab7eb6fca6474095915b64910515c6817"
+    "sha256": "672004b3674ce8b4310c24284f569ab321cc8b1ec386ac3e5b71f5fcae3a4f24"
   },
   {
     "id": "085",
@@ -932,7 +932,7 @@
     "path": "methods-kit/spatial-methods/085-svg-gp-likelihood-ratio",
     "run": "python3 methods-kit/spatial-methods/085-svg-gp-likelihood-ratio/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/085-svg-gp-likelihood-ratio -p 'test_*.py'",
-    "sha256": "da5a954ce94e315b5f4064144c9305ad07272f432247d793ce0292ef713ba9c8"
+    "sha256": "97f07eca1785d1e9f155dbae905c0b412c6c26f6f54f0d4c07ad96f12572f803"
   },
   {
     "id": "086",
@@ -943,7 +943,7 @@
     "path": "methods-kit/spatial-methods/086-cellular-niches-composition-clustering",
     "run": "python3 methods-kit/spatial-methods/086-cellular-niches-composition-clustering/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/086-cellular-niches-composition-clustering -p 'test_*.py'",
-    "sha256": "c308f7f495cabe726b18ef3f193f78214e33466a1d7cba70b907b332b6a50b88"
+    "sha256": "d742fe53afdf82941eb2d9423c5750d4ad2a780c63adb1293eef3a19cdafeb8e"
   },
   {
     "id": "087",
@@ -954,7 +954,7 @@
     "path": "methods-kit/spatial-methods/087-spot-deconvolution-nnls",
     "run": "python3 methods-kit/spatial-methods/087-spot-deconvolution-nnls/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/087-spot-deconvolution-nnls -p 'test_*.py'",
-    "sha256": "7493b34eb792dfe2634f7e72143d131f7026c1c65896bc715b0b456303750018"
+    "sha256": "fd2f991b20bb9013f1cdc033c5ab3dc26ba342c41310d60b3fe20abe853012b6"
   },
   {
     "id": "088",
@@ -965,7 +965,7 @@
     "path": "methods-kit/spatial-methods/088-spot-deconvolution-poisson-platform",
     "run": "python3 methods-kit/spatial-methods/088-spot-deconvolution-poisson-platform/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/088-spot-deconvolution-poisson-platform -p 'test_*.py'",
-    "sha256": "aa00d9b3479c8a4e68509715c29039d4e97172bdb0f6ecbe4cab42990cfb7f8c"
+    "sha256": "1f681f4776a1f4fe67b97f0e2c8b9172cde8808936b04ee3c2707870f30a3475"
   },
   {
     "id": "089",
@@ -976,7 +976,7 @@
     "path": "methods-kit/spatial-methods/089-ligand-receptor-contact-permutation",
     "run": "python3 methods-kit/spatial-methods/089-ligand-receptor-contact-permutation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/089-ligand-receptor-contact-permutation -p 'test_*.py'",
-    "sha256": "b42fd499162a9ce9a2cc06be3d005716ab7fc3d850355396e1ec8a77d6c3a3ca"
+    "sha256": "e10c754182087fd325654fcf0adfd96f332d2636b619731c69f8e35842ae0718"
   },
   {
     "id": "090",
@@ -1108,7 +1108,7 @@
     "path": "methods-kit/generative/101-nb-mle-moments-start",
     "run": "python3 methods-kit/generative/101-nb-mle-moments-start/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/101-nb-mle-moments-start -p 'test_*.py'",
-    "sha256": "684d36c9a332b1b348b90b2b66e2b5aa9ffbd431ad09039dfba4c8c326d33b83"
+    "sha256": "b00c253e502faa274fcd3ed4cbe2dc009973696a58c8e1f1232eff3132787a24"
   },
   {
     "id": "102",
@@ -1119,7 +1119,7 @@
     "path": "methods-kit/generative/102-zinb-vs-nb-lrt",
     "run": "python3 methods-kit/generative/102-zinb-vs-nb-lrt/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/102-zinb-vs-nb-lrt -p 'test_*.py'",
-    "sha256": "559e600b69559548ae783f089f448d02abd33b1f8d6d7001037e0c948f7224f8"
+    "sha256": "567a7d5a3bd2a37f1747b89ad39357ac0c7d63fca48df74d6d8b69e46b1bd723"
   },
   {
     "id": "103",
@@ -1130,7 +1130,7 @@
     "path": "methods-kit/generative/103-count-simulator-groups-paths-batches",
     "run": "python3 methods-kit/generative/103-count-simulator-groups-paths-batches/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/103-count-simulator-groups-paths-batches -p 'test_*.py'",
-    "sha256": "a751a4fb667f6896ceb86354c7fc073fc9d8ad1563ca8ecde6f529208247dbc6"
+    "sha256": "4c4cff542d019355482725b5c26f021e88597198e23ac83edb2dc9d7275e8363"
   },
   {
     "id": "104",
@@ -1141,7 +1141,7 @@
     "path": "methods-kit/generative/104-gmm-pca-decode",
     "run": "python3 methods-kit/generative/104-gmm-pca-decode/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/104-gmm-pca-decode -p 'test_*.py'",
-    "sha256": "00411256cdd8b8ac8b87eae4c140e474bef1af47aaa5dde0d7a6310067d77867"
+    "sha256": "2fdb7231ae2e08488519d357c22c4ab92390578841b3cf7ba67c3b59919786b6"
   },
   {
     "id": "105",
@@ -1152,7 +1152,7 @@
     "path": "methods-kit/generative/105-glm-pca-poisson",
     "run": "python3 methods-kit/generative/105-glm-pca-poisson/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/105-glm-pca-poisson -p 'test_*.py'",
-    "sha256": "eee072c6cee4ec18ad5109c39ce501d87da49c99b105c242d5511be02fde03fb"
+    "sha256": "1123dd897177f19e39861c8f7a4e686cbb051b28d9bcebf9257a683f6274d912"
   },
   {
     "id": "106",
@@ -1163,7 +1163,7 @@
     "path": "methods-kit/generative/106-tiny-autoencoder",
     "run": "python3 methods-kit/generative/106-tiny-autoencoder/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/106-tiny-autoencoder -p 'test_*.py'",
-    "sha256": "032d94cfa19bacc8bdf06c2d3cb1055a5b7b81fa8a74650b011c4b6f3402dca7"
+    "sha256": "803699ee6633671d80fcfe39780fd7b7363276752a0eaf3895e034e0c0b51d70"
   },
   {
     "id": "107",
@@ -1174,7 +1174,7 @@
     "path": "methods-kit/generative/107-vae-negative-binomial",
     "run": "python3 methods-kit/generative/107-vae-negative-binomial/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/107-vae-negative-binomial -p 'test_*.py'",
-    "sha256": "ba0bb9632c7acb2e9cf1109c6df7d6693b39fec669c4b5da6b6a6cc096331bb9"
+    "sha256": "a7822922dc1f743b77a547c53ceb80495ad90fcf5842e13c1597c160f2aea332"
   },
   {
     "id": "108",
@@ -1185,7 +1185,7 @@
     "path": "methods-kit/generative/108-latent-arithmetic-conditions",
     "run": "python3 methods-kit/generative/108-latent-arithmetic-conditions/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/108-latent-arithmetic-conditions -p 'test_*.py'",
-    "sha256": "e094a25697f0078075ad1e0863356b3b20f0381c08361926ca9d21f8812d18bb"
+    "sha256": "a62cbdf587b21a69ce9483f54eba49b340a847948af347ecf714c7c6bbc6f7b8"
   },
   {
     "id": "109",
@@ -1196,7 +1196,7 @@
     "path": "methods-kit/generative/109-affine-coupling-flow",
     "run": "python3 methods-kit/generative/109-affine-coupling-flow/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/109-affine-coupling-flow -p 'test_*.py'",
-    "sha256": "7fb1095da94754fbdb3c9ced42cde1232989c5e121fc813528bc824db966e9e6"
+    "sha256": "64a54e382783e0ae61eb2e18cd68f4d5d127310df9b9ade2517e61b2ff265b61"
   },
   {
     "id": "110",
@@ -1207,7 +1207,7 @@
     "path": "methods-kit/generative/110-conditional-flow-matching",
     "run": "python3 methods-kit/generative/110-conditional-flow-matching/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/110-conditional-flow-matching -p 'test_*.py'",
-    "sha256": "2b7ff26a083e4489ebd50be083989d60fa121a73d20a84103f15c40076a7df3e"
+    "sha256": "e9cdfd84e4ea5ca1917d2660da058d46e835e7d1f54c5f829bf62f82b60d6602"
   },
   {
     "id": "111",
@@ -1218,7 +1218,7 @@
     "path": "methods-kit/generative/111-ddpm-2d-toy",
     "run": "python3 methods-kit/generative/111-ddpm-2d-toy/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/111-ddpm-2d-toy -p 'test_*.py'",
-    "sha256": "591d094f74d725e4745ef2a30feb3494d7153e96472e2d0a45aaede3b45989ec"
+    "sha256": "efb06af8579e3e7ae0548239f5e7308489b6be18cd50c08215d91142969bd6ec"
   },
   {
     "id": "112",
@@ -1229,7 +1229,7 @@
     "path": "methods-kit/generative/112-smoothed-bootstrap-kde",
     "run": "python3 methods-kit/generative/112-smoothed-bootstrap-kde/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/112-smoothed-bootstrap-kde -p 'test_*.py'",
-    "sha256": "cb34e11e24a17f929447ef80ea1c8a8a8ba6ba07e3ec9356e8edea26c4f81d37"
+    "sha256": "acbfd05ee788a90a3af8544495aefd6f20ccec6fa457192320146bd67ef41104"
   },
   {
     "id": "113",
@@ -1240,7 +1240,7 @@
     "path": "methods-kit/generative/113-gaussian-copula-genes",
     "run": "python3 methods-kit/generative/113-gaussian-copula-genes/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/113-gaussian-copula-genes -p 'test_*.py'",
-    "sha256": "c75dc54a64969936f174b38125fca36add778372e23eb885760bffb69b9dd8dc"
+    "sha256": "e2c4d979fd9e357a174480a299a318ffc690e5d17da8a46d77d856a28ad66756"
   },
   {
     "id": "114",
@@ -1251,7 +1251,7 @@
     "path": "methods-kit/generative/114-held-out-likelihood-count-models",
     "run": "python3 methods-kit/generative/114-held-out-likelihood-count-models/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/114-held-out-likelihood-count-models -p 'test_*.py'",
-    "sha256": "b6946c82a11799ea50808ad9f60ace221900113e0aba6e0711034cfa8a5e5bb8"
+    "sha256": "6b54c9c3f8233d63454348377f8bae57068c1a042c6d68addb5c487de1d7a536"
   },
   {
     "id": "115",
@@ -1328,7 +1328,7 @@
     "path": "methods-kit/perturbation-modelling/121-guide-assignment-count-mixture",
     "run": "python3 methods-kit/perturbation-modelling/121-guide-assignment-count-mixture/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/121-guide-assignment-count-mixture -p 'test_*.py'",
-    "sha256": "da5558ba4d8a7b7350bb0549c4cc2de3221a872fc68b4f2290eb6e5984006508"
+    "sha256": "280f45ad7973d9ccd25df3bd3fe39ed52bf9d19feb5fcb9d0de88ae00643d67e"
   },
   {
     "id": "122",
@@ -1339,7 +1339,7 @@
     "path": "methods-kit/perturbation-modelling/122-multi-guide-linear-model",
     "run": "python3 methods-kit/perturbation-modelling/122-multi-guide-linear-model/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/122-multi-guide-linear-model -p 'test_*.py'",
-    "sha256": "a8900debd7a7c95ed6345f38069bd132a7c972a59be81be69dc5f462cae88a2d"
+    "sha256": "3bbf9d87ff24a0c3f10427324727e60dd8f9ff8245303fcbc59e68f5fc0ab9aa"
   },
   {
     "id": "123",
@@ -1350,7 +1350,7 @@
     "path": "methods-kit/perturbation-modelling/123-escaped-cell-posterior",
     "run": "python3 methods-kit/perturbation-modelling/123-escaped-cell-posterior/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/123-escaped-cell-posterior -p 'test_*.py'",
-    "sha256": "f0e474d523e97b8d8d52c6a1abb3c6a530196be3c51927719e5d70809745f8a0"
+    "sha256": "117a514815052f253af00710ef45b10469e18424d9d0d3aede02f90868a2564f"
   },
   {
     "id": "124",
@@ -1361,7 +1361,7 @@
     "path": "methods-kit/perturbation-modelling/124-double-perturbation-interaction",
     "run": "python3 methods-kit/perturbation-modelling/124-double-perturbation-interaction/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/124-double-perturbation-interaction -p 'test_*.py'",
-    "sha256": "8234796da3867c9d164e8fc6311280fc6f7c21b9dd91ad5b39bf1a1fc9d5d71c"
+    "sha256": "82a83147eb070ebc5843c6a350aa2f92006418dc7c6b0a4f7e1b8495b95797b6"
   },
   {
     "id": "125",
@@ -1372,7 +1372,7 @@
     "path": "methods-kit/perturbation-modelling/125-double-from-singles-baselines",
     "run": "python3 methods-kit/perturbation-modelling/125-double-from-singles-baselines/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/125-double-from-singles-baselines -p 'test_*.py'",
-    "sha256": "ffa297be18df91bd4582edf71eff263f11b8522419d20ac037f53d16055350e6"
+    "sha256": "7051b8f7ef0bb72ca760f135fb3fae86df193b8ac88e5e93d61815669403d336"
   },
   {
     "id": "126",
@@ -1383,7 +1383,7 @@
     "path": "methods-kit/perturbation-modelling/126-e-distance-permutation-test",
     "run": "python3 methods-kit/perturbation-modelling/126-e-distance-permutation-test/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/126-e-distance-permutation-test -p 'test_*.py'",
-    "sha256": "36f91b995fca81b1ad9867b96b1642d594ab58007435034e77e6c6653624d98a"
+    "sha256": "c144d95e5b8604874277d8e4adc2545087b7df52144f6d7b99f595fb09b4cfb6"
   },
   {
     "id": "127",
@@ -1394,7 +1394,7 @@
     "path": "methods-kit/perturbation-modelling/127-linear-gene-embedding-unseen-perturbation",
     "run": "python3 methods-kit/perturbation-modelling/127-linear-gene-embedding-unseen-perturbation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/127-linear-gene-embedding-unseen-perturbation -p 'test_*.py'",
-    "sha256": "4fc63f45cbcaa3d79e1ad8cfb35688ae11160df8fbbe5fd266a1e20967044b55"
+    "sha256": "bb005fcaa8ca7991028088db1b93113f9189b1013d1fc1727eb1c324606cadcc"
   },
   {
     "id": "128",
@@ -1405,7 +1405,7 @@
     "path": "methods-kit/perturbation-modelling/128-perturbation-programme-clustering",
     "run": "python3 methods-kit/perturbation-modelling/128-perturbation-programme-clustering/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/128-perturbation-programme-clustering -p 'test_*.py'",
-    "sha256": "2d163fadebb74942577b56e260e866466491ff9f37391b54276f0d8aed880d1c"
+    "sha256": "663061271485f18c1cde2ce90823d1391d6263aac1885561399dc257e5565a4b"
   },
   {
     "id": "129",
@@ -1438,7 +1438,7 @@
     "path": "methods-kit/perturbation-modelling/131-guides-as-instruments-iv",
     "run": "python3 methods-kit/perturbation-modelling/131-guides-as-instruments-iv/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/131-guides-as-instruments-iv -p 'test_*.py'",
-    "sha256": "caed3716f5f763cdb286eae53249b3a72804d045c71067840dc4d0394d1b2990"
+    "sha256": "a48047e2290e8a8d45c62d4398754a9f6b805109ec074cd1602935f33bf3f1ed"
   },
   {
     "id": "132",
@@ -1449,7 +1449,7 @@
     "path": "methods-kit/perturbation-modelling/132-direct-indirect-targets-time-course",
     "run": "python3 methods-kit/perturbation-modelling/132-direct-indirect-targets-time-course/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/132-direct-indirect-targets-time-course -p 'test_*.py'",
-    "sha256": "6fb35c27806129e13427b31f2e3d73fdadf2ddb8ada13e207cee1ba84a36ed55"
+    "sha256": "655fdf338fae1fe8ce0ac9d349c44accf8feceaa32e2f70cabf7dbe12c80f571"
   },
   {
     "id": "133",
@@ -1460,7 +1460,7 @@
     "path": "methods-kit/perturbation-modelling/133-within-batch-treatment-effects",
     "run": "python3 methods-kit/perturbation-modelling/133-within-batch-treatment-effects/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/133-within-batch-treatment-effects -p 'test_*.py'",
-    "sha256": "4bb168d585f7b5d10ccb875fb1eb58134bf7bb3f79f65aa1700fb0916884ee20"
+    "sha256": "228611d6d72443d6c747927a35cd53212e898f7f3eeff63950b8bfdfc1324ac9"
   },
   {
     "id": "134",
@@ -1471,7 +1471,7 @@
     "path": "methods-kit/perturbation-modelling/134-screen-power-cells-per-perturbation",
     "run": "python3 methods-kit/perturbation-modelling/134-screen-power-cells-per-perturbation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/134-screen-power-cells-per-perturbation -p 'test_*.py'",
-    "sha256": "4b3319aa1e0c68b8080a62d01749609f3c96860469665c272549fad1a274bc3f"
+    "sha256": "7d7916634ed4777699fe4a89b78ca87d7a91c0133360e78cf9701dbbc1c678bb"
   },
   {
     "id": "135",
@@ -1482,7 +1482,7 @@
     "path": "methods-kit/perturbation-modelling/135-variability-not-mean",
     "run": "python3 methods-kit/perturbation-modelling/135-variability-not-mean/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/135-variability-not-mean -p 'test_*.py'",
-    "sha256": "e44e7259cd9d0acc763650859174b9fe8348fcb4e116dc58924dc5566750ae97"
+    "sha256": "eae94bbfd38a838c939a0579ae1dec483e48c0a68c770c5f36bf18355c6e5338"
   },
   {
     "id": "136",
@@ -1493,7 +1493,7 @@
     "path": "methods-kit/perturbation-modelling/136-linear-sem-in-silico-knockout",
     "run": "python3 methods-kit/perturbation-modelling/136-linear-sem-in-silico-knockout/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/136-linear-sem-in-silico-knockout -p 'test_*.py'",
-    "sha256": "577d9d580d027d22ddd410f4a75372bb1da2c034a897831c0bc99b823e14fcca"
+    "sha256": "67b8fd5dc55aed12cd3dd6f7aaa4eea2356c0995a271ecb85221675489749e77"
   },
   {
     "id": "137",
@@ -1504,7 +1504,7 @@
     "path": "methods-kit/perturbation-modelling/137-latent-shift-counterfactuals",
     "run": "python3 methods-kit/perturbation-modelling/137-latent-shift-counterfactuals/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/137-latent-shift-counterfactuals -p 'test_*.py'",
-    "sha256": "c7ad753e4f7cc81a2b6a29952afd0ebc010810b1ab4e0a33cab56a65c444fcc4"
+    "sha256": "3316e2e448120776c5d613a0498643d183e17e5ce110308be641bccc36d90966"
   },
   {
     "id": "138",
@@ -1548,7 +1548,7 @@
     "path": "methods-kit/gene-networks/141-proportionality-vs-correlation",
     "run": "python3 methods-kit/gene-networks/141-proportionality-vs-correlation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/141-proportionality-vs-correlation -p 'test_*.py'",
-    "sha256": "213d06641b604fab06c95c1e10b5e6ddb3e3eaa9ee2ec6cbc642810fe3f70c9c"
+    "sha256": "a51d2127bdedf99e26a4b862a2a7628f807797853f3095c6b0fde06b38012ac9"
   },
   {
     "id": "142",
@@ -1559,7 +1559,7 @@
     "path": "methods-kit/gene-networks/142-partial-correlation-ledoit-wolf",
     "run": "python3 methods-kit/gene-networks/142-partial-correlation-ledoit-wolf/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/142-partial-correlation-ledoit-wolf -p 'test_*.py'",
-    "sha256": "aef0002d750b056034de19a374ad43b050bf0c548465c6354bdd59e653b74067"
+    "sha256": "12daf8186ff0ec084205a9c681a4f385c77b61e4ff0f98466d8f91cf2f4cc2cd"
   },
   {
     "id": "143",
@@ -1570,7 +1570,7 @@
     "path": "methods-kit/gene-networks/143-graphical-lasso-coordinate-descent",
     "run": "python3 methods-kit/gene-networks/143-graphical-lasso-coordinate-descent/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/143-graphical-lasso-coordinate-descent -p 'test_*.py'",
-    "sha256": "726d6e9736bd3d40bf2977cecb95d6e6746c9e0ff7a1d9f3737e5acfb4c36270"
+    "sha256": "765a3605412af81dbab1171dc3dfa11a23b3c3db3db99d3a88db67236af32603"
   },
   {
     "id": "144",
@@ -1581,7 +1581,7 @@
     "path": "methods-kit/gene-networks/144-per-target-lasso-network-inference",
     "run": "python3 methods-kit/gene-networks/144-per-target-lasso-network-inference/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/144-per-target-lasso-network-inference -p 'test_*.py'",
-    "sha256": "fa488f24a2ec69da1f9ea43a59b424408d8d7a1fa2b6f777eb028cb942dfadc3"
+    "sha256": "d7dba082cdda418110c4f588470a51b897ac4437d303808faa7033bb3403ba80"
   },
   {
     "id": "145",
@@ -1592,7 +1592,7 @@
     "path": "methods-kit/gene-networks/145-mutual-information-network-dpi",
     "run": "python3 methods-kit/gene-networks/145-mutual-information-network-dpi/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/145-mutual-information-network-dpi -p 'test_*.py'",
-    "sha256": "7cff80707ab218435d9cb9f079957fefe6cf5a777c407c1ac10ee1f7117d0aca"
+    "sha256": "a8516e90273117c57eff939a8ecb965d3363332e418662d573a89c24380f4b95"
   },
   {
     "id": "146",
@@ -1603,7 +1603,7 @@
     "path": "methods-kit/gene-networks/146-aupr-network-evaluation-random-baseline",
     "run": "python3 methods-kit/gene-networks/146-aupr-network-evaluation-random-baseline/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/146-aupr-network-evaluation-random-baseline -p 'test_*.py'",
-    "sha256": "18ce7b7dd3da5aed9c81262be8c2599685c14a9c578a1dd2c868b0ad81cd3de7"
+    "sha256": "734e043d8610c43ea16f86f2517f74f7801aaba5e9c25015802da7de98d9f7fa"
   },
   {
     "id": "147",
@@ -1614,7 +1614,7 @@
     "path": "methods-kit/gene-networks/147-hill-function-ode-network-simulator",
     "run": "python3 methods-kit/gene-networks/147-hill-function-ode-network-simulator/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/147-hill-function-ode-network-simulator -p 'test_*.py'",
-    "sha256": "48a8f100b331cab78abbe624882794bf2b01c4656c969f95946f787ad34036c7"
+    "sha256": "041334bfe200e8dd89a256a79f68d422a77410234a7adcb0ae915784f8208adb"
   },
   {
     "id": "148",
@@ -1625,7 +1625,7 @@
     "path": "methods-kit/gene-networks/148-toggle-switch-bistability-fate-choice",
     "run": "python3 methods-kit/gene-networks/148-toggle-switch-bistability-fate-choice/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/148-toggle-switch-bistability-fate-choice -p 'test_*.py'",
-    "sha256": "d70cc984c39de6636eee643098db58fac2260f3e3d6d1c6c4ea2c5078027a67e"
+    "sha256": "b2907aa7de5f2eb9dae4ba512b47165ce6c787b9472f56158c35b629ca4ebe43"
   },
   {
     "id": "149",
@@ -1636,7 +1636,7 @@
     "path": "methods-kit/gene-networks/149-repressilator-oscillations-parameter-sensitivity",
     "run": "python3 methods-kit/gene-networks/149-repressilator-oscillations-parameter-sensitivity/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/149-repressilator-oscillations-parameter-sensitivity -p 'test_*.py'",
-    "sha256": "ce845a9b0e5310746ecc014c7fac38023a0352889dfcc8f04ca426613e2de280"
+    "sha256": "d9333c8cf235b3cd88116c368dce006c16b312e2a349a1277feb7e31d9e676b8"
   },
   {
     "id": "150",
@@ -1647,7 +1647,7 @@
     "path": "methods-kit/gene-networks/150-boolean-network-attractors-developmental-circuit",
     "run": "python3 methods-kit/gene-networks/150-boolean-network-attractors-developmental-circuit/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/150-boolean-network-attractors-developmental-circuit -p 'test_*.py'",
-    "sha256": "08589a2e04c343ff1c683085895cedda5246d11382033e7021906b0596c105c2"
+    "sha256": "26acd3009ce0cb4ca6778bcffb66da5ba8ae40e49a379ba32a3838707c813f6c"
   },
   {
     "id": "151",
@@ -1658,7 +1658,7 @@
     "path": "methods-kit/gene-networks/151-feed-forward-loop-pulse-delay-dynamics",
     "run": "python3 methods-kit/gene-networks/151-feed-forward-loop-pulse-delay-dynamics/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/151-feed-forward-loop-pulse-delay-dynamics -p 'test_*.py'",
-    "sha256": "4fc45a11cfac04de7de3ad48e5438719c656a83ce3d5114153ee868836f261a7"
+    "sha256": "891a6de146fb45d3bd64268060266c8c6dd056fa37905986cb3022a2e8b32440"
   },
   {
     "id": "152",
@@ -1669,7 +1669,7 @@
     "path": "methods-kit/gene-networks/152-network-motif-enrichment-degree-preserving",
     "run": "python3 methods-kit/gene-networks/152-network-motif-enrichment-degree-preserving/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/152-network-motif-enrichment-degree-preserving -p 'test_*.py'",
-    "sha256": "ab8af0885909e471572ba1c555e733ad20e5cb40d9283f2af7430243e7dcadeb"
+    "sha256": "fd778a88de8b56e70461ed218182bf8a9265618bb8664a264b5015a5628ca7da"
   },
   {
     "id": "153",
@@ -1768,7 +1768,7 @@
     "path": "methods-kit/developmental-models/161-morphogen-gradient-decay-length",
     "run": "python3 methods-kit/developmental-models/161-morphogen-gradient-decay-length/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/161-morphogen-gradient-decay-length -p 'test_*.py'",
-    "sha256": "64d66ee7a109e865469e55f8c7fb0654218cd99e022b4fde9fbc43e0fe6ab435"
+    "sha256": "31042a86cb91c02144bf4fb9a486ac28c88efca4d5a4c442e9c8476018fc277d"
   },
   {
     "id": "162",
@@ -1779,7 +1779,7 @@
     "path": "methods-kit/developmental-models/162-french-flag-boundary-precision",
     "run": "python3 methods-kit/developmental-models/162-french-flag-boundary-precision/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/162-french-flag-boundary-precision -p 'test_*.py'",
-    "sha256": "8b50834e3ee90527b870fe20cd1c8d4c9231a33c8bd7cd58bb05b1543179cb5f"
+    "sha256": "669d5abd6b8339e381f246da1fb2b045f7baa55324d64f180374f0989d3fb79e"
   },
   {
     "id": "163",
@@ -1790,7 +1790,7 @@
     "path": "methods-kit/developmental-models/163-turing-activator-inhibitor-2d",
     "run": "python3 methods-kit/developmental-models/163-turing-activator-inhibitor-2d/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/163-turing-activator-inhibitor-2d -p 'test_*.py'",
-    "sha256": "78b4ecf700d27e4f187d61b54d7136d70e59728a6f8c0745cedaba45a4d8f28f"
+    "sha256": "5711515a000d074e9759a3abd4b62a06beff2bdd61f3bf2c9f0a1fc2f9ce37a5"
   },
   {
     "id": "164",
@@ -1801,7 +1801,7 @@
     "path": "methods-kit/developmental-models/164-clock-and-wavefront-somites",
     "run": "python3 methods-kit/developmental-models/164-clock-and-wavefront-somites/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/164-clock-and-wavefront-somites -p 'test_*.py'",
-    "sha256": "b9f52ee5d3937bfdcf2d83958e23c15be541687b9324bd7728b0de892b53fd71"
+    "sha256": "b0d0b8207b202b969ce8c47fa4ebbc2cb741bcf23e17e5d575f020334393c228"
   },
   {
     "id": "165",
@@ -1812,7 +1812,7 @@
     "path": "methods-kit/developmental-models/165-notch-delta-lateral-inhibition",
     "run": "python3 methods-kit/developmental-models/165-notch-delta-lateral-inhibition/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/165-notch-delta-lateral-inhibition -p 'test_*.py'",
-    "sha256": "123cbe42340ab75d0fb0121ff341f0231c8271395601f48a8831ab4cb0b58632"
+    "sha256": "9715ec228effb17a86d6dd459dff53cc8176916cdf57f980e6eda95eb0aa3d8d"
   },
   {
     "id": "166",
@@ -1834,7 +1834,7 @@
     "path": "methods-kit/developmental-models/167-neutral-clonal-drift",
     "run": "python3 methods-kit/developmental-models/167-neutral-clonal-drift/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/167-neutral-clonal-drift -p 'test_*.py'",
-    "sha256": "1e578c4aee4da4913637122d6a05ee6892909129addfe378669d97a55018cd6f"
+    "sha256": "9e8dea32d010a47ffc157fc799447d905a8e4273bb4fb13cf2768967abb26fa6"
   },
   {
     "id": "168",
@@ -1889,7 +1889,7 @@
     "path": "methods-kit/developmental-models/172-expansion-repression-scaling",
     "run": "python3 methods-kit/developmental-models/172-expansion-repression-scaling/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/172-expansion-repression-scaling -p 'test_*.py'",
-    "sha256": "79c65a840432d6e4eba62fccc9d0411fc1f9f24daf09c8af97cba94bea664e01"
+    "sha256": "57fe0e337373541a71b31c897cdf0fb18e245ab30f85d9480bd70c6f1b6f3335"
   },
   {
     "id": "173",
@@ -1988,7 +1988,7 @@
     "path": "methods-kit/generalization/181-classifier-two-sample-test",
     "run": "python3 methods-kit/generalization/181-classifier-two-sample-test/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/181-classifier-two-sample-test -p 'test_*.py'",
-    "sha256": "a543c5ea6db285be3ef5a85b924a7c4ea1a55325124dde7c58cc429418630481"
+    "sha256": "e0d7e84634a2f3f2f6eca061fa7efec1bb1b72cc91d9d67dd26996622ca27bd7"
   },
   {
     "id": "182",
@@ -1999,7 +1999,7 @@
     "path": "methods-kit/generalization/182-importance-weighting-covariate-shift",
     "run": "python3 methods-kit/generalization/182-importance-weighting-covariate-shift/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/182-importance-weighting-covariate-shift -p 'test_*.py'",
-    "sha256": "999e6e422566974e2c04816022b65e77281ae6686b6ffb0989fada2ff577ce0a"
+    "sha256": "4d78cd5e6895bd6b96c3105d760cb539d3d5f41b8d6d16ec9d80e52cc84635c1"
   },
   {
     "id": "183",
@@ -2010,7 +2010,7 @@
     "path": "methods-kit/generalization/183-label-shift-em-priors",
     "run": "python3 methods-kit/generalization/183-label-shift-em-priors/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/183-label-shift-em-priors -p 'test_*.py'",
-    "sha256": "bc604e229ee1ea588820accef7f698765c051dcb323fb34a60542641bd9667f9"
+    "sha256": "8ba77133282b6d2f284b12d7c02a0df5153ef76fe0bb7ae53157498c58360a92"
   },
   {
     "id": "184",
@@ -2021,7 +2021,7 @@
     "path": "methods-kit/generalization/184-split-conformal-regression-intervals",
     "run": "python3 methods-kit/generalization/184-split-conformal-regression-intervals/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/184-split-conformal-regression-intervals -p 'test_*.py'",
-    "sha256": "fc2d18a7c26cd457cbb79c7856cfdff83c9a24c77ede9a81aa06d8382c6d5262"
+    "sha256": "30113f739606717bd860bb2fd5f279f03132d41cfa1d256e38952d3f66370b01"
   },
   {
     "id": "185",
@@ -2032,7 +2032,7 @@
     "path": "methods-kit/generalization/185-conformal-sets-cell-type-annotation",
     "run": "python3 methods-kit/generalization/185-conformal-sets-cell-type-annotation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/185-conformal-sets-cell-type-annotation -p 'test_*.py'",
-    "sha256": "27af5c728dcc43c7e75fb8ec820704b7911bb21a565477d87e636947464e2931"
+    "sha256": "c06ef7aa93a8d94182992443d8b86f036fb42ab38511a9b833fcbf551208b661"
   },
   {
     "id": "186",
@@ -2043,7 +2043,7 @@
     "path": "methods-kit/generalization/186-class-conditional-mondrian-conformal",
     "run": "python3 methods-kit/generalization/186-class-conditional-mondrian-conformal/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/186-class-conditional-mondrian-conformal -p 'test_*.py'",
-    "sha256": "8e0ae270bdb8242b72cc3fefe7f5b34b9ce4f25d8e11e01ecb6723b4d9915872"
+    "sha256": "58ddb0bd4597007f5b912614efcfd46d08f400608ba308533e6b8968f35140f6"
   },
   {
     "id": "187",
@@ -2054,7 +2054,7 @@
     "path": "methods-kit/generalization/187-coral-feature-covariance-alignment",
     "run": "python3 methods-kit/generalization/187-coral-feature-covariance-alignment/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/187-coral-feature-covariance-alignment -p 'test_*.py'",
-    "sha256": "88a949a48a959b8cc6c97f9ad7690fd3305d5aa8e7dcbd08e9e28bb505dfee19"
+    "sha256": "4d95642f9f13cdbca8037cd193f7880562b697257725ebb598a5cca5d9d026b7"
   },
   {
     "id": "188",
@@ -2065,7 +2065,7 @@
     "path": "methods-kit/generalization/188-fine-tuning-toward-source-weights",
     "run": "python3 methods-kit/generalization/188-fine-tuning-toward-source-weights/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/188-fine-tuning-toward-source-weights -p 'test_*.py'",
-    "sha256": "485301aa15b9cd007667f74cefa5630e8cb372e1051046a2e3a488bdbbf7ad45"
+    "sha256": "cdb93073aeb5c7115d6ffc44c30c981436bc7eeb8f37b211eea5827b3043cb73"
   },
   {
     "id": "189",
@@ -2076,7 +2076,7 @@
     "path": "methods-kit/generalization/189-shared-genes-needed-platform-integration",
     "run": "python3 methods-kit/generalization/189-shared-genes-needed-platform-integration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/189-shared-genes-needed-platform-integration -p 'test_*.py'",
-    "sha256": "43217930e966b570c055a081f62cb109aa7a9bad267d246e5e00c2fd494ed143"
+    "sha256": "7d9f666e694e224a741098b9cbdaeb09ba921fab86faf0f3ca68bff228ef17db"
   },
   {
     "id": "190",
@@ -2087,7 +2087,7 @@
     "path": "methods-kit/generalization/190-applicability-domain",
     "run": "python3 methods-kit/generalization/190-applicability-domain/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/190-applicability-domain -p 'test_*.py'",
-    "sha256": "d142deca0110498f1737319ed3ab89b7b8c487b65ddc0a053aa4f1edf5f673d1"
+    "sha256": "a874594558d03ef600070236a75a0355fe954dad5997fa6f86884c761f4ae67b"
   },
   {
     "id": "191",
@@ -2098,7 +2098,7 @@
     "path": "methods-kit/generalization/191-bootstrap-ensembles-uncertainty-under-shift",
     "run": "python3 methods-kit/generalization/191-bootstrap-ensembles-uncertainty-under-shift/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/191-bootstrap-ensembles-uncertainty-under-shift -p 'test_*.py'",
-    "sha256": "ece4a8373be51fbe8afaf110c23d61f677d4caf2c0e7690543144574cd43e3ba"
+    "sha256": "79285a189a76a8480d3bcb7126e3285b8f7189c649b7ad17cd7ea198a122d561"
   },
   {
     "id": "192",
@@ -2109,7 +2109,7 @@
     "path": "methods-kit/generalization/192-gaussian-process-developmental-time",
     "run": "python3 methods-kit/generalization/192-gaussian-process-developmental-time/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/192-gaussian-process-developmental-time -p 'test_*.py'",
-    "sha256": "2c7d39984a0c8f49d8477cf9ead4c4fd02ad0c1e15258916de509469c2f617e3"
+    "sha256": "de0a927cf1a430e7e28df77311a5956975aaad0f321b10cb374bc26d94af69ed"
   },
   {
     "id": "193",
@@ -2120,7 +2120,7 @@
     "path": "methods-kit/generalization/193-multitask-shrinkage-across-cell-types",
     "run": "python3 methods-kit/generalization/193-multitask-shrinkage-across-cell-types/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/193-multitask-shrinkage-across-cell-types -p 'test_*.py'",
-    "sha256": "331c7d159d9d00244308ae68530ac488b813f7d3dd6fa0a59484209fe48cf2fc"
+    "sha256": "f422c5eafe9f006d8ba7691aa9b572902f7c441e24d3fb97db8fe9f8424da9cd"
   },
   {
     "id": "194",
@@ -2131,7 +2131,7 @@
     "path": "methods-kit/generalization/194-invariant-causal-prediction",
     "run": "python3 methods-kit/generalization/194-invariant-causal-prediction/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/194-invariant-causal-prediction -p 'test_*.py'",
-    "sha256": "813b7ae313ac67bedb67d90b2b4587ffdeee98de93bd484401f3535ec9d6b852"
+    "sha256": "326570926d88965f1b2fa8490d1c33d377a43d0121b439f4f550107669c6ed4a"
   },
   {
     "id": "195",
@@ -2142,7 +2142,7 @@
     "path": "methods-kit/generalization/195-controlled-shift-sweeps",
     "run": "python3 methods-kit/generalization/195-controlled-shift-sweeps/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/195-controlled-shift-sweeps -p 'test_*.py'",
-    "sha256": "b0ef9bb56651d876edc8c175b2466e0e870d8a32dd987307cc552febc911890a"
+    "sha256": "4ed4cfcdf394d7d11db167ea851787fc87cd2381479d2de372c828a9c9f3c344"
   },
   {
     "id": "196",
@@ -2153,7 +2153,7 @@
     "path": "methods-kit/generalization/196-few-shot-annotation-prototypes",
     "run": "python3 methods-kit/generalization/196-few-shot-annotation-prototypes/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/196-few-shot-annotation-prototypes -p 'test_*.py'",
-    "sha256": "78f3e61fc957aed4d52ac709904620ef50b3088208d2ff301998efe1ea36ec94"
+    "sha256": "e3368de99aa0bb8586b49af7c1a463efa1abd109a4afb7a2d25802db89167415"
   },
   {
     "id": "197",
@@ -2164,7 +2164,7 @@
     "path": "methods-kit/generalization/197-open-set-rejection",
     "run": "python3 methods-kit/generalization/197-open-set-rejection/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/197-open-set-rejection -p 'test_*.py'",
-    "sha256": "9d181a063f139f526f8f62a26f8ae8d335e682049ac8ffd1d49f4d4fa307b219"
+    "sha256": "8de9bbef77e51dd7604bb5055b8a560e636acd6b61edfa1a9a09f86323090ce6"
   },
   {
     "id": "198",
@@ -2175,7 +2175,7 @@
     "path": "methods-kit/generalization/198-learning-curves-extrapolation",
     "run": "python3 methods-kit/generalization/198-learning-curves-extrapolation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/198-learning-curves-extrapolation -p 'test_*.py'",
-    "sha256": "452200a78d5747b6468c3066ff18605b9847fe304383e491cac5d00c88c40ef2"
+    "sha256": "356030fe0b2a4c64cfee638e5931e5b467e7c33319189b69a74b15b7b7c600ac"
   },
   {
     "id": "199",

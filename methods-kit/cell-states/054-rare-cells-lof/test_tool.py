@@ -1,13 +1,9 @@
-import importlib.util
-import os
 import unittest
 
 import numpy as np
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-_SPEC = importlib.util.spec_from_file_location("cellstates_tool", os.path.join(_HERE, "tool.py"))
-tool = importlib.util.module_from_spec(_SPEC)
-_SPEC.loader.exec_module(tool)
+import tool
+
 
 def lof_brute(X, k):
     n = len(X)

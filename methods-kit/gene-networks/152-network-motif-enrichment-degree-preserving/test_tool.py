@@ -1,14 +1,9 @@
-import importlib.util
 import itertools
-import os
 import unittest
 
 import numpy as np
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-_SPEC = importlib.util.spec_from_file_location("gn_%s_tool" % os.path.basename(_HERE).split("-")[0], os.path.join(_HERE, "tool.py"))
-tool = importlib.util.module_from_spec(_SPEC)
-_SPEC.loader.exec_module(tool)
+import tool
 
 
 def brute_counts(A):
