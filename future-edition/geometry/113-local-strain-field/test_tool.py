@@ -72,7 +72,6 @@ class TestLocalStrain(unittest.TestCase):
             self.assertGreater(np.corrcoef(est["logJ"], true["logJ"])[0, 1], 0.95)
             gJ = np.log(np.linalg.det(tool.global_affine(X, Y)))
             vent = X[:, 0] > 60
-            # the global fit sits between the regions; the local field does not
             self.assertLess(abs(np.mean(est["logJ"][vent]) - np.mean(true["logJ"][vent])), 0.03)
             self.assertGreater(np.mean(true["logJ"][vent]) - gJ, 0.2)
 

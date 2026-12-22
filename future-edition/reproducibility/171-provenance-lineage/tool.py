@@ -35,7 +35,7 @@ def build_graph(steps: list[dict]) -> dict:
                 problems.append({"problem": "multiple_producers", "artefact": o[:12],
                                  "steps": sorted([producer[o], s["name"]])})
             producer.setdefault(o, s["name"])
-    parents = defaultdict(set)   # step -> upstream steps
+    parents = defaultdict(set)
     for s in steps:
         for i in s["inputs"]:
             if i in producer:
@@ -171,10 +171,10 @@ def demo(seed: int = 7) -> dict:
     steps = [
         step("normalise", ["train_counts", "external_ref"], ["norm"]),
         step("fit", ["norm"], ["model"]),
-        step("tune_alpha", ["model", "heldout_probe"], ["tuned_alpha"]),   # the leak
+        step("tune_alpha", ["model", "heldout_probe"], ["tuned_alpha"]),
         step("predict", ["model", "tuned_alpha"], ["pred"]),
         step("write_submission", ["pred"], ["submission"]),
-        step("qc", ["pred", "heldout_probe"], ["qc_plot_data"]),          # allowed: not upstream of submission
+        step("qc", ["pred", "heldout_probe"], ["qc_plot_data"]),
     ]
     raw = {S["train_counts"], S["external_ref"], S["heldout_probe"]}
     name_of = {v: k for k, v in S.items()}

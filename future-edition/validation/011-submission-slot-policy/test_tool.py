@@ -38,7 +38,7 @@ class TestSlotPolicy(unittest.TestCase):
     def test_threshold_falls_as_deadline_nears(self):
         sp = tool.SlotProblem(T=6, Q=1, nodes=16, grid=201, drift=0.0)
         th = [sp.threshold(t, 1, 70.0) for t in range(6)]
-        self.assertEqual(th[-1], "always")          # last round: a spare slot is free
+        self.assertEqual(th[-1], "always")
         nums = [v for v in th if isinstance(v, float)]
         self.assertTrue(all(a >= b for a, b in zip(nums, nums[1:])))
 

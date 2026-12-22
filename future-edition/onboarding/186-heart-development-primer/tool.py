@@ -17,7 +17,6 @@ PARAMS = {
     "shf_P0": 100.0, "shf_growth": 0.30, "shf_diff": 0.15, "shf_start_day": 8.0,
 }
 
-# Commonly used markers; none is perfectly specific (see README).
 MARKERS = {
     "Nkx2-5": "cardiac progenitors and cardiomyocytes (both fields)",
     "Tbx5": "biased to FHF-derived left ventricle and atria",

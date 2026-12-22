@@ -28,7 +28,7 @@ class TestPoissonDeconv(unittest.TestCase):
         gamma = np.exp(rng.normal(0, 0.6, n_g))
         gamma /= np.exp(np.mean(np.log(gamma)))
         pi = rng.dirichlet(np.ones(4), 120)
-        Y = 1000.0 * (pi @ Mu.T) * gamma[None, :]            # expected counts, no sampling noise
+        Y = 1000.0 * (pi @ Mu.T) * gamma[None, :]
         f = tool.fit(Y, Mu, n_outer=800, ridge=0.0)
         self.assertLess(np.abs(f["pi"] - pi).max(), 0.01)
         self.assertLess(np.abs(np.log(f["gamma"]) - np.log(gamma)).max(), 0.02)
@@ -43,7 +43,7 @@ class TestPoissonDeconv(unittest.TestCase):
         nu = g[:, None] * Mu / c[None, :]
         w = f["pi"] * c
         w /= w.sum(1, keepdims=True)
-        score = ((Y / (w @ nu.T)) @ nu) / Y.sum(1)[:, None]      # derivative of the multinomial log-lik wrt w_t, over total
+        score = ((Y / (w @ nu.T)) @ nu) / Y.sum(1)[:, None]
         self.assertTrue(np.all(score < 1 + 0.02))
         self.assertTrue(np.all(np.abs(score[w > 1e-3] - 1) < 0.02))
 

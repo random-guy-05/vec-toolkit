@@ -6,8 +6,6 @@ Dịch mọi giá trị rồi đưa số âm về không là phép phi tuyến. 
 
 ## Chạy ví dụ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 03 --seed 7
 ```

@@ -6,8 +6,6 @@ Un sostituto locale aiuta nella selezione solo se il suo ordinamento si trasferi
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 14 --seed 7
 ```

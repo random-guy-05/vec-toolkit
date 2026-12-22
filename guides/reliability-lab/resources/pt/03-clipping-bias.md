@@ -6,8 +6,6 @@ Somar uma constante e recortar valores negativos é uma transformação não lin
 
 ## Executar
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 03 --seed 7
 ```

@@ -55,7 +55,7 @@ def convex_hull(P, eps_rel=1e-10):
         F.append(f)
     F = np.array(F, int)
     N, A = _normals(P, F)
-    order = np.argsort(-np.linalg.norm(P - inner, axis=1))  # far points first
+    order = np.argsort(-np.linalg.norm(P - inner, axis=1))
     for i in order:
         if i in tet:
             continue

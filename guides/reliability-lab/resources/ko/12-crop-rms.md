@@ -6,8 +6,6 @@ RMS 반지름은 관측 점군의 자체 중심을 기준으로 합니다. 중�
 
 ## 예제 실행
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 12 --seed 7
 ```

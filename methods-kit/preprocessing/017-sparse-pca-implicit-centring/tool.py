@@ -32,7 +32,7 @@ class CSR:
         self.indices = np.asarray(indices, np.int64)
         self.indptr = np.asarray(indptr, np.int64)
         self.shape = tuple(shape)
-        self.rows = np.repeat(np.arange(self.shape[0]), np.diff(self.indptr))   # row id of every stored value
+        self.rows = np.repeat(np.arange(self.shape[0]), np.diff(self.indptr))
 
     @classmethod
     def from_dense(cls, X):
@@ -118,7 +118,7 @@ def randomized_pca(A, k=10, oversample=10, n_power=4, seed=0):
     for _ in range(n_power):
         W, _ = np.linalg.qr(A.rmatmat(Q))
         Q, _ = np.linalg.qr(A.matmat(W))
-    B = A.rmatmat(Q).T                                            # (k + p, n_cols) = Q^T A
+    B = A.rmatmat(Q).T
     Ub, s, Vt = np.linalg.svd(B, full_matrices=False)
     return Q @ Ub[:, :k], s[:k], Vt[:k]
 
@@ -147,7 +147,7 @@ def simulate(seed, n_cells=2000, n_genes=1000, n_types=11):
 
 def run_demo(seed=7, k=10):
     X, typ = simulate(seed)
-    L = X.map_values(np.log1p)                                     # log1p keeps zeros at zero
+    L = X.map_values(np.log1p)
     dense = L.to_dense()
     Dc = dense - dense.mean(0)
     _, s_ref, Vt_ref = np.linalg.svd(Dc, full_matrices=False)

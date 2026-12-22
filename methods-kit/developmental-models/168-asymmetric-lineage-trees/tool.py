@@ -41,9 +41,6 @@ def _r(x, d=4):
     return float(round(float(x), d))
 
 
-# -
-# explicit trees
-# -
 class Node:
     __slots__ = ("label", "children")
 
@@ -129,9 +126,6 @@ def stochastic_commitment_tree(rng, q, max_depth=200):
     return root
 
 
-# -
-# fast population counts
-# -
 def stem_counts(rng, p_ss, p_as, p_dd, generations, n_lineages):
     """Stem and differentiated counts per lineage, generation by generation.
     Returns (S, D) arrays of shape (generations + 1, n_lineages)."""
@@ -168,7 +162,7 @@ def timed_fate_fractions(rng, n_clones, p, c, G):
     """Fraction of fate-A cells in clones of 2^G cells whose fate was drawn
     independently by each of the 2^c cells alive at generation c (c <= G)."""
     choice = rng.random((n_clones, 2 ** c)) < p
-    cells = np.repeat(choice, 2 ** (G - c), axis=1)       # inherited by all descendants
+    cells = np.repeat(choice, 2 ** (G - c), axis=1)
     return cells.mean(axis=1)
 
 
@@ -195,7 +189,7 @@ def run_demo(seed=7):
                        "theory_differentiated": _r(mean_differentiated(*p, g), 3)}
     out["stem_division_modes_20000_lineages"] = modes
 
-    for s in range(seed, seed + 1000):                   # first balanced tree that still has stem cells
+    for s in range(seed, seed + 1000):
         t = stem_tree(np.random.default_rng(s), 0.2, 0.6, 0.2, 4)
         if "S" in leaf_counts(t):
             break

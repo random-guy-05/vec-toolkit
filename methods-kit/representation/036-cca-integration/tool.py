@@ -84,7 +84,6 @@ def make_paired_views(rng, n=2000, p=10, q=8, shared_sd=(1.0, 0.6), private_sd=4
     z = rng.standard_normal((n, 2))
     X = z @ Ax.T + rng.standard_normal((n, 1)) @ Px.T + noise * rng.standard_normal((n, p))
     Y = z @ Ay.T + rng.standard_normal((n, 1)) @ Py.T + noise * rng.standard_normal((n, q))
-    # population model: private latents are part of each view's own noise covariance
     Sxx = Ax @ Ax.T + Px @ Px.T + noise ** 2 * np.eye(p)
     Syy = Ay @ Ay.T + Py @ Py.T + noise ** 2 * np.eye(q)
     rho_pop = np.linalg.svd(inv_sqrt(Sxx) @ Ax @ Ay.T @ inv_sqrt(Syy), compute_uv=False)
@@ -157,7 +156,7 @@ def make_two_batches(rng, n1=240, n2=240, g=150, n_types=3, program_genes=50, pr
     prog[g - program_genes:] = rng.choice([-1.0, 1.0], program_genes)
     score = rng.standard_normal(n2) * program_sd
     X2 = mu[l2] + rng.standard_normal((n2, g)) + score[:, None] * prog[None, :]
-    X2 = X2 * rng.uniform(0.5, 2.0, g) + rng.normal(0, 3, g)        # technology: gene scale and offset
+    X2 = X2 * rng.uniform(0.5, 2.0, g) + rng.normal(0, 3, g)
     return X1, X2, l1, l2, score
 
 
@@ -195,13 +194,11 @@ def run_demo(seed=7):
     rng = np.random.default_rng(seed)
     out = {"item": "036-cca-integration", "seed": seed}
 
-    # Part 1: paired views
     X, Y, z, rho_pop = make_paired_views(rng)
     A, B, rho = cca(X, Y, 3)
     U = (X - X.mean(0)) @ A
     V = (Y - Y.mean(0)) @ B
     ref = cca_eig_reference(X, Y)
-    # how much of the shared latent the first two canonical variates capture (R^2 of z on U[:, :2])
     coef, *_ = np.linalg.lstsq(np.c_[U[:, :2], np.ones(len(U))], z, rcond=None)
     resid = z - np.c_[U[:, :2], np.ones(len(U))] @ coef
     r2 = 1 - resid.var(0) / z.var(0)
@@ -220,7 +217,6 @@ def run_demo(seed=7):
         "shared_latent_r2_from_first_2_canonical_variates": [_r(v, 3) for v in r2],
         "shared_latent_r2_from_top_2_pcs_of_pooled_features": [_r(v, 3) for v in r2p]}
 
-    # Part 2: two batches with shared genes, different cells
     X1, X2, l1, l2, score = make_two_batches(rng)
     k = 5
     E1, E2, sv, Vt = diagonal_cca(X1, X2, k)

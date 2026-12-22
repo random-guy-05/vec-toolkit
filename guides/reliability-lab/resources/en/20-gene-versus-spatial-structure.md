@@ -6,8 +6,6 @@ A gene-pair functional can remain unchanged when entire cell rows are permuted. 
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 20 --seed 7
 ```

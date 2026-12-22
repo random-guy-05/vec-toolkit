@@ -20,7 +20,6 @@ def _r(x, d=4):
     return float(round(float(x), d))
 
 
-# ---- small helpers (usable on your own arrays) ------------------------------
 
 def mean_profile_distance(A, B):
     """RMS difference of per-feature means of two cells x features arrays."""
@@ -66,7 +65,7 @@ def cells_needed(p, m, conf=0.95, n_max=10 ** 6):
         hi *= 2
         if hi > n_max:
             raise ValueError("n_max exceeded")
-    while lo < hi:  # binom_tail is increasing in n
+    while lo < hi:
         mid = (lo + hi) // 2
         if binom_tail(mid, p, m) >= conf:
             hi = mid
@@ -102,7 +101,6 @@ def _counts(rng, n, g=40, depth=300.0):
     return rng.poisson(lib[:, None] * prof[None, :]), prof
 
 
-# ---- FAQ entries -------------------------------------------------------------
 
 def faq_cell_order(rng):
     n = 600

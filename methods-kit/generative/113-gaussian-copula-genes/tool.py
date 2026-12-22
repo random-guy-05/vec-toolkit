@@ -22,12 +22,12 @@ import math
 import numpy as np
 
 _ERFC = np.frompyfunc(math.erfc, 1, 1)
-SIZE_MAX = 1e6                    # NB size used when a gene shows no overdispersion (Poisson limit)
+SIZE_MAX = 1e6
 
 
 def norm_cdf(x):
     x = np.asarray(x, dtype=float)
-    return 0.5 * _ERFC(-x / math.sqrt(2.0)).astype(float)      # erfc keeps precision in the lower tail
+    return 0.5 * _ERFC(-x / math.sqrt(2.0)).astype(float)
 
 
 def norm_ppf(u):
@@ -53,7 +53,7 @@ def norm_ppf(u):
     mid = (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / \
           (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1)
     x = np.where(u < lo, tail_lo, np.where(u > 1 - lo, tail_hi, mid))
-    x = x - (norm_cdf(x) - u) * math.sqrt(2 * math.pi) * np.exp(0.5 * x * x)   # Newton refinement
+    x = x - (norm_cdf(x) - u) * math.sqrt(2 * math.pi) * np.exp(0.5 * x * x)
     return x
 
 

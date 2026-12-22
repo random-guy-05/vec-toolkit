@@ -6,8 +6,6 @@ Una división aleatoria de células puede colocar células del mismo embrión en
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 15 --seed 7
 ```

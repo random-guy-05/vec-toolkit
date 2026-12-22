@@ -6,8 +6,6 @@ RMS त्रिज्या देखे गए बिंदु समूह �
 
 ## उदाहरण चलाएँ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 12 --seed 7
 ```

@@ -109,13 +109,12 @@ def to_markdown(report: dict, title: str = "Reproduction report") -> str:
     return "\n".join(lines) + "\n"
 
 
-# ---------------------------------------------------------------- demo
 def _build(out: pathlib.Path, seed: int, *, member_order=1, f32_order=False, other_seed=False) -> None:
     rng = np.random.default_rng(seed + (1 if other_seed else 0))
     counts = rng.poisson(2.0, (400, 30)).astype(np.int32)
     w = rng.standard_normal((30, 3)).astype(np.float32)
     x = np.log1p(counts).astype(np.float32)
-    if f32_order:   # same maths, different accumulation order (simulates another BLAS / thread count)
+    if f32_order:
         emb = np.stack([sum(x[:, j] * w[j, k] for j in reversed(range(30))) for k in range(3)], 1).astype(np.float32)
     else:
         emb = np.stack([sum(x[:, j] * w[j, k] for j in range(30)) for k in range(3)], 1).astype(np.float32)

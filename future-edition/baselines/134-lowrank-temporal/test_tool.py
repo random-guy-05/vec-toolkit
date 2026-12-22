@@ -41,7 +41,6 @@ class TestLowRankTemporal(unittest.TestCase):
             self.assertEqual(self.R[s]["independent_curvature_world"]["selected_rank"], 2)
 
     def test_no_free_lunch_for_linear_scores(self):
-        # rank-1 truncation re-estimates the slope direction from the same data: same as per-gene linear
         for s in SEEDS:
             e = self.R[s]["linear_world"]["type_mean_rmse"]
             self.assertLess(abs(e["lowrank_linear_scores"] - e["per_gene_linear"]), 0.05 * e["per_gene_linear"])

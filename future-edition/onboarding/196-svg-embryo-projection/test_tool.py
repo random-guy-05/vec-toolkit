@@ -43,7 +43,7 @@ class TestSVG(unittest.TestCase):
         svg = tool.write_svg(xyz, ["a", "<b&c>", "a"])
         root = ET.fromstring(svg)
         labels = [c.get("data-label") for c in root.findall(f"{NS}circle")]
-        self.assertEqual(labels[0], "<b&c>")  # deepest (z=-5) first
+        self.assertEqual(labels[0], "<b&c>")
         self.assertEqual(tool.write_svg(xyz, ["a", "b", "a"]), tool.write_svg(xyz, ["a", "b", "a"]))
 
     def test_run_deterministic(self):

@@ -28,7 +28,7 @@ def _code_digest(code: types.CodeType, h) -> None:
     for c in code.co_consts:
         if isinstance(c, types.CodeType):
             _code_digest(c, h)
-        elif isinstance(c, frozenset):  # e.g. `x in {"a", "b"}`; repr order follows string hashing
+        elif isinstance(c, frozenset):
             h.update(repr(sorted(c, key=repr)).encode())
         else:
             h.update(repr(c).encode())
@@ -103,20 +103,19 @@ class NaiveCache:
         return self.store[key]
 
 
-# two versions of the "same" step, as after an edit
 def smooth_v1(expr, coords, k):
     d = ((coords[:, None, :] - coords[None, :, :]) ** 2).sum(-1)
     nn = np.argsort(d, axis=1, kind="stable")[:, :k]
     return expr[nn].mean(1)
 
 
-def smooth_v2(expr, coords, k):  # edited: neighbours now exclude the cell itself
+def smooth_v2(expr, coords, k):
     d = ((coords[:, None, :] - coords[None, :, :]) ** 2).sum(-1)
     nn = np.argsort(d, axis=1, kind="stable")[:, 1:k + 1]
     return expr[nn].mean(1)
 
 
-smooth_v2.__qualname__ = smooth_v2.__name__ = "smooth_v1"   # same name, new body
+smooth_v2.__qualname__ = smooth_v2.__name__ = "smooth_v1"
 
 
 def demo(seed: int = 7) -> dict:
@@ -141,7 +140,6 @@ def demo(seed: int = 7) -> dict:
         step("input_changed", smooth_v1, {"expr": expr2, "coords": coords}, {"k": 8})
         step("config_changed", smooth_v1, base, {"k": 9})
         step("code_changed_same_name", smooth_v2, base, {"k": 8})
-        # corrupt the stored entry for (v1, base, k=8)
         p = cc._path(cc.key(smooth_v1, base, {"k": 8}))
         b = bytearray(p.read_bytes()); b[-1] ^= 0xFF; p.write_bytes(bytes(b))
         step("after_corruption", smooth_v1, base, {"k": 8})

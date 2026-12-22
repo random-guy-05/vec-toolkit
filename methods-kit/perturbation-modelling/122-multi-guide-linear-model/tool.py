@@ -92,7 +92,7 @@ def run_demo(seed=7):
             "naive_t": None,
             "regression": _r((np.abs(z[null]) > 1.96).mean(), 3)},
     }
-    zn = naive / (est / z)   # naive contrast on the regression's standard-error scale
+    zn = naive / (est / z)
     out["false_positive_rate_at_abs_z_gt_1.96"]["naive_t"] = _r((np.abs(zn[null]) > 1.96).mean(), 3)
     return {"item": "122-multi-guide-linear-model", "seed": seed, **out}
 

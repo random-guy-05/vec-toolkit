@@ -22,7 +22,7 @@ class TestLateralInhibition(unittest.TestCase):
         self.assertTrue(np.allclose(W.sum(1), 1.0))
         ev = np.linalg.eigvalsh(W)
         self.assertAlmostEqual(ev.max(), 1.0, places=10)
-        self.assertAlmostEqual(ev.min(), -0.5, delta=1e-9)       # 12 columns: the K-point mode fits
+        self.assertAlmostEqual(ev.min(), -0.5, delta=1e-9)
         with self.assertRaises(ValueError):
             tool.hex_neighbors(6, 5)
 
@@ -51,10 +51,10 @@ class TestLateralInhibition(unittest.TestCase):
         for seed in range(4):
             N, D = tool.simulate(nb, 0.01, 100.0, 2, 2, 1.0, 200.0, 0.05, np.random.default_rng(seed))
             st = tool.pattern_stats(nb, D)
-            self.assertEqual(st["adjacent_high_pair_fraction"], 0.0)          # high-Delta cells are never neighbours
-            self.assertTrue(0.2 < st["fraction_high_delta"] <= 1 / 3 + 1e-9)     # at most 1 in 3 on a hexagonal lattice
+            self.assertEqual(st["adjacent_high_pair_fraction"], 0.0)
+            self.assertTrue(0.2 < st["fraction_high_delta"] <= 1 / 3 + 1e-9)
             high = D > 0.5 * (D.max() + D.min())
-            self.assertTrue(np.all(N[high] < 0.1) and np.all(N[~high] > 0.5))    # Notch is high where Delta is low
+            self.assertTrue(np.all(N[high] < 0.1) and np.all(N[~high] > 0.5))
             self.assertTrue(np.all(D[nb][high].mean(1) < 0.1))
 
     def test_growth_rate_of_unstable_mode_matches_linear_theory(self):

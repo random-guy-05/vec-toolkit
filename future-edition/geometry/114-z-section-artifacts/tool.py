@@ -173,7 +173,7 @@ def run_demo(seed=7):
     n = 40000
     h = 12.0
     truth = ellipsoid_cloud(rng, n)
-    replicate = ellipsoid_cloud(rng, n)       # same shape, independent cells
+    replicate = ellipsoid_cloud(rng, n)
 
     Xq, _, _, _ = section(replicate, h, rng)
     Xq_deq = correct(Xq, h, rng)

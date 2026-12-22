@@ -35,7 +35,7 @@ class TestTypewiseKOTransfer(unittest.TestCase):
             np.testing.assert_allclose(p, ds.composition(w, 4.0, 4), atol=1e-12)
             w2 = ds.make_world(s)
             m2, _ = tool.population_transfer(w2, 4, 1.0, 4.0)
-            self.assertGreater(np.abs(m2 - ds.true_means(w2, 4.0, 4)).max(), 1e-3)  # dose drift residual
+            self.assertGreater(np.abs(m2 - ds.true_means(w2, 4.0, 4)).max(), 1e-3)
 
     def test_proportion_difference_can_go_negative(self):
         q = tool.proportion_difference_transfer([0.05, 0.45, 0.5], [0.1, 0.4, 0.5], [0.3, 0.2, 0.5])

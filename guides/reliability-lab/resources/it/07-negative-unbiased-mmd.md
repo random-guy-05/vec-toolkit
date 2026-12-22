@@ -6,8 +6,6 @@ La distanza quadratica di popolazione è non negativa. Lo stimatore non distorto
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 07 --seed 7
 ```

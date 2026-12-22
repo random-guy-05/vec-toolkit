@@ -6,8 +6,6 @@ Eine freie orthogonale Anpassung kann spiegeln. Eigentliche Rotationen haben Det
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 10 --seed 7
 ```

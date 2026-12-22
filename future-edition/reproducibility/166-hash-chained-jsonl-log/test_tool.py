@@ -25,7 +25,6 @@ class TestChainedLog(unittest.TestCase):
             k = r["edited_record"]["tampered_line"]
             self.assertIn(f"{k}:hash_mismatch(edited)", r["edited_record"]["errors"])
             self.assertTrue(any(e.startswith(f"{k}:seq_gap") for e in r["deleted_record"]["errors"]))
-            # rehashing the edited record moves the break to the NEXT record's prev pointer
             self.assertEqual(r["edited_and_rehashed"]["errors"], [f"{k + 1}:prev_mismatch(deleted_or_reordered)"])
 
     def test_reopen_continues_chain(self):

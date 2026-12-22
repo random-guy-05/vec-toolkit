@@ -6,8 +6,6 @@ Die k nächsten Nachbarn legen eine Zellzahl statt eines Radius fest. Höhere Di
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 08 --seed 7
 ```

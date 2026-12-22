@@ -97,7 +97,6 @@ def simulate(policy: str, costs: np.ndarray, budget_s: float, setup_s: float, sa
     with b.stage("save_checkpoint"):
         clk.advance(save_s)
     finished_in_time = b.elapsed() <= budget_s
-    # A job killed at the limit never writes its checkpoint, so nothing is saved.
     return {"iterations_done": done, "elapsed_s": round(b.elapsed(), 3),
             "overshoot_s": round(max(0.0, b.elapsed() - budget_s), 3),
             "finished_in_time": finished_in_time,
@@ -108,7 +107,7 @@ def simulate(policy: str, costs: np.ndarray, budget_s: float, setup_s: float, sa
 
 def demo(seed: int = 7) -> dict:
     rng = np.random.default_rng(seed)
-    costs = rng.lognormal(np.log(60.0), 0.35, 500)        # seconds per iteration, variable
+    costs = rng.lognormal(np.log(60.0), 0.35, 500)
     budget, setup, save = 3600.0, 120.0, 90.0
     res = {p: simulate(p, costs, budget, setup, save) for p in ("check_after", "check_after_with_reserve", "predictive")}
     clk = FakeClock(); b = Budget(budget, clock=clk)

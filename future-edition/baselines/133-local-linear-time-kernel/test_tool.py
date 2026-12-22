@@ -59,18 +59,14 @@ class TestLocalLinearKernel(unittest.TestCase):
         for s in SEEDS:
             r = tool.run(s)["scenarios"]
             lin = r["linear_drift"]["t*=7.0"]
-            # LL beats NW in extrapolation at every bandwidth >= 2 on a linear drift
             for bw in ("bw=2.0", "bw=4.0", "global"):
                 self.assertLess(lin[bw]["ll_rmse"], lin[bw]["nw_rmse"])
-            # LL extrapolation pays variance: sum of squared weights falls as bandwidth grows
             ssq = [lin[b]["ll_sum_sq_weights"] for b in ("bw=0.5", "bw=1.0", "bw=2.0", "bw=4.0")]
             self.assertTrue(all(x >= y for x, y in zip(ssq, ssq[1:])))
             self.assertLess(lin["bw=0.5"]["ll_min_weight"], 0)
-            # curvature: LL bias grows with bandwidth in extrapolation
             cur = r["curved_drift"]["t*=7.0"]
             b = [cur[x]["ll_bias_closed_form"] for x in ("bw=0.5", "bw=1.0", "bw=2.0", "bw=4.0", "global")]
             self.assertTrue(all(x <= y for x, y in zip(b, b[1:])))
-            # symmetric centre target: NW and LL coincide
             c = r["linear_drift"]["t*=2.5"]["global"]
             self.assertAlmostEqual(c["nw_rmse"], c["ll_rmse"], places=6)
 

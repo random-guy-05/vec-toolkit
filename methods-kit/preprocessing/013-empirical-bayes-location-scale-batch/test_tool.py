@@ -37,7 +37,6 @@ class TestCombat(unittest.TestCase):
             n = int((batch == k).sum())
             gh = info["gamma_hat"][k]
             self.assertTrue(np.allclose(g, (n * pr["tau2"] * gh + d * pr["gamma_bar"]) / (n * pr["tau2"] + d), rtol=1e-4, atol=1e-6))
-            # posterior means lie between the raw estimate and the prior mean
             self.assertTrue(np.all((g - gh) * (pr["gamma_bar"] - gh) >= -1e-9))
             self.assertLess(np.var(g), np.var(gh))
 

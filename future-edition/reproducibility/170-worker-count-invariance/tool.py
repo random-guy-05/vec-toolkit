@@ -29,9 +29,9 @@ def simulate_cells(rng: np.random.Generator, n: int, mu: np.ndarray) -> np.ndarr
 
 
 def naive_parallel(seed: int, n_cells: int, workers: int, mu) -> np.ndarray:
-    parts = np.array_split(np.arange(n_cells), workers)       # depends on worker count
+    parts = np.array_split(np.arange(n_cells), workers)
     def job(w):
-        rng = np.random.default_rng(seed + w)                   # stream depends on worker id
+        rng = np.random.default_rng(seed + w)
         return simulate_cells(rng, len(parts[w]), mu)
     with ThreadPoolExecutor(max_workers=workers) as ex:
         results = list(ex.map(job, range(workers)))
@@ -50,7 +50,7 @@ def invariant_parallel(seed: int, n_cells: int, workers: int, mu, chunk_size: in
         rng = np.random.default_rng(np.random.SeedSequence(seed, spawn_key=(i,)))
         return i, simulate_cells(rng, sizes[i], mu)
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        results = dict(ex.map(job, range(n_chunks)))            # completion order irrelevant
+        results = dict(ex.map(job, range(n_chunks)))
     return np.concatenate([results[i] for i in range(n_chunks)])
 
 

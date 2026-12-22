@@ -71,9 +71,9 @@ def make_board(seed, n_accounts=40, subs=6):
             vals.append(row(lvl))
     vals = np.round(np.array(vals), 4)
     idx = {a: [i for i, x in enumerate(acct) if x == a] for a in names}
-    vals[idx["A2"][0]] = vals[idx["A1"][2]]                      # full copy
-    vals[idx["A3"][1], [1, 2, 3, 5]] = vals[idx["A2"][4], [1, 2, 3, 5]]  # 4 continuous metrics
-    vals[idx["B2"][3], [2, 3, 6]] = vals[idx["B1"][1], [2, 3, 6]]        # 3 continuous metrics
+    vals[idx["A2"][0]] = vals[idx["A1"][2]]
+    vals[idx["A3"][1], [1, 2, 3, 5]] = vals[idx["A2"][4], [1, 2, 3, 5]]
+    vals[idx["B2"][3], [2, 3, 6]] = vals[idx["B1"][1], [2, 3, 6]]
     external = {("C1", "C2"): 12.0}
     return acct, vals, external
 

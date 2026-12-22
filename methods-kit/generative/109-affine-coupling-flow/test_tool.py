@@ -34,7 +34,7 @@ class TestFlow(unittest.TestCase):
     def _flow(self, seed, d=2, layers=4, jitter=0.3):
         rng = np.random.default_rng(seed)
         fl = tool.Flow(d, layers, 8, rng)
-        for p in fl.params:                      # move away from the near-identity initialisation
+        for p in fl.params:
             p += jitter * rng.normal(size=p.shape)
         return fl, rng
 
@@ -59,7 +59,6 @@ class TestFlow(unittest.TestCase):
             self.assertLess(max_rel_grad_err(f, fl.params, grads, n_check=60, seed=seed), 1e-5)
 
     def test_density_integrates_to_one(self):
-        # a moderate jitter keeps the tails light enough for a finite grid to hold the mass
         for seed in range(4):
             fl, rng = self._flow(seed, jitter=0.1)
             g = np.linspace(-12, 12, 301)

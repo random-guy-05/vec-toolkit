@@ -32,8 +32,8 @@ class TestNoisyProxy(unittest.TestCase):
     def test_shrinking_helps_inflating_hurts(self):
         for seed in range(2):
             r1, r30 = tool.simulate(seed, ms=(1, 30), reps=1200)["by_candidate_replicates"]
-            self.assertLess(r1["rmse_capped"], r1["rmse_plain"])      # m < R: extra shrinkage helps
-            self.assertGreater(r30["rmse_full"], r30["rmse_plain"])   # m > R: de-attenuation backfires
+            self.assertLess(r1["rmse_capped"], r1["rmse_plain"])
+            self.assertGreater(r30["rmse_full"], r30["rmse_plain"])
             self.assertAlmostEqual(r30["rmse_capped"], r30["rmse_plain"], places=10)
 
 

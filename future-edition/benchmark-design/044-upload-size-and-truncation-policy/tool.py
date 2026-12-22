@@ -52,7 +52,6 @@ def run_demo(seed, sizes=(250, 500, 1000, 2000), n_truth=600, m=250, reps=8, bw=
         table[str(n)] = {"biased_all_rows": round(float(np.mean(b)), 6),
                          "unbiased_all_rows": round(float(np.mean(u)), 6),
                          "fixed_m_biased": round(float(np.mean(f)), 6)}
-    # head truncation of a type-sorted file at a cell limit
     n_file, limit = 2000, 1200
     sub, lab = sample_types(rng, n_file, sort=True)
     head = lab[:limit]

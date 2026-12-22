@@ -49,7 +49,6 @@ class TestClassicalCCA(unittest.TestCase):
         self.assertLess(max(errs), 0.03)
 
     def test_population_formula_closed_form_one_dimension(self):
-        # x = a z + sx e, y = b z + sy f  ->  rho = |a b| / sqrt((a^2 + sx^2)(b^2 + sy^2))
         for a, b, sx, sy in ((1.0, 2.0, 0.5, 1.0), (0.3, -1.0, 1.0, 0.2)):
             r = tool.population_canonical_correlations(np.array([[a]]), np.array([[b]]), sx, sy)[0]
             self.assertAlmostEqual(r, abs(a * b) / np.sqrt((a * a + sx * sx) * (b * b + sy * sy)), places=12)
@@ -66,9 +65,9 @@ class TestClassicalCCA(unittest.TestCase):
             P = Zp @ np.linalg.svd(Zp, full_matrices=False)[2][:2].T
             cp, *_ = np.linalg.lstsq(np.c_[P, np.ones(len(P))], z, rcond=None)
             r2p = 1 - (z - np.c_[P, np.ones(len(P))] @ cp).var(0) / z.var(0)
-            self.assertGreater(r2[0], 0.7)               # the stronger shared factor
+            self.assertGreater(r2[0], 0.7)
             self.assertGreater(r2.mean(), 0.5)
-            self.assertLess(r2p.max(), 0.2)              # top PCs of pooled features follow the private factors
+            self.assertLess(r2p.max(), 0.2)
 
     def test_ridge_shrinks_correlations(self):
         rng = np.random.default_rng(0)
@@ -85,11 +84,11 @@ class TestDiagonalCCA(unittest.TestCase):
             _, _, _, Vt = tool.diagonal_cca(X1, X2, 5)
             v1, v2 = tool.component_support(X1, X2, 5)
             prog = int(np.argmax([abs(np.corrcoef(Vt[j], score)[0, 1]) for j in range(5)]))
-            self.assertLess(v1[prog], 2.0)               # near noise level in the batch without the programme
+            self.assertLess(v1[prog], 2.0)
             self.assertGreater(v2[prog], 10.0)
             keep = tool.select_shared_components(X1, X2, 5)
             self.assertNotIn(prog, keep)
-            self.assertEqual(len(keep), 2)               # three types span two shared dimensions
+            self.assertEqual(len(keep), 2)
 
     def test_selected_components_integrate(self):
         for seed in range(3):

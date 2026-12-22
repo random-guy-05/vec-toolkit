@@ -14,8 +14,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np  # noqa: E402
 import devsim as ds  # noqa: E402
 
-# A baseline is fn(train, t_target, rng, K) -> (labels, X)
-#   train: dict {stage (float): (labels (n,) int, X (n, G) float)}
 BASELINES = {}
 
 
@@ -119,7 +117,7 @@ def score(pred, w, t, truth_X, rng):
     return {
         "type_mean_rmse": ds.type_mean_rmse(L, X, ds.type_means(w, t), ds.composition(w, t)),
         "comp_l1": ds.comp_l1(L, ds.composition(w, t)),
-        "energy": ds.energy_distance(X, truth_X, rng, n=max(len(X), len(truth_X))),  # all cells: no subsampling noise
+        "energy": ds.energy_distance(X, truth_X, rng, n=max(len(X), len(truth_X))),
     }
 
 

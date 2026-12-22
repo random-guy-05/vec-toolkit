@@ -119,8 +119,6 @@ def fit_generator(x, size, n_pc=6, k=3, rng=None):
     z = pca_encode(p, y)
     gm, trace = gmm_fit(z, k, rng)
     mu_hat = size[:, None] * np.expm1(np.clip(pca_decode(p, z), 0, None))
-    # a low-rank decode is smoother than the data, and expm1 is convex: rescale each gene so that
-    # the decoded training means add up to the observed totals
     scale = x.sum(0) / np.maximum(mu_hat.sum(0), 1e-9)
     mu_hat = mu_hat * scale
     phi = np.sum((x - mu_hat) ** 2 - mu_hat, 0) / np.maximum(np.sum(mu_hat ** 2, 0), 1e-9)
@@ -149,7 +147,6 @@ def run_demo(seed):
     model = fit_generator(x, size, n_pc=6, k=3, rng=rng)
     ysim, comp = generate(model, len(x), rng, size=size)
 
-    # BIC over the number of components (same latent space)
     z = pca_encode(model["pca"], normalise(x, size))
     bic = {}
     for k in (1, 2, 3, 4, 5):
@@ -157,13 +154,11 @@ def run_demo(seed):
         npar = k * (6 + 21) + k - 1
         bic[k] = round(-2 * gmm_loglik(gm, z) + npar * np.log(len(z)), 1)
 
-    # independent per-gene model with the same marginal mean and size: no gene-gene covariance
     m = x.sum(0) / size.sum()
     th = model["theta"][None, :]
     mu_ind = size[:, None] * m[None, :]
     xind = rng.poisson(rng.gamma(th, np.maximum(mu_ind, 1e-9) / th)).astype(float)
 
-    # cluster means: match each mixture component to its closest planted cluster by gene means
     real_means = np.array([np.log1p(x[cl == j] / size[cl == j][:, None]).mean(0) for j in range(3)])
     sim_means = np.array([np.log1p(ysim[comp == j] / size[comp == j][:, None]).mean(0) for j in range(3)])
     match = [int(np.argmax([np.corrcoef(sim_means[j], real_means[i])[0, 1] for i in range(3)])) for j in range(3)]

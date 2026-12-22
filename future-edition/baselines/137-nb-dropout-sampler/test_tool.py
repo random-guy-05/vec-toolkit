@@ -31,7 +31,6 @@ class TestNBSampler(unittest.TestCase):
             for mu, th in ((0.7, 0.8), (3.0, 2.5), (8.0, 5.0)):
                 y = tool.sample_nb(np.full(100000, mu), np.full(100000, th), rng)
                 self.assertAlmostEqual((y == 0).mean(), tool.nb_zero_fraction(mu, th), delta=0.006)
-        # NB zero fraction always exceeds Poisson at equal mean, and -> Poisson as theta -> inf
         for mu in (0.3, 1.0, 4.0):
             self.assertGreater(tool.nb_zero_fraction(mu, 2.0), tool.poisson_zero_fraction(mu))
             self.assertAlmostEqual(tool.nb_zero_fraction(mu, 1e7), tool.poisson_zero_fraction(mu), places=5)

@@ -6,8 +6,6 @@ Der RMS-Radius beschreibt die beobachtete Wolke um ihren Schwerpunkt. Ein zentra
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 12 --seed 7
 ```

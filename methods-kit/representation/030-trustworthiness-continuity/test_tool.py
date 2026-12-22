@@ -40,7 +40,7 @@ class TestTrustworthinessContinuity(unittest.TestCase):
             rng = np.random.default_rng(seed)
             X = rng.standard_normal((50, 3))
             Qm, _ = np.linalg.qr(rng.standard_normal((3, 3)))
-            Y = 3.7 * X @ Qm + rng.standard_normal(3)          # rotation, scale, shift keep all ranks
+            Y = 3.7 * X @ Qm + rng.standard_normal(3)
             for k in (3, 10):
                 self.assertAlmostEqual(tool.trustworthiness(X, Y, k), 1.0, places=12)
                 self.assertAlmostEqual(tool.continuity(X, Y, k), 1.0, places=12)
@@ -61,12 +61,10 @@ class TestTrustworthinessContinuity(unittest.TestCase):
         self.assertAlmostEqual(np.mean(vals), tool.expected_random(n, k), delta=0.01)
 
     def test_bounded_on_badly_scrambled_maps(self):
-        # the normaliser is the largest possible penalty, so T and C stay in [0, 1] even for a map that splits
-        # neighbouring cells of a line into two far groups
         for seed in range(5):
             rng = np.random.default_rng(seed)
             X = np.sort(rng.uniform(0, 1, 60))[:, None]
-            Y = (np.arange(60) % 2 * 100 + rng.uniform(0, 1, 60))[:, None]   # alternate cells split into two far groups
+            Y = (np.arange(60) % 2 * 100 + rng.uniform(0, 1, 60))[:, None]
             for k in (2, 10, 29):
                 t, c = tool.trustworthiness(X, Y, k), tool.continuity(X, Y, k)
                 self.assertTrue(0.0 <= t <= 1.0 and 0.0 <= c <= 1.0)

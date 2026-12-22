@@ -39,7 +39,7 @@ def lda_proba(X, model):
 
 def conformal_quantile(scores, alpha):
     s = np.sort(np.asarray(scores, float))
-    k = math.ceil((len(s) + 1) * (1 - alpha) - 1e-9)        # tolerance guards against float round-up
+    k = math.ceil((len(s) + 1) * (1 - alpha) - 1e-9)
     return float("inf") if k > len(s) else float(s[k - 1])
 
 
@@ -64,7 +64,7 @@ def per_class_coverage(sets, y, K):
 
 
 PRIOR = np.array([0.45, 0.35, 0.15, 0.05])
-MU = np.array([[0, 0], [4.0, 0], [0, 4.0], [0.5, 1.6]])          # rare type 3 sits between types 0 and 2
+MU = np.array([[0, 0], [4.0, 0], [0, 4.0], [0.5, 1.6]])
 
 
 def make_data(rng, n, prior=PRIOR, noise=1.0):
@@ -95,7 +95,6 @@ def run_demo(seed=7, alpha=0.1):
         out[name] = {"mean_coverage_by_true_class": [_r(v) for v in np.mean([r[name][0] for r in reps], 0)],
                      "mean_overall_coverage": _r(np.mean([r[name][1] for r in reps])),
                      "mean_set_size": _r(np.mean([r[name][2] for r in reps]), 3)}
-    # too few calibration cells in a class: the threshold is infinite and the class gets every label
     rng = np.random.default_rng(seed)
     Xca, yca = make_data(rng, 2000)
     keep = np.r_[np.nonzero(yca != 3)[0], np.nonzero(yca == 3)[0][:5]]

@@ -25,8 +25,8 @@ class TestSvg(unittest.TestCase):
             self.assertEqual(len(circles), len(names))
             cy = [float(c.get("cy")) for c in circles]
             cx = [float(c.get("cx")) for c in circles]
-            self.assertTrue(all(b > a for a, b in zip(cy, cy[1:])))   # top to bottom
-            self.assertTrue(all(b <= a for a, b in zip(cx, cx[1:])))  # scores descending
+            self.assertTrue(all(b > a for a, b in zip(cy, cy[1:])))
+            self.assertTrue(all(b <= a for a, b in zip(cx, cx[1:])))
             lines = root.findall(".//%sg/%sline" % (NS, NS))
             for c, ln in zip(circles, lines):
                 self.assertLessEqual(float(ln.get("x1")), float(c.get("cx")))
@@ -45,7 +45,7 @@ class TestSvg(unittest.TestCase):
         cells = [r for r in root.iter("%srect" % NS) if (r.get("class") or "").startswith("cell")]
         self.assertEqual(len(cells), len(names) * len(tool.METRICS))
         self.assertTrue(all(c.get("fill") in tool.RAMP for c in cells))
-        for c in cells:  # class step matches the fallback fill
+        for c in cells:
             self.assertEqual(tool.RAMP[int(c.get("class").split()[1][1:])], c.get("fill"))
 
     def test_percentile_ranks(self):

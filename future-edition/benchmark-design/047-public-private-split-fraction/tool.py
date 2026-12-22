@@ -32,9 +32,9 @@ def simulate(rng, n_units, n_teams, n_variants, fracs):
         pick = pub.argmax(1)
         t = np.arange(n_teams)
         q_pick = q[t, pick]
-        out[f] = (float((pub[t, pick] - q_pick).mean()),           # optimism of public score
-                  float((q.max(1) - q_pick).mean()),               # selection regret
-                  kendall_tau(priv[t, pick], q_pick))              # private ranking reliability
+        out[f] = (float((pub[t, pick] - q_pick).mean()),
+                  float((q.max(1) - q_pick).mean()),
+                  kendall_tau(priv[t, pick], q_pick))
     return out
 
 

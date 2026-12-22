@@ -16,7 +16,7 @@ class TestTuring(unittest.TestCase):
         self.J = tool.jacobian(self.a, self.b)
 
     def test_conditions_and_critical_ratio(self):
-        self.assertTrue(np.all(np.linalg.eigvals(self.J).real < 0))     # stable without diffusion
+        self.assertTrue(np.all(np.linalg.eigvals(self.J).real < 0))
         dc = tool.critical_diffusion_ratio(self.J)
         self.assertIsNone(tool.unstable_band(self.J, 1.0, 0.95 * dc))
         self.assertIsNotNone(tool.unstable_band(self.J, 1.0, 1.05 * dc))
@@ -37,7 +37,7 @@ class TestTuring(unittest.TestCase):
     def test_single_mode_growth_rate_matches_dispersion_relation(self):
         n, L, Du, Dv = 32, 40.0, 1.0, 20.0
         x = np.arange(n) * L / n
-        for m in (2, 3, 4):                                    # k = 2 pi m / L inside the band
+        for m in (2, 3, 4):
             k = 2 * np.pi * m / L
             u0, v0 = tool.steady_state(self.a, self.b)
             eps = 1e-7
@@ -54,7 +54,7 @@ class TestTuring(unittest.TestCase):
         for seed in range(3):
             rng = np.random.default_rng(seed)
             u, _ = tool.simulate(self.a, self.b, 1.0, 20.0, 40.0, 64, 200.0, 0.05, rng)
-            self.assertGreater(u.std() / u.mean(), 0.3)          # a real pattern, not noise
+            self.assertGreater(u.std() / u.mean(), 0.3)
             ks = tool.dominant_wave_number(u, 40.0)
             self.assertTrue(kmin * 0.9 < ks < kmax * 1.1)
             self.assertAlmostEqual(kf / ks, 1.0, delta=0.35)

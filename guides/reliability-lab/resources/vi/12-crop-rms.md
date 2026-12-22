@@ -6,8 +6,6 @@ Bán kính RMS mô tả đám điểm quanh tâm của chính nó. Cắt vùng g
 
 ## Chạy ví dụ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 12 --seed 7
 ```

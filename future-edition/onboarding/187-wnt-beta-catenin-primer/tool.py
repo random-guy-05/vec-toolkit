@@ -49,7 +49,6 @@ def dose_response(Ws, p):
 
 def run(seed):
     rng = np.random.default_rng(seed)
-    # seed only perturbs kinetic parameters a little so readers see robustness
     p0 = dict(PARAMS)
     p0["kd0"] *= float(np.exp(rng.normal(0, 0.1)))
     p0["Kb"] *= float(np.exp(rng.normal(0, 0.1)))

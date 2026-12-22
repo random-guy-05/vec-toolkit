@@ -74,7 +74,7 @@ def auroc(score_known, score_unknown):
     ranks = np.empty(len(a))
     sa = a[order]
     i = 0
-    while i < len(a):                                       # average ranks over ties
+    while i < len(a):
         j = i
         while j + 1 < len(a) and sa[j + 1] == sa[i]:
             j += 1
@@ -118,8 +118,8 @@ class OpenSetAnnotator:
 
 
 MU = np.array([[0.0, 0.0], [4.0, 0.0], [0.0, 4.0], [4.0, 4.0]])
-UNSEEN = {"between_types": np.array([2.0, 2.0]),          # in the middle of the four known types
-          "beyond_a_type": np.array([9.0, 0.0])}          # past type 1, away from all boundaries
+UNSEEN = {"between_types": np.array([2.0, 2.0]),
+          "beyond_a_type": np.array([9.0, 0.0])}
 
 
 def make_cells(rng, n, centres, d_extra=3):

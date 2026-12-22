@@ -48,7 +48,6 @@ class TestLineage(unittest.TestCase):
                     self.assertLess(pos[p], pos[c])
 
     def test_lineage_and_impact_are_dual(self):
-        # b is in lineage(a) iff a is impacted by b (for produced artefacts)
         for seed in range(5):
             steps = random_dag(np.random.default_rng(seed))
             g = tool.build_graph(steps)

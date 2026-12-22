@@ -192,7 +192,7 @@ def make_counts(rng, n=300, g=20, k=3):
 class NBVAE:
     def __init__(self, g, k, h, rng):
         self.k = k
-        self.enc = mlp_init(rng, [g, h, 2 * k], out_scale=0.1)          # mean and log-variance of q(z|x)
+        self.enc = mlp_init(rng, [g, h, 2 * k], out_scale=0.1)
         self.dec = mlp_init(rng, [k, h, g])
         self.log_theta = np.full(g, math.log(5.0))
         self.ne, self.nd = len(self.enc), len(self.dec)
@@ -223,8 +223,7 @@ class NBVAE:
         ll = nb_logpmf(x, mu, th)
         kl = 0.5 * np.sum(m ** 2 + np.exp(lv) - 1.0 - lv, 1)
         loss = float(np.mean(-ll.sum(1) + beta * kl))
-        # gradients of the loss (per-cell mean)
-        d_f = -th * (x - mu) / (th + mu) / n                                  # d(-ll)/d(log mu)
+        d_f = -th * (x - mu) / (th + mu) / n
         d_lt = -(th * (digamma(x + th) - digamma(th) + np.log(th) + 1.0 - np.log(th + mu)
                        - (x + th) / (th + mu))).sum(0) / n
         gd, gz = mlp_backward(dec, cd, d_f)
@@ -260,7 +259,7 @@ def train(vae, x, size, rng, epochs=400, lr=0.005, kl_warmup=100):
 
 def silhouette_like(z, labels):
     """Mean over cells of (nearest other-cluster centroid distance - own) / larger of the two."""
-    cents = np.array([z[labels == c].mean(0) for c in np.unique(labels)])      # labels are 0..k-1
+    cents = np.array([z[labels == c].mean(0) for c in np.unique(labels)])
     d = np.linalg.norm(z[:, None, :] - cents[None], axis=2)
     own = d[np.arange(len(z)), labels]
     d2 = d.copy()

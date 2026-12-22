@@ -129,7 +129,6 @@ def run_demo(seed=7):
         "branch_point_distance_to_true_junction": [_r(np.linalg.norm(b - junction)) for b in bp],
         "tip_positions": [[_r(v, 2) for v in X[t]] for t in res["tips"]],
     }
-    # the same cloud, rooted at the end of one arm instead of the stem
     root2 = int(np.argmax(X[:, 0]))
     res2 = find_tips_and_branches(adj, root2)
     out["y_shape_rooted_at_arm_end"] = {

@@ -30,7 +30,6 @@ class TestInterpStencils(unittest.TestCase):
         np.testing.assert_allclose(W["cubic"], [-1 / 16, 9 / 16, 9 / 16, -1 / 16])
         for v in W.values():
             self.assertAlmostEqual(float(v.sum()), 1.0, places=12)
-        # quadratic and cubic are exact for t^2, so their curvature bias is zero
         st = np.array([0, 1, 2, 3.0])
         self.assertAlmostEqual(float(W["quadratic"] @ st ** 2), 1.5 ** 2, places=12)
         self.assertAlmostEqual(float(W["cubic"] @ st ** 2), 1.5 ** 2, places=12)
@@ -47,7 +46,7 @@ class TestInterpStencils(unittest.TestCase):
             r = self.runs[s]
             for sc in r["scenarios"]:
                 ne = sc["noiseless_max_abs_error"]
-                self.assertLess(ne["quadratic"], 1e-9)          # the simulator is quadratic in t
+                self.assertLess(ne["quadratic"], 1e-9)
                 self.assertLess(ne["cubic"], 1e-9)
                 c_max = np.abs(ds.make_world(s, curvature=sc["curvature_sd"]).c).max()
                 self.assertAlmostEqual(ne["linear"], round(c_max * 0.25, 6), places=5)

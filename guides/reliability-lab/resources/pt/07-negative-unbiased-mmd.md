@@ -6,8 +6,6 @@ A distância populacional é não negativa, mas o estimador não viesado remove 
 
 ## Executar
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 07 --seed 7
 ```

@@ -75,9 +75,9 @@ def simulate(seed, n_cells=900, n_genes=400):
     pure type-A genes (40), type-A genes that also load on cycling (40).
     """
     rng = np.random.default_rng(seed)
-    typ = np.r_[np.zeros(n_cells // 2, int), np.ones(n_cells - n_cells // 2, int)]       # 0 = A, 1 = B
+    typ = np.r_[np.zeros(n_cells // 2, int), np.ones(n_cells - n_cells // 2, int)]
     probs = np.array([[0.4, 0.3, 0.3], [0.9, 0.05, 0.05]])
-    phase = np.array([rng.choice(3, p=probs[t]) for t in typ])                          # 0 G1, 1 S, 2 G2M
+    phase = np.array([rng.choice(3, p=probs[t]) for t in typ])
     mu = rng.uniform(0.5, 4.0, n_genes)
     depth = rng.normal(0, 0.5, n_cells)
     idx = np.arange(n_genes)
@@ -94,14 +94,14 @@ def simulate(seed, n_cells=900, n_genes=400):
 
 def run_demo(seed=7):
     Y, typ, phase, depth, groups = simulate(seed)
-    s_set, g_set = groups["S"][:30], groups["G2M"][:30]          # the routine uses a partial marker list
+    s_set, g_set = groups["S"][:30], groups["G2M"][:30]
     sc_s = module_score(Y, s_set, seed=seed, exclude=np.r_[groups["S"], groups["G2M"]])
     sc_g = module_score(Y, g_set, seed=seed, exclude=np.r_[groups["S"], groups["G2M"]])
     raw_s = Y[:, s_set].mean(1)
     called = assign_phase(sc_s, sc_g)
     truth = np.array(["G1", "S", "G2M"])[phase]
     Yc, beta = regress_out(Y, [sc_s, sc_g])
-    def gap(Z, name):                                           # type A minus type B, mean over a gene group
+    def gap(Z, name):
         return Z[typ == 0][:, groups[name]].mean() - Z[typ == 1][:, groups[name]].mean()
     def r2(Z, name):
         return float(1 - Z[:, groups[name]].var(0).sum() / Y[:, groups[name]].var(0).sum())

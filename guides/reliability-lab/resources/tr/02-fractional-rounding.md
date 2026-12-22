@@ -6,8 +6,6 @@ Aşağı yuvarlama ortalamayı sistematik azaltır. Kesirli kısım için Bernou
 
 ## Örneği çalıştırın
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 02 --seed 7
 ```

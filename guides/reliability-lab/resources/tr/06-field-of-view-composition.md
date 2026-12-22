@@ -6,8 +6,6 @@ Gözlenen oranlar görüş alanına bağlıdır. Bir türden hücre çıkarmak d
 
 ## Örneği çalıştırın
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 06 --seed 7
 ```

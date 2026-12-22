@@ -17,7 +17,7 @@ class TestResidualResampling(unittest.TestCase):
             w = ds.make_world(s)
             tl, tX = ds.sample_cells(w, 2.0, 400, rng)
             pm = ds.type_means(w, 3.0)
-            labels_out = rng.permutation(tl)  # same per-type counts as training
+            labels_out = rng.permutation(tl)
             X = tool.residual_resample(pm, tl, tX, labels_out, rng, replace=False)
             for k in range(w.K):
                 m, mt = labels_out == k, tl == k

@@ -64,7 +64,6 @@ class TestBooleanAttractors(unittest.TestCase):
             succ = net.successor_table()
             cycles, label = tool.synchronous_attractors(succ)
             self.assertEqual({tuple(c) for c in cycles}, brute_sync_attractors(succ))
-            # basins partition the states and are closed under the update
             self.assertTrue(np.all(label >= 0))
             self.assertTrue(np.all(label[succ] == label))
             for k, c in enumerate(cycles):
@@ -86,7 +85,6 @@ class TestBooleanAttractors(unittest.TestCase):
     def test_toggle_switch_sync_cycle_is_an_artefact(self):
         net = tool.toggle_network()
         cycles, _ = tool.synchronous_attractors(net.successor_table())
-        # states coded A + 2B: 1 = A on, 2 = B on, 0 = both off, 3 = both on
         self.assertEqual(sorted(map(tuple, cycles)), [(0, 3), (1,), (2,)])
         self.assertEqual(sorted(map(tuple, tool.asynchronous_attractors(net))), [(1,), (2,)])
 
@@ -94,12 +92,12 @@ class TestBooleanAttractors(unittest.TestCase):
         net = tool.demo_network()
         names = net.names
         after = tool.run(net, 20, np.zeros(net.n, int), [{"Sig": 1}] * 3 + [{"Sig": 0}] * 17)
-        self.assertEqual(after[names.index("Fa")], 1)       # committed to fate A after signal removal
+        self.assertEqual(after[names.index("Fa")], 1)
         self.assertEqual(after[names.index("Fb")], 0)
         cycles, _ = tool.synchronous_attractors(net.successor_table())
         self.assertEqual(sorted(len(c) for c in cycles), [1, 1, 4, 4])
         ko_cycles, _ = tool.synchronous_attractors(net.knockout("Fb").successor_table())
-        self.assertTrue(all(len(c) == 1 for c in ko_cycles))  # no oscillating fate without Fb
+        self.assertTrue(all(len(c) == 1 for c in ko_cycles))
 
     def test_bit_encoding_round_trip(self):
         codes = np.arange(64)

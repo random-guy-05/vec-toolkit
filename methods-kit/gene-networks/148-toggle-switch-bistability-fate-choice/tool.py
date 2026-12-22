@@ -43,7 +43,7 @@ def fixed_points(a, n=2.0, beta=0.0, grid=20001):
             else:
                 lo = mid
         roots.append(0.5 * (lo + hi))
-    roots = [r for i, r in enumerate(roots) if i == 0 or r - roots[i - 1] > 1e-9]   # grid-point roots appear twice
+    roots = [r for i, r in enumerate(roots) if i == 0 or r - roots[i - 1] > 1e-9]
     out = []
     for x in roots:
         y = f(x)
@@ -54,7 +54,7 @@ def fixed_points(a, n=2.0, beta=0.0, grid=20001):
 
 def jacobian_eigenvalues(x, y, a, n=2.0, beta=0.0):
     """Eigenvalues -1 +/- sqrt(sx sy) of the 2x2 Jacobian at (x, y)."""
-    sx = a * n * x ** (n - 1) / (1 + x ** n) ** 2        # |d y-production / d x|
+    sx = a * n * x ** (n - 1) / (1 + x ** n) ** 2
     sy = (1 + beta) * a * n * y ** (n - 1) / (1 + y ** n) ** 2
     return np.linalg.eigvals(np.array([[-1.0, -sy], [-sx, -1.0]]))
 

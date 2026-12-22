@@ -38,7 +38,6 @@ class TestJitter(unittest.TestCase):
         self.assertTrue(np.isnan(tool.deconvolve_thickness(1.0, 2.0)))
 
     def test_dice_depends_only_on_sigma_over_voxel(self):
-        # scaling coordinates, noise and voxel together leaves Dice unchanged
         for seed in range(3):
             rng = np.random.default_rng(seed)
             X = tool.hollow_organ(rng, 3000)
@@ -65,7 +64,6 @@ class TestJitter(unittest.TestCase):
         self.assertTrue(cav[0] < cav[1] < cav[2])
 
     def test_knn_retention_scale_free(self):
-        # retention depends on sigma relative to spacing, not on units
         rng = np.random.default_rng(6)
         X = tool.hollow_organ(rng, 2000)
         e = rng.normal(0, 3.0, X.shape)

@@ -46,11 +46,11 @@ def kendall_tau(a, b):
 
 def run_demo(seed, n_metrics=7, n_teams=20, reps=200):
     rng = np.random.default_rng(seed)
-    balanced = np.full(n_metrics, 50.0 + 14.0)                 # 14 excess on each metric
-    specialist = np.full(n_metrics, 50.0); specialist[:2] = 50.0 + 49.0   # same 98 total excess
+    balanced = np.full(n_metrics, 50.0 + 14.0)
+    specialist = np.full(n_metrics, 50.0); specialist[:2] = 50.0 + 49.0
     q = rng.normal(65, 3, n_teams)
     board = q[:, None] + rng.normal(0, 2.0, (n_teams, n_metrics))
-    hacker = int(np.argsort(q)[n_teams // 2])                  # a mid-table team
+    hacker = int(np.argsort(q)[n_teams // 2])
     hacked = board.copy(); hacked[hacker, 0] = 100.0
     out = {}
     for name, f in AGGREGATORS.items():

@@ -100,8 +100,8 @@ def boundary_positions(positions, frac_on):
 
 def run_demo(seed=7):
     rng = np.random.default_rng(seed)
-    G, tau, v = 8, 2.0, 5.0                     # genes, hours between activations, um per hour
-    positions = np.arange(0.25, 100.0, 0.5)     # um along the axis (cell centres)
+    G, tau, v = 8, 2.0, 5.0
+    positions = np.arange(0.25, 100.0, 0.5)
     C = 200
     out = {"item": "173-hox-collinearity-sequential-activation", "seed": seed, "genes": G, "tau_h": tau,
            "speed_um_per_h": v, "cells_per_position": C}
@@ -123,7 +123,7 @@ def run_demo(seed=7):
         "spacing_um": [_r(z, 2) for z in np.diff(b2)]}
 
     noise = {}
-    g = 4                                        # gene i = 4, boundary at 40 um
+    g = 4
     for sigma in (0.5, 1.0, 2.0):
         onn, t_exit = lay_down_axis(rng, Xi, G, tau, sigma, positions, C)
         frac = onn.mean(axis=1)

@@ -22,9 +22,6 @@ import tempfile
 
 import numpy as np
 
-# The child program builds a synthetic gene panel from a fixed seed, then picks
-# a "top-k" gene subset four different ways. It prints one JSON object of
-# SHA-256 digests (one per variant).
 CHILD_CODE = r'''
 import hashlib, json, sys
 import numpy as np
@@ -93,7 +90,6 @@ def demo(seed: int = 7, n_runs: int = 4) -> dict:
     hash_seeds = [int(h) for h in rng.choice(10**6, size=n_runs, replace=False)]
     with tempfile.TemporaryDirectory() as tmp:
         runs = [run_child(seed, h, tmp) for h in hash_seeds]
-        # Same hash seed twice: everything except the unseeded generator repeats.
         repeat = [run_child(seed, hash_seeds[0], tmp) for _ in range(2)]
     table = reproducibility_table(runs)
     same_hash = reproducibility_table(repeat)

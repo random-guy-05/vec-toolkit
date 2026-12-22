@@ -62,7 +62,6 @@ def simulate_cascade(times, k_direct, k_indirect, effect_direct, effect_indirect
     xi = np.zeros((steps, len(k_indirect)))
     for s in range(1, steps):
         xd[s] = xd[s - 1] + dt * k_direct * (effect_direct - xd[s - 1])
-        # each indirect gene follows direct gene (index j % n_direct), scaled
         reg = xd[s - 1][np.arange(len(k_indirect)) % len(k_direct)] / effect_direct[np.arange(len(k_indirect)) % len(k_direct)]
         xi[s] = xi[s - 1] + dt * k_indirect * (effect_indirect * reg - xi[s - 1])
     idx = np.round(times / dt).astype(int)
@@ -83,7 +82,6 @@ def run_demo(seed=7):
     truth = np.array([0] * n_d + [1] * n_i + [-1] * n_null)
     plateau = Y[-6:].mean(0)
     responding = np.abs(plateau) > 5 * noise / math.sqrt(6)
-    # smooth with a 3-point moving average before locating the half-time
     Ys = np.vstack([Y[:1], (Y[:-2] + Y[1:-1] + Y[2:]) / 3, Y[-1:]])
     th = np.array([half_time(times, Ys[:, g], plateau[g]) if responding[g] else np.nan for g in range(Y.shape[1])])
     ok = responding & ~np.isnan(th)

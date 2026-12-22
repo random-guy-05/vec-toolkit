@@ -48,7 +48,7 @@ def diffusion_operator(P, knn=5, decay=10.0):
     """
     sq = (P * P).sum(1)
     D = np.sqrt(np.maximum(sq[:, None] + sq[None, :] - 2 * P @ P.T, 0))
-    sigma = np.sort(D, axis=1)[:, knn]                        # column 0 is the cell itself
+    sigma = np.sort(D, axis=1)[:, knn]
     K = np.exp(-(D / sigma[:, None]) ** decay)
     K = (K + K.T) / 2
     return K / K.sum(1, keepdims=True)
@@ -103,7 +103,7 @@ def analyse(seed, ts=(0, 1, 3, 9, 27), n_pcs=10, knn=5):
     X, tau, truth, ns = simulate(seed)
     Y = log_normalise(X)
     M = diffusion_operator(pca(Y, n_pcs), knn=knn)
-    noise = np.random.default_rng(seed + 1000).normal(size=(len(Y), 200))   # iid genes, independent of the graph
+    noise = np.random.default_rng(seed + 1000).normal(size=(len(Y), 200))
     iu_n = np.triu_indices(200, 1)
     rows = []
     for t in ts:

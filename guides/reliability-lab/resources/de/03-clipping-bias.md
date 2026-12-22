@@ -6,8 +6,6 @@ Eine konstante Verschiebung mit anschließendem Abschneiden bei null verschiebt 
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 03 --seed 7
 ```

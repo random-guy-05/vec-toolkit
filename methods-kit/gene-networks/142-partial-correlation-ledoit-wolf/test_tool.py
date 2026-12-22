@@ -52,7 +52,6 @@ class TestLedoitWolf(unittest.TestCase):
         self.assertLess(deltas[-1], 0.1)
 
     def test_identity_covariance_is_fully_shrunk(self):
-        # when the true covariance is already mu * I, the target is correct and delta -> 1
         vals = [tool.ledoit_wolf(np.random.default_rng(s).normal(size=(60, 40)))[1] for s in range(4)]
         self.assertGreater(min(vals), 0.8)
 
@@ -61,7 +60,6 @@ class TestLedoitWolf(unittest.TestCase):
         R = tool.partial_correlation(P)
         self.assertAlmostEqual(R[0, 1], 0.5 / np.sqrt(2.0), places=12)
         self.assertEqual(R[0, 2], 0.0)
-        # equals correlation of regression residuals on the remaining gene
         rng = np.random.default_rng(1)
         X = tool.sample_gaussian(rng, P, 200000)
         res = []

@@ -21,7 +21,7 @@ class TestKernelTest(unittest.TestCase):
     def test_imhof_closed_forms(self):
         x = np.array([0.5, 2.0, 7.0])
         self.assertTrue(np.allclose(tool.WeightedChi2(np.array([1.0, 1.0])).sf(x), np.exp(-x / 2), atol=2e-5))
-        one = tool.WeightedChi2(np.ones(4)).sf(x)       # chi2 with 4 df
+        one = tool.WeightedChi2(np.ones(4)).sf(x)
         self.assertTrue(np.allclose(one, np.exp(-x / 2) * (1 + x / 2), atol=2e-5))
 
     def test_imhof_matches_monte_carlo_for_unequal_weights(self):

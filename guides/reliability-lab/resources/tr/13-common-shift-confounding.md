@@ -6,8 +6,6 @@ Türler arası medyan ortak bileşeni ayırır. Bu bileşene teknik etki demek e
 
 ## Örneği çalıştırın
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 13 --seed 7
 ```

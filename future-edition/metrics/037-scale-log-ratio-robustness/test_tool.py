@@ -28,7 +28,7 @@ class TestScale(unittest.TestCase):
         for seed in range(4):
             out = tool.run(seed)
             o = out["scale_log_ratio"]["outliers_1pct_at_5R"]
-            r = out["scale_log_ratio"]["replicate"]  # outliers replace 1% of the replicate's cells
+            r = out["scale_log_ratio"]["replicate"]
             moved = {e: abs(o[e] - r[e]) for e in o}
             self.assertGreater(moved["rms_radius"], 5 * moved["median_radius"])
             self.assertGreater(moved["rms_radius"], 5 * moved["trimmed_rms_95"])

@@ -6,8 +6,6 @@ A constant shift would move a mean by that constant on an unconstrained real lin
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 03 --seed 7
 ```

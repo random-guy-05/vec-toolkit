@@ -6,8 +6,6 @@ Os k vizinhos mais próximos fixam uma quantidade de células, não um raio fís
 
 ## Executar
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 08 --seed 7
 ```

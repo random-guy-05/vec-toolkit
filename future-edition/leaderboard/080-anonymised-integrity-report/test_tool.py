@@ -18,7 +18,6 @@ class TestEvidenceCombination(unittest.TestCase):
         for gb in ([5.0, 5.0], [20.0, 1.0, 3.0], [40.0, 9.0, 0.5]):
             self.assertLess(tool.fisher_bits(gb), sum(gb))
             self.assertGreater(tool.fisher_bits(gb[:1] + [g + 2 for g in gb[1:]]), tool.fisher_bits(gb))
-        # k = 2: p = 2^-S (1 + S ln 2)
         S = 12.0
         self.assertAlmostEqual(tool.fisher_bits([7.0, 5.0]), S - math.log2(1 + S * math.log(2)), places=12)
 
@@ -33,7 +32,7 @@ class TestEvidenceCombination(unittest.TestCase):
     def test_group_bonferroni_valid_under_full_dependence(self):
         rng = np.random.default_rng(1)
         p = rng.uniform(size=20000)
-        g = np.array([tool.group_p([x, x]) for x in p])       # two copies of the same evidence
+        g = np.array([tool.group_p([x, x]) for x in p])
         for a in (0.01, 0.05):
             self.assertLessEqual(np.mean(g <= a), a + 0.003)
 

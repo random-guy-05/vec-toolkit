@@ -90,7 +90,7 @@ def sign_flip_p(a, b, rng=None, n_mc=20000):
     rng = rng or np.random.default_rng(0)
     signs = rng.choice((-1.0, 1.0), size=(n_mc, d.size))
     k = np.sum(np.abs(signs @ d / d.size) >= obs - 1e-12)
-    return float((1 + k) / (1 + n_mc))   # +1 rule: a Monte Carlo p-value is never 0
+    return float((1 + k) / (1 + n_mc))
 
 
 def seeds_needed(delta, sd, alpha=0.05, power=0.8, paired=True, n_max=10000):

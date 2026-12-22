@@ -53,7 +53,7 @@ def degree_preserving_shuffle(A, rng, swaps_per_edge=10):
         e1, e2 = rng.integers(0, m, 2)
         (a, b), (c, d) = edges[e1], edges[e2]
         if a == d or c == b or (a, d) in present or (c, b) in present:
-            continue                                     # would make a self-loop or duplicate edge
+            continue
         present.difference_update(((a, b), (c, d)))
         present.update(((a, d), (c, b)))
         edges[e1], edges[e2] = (a, d), (c, b)
@@ -92,7 +92,6 @@ def enrichment(A, rng, n_random=100, null="degree"):
     return out
 
 
-# synthetic networks
 def planted_ffl_network(n, m_background, n_ffl, rng):
     """Random background edges plus n_ffl planted feed-forward loops on random distinct triples."""
     A = erdos_renyi(n, m_background, rng)
@@ -138,7 +137,6 @@ def run_demo(seed=7, n_random=100):
                              "null_mean_degree_preserving": deg["ffl"]["null_mean"]},
                      "cycle3_z_degree_preserving": deg["cycle3"]["z"],
                      "mutual_z_degree_preserving": deg["mutual"]["z"]}
-    # how thoroughly the swaps mix: fraction of original edges kept after one shuffle
     B = degree_preserving_shuffle(planted, rng)
     out["fraction_of_edges_unchanged_after_shuffle"] = _r((B * planted).sum() / planted.sum())
     return out

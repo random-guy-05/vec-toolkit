@@ -37,7 +37,7 @@ def build_tree(X, leaf_size, rng):
         w = rng.standard_normal(X.shape[1])
         proj = X[idx] @ w
         order = np.argsort(proj, kind="stable")
-        half = len(idx) // 2                       # median split: balanced tree
+        half = len(idx) // 2
         stack.append(idx[order[:half]])
         stack.append(idx[order[half:]])
     return leaf
@@ -120,7 +120,6 @@ def run_demo(seed=7):
     for L in (10, 20, 40, 80, 160):
         idx, _, nc = forest_knn(X, k, n_trees=4, leaf_size=L, seed=seed)
         by_leaf["leaf_%d" % L] = {"recall": _r(recall(idx, exact)), "mean_candidates": _r(nc.mean(), 1)}
-    # points whose leaf-mates miss a neighbour: do wrong neighbours at least come out close?
     idx, dist, _ = forest_knn(X, k, n_trees=4, leaf_size=20, seed=seed)
     d_exact = np.linalg.norm(X[:, None, :] - X[exact], axis=2)
     return {"item": "023-random-projection-tree-knn", "seed": seed, "n_cells": n, "dim": X.shape[1],

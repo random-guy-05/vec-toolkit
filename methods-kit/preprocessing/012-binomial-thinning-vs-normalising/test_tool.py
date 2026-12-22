@@ -16,12 +16,11 @@ class TestThinning(unittest.TestCase):
             rng = np.random.default_rng(seed)
             mu = 3.0 + seed
             X = rng.poisson(mu, (40000, 1))
-            X = np.c_[X, np.full((40000, 1), 100)]               # second gene sets the total
+            X = np.c_[X, np.full((40000, 1), 100)]
             tot = X.sum(1)
             target = int(tot.min() * 0.5)
             Xt, ok = tool.binomial_thin(X, target, rng)
             p = target / tot
-            # each cell has its own p; check the first gene against the cell-wise expectation
             resid = Xt[:, 0] - p * X[:, 0]
             self.assertTrue(ok.all())
             self.assertAlmostEqual(resid.mean(), 0.0, delta=0.02)
@@ -42,7 +41,7 @@ class TestThinning(unittest.TestCase):
         rng = np.random.default_rng(0)
         X = rng.poisson(5.0, (30, 25))
         X[0] = 0
-        X[0, 0] = 3                                             # a cell below the target
+        X[0, 0] = 3
         target = 60
         Xd, ok = tool.downsample_exact(X, target, rng)
         self.assertFalse(ok[0])
@@ -68,7 +67,7 @@ class TestThinning(unittest.TestCase):
         for level in (0.5, 2.0, 5.0):
             lo, hi = tool.expected_log_norm(level, 1000), tool.expected_log_norm(level, 8000)
             self.assertGreater(hi - lo, 0.05)
-            self.assertLess(hi, np.log1p(level))                # Jensen: below log1p of the level
+            self.assertLess(hi, np.log1p(level))
         gap_hi = tool.expected_log_norm(500.0, 8000) - tool.expected_log_norm(500.0, 1000)
         self.assertLess(gap_hi, 0.01)
 

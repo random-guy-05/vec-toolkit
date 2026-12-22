@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "vec-panelguard"
 version = "1.0.0"
 description = "Audit and safely repair VEC gene-panel ordering in H5AD submissions."
-readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 dependencies = [

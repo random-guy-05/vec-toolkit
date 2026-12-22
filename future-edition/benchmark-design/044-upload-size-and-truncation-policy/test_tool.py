@@ -31,7 +31,6 @@ class TestUploadSize(unittest.TestCase):
             self.assertGreater(t["mmd2_head_truncated"], t["mmd2_random_subsample"])
 
     def test_biased_bias_closed_form(self):
-        # identical distributions: E[biased] - E[unbiased] ~= (1-E k)/n + (1-E k)/m > 0
         rng = np.random.default_rng(0)
         x = rng.normal(size=(200, 3)); y = rng.normal(size=(200, 3))
         self.assertGreater(tool.mmd2(x, y, 1.0), tool.mmd2(x, y, 1.0, unbiased=True))

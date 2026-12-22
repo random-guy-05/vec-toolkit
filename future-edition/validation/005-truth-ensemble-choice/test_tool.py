@@ -27,7 +27,6 @@ class TestTruthEnsemble(unittest.TestCase):
             self.assertLess(r["mean"], r["single"])
 
     def test_hedged_candidate_preferred_on_average(self):
-        # the centre candidate (index 2) should win the ensemble mean most often
         wins = 0
         for seed in range(20):
             rng = np.random.default_rng(seed)

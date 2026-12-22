@@ -77,16 +77,16 @@ def gpa(shapes, max_iter=100, tol=1e-12):
     of squared distances to the mean per iteration and the Procrustes
     distance of each specimen to the mean.
     """
-    U = np.array([preshape(S) for S in shapes])   # unit-size, rotated in place
+    U = np.array([preshape(S) for S in shapes])
     Z = U.copy()
     mean = U[0].copy()
     history = []
     for _ in range(max_iter):
         for k in range(len(U)):
             U[k] = U[k] @ rotate_onto(U[k], mean).T
-            Z[k] = U[k] * float((U[k] * mean).sum())   # optimal scale onto mean
+            Z[k] = U[k] * float((U[k] * mean).sum())
         new = preshape(Z.mean(0))
-        new = new @ rotate_onto(new, mean).T            # keep the frame fixed
+        new = new @ rotate_onto(new, mean).T
         history.append(float(((Z - new[None]) ** 2).sum()))
         done = np.abs(new - mean).max() < tol
         mean = new
@@ -188,7 +188,6 @@ def run_demo(seed=7):
         "pc1_score_corr_with_true_coef": _r(abs(np.corrcoef(proj, coef)[0, 1])),
     }
 
-    # shrinkage law: fixed rotation angle about random axes, no other change
     shrink = {}
     for deg in (20, 45, 90):
         th = np.radians(deg)
@@ -198,7 +197,6 @@ def run_demo(seed=7):
             "predicted_(1+2cos)/3": _r((1 + 2 * np.cos(th)) / 3),
         }
 
-    # one specimen with two landmark labels swapped
     bad = shapes.copy()
     bad[3, [2, 9]] = bad[3, [9, 2]]
     rb = gpa(bad)

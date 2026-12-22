@@ -39,7 +39,6 @@ class TestConsensus(unittest.TestCase):
         D = np.sqrt(tool.sqdist(X, X))
         lab = tool.average_linkage_labels(D, 2)
         self.assertEqual(tool.ari(lab, np.repeat([0, 1], [12, 9])), 1.0)
-        # k = n gives singletons, k = 1 gives one cluster
         self.assertEqual(len(np.unique(tool.average_linkage_labels(D, 21))), 21)
         self.assertEqual(len(np.unique(tool.average_linkage_labels(D, 1))), 1)
 

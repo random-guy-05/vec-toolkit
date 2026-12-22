@@ -27,7 +27,7 @@ class TestAuditLog(unittest.TestCase):
             for name, codes in EXPECT.items():
                 self.assertEqual(set(r[name]["errors"]), codes, (seed, name))
             self.assertEqual(r["human_edit_then_final"]["disclosures"], ["human_file_write"])
-            self.assertTrue(r["human_edit_then_final"]["ok"])  # valid log, but must be disclosed
+            self.assertTrue(r["human_edit_then_final"]["ok"])
 
     def test_structural_errors(self):
         ev, psha, inputs = tool.synthetic_log(3)
@@ -36,7 +36,7 @@ class TestAuditLog(unittest.TestCase):
         self.assertIn("unknown_kind", {e["code"] for e in tool.validate(bad, psha, inputs)["errors"]})
         no_final = [e for e in ev if e["kind"] != "final_artifact"]
         self.assertIn("no_final_artifact", {e["code"] for e in tool.validate(no_final, psha, inputs)["errors"]})
-        bad = [dict(e) for e in ev]; bad[1]["seq"] = True   # bool is not an int here
+        bad = [dict(e) for e in ev]; bad[1]["seq"] = True
         self.assertIn("bad_field", {e["code"] for e in tool.validate(bad, psha, inputs)["errors"]})
 
 

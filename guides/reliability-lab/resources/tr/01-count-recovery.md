@@ -6,8 +6,6 @@ CP10K satır toplamını kaldırır. Pozitif sayımlar ortak bir tam sayı çarp
 
 ## Örneği çalıştırın
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 01 --seed 7
 ```

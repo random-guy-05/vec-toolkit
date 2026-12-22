@@ -87,7 +87,6 @@ def simulated_power(rng, n, lfc, mu, phi, alpha=0.05, ratio=1.0, reps=2000):
     x0 = rnbinom(rng, mu, phi, (reps, n0)).astype(float)
     m1, m0 = x1.mean(1) + 1e-9, x0.mean(1) + 1e-9
     v1, v0 = x1.var(1, ddof=1), x0.var(1, ddof=1)
-    # variance of log mean by the delta method: var(x) / (n m^2)
     se = np.sqrt(v1 / (n * m1 ** 2) + v0 / (n0 * m0 ** 2) + 1e-12)
     return float(np.mean(np.abs(np.log(m1 / m0)) / se > z))
 

@@ -68,7 +68,6 @@ class TestImportanceWeighting(unittest.TestCase):
         w = tool.density_ratio(xs, xt)
         wc = tool.density_ratio(xs, xt, clip=3.0)
         self.assertAlmostEqual(wc.mean(), 1.0, places=9)
-        # clipping trades a little bias for a larger effective sample size
         self.assertLess(wc.max() / wc.min(), w.max() / w.min())
         self.assertGreater(tool.effective_sample_size(wc), tool.effective_sample_size(w))
 

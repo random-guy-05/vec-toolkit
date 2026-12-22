@@ -115,7 +115,7 @@ def run_demo(seed=7):
               "residual_variance_theta50_true": residual_variance(X, 50.0)}
     tert = np.digitize(mean, np.quantile(mean, [1 / 3, 2 / 3]))
     out = {"item": "004-highly-variable-genes", "seed": seed, "n_genes": int(X.shape[1]), "n_planted": int(var.sum())}
-    Xn, _ = simulate(seed + 1000, structure=False)           # same design, no planted structure
+    Xn, _ = simulate(seed + 1000, structure=False)
     mean_n = Xn.mean(0)
     sc_null = {"naive_variance_over_mean": naive_dispersion(Xn), "binned_dispersion": binned_dispersion(Xn),
                "residual_variance_theta100": residual_variance(Xn, 100.0),

@@ -6,8 +6,6 @@ Làm tròn xuống làm giảm trung bình có hệ thống. Thêm một phép r
 
 ## Chạy ví dụ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 02 --seed 7
 ```

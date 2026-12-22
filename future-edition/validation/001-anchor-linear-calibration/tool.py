@@ -82,7 +82,6 @@ def calibrate(x_anchor, y_anchor, x_new=None):
     return res
 
 
-# Synthetic proxies: proxy = a + b * real + file-specific mismatch (sd)
 METRICS = {
     "de_score": (30.0, 0.55, 1.2),
     "mmd": (-20.0, 1.35, 2.5),

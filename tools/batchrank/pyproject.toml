@@ -6,11 +6,9 @@ build-backend = "setuptools.build_meta"
 name = "vec-batchrank"
 version = "1.0.0"
 description = "Batch model selection and stability ranking for Virtual Embryo Challenge predictions using veckit."
-readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 dependencies = [
-  # veckit 0.1.2 passes n_jobs to LogisticRegression.
   "scikit-learn<1.8",
   "veckit>=0.1.1",
   "numpy>=1.24",

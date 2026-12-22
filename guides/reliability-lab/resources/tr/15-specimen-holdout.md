@@ -6,8 +6,6 @@ Rastgele hücre bölmesi aynı embriyodan hücreleri eğitim ve teste dağıtabi
 
 ## Örneği çalıştırın
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 15 --seed 7
 ```

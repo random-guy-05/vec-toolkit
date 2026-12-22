@@ -25,7 +25,7 @@ class TestRollingOrigin(unittest.TestCase):
         data = rng.normal(size=(8, 4))
         poisoned = data.copy()
         poisoned[5:] = np.nan
-        poisoned[5] = data[5]   # the evaluation stage itself is allowed
+        poisoned[5] = data[5]
         r1 = tool.rolling_origin(data, [4], 1)
         r2 = tool.rolling_origin(poisoned, [4], 1)
         self.assertEqual(r1, r2)

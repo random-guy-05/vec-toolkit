@@ -28,12 +28,9 @@ class TestLearningCurves(unittest.TestCase):
 
     def test_fit_on_exact_ols_curve_extrapolates(self):
         big = np.array([640, 1280, 5000])
-        # sizes well above the 11 parameters: the power law is a good description
         f = tool.fit_power_law(2 * SMALL, tool.ols_expected_mse(2 * SMALL, 10, 1.0))
         self.assertAlmostEqual(f["a"], 1.0, delta=0.015)
         self.assertTrue(np.allclose(tool.predict(f, big), tool.ols_expected_mse(big, 10, 1.0), rtol=0.01))
-        # sizes close to the parameter count: the true curve is steeper than any power law,
-        # and the fitted floor comes out too high (a conservative error, not an optimistic one)
         f = tool.fit_power_law(SMALL, tool.ols_expected_mse(SMALL, 10, 1.0))
         self.assertGreater(f["a"], 1.02)
         self.assertTrue(np.all(tool.predict(f, big) > tool.ols_expected_mse(big, 10, 1.0)))
@@ -46,7 +43,7 @@ class TestLearningCurves(unittest.TestCase):
             f = tool.fit_power_law(SMALL, m, 1 / se ** 2)
             f0 = tool.fit_power_law(SMALL, m, 1 / se ** 2, with_asymptote=False)
             self.assertAlmostEqual(tool.predict(f, big)[0], exact, delta=0.04)
-            self.assertLess(tool.predict(f0, big)[0], exact - 0.08)          # promises error below the noise floor
+            self.assertLess(tool.predict(f0, big)[0], exact - 0.08)
             self.assertAlmostEqual(f["a"], 1.0, delta=0.08)
 
     def test_classification_asymptote_near_bayes_error(self):
@@ -56,8 +53,8 @@ class TestLearningCurves(unittest.TestCase):
             m, se = tool.learning_curve(task, SMALL, 40, seed)
             a.append(tool.fit_power_law(SMALL, m, 1 / se ** 2)["a"])
         self.assertAlmostEqual(np.median(a), floor, delta=0.025)
-        self.assertGreater(np.median(a), floor - 0.01)               # the floor is not undercut
-        self.assertAlmostEqual(floor, 0.158655, places=5)            # Phi(-1)
+        self.assertGreater(np.median(a), floor - 0.01)
+        self.assertAlmostEqual(floor, 0.158655, places=5)
 
     def test_samples_needed_inverts_prediction(self):
         f = {"a": 0.1, "b": 3.0, "c": 0.7}
@@ -68,10 +65,10 @@ class TestLearningCurves(unittest.TestCase):
 
     def test_parameters_stay_non_negative(self):
         n = np.array([10, 20, 40, 80])
-        f = tool.fit_power_law(n, np.array([0.30, 0.31, 0.33, 0.35]))           # error rising with n
+        f = tool.fit_power_law(n, np.array([0.30, 0.31, 0.33, 0.35]))
         self.assertGreaterEqual(f["a"], 0.0)
         self.assertGreaterEqual(f["b"], 0.0)
-        f = tool.fit_power_law(n, 1.0 * n ** -0.5 - 0.05)                     # would need a < 0
+        f = tool.fit_power_law(n, 1.0 * n ** -0.5 - 0.05)
         self.assertGreaterEqual(f["a"], 0.0)
 
 

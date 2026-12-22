@@ -56,7 +56,6 @@ class ChainedLog:
             good += 1
         torn = b"\n".join(lines[good:]) + (b"\n" if lines[good:] and tail else b"") + tail
         if torn:
-            # quarantine everything after the last verifiable record
             keep = b"".join(ln + b"\n" for ln in lines[:good])
             with open(self.path.with_suffix(self.path.suffix + ".torn"), "ab") as f:
                 f.write(torn + b"\n")
@@ -114,11 +113,10 @@ def demo(seed: int = 7) -> dict:
         v = verify(p)
         out["clean"] = {"ok": v["ok"], "records": v["records"], "head_prefix": v["head"][:16]}
 
-        # crash mid-write: half a line at the end
         with open(p, "ab") as f:
             f.write(b'{"event":"variant","variant":"v12","al')
         out["after_crash"] = {"ok": verify(p)["ok"], "errors": [e["error"] for e in verify(p)["errors"]]}
-        log2 = ChainedLog(p)  # reopen: quarantine + recovery record
+        log2 = ChainedLog(p)
         log2.append({"event": "variant", "variant": "v12", "alpha": 0.5, "proxy_score": 70.0})
         v2 = verify(p)
         out["after_reopen"] = {"ok": v2["ok"], "records": v2["records"],
@@ -127,13 +125,10 @@ def demo(seed: int = 7) -> dict:
 
         lines = p.read_bytes().split(b"\n")[:-1]
         k = int(rng.integers(2, n - 2))
-        # edit a score in place
         rec = json.loads(lines[k]); rec["proxy_score"] = 99.0
         edited = lines[:k] + [_canon(rec).encode()] + lines[k + 1:]
         pe = pathlib.Path(tmp) / "edited.jsonl"; pe.write_bytes(b"\n".join(edited) + b"\n")
-        # delete a record
         pd = pathlib.Path(tmp) / "deleted.jsonl"; pd.write_bytes(b"\n".join(lines[:k] + lines[k + 1:]) + b"\n")
-        # edit AND recompute that record's own hash (naive forger)
         rec["h"] = _hash_record(rec)
         pf = pathlib.Path(tmp) / "forged.jsonl"
         pf.write_bytes(b"\n".join(lines[:k] + [_canon(rec).encode()] + lines[k + 1:]) + b"\n")

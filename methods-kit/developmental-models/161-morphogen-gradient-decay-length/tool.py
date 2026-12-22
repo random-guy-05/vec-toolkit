@@ -99,7 +99,7 @@ def threshold_position(x, c, theta):
 
 def run_demo(seed=7):
     rng = np.random.default_rng(seed)
-    D, k, c0 = 20.0, 0.02, 100.0                 # um^2/s, 1/s, arbitrary units: lambda ~ 31.6 um
+    D, k, c0 = 20.0, 0.02, 100.0
     lam = decay_length(D, k)
     L = 12 * lam
     out = {"item": "161-morphogen-gradient-decay-length", "seed": seed,
@@ -139,8 +139,8 @@ def run_demo(seed=7):
     rows = {}
     for scale in (0.5, 1.0, 2.0):
         Ls = 12 * lam * scale
-        xf, cf = steady_state_numeric(D, k, c0, Ls, 400)                    # same k
-        ks = D * (1.0 / (lam * scale)) ** 2                                  # k ~ 1 / L^2
+        xf, cf = steady_state_numeric(D, k, c0, Ls, 400)
+        ks = D * (1.0 / (lam * scale)) ** 2
         xg, cg = steady_state_numeric(D, ks, c0, Ls, 400)
         rows["L=%.0f_um" % Ls] = {"threshold_position_over_L_fixed_k": _r(threshold_position(xf, cf, theta) / Ls, 4),
                                  "threshold_position_over_L_k_prop_1_over_L2": _r(threshold_position(xg, cg, theta) / Ls, 4)}

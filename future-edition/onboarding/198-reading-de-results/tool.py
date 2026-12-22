@@ -25,7 +25,7 @@ def _r(x, d=3):
 
 
 def simulate_pseudobulk(rng, n_genes=600, reps=3, cells=200, frac_de=0.15, bio_sd=0.15):
-    base = rng.lognormal(-1.0, 1.8, n_genes)          # mean counts per cell
+    base = rng.lognormal(-1.0, 1.8, n_genes)
     true = np.zeros(n_genes)
     de = rng.random(n_genes) < frac_de
     true[de] = rng.choice([-1, 1], de.sum()) * rng.uniform(0.8, 1.5, de.sum())

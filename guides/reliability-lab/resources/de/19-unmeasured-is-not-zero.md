@@ -6,8 +6,6 @@ Das Auffüllen eines fehlenden Gens mit null verbirgt, ob überhaupt gemessen wu
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 19 --seed 7
 ```

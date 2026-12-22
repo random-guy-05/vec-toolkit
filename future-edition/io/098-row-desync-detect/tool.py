@@ -37,7 +37,7 @@ def _std(X):
 def per_cell_ratio(Z, nb):
     """Per-cell mean squared difference to its neighbours, in units of the random-pair value (2 per gene)."""
     d = ((Z[:, None, :] - Z[nb]) ** 2).mean(2).mean(1)
-    return d / 2.0      # E[(z_i - z_j)^2] = 2 for independent standardised values
+    return d / 2.0
 
 
 def desync_test(X, C, *, k=8, n_perm=50, rng=0, z_thresh=-5.0):
@@ -66,7 +66,7 @@ def locate_block(X, C, *, k=8, window=101, thresh=0.9):
         elif not b and start is not None:
             segs.append([start, i - 1]); start = None
     merged = []
-    for a, b in segs:                      # merge segments split by short dips, drop tiny ones
+    for a, b in segs:
         if merged and a - merged[-1][1] <= window // 2:
             merged[-1][1] = b
         else:

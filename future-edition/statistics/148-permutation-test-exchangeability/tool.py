@@ -80,18 +80,15 @@ def confounded_sample(rng, n=120, stage_effect=1.0, label_effect=0.0):
 def demo(seed=7, sims=200, n_perm=199):
     rng = np.random.default_rng(seed)
     out = {"n_perm": n_perm, "sims": sims}
-    # +1 rule: an extreme observed split
     v = np.r_[np.zeros(10), np.full(10, 5.0)] + rng.normal(0, 0.01, 20)
     m = np.r_[np.zeros(10, bool), np.ones(10, bool)]
     out["extreme_split_p_with_plus_one"] = round(permutation_test(v, m, rng, n_perm=n_perm)[1], 4)
     out["smallest_possible_p"] = round(1 / (n_perm + 1), 4)
-    # calibration on balanced null data, median statistic
     pv = [permutation_test(rng.standard_cauchy(40), np.arange(40) < 20, rng, diff_medians, n_perm)[1]
           for _ in range(sims)]
     out["balanced_null_heavy_tailed_median_stat"] = {
         "rejection_rate_0.05": round(float(np.mean(np.array(pv) <= 0.05)), 4),
         "mean_p": round(float(np.mean(pv)), 4)}
-    # confounded: label has no within-stage effect
     un, st = [], []
     for _ in range(sims):
         v, lab, stage = confounded_sample(rng)

@@ -6,8 +6,6 @@ La troncatura abbassa sistematicamente la media. Un'estrazione di Bernoulli per 
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 02 --seed 7
 ```

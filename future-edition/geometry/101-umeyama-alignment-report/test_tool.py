@@ -46,7 +46,6 @@ class TestUmeyama(unittest.TestCase):
                 Y = tool.apply(X, 1.0, R, np.zeros(3)) + rng.normal(0, 10, (n, 3))
                 out.append(tool.alignment_report(X, Y, n_boot=80, seed=seed)["boot_rotation_deg_rms"])
             ratios.append(out[0] / out[1])
-        # sqrt(16) = 4 expected
         self.assertGreater(np.mean(ratios), 2.5)
         self.assertLess(np.mean(ratios), 6.0)
 

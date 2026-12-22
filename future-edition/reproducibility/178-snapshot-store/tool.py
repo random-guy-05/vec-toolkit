@@ -53,7 +53,7 @@ class SnapshotStore:
         sid = _sha_bytes(json.dumps(body, sort_keys=True).encode())[:20]
         rec = {"id": sid, **body, "label": label}
         rec_path = self.root / "snapshots" / f"{sid}.json"
-        if not rec_path.exists():            # first label wins; re-snapshotting never rewrites a record
+        if not rec_path.exists():
             rec_path.write_text(json.dumps(rec, sort_keys=True, indent=1))
         return {"id": sid, "files": len(files), "new_objects": new_objects}
 
@@ -120,7 +120,7 @@ def demo(seed: int = 7) -> dict:
         (work / "preds").mkdir(parents=True)
         shared = rng.poisson(2, (300, 20)).astype(np.int32)
         np.save(work / "preds/candidate_A.npy", shared)
-        np.save(work / "preds/candidate_A_copy.npy", shared)          # duplicate content
+        np.save(work / "preds/candidate_A_copy.npy", shared)
         np.save(work / "coords.npy", rng.normal(size=(300, 3)).astype(np.float32))
         (work / "config.json").write_text(json.dumps({"alpha": 0.3, "seed": seed}, sort_keys=True))
         v1_tree = tree_hash(work)

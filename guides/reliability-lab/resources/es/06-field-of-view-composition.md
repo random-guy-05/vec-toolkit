@@ -6,8 +6,6 @@ Las proporciones observadas dependen del campo de visión. Retirar muchas célul
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 06 --seed 7
 ```

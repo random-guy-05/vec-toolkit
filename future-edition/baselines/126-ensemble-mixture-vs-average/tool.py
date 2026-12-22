@@ -77,11 +77,11 @@ def run(seed=7, n=600, t_last=4.0, t_target=6.0, weights=(0.25, 0.5, 0.75)):
     rng = np.random.default_rng(seed)
     comp = ds.composition(w_, t_last)
     lab, X = ds.sample_cells(w_, t_last, n, rng)
-    R = residuals(lab, X, K)                                   # shared residual pool
+    R = residuals(lab, X, K)
     lab2, X2 = ds.sample_cells(w_, t_last, n, rng, labels=lab)
-    R2 = residuals(lab2, X2, K)                                # an independent residual draw
-    mA = ds.type_means(w_, t_target)                           # prediction A: the trend
-    mB = ds.type_means(w_, t_last)                             # prediction B: copy-last means
+    R2 = residuals(lab2, X2, K)
+    mA = ds.type_means(w_, t_target)
+    mB = ds.type_means(w_, t_last)
     d = mA - mB
     A, B, B_ind = cells_from_means(mA, lab, R), cells_from_means(mB, lab, R), cells_from_means(mB, lab, R2)
 
@@ -110,7 +110,6 @@ def run(seed=7, n=600, t_last=4.0, t_target=6.0, weights=(0.25, 0.5, 0.75)):
         e = {k: v["energy"] for k, v in between[-1]["methods"].items() if k != "oracle_resample"}
         between[-1]["best"] = min(e, key=e.get)
 
-    # truth is A-world or B-world with probability 1/2 each
     TA, TB = fresh(mA), fresh(mB)
     cands = {"A_only": A, "B_only": B, "mixture": mixture(A, B, 0.5, rng),
              "paired_average": average(A, B, 0.5), "independent_average": average(A, B_ind, 0.5)}

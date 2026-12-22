@@ -6,8 +6,6 @@ Interpolar el radio o su logaritmo reproduce los mismos extremos, pero da tamañ
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 11 --seed 7
 ```

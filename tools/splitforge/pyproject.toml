@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "vec-splitforge"
 version = "1.0.0"
 description = "Leakage-audited pseudo-holdout construction for Virtual Embryo Challenge local evaluation."
-readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 dependencies = []

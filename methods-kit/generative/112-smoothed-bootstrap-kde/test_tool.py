@@ -58,7 +58,6 @@ class TestSmoothedBootstrap(unittest.TestCase):
             self.assertLess(hs[1], hs[0])
 
     def test_loo_bandwidth_near_rule_for_gaussian_data(self):
-        # for truly Gaussian data the normal-reference rule is near-optimal, so LOO should land close
         for seed in range(3):
             rng = np.random.default_rng(seed)
             x = rng.normal(size=(800, 2)) @ np.array([[1.0, 0.0], [0.6, 0.5]])

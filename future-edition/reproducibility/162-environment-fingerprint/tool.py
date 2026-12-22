@@ -22,7 +22,6 @@ import numpy as np
 THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
                "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS", "PYTHONHASHSEED")
 
-# key -> how a difference is treated by compare()
 POLICY = {
     "python.version": "breaks_bytes_possible",
     "python.implementation": "breaks_bytes_possible",
@@ -50,7 +49,7 @@ def _numpy_build() -> dict:
             d = deps.get(k, {})
             out[k] = f"{d.get('name', 'unknown')}:{d.get('version', 'unknown')}"
         out["simd_found"] = sorted(cfg.get("SIMD Extensions", {}).get("found", []))
-    except Exception:  # older NumPy: keep the unknowns
+    except Exception:
         pass
     return out
 
@@ -114,8 +113,6 @@ def demo(seed: int = 7) -> dict:
     rng = np.random.default_rng(seed)
     live = collect_fingerprint()
     probe1, probe2 = numeric_probe(seed), numeric_probe(seed)
-    # Synthetic "other machines": start from a fixed synthetic reference so the
-    # demo output does not depend on this computer.
     ref = {k: (v if not isinstance(v, str) else f"ref-{k}") for k, v in live.items()}
     ref["numpy.simd_found"] = ["SIMD_A", "SIMD_B"]
     ref["cpu_count"] = 8

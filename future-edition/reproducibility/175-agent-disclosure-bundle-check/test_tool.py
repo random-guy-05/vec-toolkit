@@ -15,7 +15,7 @@ EXPECT = {
     "undisclosed_human_edit": ({"human_interventions_match_log"}, False),
     "submission_replaced_after_manifest": ({"manifest_lists_submission_hash", "final_artifact_in_log_matches_submission"}, False),
     "external_data_without_licence": ({"external_data_licensed_and_scoped"}, False),
-    "rebuild_script_drifted": ({"rebuild_script_matches_prompt_commands"}, True),  # recommended only
+    "rebuild_script_drifted": ({"rebuild_script_matches_prompt_commands"}, True),
 }
 
 

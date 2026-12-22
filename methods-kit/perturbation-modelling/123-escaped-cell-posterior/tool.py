@@ -68,7 +68,7 @@ def classify_responders(X, Z, is_ctrl, is_guide, k=20, n_rounds=4, n_iter=300, m
             pi = float(np.clip(r.mean(), 1e-4, 1 - 1e-4))
             mu1 = float((r * sg).sum() / r.sum())
             sd1 = float(max(np.sqrt((r * (sg - mu1) ** 2).sum() / r.sum()), 0.2 * sd0))
-        if (mu1 - mu0) / sd0 < min_sep:      # the "responding" component is just noise
+        if (mu1 - mu0) / sd0 < min_sep:
             r, pi = np.zeros_like(r), 0.0
         resp[:] = 0.0
         resp[is_guide] = r
@@ -107,7 +107,7 @@ def simulate(rng, n_ctrl=700, n_guide=500, escape=0.3, P=40, effect=1.0, noise=0
 def run_demo(seed=7):
     rng = np.random.default_rng(seed)
     X, is_guide, responds, delta = simulate(rng)
-    Z = pca_scores(X[:, :20], 2)             # state space: the genes that define cell state
+    Z = pca_scores(X[:, :20], 2)
     ctrl = ~is_guide
     post, pi, s = classify_responders(X, Z, ctrl, is_guide)
     truth = responds[is_guide]

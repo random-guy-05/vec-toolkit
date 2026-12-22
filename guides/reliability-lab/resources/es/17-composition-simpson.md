@@ -6,8 +6,6 @@ La media agregada combina expresión por tipo y composición. Un cambio hacia ti
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 17 --seed 7
 ```

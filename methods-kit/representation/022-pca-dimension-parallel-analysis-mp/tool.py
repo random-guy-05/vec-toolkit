@@ -92,7 +92,7 @@ def make_data(rng, n=500, p=200, spikes=(4.0, 3.0, 2.0, 1.5, 1.2, 0.3), sigma=1.
 def run_demo(seed=7):
     rng = np.random.default_rng(seed)
     n, p = 500, 200
-    spikes = (4.0, 3.0, 2.0, 1.5, 1.2, 0.3)          # variances in units of the noise variance
+    spikes = (4.0, 3.0, 2.0, 1.5, 1.2, 0.3)
     gamma = p / n
     thr_bbp = np.sqrt(gamma)
     out = {"item": "022-pca-dimension-parallel-analysis-mp", "seed": seed, "n_cells": n, "n_genes": p,

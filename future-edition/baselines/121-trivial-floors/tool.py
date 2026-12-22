@@ -37,8 +37,8 @@ def closed_form_bias_rmse(w, t_target, t_source):
 def pooled_type_means(w, stages):
     """Exact type means of the pooled train population: each stage enters type k
     with weight p_k(stage), so a drifting composition tilts the effective stage."""
-    P = np.array([ds.composition(w, float(s)) for s in stages])          # S x K
-    M = np.array([ds.type_means(w, float(s)) for s in stages])           # S x K x G
+    P = np.array([ds.composition(w, float(s)) for s in stages])
+    M = np.array([ds.type_means(w, float(s)) for s in stages])
     return (P[:, :, None] * M).sum(0) / P.sum(0)[:, None]
 
 
@@ -76,7 +76,6 @@ def run(seed=7, n=600, stages=(0, 1, 2, 3, 4), horizons=(1, 2, 3)):
                 "train_mean": round(closed_form_pooled_rmse(w, t, stages), 4),
             },
         }
-    # interpolation: hold out the middle stage
     mid = stages[len(stages) // 2]
     inner = {s: train[s] for s in stages if s != mid}
     nearest = inner[mid - 1]
@@ -90,7 +89,6 @@ def run(seed=7, n=600, stages=(0, 1, 2, 3, 4), horizons=(1, 2, 3)):
             "train_mean_if_composition_frozen": round(closed_form_bias_rmse(w, float(mid), float(mid)), 4),
         },
     }
-    # pooled within-type variance inflation = b^2 * Var(t) (population variance of stages)
     Lp, Xp = train_mean(train)
     k = int(np.argmax(ds.composition(w, t_bar)))
     var_pooled = Xp[Lp == k].var(0)

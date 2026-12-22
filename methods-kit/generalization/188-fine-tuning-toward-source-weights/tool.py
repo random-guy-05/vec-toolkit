@@ -87,7 +87,7 @@ def evaluate(seed, d=20, delta_sd=0.3, n_t=15, n_test=3000):
     Xe, ye = sample_target(rng, w_t, n_test)
     lam, _ = choose_lambda(X, y, w_src)
     mse = lambda w: float(np.mean((predict(Xe, w) - ye) ** 2))
-    only = fine_tune(X, y, np.zeros(d + 1), 1e-3 if n_t < d else 1e-6)       # target-only (tiny ridge)
+    only = fine_tune(X, y, np.zeros(d + 1), 1e-3 if n_t < d else 1e-6)
     return {"lam": lam, "source_only": mse(w_src), "target_only": mse(only), "fine_tuned": mse(fine_tune(X, y, w_src, lam))}
 
 

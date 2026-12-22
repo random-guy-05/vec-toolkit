@@ -49,7 +49,6 @@ class TestUnbalancedOT(unittest.TestCase):
             X1, X2, lab, C, a, b = self._data(seed)
             r = self._ratio(tool.unbalanced_sinkhorn(a, b, C, 0.05, 0.01, 100.0), a, lab)
             self.assertTrue(2.7 < r < 3.3, r)
-            # balanced transport with normalised masses cannot see it
             pib = tool.unbalanced_sinkhorn(a, np.full(len(X2), 1 / len(X2)), C, 0.05, np.inf)
             self.assertAlmostEqual(self._ratio(pib, a, lab), 1.0, delta=0.1)
 

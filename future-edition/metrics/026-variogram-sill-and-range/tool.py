@@ -78,7 +78,7 @@ def run(seed=7, n=600):
             "normalised_distance": round(variogram_distance(gp / zp.var(ddof=1), gt / zt.var(ddof=1), ct), 4),
             "practical_range": _r(practical_range(centres, gp / zp.var(ddof=1))),
         }
-    _, all_e = semivariogram(xt, zt, np.array([0.0, 10.0]))  # one bin holding every pair
+    _, all_e = semivariogram(xt, zt, np.array([0.0, 10.0]))
     g_all, _ = semivariogram(xt, zt, np.array([0.0, 10.0]))
     pooled = float(g_all[0])
     return {

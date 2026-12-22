@@ -25,7 +25,7 @@ class TestHarness(unittest.TestCase):
     def test_oracle_is_best_on_energy_when_the_stage_changes(self):
         for s in SEEDS:
             for sc, res in run(s)["table"].items():
-                if sc in ("static_h3", "linear_h1"):  # both near the sampling floor
+                if sc in ("static_h3", "linear_h1"):
                     continue
                 best = max(res[b]["energy"]["skill"] for b in res if b != "oracle_resample")
                 self.assertGreaterEqual(res["oracle_resample"]["energy"]["skill"], best - 0.02, (s, sc))

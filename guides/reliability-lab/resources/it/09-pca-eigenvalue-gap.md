@@ -6,8 +6,6 @@ Con autovalori ripetuti, gli assi individuali non sono unici nel sottospazio. Un
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 09 --seed 7
 ```

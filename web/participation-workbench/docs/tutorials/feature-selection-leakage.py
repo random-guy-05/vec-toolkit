@@ -14,20 +14,17 @@ from sklearn.pipeline import make_pipeline
 def main():
     rng = np.random.default_rng(41)
     X = rng.normal(size=(400, 300))
-    y = rng.integers(0, 2, size=400)  # independent of every feature
+    y = rng.integers(0, 2, size=400)
     train_idx, test_idx = train_test_split(
         np.arange(len(y)), test_size=0.30, random_state=12, stratify=y
     )
 
-    # Leakage: SelectKBest sees every label, including labels that are later
-    # called the test set. It can select noise features that fit those labels.
     globally_selected = SelectKBest(f_classif, k=20).fit_transform(X, y)
     leaky_model = LogisticRegression(max_iter=500).fit(
         globally_selected[train_idx], y[train_idx]
     )
     leaky_accuracy = leaky_model.score(globally_selected[test_idx], y[test_idx])
 
-    # Safe pattern: the pipeline fits feature selection only on training rows.
     safe_model = make_pipeline(
         SelectKBest(f_classif, k=20), LogisticRegression(max_iter=500)
     )

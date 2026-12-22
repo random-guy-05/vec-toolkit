@@ -6,8 +6,6 @@ Two endpoint sizes do not uniquely identify an intermediate growth law. Linear i
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 11 --seed 7
 ```

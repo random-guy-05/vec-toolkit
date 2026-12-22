@@ -6,8 +6,6 @@ k निकटतम पड़ोसी कोशिका संख्या �
 
 ## उदाहरण चलाएँ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 08 --seed 7
 ```

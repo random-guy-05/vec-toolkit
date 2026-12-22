@@ -6,8 +6,6 @@ RMS radius summarizes the observed cloud around its own centroid. A central crop
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 12 --seed 7
 ```

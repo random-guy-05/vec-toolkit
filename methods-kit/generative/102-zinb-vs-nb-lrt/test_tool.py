@@ -59,7 +59,6 @@ class TestZINBLRT(unittest.TestCase):
             self.assertGreaterEqual(z["loglik"], ll - 1e-3)
 
     def test_low_mean_overdispersed_gene_is_not_flagged(self):
-        # many zeros, but all explained by the NB: the test should not reject more than chance
         ps = []
         for seed in range(30):
             rng = np.random.default_rng(1000 + seed)
@@ -77,7 +76,6 @@ class TestZINBLRT(unittest.TestCase):
         self.assertGreater((np.array(ps) < 0.01).mean(), 0.9)
 
     def test_boundary_p_value_formula(self):
-        # P(chi2_1 > 3.841) = 0.05, so the boundary p-value is 0.025
         self.assertAlmostEqual(0.5 * math.erfc(math.sqrt(3.841 / 2)), 0.025, places=3)
 
     def test_deterministic(self):

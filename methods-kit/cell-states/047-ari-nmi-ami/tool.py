@@ -76,7 +76,7 @@ def expected_mutual_info(T):
     model of randomness; Vinh et al. 2010)."""
     T = np.asarray(T)
     a, b, N = T.sum(1), T.sum(0), int(T.sum())
-    lf = np.concatenate([[0.0], np.cumsum(np.log(np.arange(1, N + 1)))])    # log x!
+    lf = np.concatenate([[0.0], np.cumsum(np.log(np.arange(1, N + 1)))])
     emi = 0.0
     for ai in a:
         for bj in b:
@@ -121,8 +121,8 @@ def run_demo(seed=7):
                          for r in (rng.integers(0, c, n) for _ in range(15))])
         m = vals.mean(0)
         rows["%d_random_clusters" % c] = {"Rand": _r(m[0]), "NMI": _r(m[1]), "ARI": _r(m[2]), "AMI": _r(m[3])}
-    split = truth * 2 + (np.arange(n) % 2)                    # each class split in two
-    merged = np.where(truth < 2, 0, truth)                    # classes 0 and 1 merged
+    split = truth * 2 + (np.arange(n) % 2)
+    merged = np.where(truth < 2, 0, truth)
     noisy = np.where(rng.random(n) < 0.2, rng.integers(0, 5, n), truth)
     cases = {}
     for name, lab in (("identical", truth), ("each_class_split_in_two", split),

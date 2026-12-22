@@ -6,8 +6,6 @@ Arrays can have the same values while using different memory layouts. A digest o
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 18 --seed 7
 ```

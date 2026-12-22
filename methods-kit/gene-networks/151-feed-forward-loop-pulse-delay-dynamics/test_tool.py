@@ -38,11 +38,11 @@ class TestFeedForwardLoops(unittest.TestCase):
             h[kind] = (tool.half_time(t[on], z[on], 1.0), tool.half_time(t, z, 11.0))
         ln2 = np.log(2)
         self.assertAlmostEqual(h["simple"][0], ln2, delta=3 * DT)
-        self.assertAlmostEqual(h["c1_and"][0], 2 * ln2, delta=3 * DT)   # delay only on the ON step
+        self.assertAlmostEqual(h["c1_and"][0], 2 * ln2, delta=3 * DT)
         self.assertAlmostEqual(h["c1_and"][1], ln2, delta=3 * DT)
-        self.assertAlmostEqual(h["c1_or"][0], ln2, delta=3 * DT)        # delay only on the OFF step
+        self.assertAlmostEqual(h["c1_or"][0], ln2, delta=3 * DT)
         self.assertAlmostEqual(h["c1_or"][1], 2 * ln2, delta=3 * DT)
-        self.assertLess(h["i1"][0], 0.5 * h["simple"][0])               # incoherent loop speeds the rise
+        self.assertLess(h["i1"][0], 0.5 * h["simple"][0])
 
     def test_i1_peak_and_steady_state_closed_form(self):
         for seed in range(5):
@@ -50,7 +50,6 @@ class TestFeedForwardLoops(unittest.TestCase):
             ay, az = rng.uniform(0.5, 2), rng.uniform(0.5, 2)
             k = rng.uniform(0.2, 0.8) / ay
             t_rep = tool.threshold_crossing_time(ay, 1.0, k)
-            # a pulse needs the repressed level below the level reached when Y cuts in
             leak = rng.uniform(0.05, 0.9) * (1 - np.exp(-az * t_rep))
             t, s = tool.step_signal(0.0, 30.0, 25.0, DT)
             _, z = tool.simulate(s, "i1", DT, alpha_y=ay, alpha_z=az, k_yz=k, i1_leak=leak)

@@ -15,8 +15,6 @@ import numpy as np
 
 ENSEMBL_RE = re.compile(r"^(ENS[A-Z]*[GTP]\d{11})\.\d+$")
 DATE_RES = (re.compile(r"^0?(\d{1,2})-([A-Za-z]{3})$"), re.compile(r"^([A-Za-z]{3})-0?(\d{1,2})$"))
-# spreadsheet month token -> gene-name stems that it can come from (examples of the known
-# date-conversion class; check a current nomenclature source for which names are current)
 MONTH_STEMS = {"mar": ["March", "Marchf", "Marc", "Mtarc"], "sep": ["Sept", "Septin"],
                "dec": ["Dec"], "oct": ["Oct"], "apr": ["Apr"], "nov": ["Nov"]}
 
@@ -68,7 +66,6 @@ def normalise_names(names, panel, aliases=None):
         if cands and rule == "ambiguous":
             rec["candidates"] = cands
         per.append(rec)
-    # collisions: two inputs landing on the same panel gene. An exact match keeps it.
     counts = Counter(r["mapped"] for r in per if r["mapped"] is not None)
     for target, c in counts.items():
         if c < 2:
@@ -96,7 +93,6 @@ def synthetic_panel(rng, g=60):
         s = rng.choice(syl) + rng.choice(syl).lower() + str(int(rng.integers(1, 20)))
         if s not in seen:
             seen.add(s); out.append(s)
-    # date-susceptible style names (string examples only)
     return out + ["Septin7", "Marchf5", "Dec1", "March1", "Marc1"]
 
 

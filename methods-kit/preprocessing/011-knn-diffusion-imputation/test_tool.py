@@ -22,7 +22,6 @@ class TestDiffusionImputation(unittest.TestCase):
             M = _operator(seed)
             self.assertTrue(np.all(M >= 0))
             self.assertTrue(np.allclose(M.sum(1), 1))
-            # M = D^-1 K with symmetric K, so pi_i M_ij = pi_j M_ji with pi proportional to row sums of K
             rng = np.random.default_rng(seed)
             P = np.c_[np.sort(rng.random(300)), 0.05 * rng.normal(size=300)]
             sq = (P * P).sum(1)

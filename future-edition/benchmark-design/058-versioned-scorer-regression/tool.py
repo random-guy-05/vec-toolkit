@@ -45,12 +45,12 @@ def scorer_v1_0_0(sub, truth):
     return float(np.sqrt(((a.mean(0) - b.mean(0)) ** 2).sum()) + abs(a.std() - b.std()))
 
 
-def scorer_v1_0_1_refactor_ddof(sub, truth):        # silent behaviour change
+def scorer_v1_0_1_refactor_ddof(sub, truth):
     a, b = _standardise(sub, truth, 1), _standardise(truth, truth, 1)
     return float(np.sqrt(((a.mean(0) - b.mean(0)) ** 2).sum()) + abs(a.std() - b.std()))
 
 
-def scorer_v1_0_2_reordered_sum(sub, truth):        # harmless float-order change
+def scorer_v1_0_2_reordered_sum(sub, truth):
     a, b = _standardise(sub[::-1], truth, 0), _standardise(truth[::-1], truth, 0)
     d = a.mean(0) - b.mean(0)
     return float(np.sqrt(np.sum(d[::-1] ** 2)) + abs(a.std() - b.std()))

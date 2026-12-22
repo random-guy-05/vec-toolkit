@@ -39,7 +39,7 @@ class TestPortfolio(unittest.TestCase):
         names, mu, cov = tool.build_candidates()
         Z = np.random.default_rng(1).standard_normal((60000, len(mu)))
         idx, _ = tool.best_subset(mu, cov, 2, Z)
-        self.assertNotEqual(set(idx), {0, 1})  # the near-duplicate top two are not the best pair
+        self.assertNotEqual(set(idx), {0, 1})
 
 
 if __name__ == "__main__":

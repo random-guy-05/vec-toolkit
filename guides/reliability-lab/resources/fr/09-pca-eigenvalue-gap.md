@@ -6,8 +6,6 @@ Lorsque des valeurs propres sont répétées, les directions individuelles ne so
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 09 --seed 7
 ```

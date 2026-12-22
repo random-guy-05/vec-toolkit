@@ -47,17 +47,17 @@ def make_board(seed, n_accounts=30, subs=8, period_days=30, plant=True):
             vals = np.vstack([vals, row])
 
         mid = np.where((times > 0.4 * T) & (times < 0.7 * T))[0]
-        src = int(mid[np.argmax(vals[mid].mean(1))])               # strong mid-period row
+        src = int(mid[np.argmax(vals[mid].mean(1))])
         lvl = vals.mean() - 6
-        for k, t in enumerate(np.sort(rng.uniform(0, 0.9 * T, 6))):  # a weak, slowly improving account
+        for k, t in enumerate(np.sort(rng.uniform(0, 0.9 * T, 6))):
             add("Jumper-sim", t, np.round(lvl + 0.4 * k + rng.normal(0, 0.8, len(METRICS)), 4))
-        add("Jumper-sim", 0.97 * T, vals[src])                      # late jump onto src
+        add("Jumper-sim", 0.97 * T, vals[src])
         twin = np.round(rng.normal(66, 3, len(METRICS)), 4)
         t0 = rng.uniform(0.2 * T, 0.8 * T)
         add("Twin-a", t0, twin)
-        add("Twin-b", t0 + 3.0, twin)                                # one file, two accounts
+        add("Twin-b", t0 + 3.0, twin)
         own = int(rng.integers(0, n_accounts * subs))
-        add(acct[own], times[own] + 90.0, vals[own])                 # benign self-duplicate
+        add(acct[own], times[own] + 90.0, vals[own])
     return acct, times, vals
 
 

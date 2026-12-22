@@ -56,7 +56,7 @@ def deconvolution_factors(X, sizes=(21, 41, 61, 81), min_mean=0.5, ridge=1e-3):
     lib = X.sum(1)
     order = np.argsort(lib, kind="stable")
     ring = np.concatenate([order[0::2], order[1::2][::-1]])
-    ref = (X / lib[:, None]).mean(0) * lib.mean()          # mean library-normalised profile
+    ref = (X / lib[:, None]).mean(0) * lib.mean()
     keep = ref >= min_mean
     if keep.sum() < 5:
         raise ValueError("too few genes above min_mean")

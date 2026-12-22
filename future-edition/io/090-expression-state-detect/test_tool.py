@@ -29,7 +29,7 @@ class TestState(unittest.TestCase):
         st = T.make_states(np.random.default_rng(3))
         noisy = st["raw_counts"] + 0.3
         self.assertNotEqual(T.detect_state(noisy)["state"], "raw_counts")
-        cut = st["log1p_normalised"][:, :150]  # dropping genes breaks constant row sums
+        cut = st["log1p_normalised"][:, :150]
         self.assertNotEqual(T.detect_state(cut)["state"], "log1p_normalised")
         bad = st["raw_counts"].copy(); bad[0, 0] = np.nan
         self.assertEqual(T.detect_state(bad)["state"], "non_finite")

@@ -57,7 +57,7 @@ def replay_stepwise(steps: list[Step], seed: int, store: pathlib.Path, rec: list
         y = fn(prev, seed)
         same = hashlib.sha256(_bytes(y)).hexdigest() == rec[i]["sha256"]
         out.append({"step": i, "name": name, "reproduces": same, "max_abs_diff": _diff(y, recorded)})
-        prev = recorded          # continue from the RECORDED intermediate
+        prev = recorded
     return out
 
 
@@ -77,7 +77,6 @@ def first_divergence(report: list[dict]) -> int | None:
     return next((r["step"] for r in report if not r["reproduces"]), None)
 
 
-# ---------------------------------------------------------------- toy pipeline
 def normalise(x, seed):
     return np.log1p(x / x.sum(1, keepdims=True) * 1e4)
 
@@ -121,7 +120,7 @@ def demo(seed: int = 7) -> dict:
         rec = record(pipeline(), x0, seed, store)
         same = replay_stepwise(pipeline(), seed, store, rec)
         out["unchanged_pipeline_first_divergence"] = first_divergence(same)
-        changed = pipeline(project_dtype=np.float32)       # simulated library / precision change
+        changed = pipeline(project_dtype=np.float32)
         sw = replay_stepwise(changed, seed, store, rec)
         e2e = replay_end_to_end(changed, seed, store, rec)
     fmt = lambda rep: [{"name": r["name"], "reproduces": r["reproduces"],

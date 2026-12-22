@@ -56,7 +56,6 @@ class TestEnsembleMixtureVsAverage(unittest.TestCase):
             self.assertEqual(e["best_expected_energy"], "mixture")
             self.assertLess(m["mixture"]["excess_over_floor"], 0.6 * m["paired_average"]["excess_over_floor"])
             self.assertLess(m["paired_average"]["expected_energy"], m["independent_average"]["expected_energy"])
-            # the mean-based error is the same for every 50/50 combination (up to the mixture's sampling)
             ref = m["paired_average"]["expected_sq_type_mean_err"]
             self.assertAlmostEqual(m["independent_average"]["expected_sq_type_mean_err"], ref, places=6)
             self.assertLess(abs(m["mixture"]["expected_sq_type_mean_err"] - ref), 0.05 * ref)

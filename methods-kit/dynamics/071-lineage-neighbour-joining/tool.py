@@ -29,7 +29,6 @@ def categorical_distance(observations):
     return distance
 
 
-# neighbour joining
 def neighbour_joining(D):
     """Saitou-Nei neighbour joining on a symmetric distance matrix D (n, n).
     Returns a list of joins (node_a, node_b, new_node, branch_a, branch_b); leaves are 0..n-1,
@@ -69,7 +68,6 @@ def splits_from_joins(joins, n):
     for j in joins[:-1]:
         a, b, new = j[0], j[1], j[2]
         clade[new] = clade[a] | clade[b]
-    # every node created by a join is one side of an edge; the final centre has no parent edge
     return _normalise([clade[k] for k in clade if k >= n], n)
 
 
@@ -158,7 +156,6 @@ def tree_feature_matrix(tree, n):
         return leaves
 
     walk(tree)
-    # Leave out the constant column for the whole tree.
     return np.column_stack(columns[:-1])
 
 

@@ -6,8 +6,6 @@ Un ajuste ortogonal sin restricciones puede reflejar la nube. Una rotación prop
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 10 --seed 7
 ```

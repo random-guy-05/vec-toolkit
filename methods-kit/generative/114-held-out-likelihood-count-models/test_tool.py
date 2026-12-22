@@ -48,7 +48,6 @@ class TestHeldOutLikelihood(unittest.TestCase):
             held = [res[("nb", K)][1] for K in range(1, 6)]
             self.assertTrue(np.all(np.diff(train) > -0.01))
             self.assertEqual(int(np.argmax(held)) + 1, 3)
-            # the correct noise model beats every Poisson mixture on new cells
             self.assertGreater(max(held), max(res[("poisson", K)][1] for K in range(1, 6)) + 1.0)
 
     def test_on_poisson_data_nb_matches_poisson(self):

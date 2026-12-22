@@ -6,8 +6,6 @@ Rellenar con cero un gen ausente produce una matriz rectangular, pero oculta si 
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 19 --seed 7
 ```

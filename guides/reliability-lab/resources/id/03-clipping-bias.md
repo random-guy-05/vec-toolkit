@@ -6,8 +6,6 @@ Menggeser semua nilai lalu memangkas nilai negatif bukan operasi linear. Nol tid
 
 ## Jalankan contoh
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 03 --seed 7
 ```

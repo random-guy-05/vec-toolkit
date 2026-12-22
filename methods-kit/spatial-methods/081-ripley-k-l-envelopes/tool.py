@@ -137,7 +137,6 @@ def run_demo(seed=7):
                      "envelope_lo": [_r(v, 4) for v in t["lo"]],
                      "envelope_hi": [_r(v, 4) for v in t["hi"]],
                      "monte_carlo_p": _r(t["p"], 3)}
-    # edge-correction bias on CSR: mean K-hat / (pi r^2) over many patterns
     ra = np.array([0.1, 0.2, 0.25])
     ks_c, ks_n = [], []
     for _ in range(60):
@@ -147,7 +146,6 @@ def run_demo(seed=7):
     bias = {"r": [float(v) for v in ra],
             "corrected_ratio": [_r(v, 3) for v in np.mean(ks_c, 0)],
             "naive_ratio": [_r(v, 3) for v in np.mean(ks_n, 0)]}
-    # clustered process against its closed form
     Ks = np.mean([ripley_k(thomas(kappa, mu, sigma, window, rng), window, r) for _ in range(30)], axis=0)
     thomas_check = {"estimated_K": [_r(v, 4) for v in Ks],
                     "closed_form_K": [_r(v, 4) for v in thomas_k(r, kappa, sigma)]}

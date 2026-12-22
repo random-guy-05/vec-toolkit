@@ -111,7 +111,6 @@ def run_demo(seed=7):
         "classical_stress": _r(raw_stress(D, Yc), 10),
         "negative_eigenvalues": int(np.sum(w < -1e-9))}
 
-    # a 3D structure squeezed into 2D: both methods have residual stress
     X3 = rng.standard_normal((150, 6)) * [3, 2, 1.5, 1, 0.8, 0.5]
     D3 = pairwise(X3)
     Yc3, w3 = classical_mds(D3, 2)
@@ -122,7 +121,6 @@ def run_demo(seed=7):
         "smacof_iterations": int(len(h3) - 1),
         "smacof_never_increased_stress": bool(np.all(np.diff(h3) <= 1e-9))}
 
-    # non-Euclidean dissimilarities: graph geodesics of a curved sheet (a rolled-up band)
     t = np.sort(rng.uniform(1.5, 4.2 * np.pi, 200))
     h = rng.uniform(0, 8, 200)
     roll = np.c_[t * np.cos(t), h, t * np.sin(t)]

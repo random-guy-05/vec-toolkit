@@ -47,7 +47,7 @@ class TestMDS(unittest.TestCase):
             D = tool.pairwise(X)
             Y, h = tool.smacof(D, 2, max_iter=150)
             self.assertTrue(np.all(np.diff(h) <= 1e-9 * h[0]))
-            self.assertLess(h[-1], h[0])                                      # strictly better than classical here
+            self.assertLess(h[-1], h[0])
             self.assertAlmostEqual(h[-1], tool.raw_stress(D, Y), places=9)
 
     def test_smacof_fixed_point_on_exact_solution(self):

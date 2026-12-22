@@ -102,7 +102,7 @@ def simulate(seed, n_per_group=400, n_genes=1000, depth=(6000, 1500), n_de=50, f
     grp = np.r_[np.zeros(n_per_group, int), np.ones(n_per_group, int)]
     lib = np.array(depth, float)[grp] * np.exp(rng.normal(0, 0.2, len(grp)))
     mean = np.where(grp[:, None] == 0, q, qb) * lib[:, None]
-    X = rng.poisson(rng.gamma(theta, mean / theta))                  # negative binomial
+    X = rng.poisson(rng.gamma(theta, mean / theta))
     return X, grp, de, q, theta
 
 
@@ -118,7 +118,6 @@ def compare(seed, z_cut=4.0):
                      "false_calls_null_genes": int(np.sum(np.abs(z[~de]) > z_cut)),
                      "true_calls_planted_genes": int(np.sum(np.abs(z[de]) > z_cut)),
                      "false_calls_pointing_to_deep_group": int(np.sum(z[~de] > z_cut))}
-    # closed-form depth bias of log normalisation for null genes, against what was observed
     dA, dB = np.median(X[grp == 0].sum(1)), np.median(X[grp == 1].sum(1))
     level = q * 1e4
     Y = log_normalise(X)

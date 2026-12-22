@@ -1,4 +1,4 @@
-"""Run the NumPy examples and maintain their seed-7 README outputs."""
+"""Run the NumPy examples and maintain their seed-7 reference outputs."""
 
 import argparse
 import json
@@ -9,9 +9,6 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
-REFERENCE_HEADING = "## Reference output (seed 7)"
-REFERENCE_MARKER = "<!-- REFERENCE_OUTPUT -->"
-# The toy matrices are small enough that OpenBLAS thread dispatch can dominate their runtime.
 EXAMPLE_ENV = {"OPENBLAS_NUM_THREADS": "1", **os.environ}
 
 
@@ -29,23 +26,6 @@ def parse_output(text):
     return result
 
 
-def reference_end(lines):
-    """Find the boundary after the indented seed output."""
-    for i, line in enumerate(lines):
-        if line.strip() and not line.startswith("    "):
-            return i
-    return len(lines)
-
-
-def read_reference(item):
-    text = (item / "README.md").read_text(encoding="utf-8")
-    _, separator, rest = text.partition(f"{REFERENCE_HEADING}\n")
-    if not separator:
-        raise ValueError(f"no reference heading in {item / 'README.md'}")
-    lines = rest.splitlines()
-    return parse_output("\n".join(line[4:] for line in lines[: reference_end(lines)] if line.strip()))
-
-
 def run(item):
     out = subprocess.run(
         [sys.executable, str(item / "tool.py"), "--seed", "7"],
@@ -61,34 +41,15 @@ def run(item):
     return out.stdout.rstrip("\n")
 
 
-def fill(item):
-    readme = item / "README.md"
-    if not readme.exists():
-        return "no-readme"
-    text = readme.read_text(encoding="utf-8")
-    heading = f"{REFERENCE_HEADING}\n"
-    before, separator, rest = text.partition(heading)
-    if not separator:
-        return "no-section"
-    lines = rest.removeprefix(f"{REFERENCE_MARKER}\n").split("\n")
-    if lines and not lines[0].strip() and lines[1:2] == [REFERENCE_MARKER]:
-        lines = lines[2:]
-    output = run(item)
-    parse_output(output)
-    block = ["    " + line for line in output.splitlines()]
-    if rest.startswith("\n"):
-        block.insert(0, "")
-    new = before + heading + "\n".join(block + [""] + lines[reference_end(lines) :])
-    if new != text:
-        readme.write_text(new, encoding="utf-8")
-        return "updated"
-    return "unchanged"
-
-
 def update_outputs(root):
     items = [Path(arg).resolve() for arg in sys.argv[1:]] or discover(root)
+    path = root / "seed7.json"
+    outputs = parse_output(path.read_text(encoding="utf-8")) if sys.argv[1:] and path.exists() else {}
     for item in items:
-        print(fill(item), item.relative_to(root))
+        if item.parent.parent != root:
+            raise ValueError(f"Unexpected example directory: {item}")
+        outputs[item.name] = parse_output(run(item))
+    path.write_text(json.dumps(outputs, indent=2, ensure_ascii=False, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
 
 
 def discover(root, areas=()):
@@ -101,10 +62,10 @@ def discover(root, areas=()):
     return [item for item in items if not areas or item.parent.name in areas]
 
 
-def check(directory, check_reference):
+def check(directory, references):
     output = parse_output(run(directory))
-    if check_reference and output != read_reference(directory):
-        raise ValueError("seed 7 output differs from the README")
+    if references is not None and output != references[directory.name]:
+        raise ValueError("seed 7 output differs from seed7.json")
     tests = subprocess.run(
         [
             sys.executable,
@@ -141,12 +102,13 @@ def run_all(root, item_directories=None, argv=None):
     except ValueError as error:
         parser.error(str(error))
 
+    references = parse_output((root / "seed7.json").read_text(encoding="utf-8")) if args.check_reference else None
     failed = 0
     for d in dirs:
         label = d.relative_to(root).as_posix()
         try:
-            check(d, args.check_reference)
-        except (RuntimeError, TypeError, ValueError, subprocess.TimeoutExpired) as error:
+            check(d, references)
+        except (KeyError, RuntimeError, TypeError, ValueError, subprocess.TimeoutExpired) as error:
             failed += 1
             print(f"FAIL {label}\n{error}", flush=True)
         else:

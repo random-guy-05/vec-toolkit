@@ -71,12 +71,10 @@ def run_demo(seed=7):
     out = {"true_effect": beta, "naive_regression_slope": _r(ols_slope(y, x)),
            "two_stage_ls": {"estimate": _r(b), "se": _r(se), "interval_95": [_r(b - 1.96 * se, 3), _r(b + 1.96 * se, 3)],
                             "first_stage_F": _r(F, 1)}}
-    # one guide at a time (Wald), using only cells that carry it or no guide
     out["wald_per_guide"] = []
     for j in range(Z.shape[1]):
         m = (Z.sum(1) == 0) | (Z[:, j] == 1)
         out["wald_per_guide"].append({"guide": j, "estimate": _r(wald(y[m], x[m], Z[m, j]))})
-    # a weak instrument
     ws = []
     for _ in range(30):
         yw, xw, Zw = simulate(rng, beta=beta, efficiencies=(0.05,), n=3000)

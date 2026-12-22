@@ -6,8 +6,6 @@ Matriks bernilai sama dapat memiliki susunan memori berbeda. Tipe tetap dan urut
 
 ## Jalankan contoh
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 18 --seed 7
 ```

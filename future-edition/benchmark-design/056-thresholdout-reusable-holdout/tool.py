@@ -31,7 +31,7 @@ class Thresholdout:
 
 def experiment(rng, n=1000, d=1000, k=100, mechanism="naive", T=None, sigma=0.005):
     if T is None:
-        T = 4.0 / np.sqrt(n)               # 4 standard errors of a per-feature correlation
+        T = 4.0 / np.sqrt(n)
     Xtr, Xho, Xfr = (rng.normal(size=(n, d)) for _ in range(3))
     ytr, yho, yfr = (rng.choice([-1.0, 1.0], n) for _ in range(3))
     tr = np.column_stack([Xtr, ytr]); ho = np.column_stack([Xho, yho])

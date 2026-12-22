@@ -16,7 +16,7 @@ import numpy as np
 
 def kmeans(x, k, rng, iters=50):
     c = [x[rng.integers(len(x))]]
-    for _ in range(1, k):  # k-means++ seeding
+    for _ in range(1, k):
         d = np.min([((x - ci) ** 2).sum(1) for ci in c], 0)
         c.append(x[rng.choice(len(x), p=d / d.sum())])
     c = np.array(c)

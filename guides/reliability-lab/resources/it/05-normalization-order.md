@@ -6,8 +6,6 @@ Mescolare conteggi prima della normalizzazione differisce dal mediare espression
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 05 --seed 7
 ```

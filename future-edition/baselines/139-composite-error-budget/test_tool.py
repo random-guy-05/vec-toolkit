@@ -29,10 +29,10 @@ class TestCompositeErrorBudget(unittest.TestCase):
     def test_cross_term_sign_constructed(self):
         e1 = np.ones((2, 3))
         p = np.array([0.5, 0.5])
-        d = tool.decompose(e1, -0.5 * e1, p)   # opposing errors cancel
+        d = tool.decompose(e1, -0.5 * e1, p)
         self.assertLess(d["cross"], 0)
         self.assertAlmostEqual(d["total"], 0.25)
-        d = tool.decompose(e1, 0.5 * e1, p)    # aligned errors compound
+        d = tool.decompose(e1, 0.5 * e1, p)
         self.assertGreater(d["cross"], 0)
         self.assertAlmostEqual(d["total"], 2.25)
 
@@ -40,7 +40,6 @@ class TestCompositeErrorBudget(unittest.TestCase):
         for r in self.runs.values():
             c = [r["by_horizon"][f"h={h}"]["copy_last"]["control"] for h in (1, 2, 3, 4)]
             self.assertTrue(all(a < b for a, b in zip(c, c[1:])), c)
-            # linear drift: copy-last control error is quadratic in h
             self.assertTrue(10 < c[3] / c[0] < 22, c)
             self.assertEqual(r["by_horizon"]["h=4"]["copy_last"]["dominant"], "control")
 

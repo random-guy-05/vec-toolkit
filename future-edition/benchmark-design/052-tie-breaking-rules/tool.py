@@ -17,8 +17,8 @@ def simulate_board(rng, n_teams=40, noise=0.6):
     n_sub = rng.integers(1, 40, n_teams)
     best_noise = np.array([rng.normal(0, noise, k).max() for k in n_sub])
     raw = q + best_noise
-    secondary = q + rng.normal(0, 1.0, n_teams)          # a correlated secondary metric
-    timestamp = rng.random(n_teams)                      # unrelated to quality
+    secondary = q + rng.normal(0, 1.0, n_teams)
+    timestamp = rng.random(n_teams)
     return q, raw, n_sub, secondary, timestamp
 
 
@@ -41,7 +41,7 @@ def run_demo(seed, decimals=(0, 1, 2), boards=3000, prize_k=3):
             order = np.argsort(-shown, kind="stable")
             cut = shown[order[prize_k - 1]]
             if shown[order[prize_k]] != cut:
-                continue                                    # no tie straddles the prize line
+                continue
             tie_boards += 1
             tied = np.flatnonzero(shown == cut)
             i, j = rng.choice(tied, 2, replace=False)

@@ -13,7 +13,7 @@ class TestMarkers(unittest.TestCase):
     def test_auroc_matches_pairwise_count_with_ties(self):
         for seed in range(5):
             rng = np.random.default_rng(seed)
-            X = rng.poisson(1.5, (40, 6)).astype(float)       # many ties
+            X = rng.poisson(1.5, (40, 6)).astype(float)
             mask = rng.random(40) < 0.4
             a = tool.auroc(X, mask)
             for g in range(6):
@@ -61,17 +61,14 @@ class TestMarkers(unittest.TestCase):
             S = tool.all_scores(C, N, mask)
             R = {k: tool.ranks_desc(v) for k, v in S.items()}
             mean = lambda name, cls: R[name][kinds == cls].mean()
-            for name in R:                                   # clean markers lead every list
+            for name in R:
                 self.assertLess(mean(name, "clean"), 10)
-            # rare bursts in a few target cells: fold change lifts them, AUROC does not
             self.assertLess(mean("log2FC", "burst"), 35)
             self.assertGreater(mean("AUROC", "burst"), 50)
             self.assertLess(mean("Welch_t", "burst"), mean("AUROC", "burst"))
-            # a modest shift of a highly expressed gene: AUROC/t see it, detection cannot
             self.assertLess(mean("AUROC", "broad"), 20)
             self.assertGreater(mean("detection_specificity", "broad"), 250)
             self.assertGreater(mean("log2FC", "broad"), mean("AUROC", "broad"))
-            # sparse markers (on in 40% of the group) rank higher by fold change than by AUROC
             self.assertLess(mean("log2FC", "sparse"), mean("AUROC", "sparse"))
 
     def test_demo_runs(self):

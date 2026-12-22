@@ -29,7 +29,6 @@ class TestHierarchy(unittest.TestCase):
         model = {"kids": {"root": ["a", "b"]}, "cent": {"a": np.array([0.0, 0.0]), "b": np.array([2.0, 0.0])}, "sd2": 1.5}
         x = np.array([0.7, 0.4])
         cs, p = tool.child_posterior(model, "root", x)
-        # log-odds of a vs b = (|x-b|^2 - |x-a|^2) / (2 sd2) = (4 - 4 x1) / (2 sd2)
         lo = (4 - 4 * x[0]) / (2 * 1.5)
         self.assertAlmostEqual(p[0], 1 / (1 + np.exp(-lo)), places=12)
         self.assertAlmostEqual(p.sum(), 1.0)
@@ -55,14 +54,13 @@ class TestHierarchy(unittest.TestCase):
         for seed in range(5):
             model, X, y, nk = setup(seed)
             flat = tool.flat_annotate(model, X)
-            self.assertTrue(np.all(flat[nk:] != tool.NOVEL_LEAF))                # flat can never be right
+            self.assertTrue(np.all(flat[nk:] != tool.NOVEL_LEAF))
             pred = tool.annotate(model, X, 0.999)
             fr.append(np.mean(pred[nk:] == "cardiac"))
-            # the known cells keep their leaf label most of the time
             self.assertGreater(np.mean(pred[:nk] == y[:nk]), 0.7)
             self.assertGreater(tool.score(pred, y, tool.PARENT)["consistent"],
                                tool.score(flat, y, tool.PARENT)["consistent"])
-        self.assertGreater(np.mean(fr), 0.25)                  # flat: always 0
+        self.assertGreater(np.mean(fr), 0.25)
         self.assertGreater(min(fr), 0.0)
 
     def test_demo_runs(self):

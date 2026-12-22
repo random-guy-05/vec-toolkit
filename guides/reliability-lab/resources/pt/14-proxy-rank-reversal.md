@@ -6,8 +6,6 @@ Uma avaliação substituta só ajuda a escolher modelos se sua ordenação se tr
 
 ## Executar
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 14 --seed 7
 ```

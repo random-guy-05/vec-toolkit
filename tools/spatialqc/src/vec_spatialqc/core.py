@@ -36,8 +36,6 @@ def analyze_coordinates(coords) -> SpatialReport:
     centered = cloud - np.mean(cloud, axis=0, keepdims=True)
     singular = np.linalg.svd(centered, compute_uv=False)
     if singular.size and singular[0] > 0:
-        # Relative tolerance keeps the rank decision unchanged if a coordinate
-        # system is expressed in different units.
         geometric_rank = int(np.sum(singular > singular[0] * 1e-8))
     else:
         geometric_rank = 0
@@ -66,11 +64,6 @@ def analyze_coordinates(coords) -> SpatialReport:
     radii = np.linalg.norm(centered, axis=1)
     median_radius = float(np.median(radii))
     mad = float(np.median(np.abs(radii - median_radius)))
-    # Equal-radius shells can have zero (or roundoff-sized) MAD even when a
-    # minority of cells is far away. A 0.1% relative-radius dispersion floor
-    # keeps the existing eight-scale threshold conservative: shell jitter up
-    # to 0.8% is not an extreme radial outlier. The numerical floor also scales
-    # with the largest radius to cover centering/norm roundoff.
     radial_scale = max(
         1.4826 * mad,
         0.001 * median_radius,

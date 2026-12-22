@@ -35,7 +35,7 @@ def axis_angle(R):
     ang = float(np.arccos(np.clip((np.trace(R) - 1) / 2, -1, 1)))
     if ang < 1e-12:
         return np.array([1.0, 0, 0]), 0.0
-    if np.pi - ang < 1e-6:  # near 180 deg: axis from the symmetric part
+    if np.pi - ang < 1e-6:
         w, V = np.linalg.eigh((R + np.eye(3)) / 2)
         return V[:, -1], ang
     v = np.array([R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1]])
@@ -81,7 +81,6 @@ def mixture_interp(rng, X, Y, t):
     return np.vstack([X[rng.choice(n, n - k, replace=False)], Y[rng.choice(len(Y), k, replace=False)]])
 
 
-# matching for untracked specimens ----------------------------------------------
 
 def _sinkhorn_bary(X, Y, eps, iters=60):
     C = ((X[:, None, :] - Y[None]) ** 2).sum(-1)
@@ -112,7 +111,7 @@ def ot_similarity_registration(X, Y, eps_rel=0.1, rounds=30, tol_deg=0.05, start
         R, tr = R0, Y.mean(0) - s * R0 @ X.mean(0)
         for _ in range(rounds):
             T = _sinkhorn_bary(s * X @ R.T + tr, Y, eps)
-            _, Rn, _ = similarity_fit(X, T)  # rotation is independent of the scale
+            _, Rn, _ = similarity_fit(X, T)
             change = np.degrees(axis_angle(Rn @ R.T)[1])
             R, tr = Rn, Y.mean(0) - s * Rn @ X.mean(0)
             if change < tol_deg:
@@ -130,7 +129,6 @@ def polar_interp_from_similarity(X, s, R, tr, t, Yc):
     return (1 - t) * cx + t * Yc + (s ** t) * (X - cx) @ rotation_power(R, t).T
 
 
-# synthetic organ and its motion ------------------------------------------------
 
 def organ(rng, n):
     """Asymmetric body: ellipsoid + side lobe + short tube (um)."""
@@ -179,7 +177,6 @@ def run_demo(seed=7, n=400, theta_deg=70.0):
         if name in ("linear_displacement", "polar"):
             row["per_cell_rms_err_um"] = _r(np.sqrt(((P - Bt) ** 2).sum(1).mean()), 2)
         tracked[name] = row
-    # untracked: independent cells at A, C and the truth at B
     A2 = motion(organ(rng, n), 0.0, theta_deg)
     C2 = motion(organ(rng, n), 1.0, theta_deg)
     B2 = motion(organ(rng, n), 0.5, theta_deg)

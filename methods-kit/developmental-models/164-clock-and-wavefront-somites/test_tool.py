@@ -20,7 +20,7 @@ class TestClockWavefront(unittest.TestCase):
             f = tool.simulate_frozen_phases(rng, n, dx, T, v)
             L = tool.segment_lengths(f, dx)
             self.assertAlmostEqual(L.mean() / (v * T), 1.0, delta=0.01)
-            self.assertLess(L.std() / (v * T), 0.01)                # equal-sized segments
+            self.assertLess(L.std() / (v * T), 0.01)
 
     def test_scaling_laws(self):
         rng = np.random.default_rng(0)
@@ -40,7 +40,6 @@ class TestClockWavefront(unittest.TestCase):
         f = tool.simulate_frozen_phases(rng, n, dx, T, v, c=c)
         x = np.arange(n) * dx
         expected = x * (1.0 / v - 1.0 / c) / T
-        # the front is detected on a time grid of dt = T / 400, i.e. at most dt / T = 1/400 cycle late
         self.assertLess(np.max(np.abs(f - expected)), 1.5 / 400)
         self.assertGreaterEqual(np.min(f - expected), -1e-9)
 
@@ -52,8 +51,8 @@ class TestClockWavefront(unittest.TestCase):
             f = tool.simulate_frozen_phases(rng, 4000, 0.25, T, v, c=c)
             lens[c] = tool.segment_lengths(f, 0.25).mean()
             self.assertAlmostEqual(lens[c] / tool.predicted_somite_length(T, v, c), 1.0, delta=0.01)
-        self.assertGreater(lens[10.0], lens[None])        # wave travelling with the front lengthens segments
-        self.assertLess(lens[-10.0], lens[None])          # wave against the front shortens them
+        self.assertGreater(lens[10.0], lens[None])
+        self.assertLess(lens[-10.0], lens[None])
         self.assertLess(abs(lens[40.0] - lens[None]), abs(lens[10.0] - lens[None]))
 
     def test_uncoupled_period_noise_makes_boundaries_ragged(self):

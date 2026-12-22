@@ -57,7 +57,7 @@ class TestConformalSets(unittest.TestCase):
 
     def test_lac_set_is_probability_threshold(self):
         P = np.array([[0.6, 0.3, 0.1]])
-        sets = tool.prediction_sets(P, 0.75, "lac")        # keep classes with p >= 0.25
+        sets = tool.prediction_sets(P, 0.75, "lac")
         self.assertEqual(sets[0].tolist(), [True, True, False])
 
 

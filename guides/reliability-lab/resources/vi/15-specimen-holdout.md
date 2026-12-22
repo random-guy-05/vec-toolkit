@@ -6,8 +6,6 @@ Chia ngẫu nhiên tế bào có thể đưa tế bào cùng phôi vào cả t�
 
 ## Chạy ví dụ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 15 --seed 7
 ```

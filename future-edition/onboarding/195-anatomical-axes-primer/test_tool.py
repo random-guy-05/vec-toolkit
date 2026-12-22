@@ -39,7 +39,6 @@ class TestAxes(unittest.TestCase):
         for s in SEEDS:
             r = tool.run(s)
             self.assertTrue(r["posterior_x_ventral_points_away_from_left_gene(=right)"])
-            # mirroring the coordinates flips the conclusion
             rng = np.random.default_rng(s)
             xyz, genes, _ = tool.make_toy_embryo(rng, n=1500)
             M = xyz * np.array([1.0, 1.0, -1.0])

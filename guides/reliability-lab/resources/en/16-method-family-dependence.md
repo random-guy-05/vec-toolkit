@@ -6,8 +6,6 @@ A table may contain many predictions but only a few distinct modeling families. 
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 16 --seed 7
 ```

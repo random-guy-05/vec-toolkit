@@ -6,8 +6,6 @@ Trung bình chung phụ thuộc biểu hiện theo loại và thành phần. Tă
 
 ## Chạy ví dụ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 17 --seed 7
 ```

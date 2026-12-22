@@ -81,7 +81,6 @@ def rebuild_check(builder: Callable[[pathlib.Path, int], None], n_runs: int = 2)
                             for d in digests]}
 
 
-# ---------------------------------------------------------------- demo builders
 def make_builders(seed: int):
     genes = [f"Gene{i:03d}" for i in range(30)]
 
@@ -95,8 +94,6 @@ def make_builders(seed: int):
         (out / "report.json").write_text(json.dumps({"seed": seed, "n_genes": len(genes)}, sort_keys=True))
 
     def leaky(out: pathlib.Path, run: int) -> None:
-        # Same predictions, but (a) a build timestamp in the report and (b) gene
-        # order taken from an unordered container (simulated by a per-run shuffle).
         np.save(out / "pred.npy", predictions(seed))
         order = np.random.default_rng(seed * 1000 + run).permutation(len(genes))
         (out / "genes.txt").write_text("\n".join(genes[i] for i in order) + "\n")
@@ -105,7 +102,6 @@ def make_builders(seed: int):
                                                     sort_keys=True))
 
     def unseeded(out: pathlib.Path, run: int) -> None:
-        # Seed forgotten in one step: predictions change between runs.
         np.save(out / "pred.npy", predictions(seed + run))
         (out / "genes.txt").write_text("\n".join(genes) + "\n")
         (out / "report.json").write_text(json.dumps({"seed": seed, "n_genes": len(genes)}, sort_keys=True))

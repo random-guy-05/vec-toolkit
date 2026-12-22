@@ -71,7 +71,6 @@ def test_shell_outlier_detection_is_stable_across_units_and_rotation(
         cloud = cloud @ rotation
     if translated:
         cloud = cloud + [3.0, -7.0, 2.0]
-    # Equal radii have zero or near-zero MAD depending on roundoff.
     report = analyze_coordinates(cloud * scale)
     assert report.cells == 630
     assert report.geometric_rank == 3

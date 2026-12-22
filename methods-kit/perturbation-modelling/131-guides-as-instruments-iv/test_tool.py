@@ -53,7 +53,6 @@ class TestIV(unittest.TestCase):
         self.assertGreater(abs(np.mean(weak) - 0.5), abs(np.mean(strong) - 0.5))
 
     def test_first_stage_F_formula_known_case(self):
-        # perfectly predicted x gives a huge F; unrelated instrument gives F near 1
         rng = np.random.default_rng(2)
         z = rng.integers(0, 2, 2000).astype(float)
         x = 3 * z + rng.normal(0, 1e-3, 2000)

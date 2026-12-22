@@ -6,8 +6,6 @@ Eksik geni sıfırla doldurmak ölçüm yapılıp yapılmadığını saklar. Öl
 
 ## Örneği çalıştırın
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 19 --seed 7
 ```

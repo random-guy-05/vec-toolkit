@@ -14,7 +14,6 @@ from xml.sax.saxutils import escape
 
 import numpy as np
 
-# Okabe-Ito colour-blind-safe palette (black omitted)
 PALETTE = ["#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7", "#999999"]
 VIEWS = {"xy": (0, 1, 2), "xz": (0, 2, 1), "yz": (1, 2, 0)}
 
@@ -31,7 +30,7 @@ def layout(xyz, view="xy", width=640, height=480, margin=30, legend_w=140):
     ox = margin + (plot_w - span_u * scale) / 2
     oy = margin + (plot_h - span_v * scale) / 2
     px = ox + (u - u.min()) * scale
-    py = oy + (v.max() - v) * scale  # flip so +v points up
+    py = oy + (v.max() - v) * scale
     return px, py, depth, scale
 
 
@@ -45,7 +44,7 @@ def write_svg(xyz, labels, view="xy", width=640, height=480, radius=2.0,
     px, py, depth, _ = layout(xyz[idx], view, width, height)
     cats = sorted(set(labels.tolist()))
     colour = {c: PALETTE[n % len(PALETTE)] for n, c in enumerate(cats)}
-    order = np.argsort(depth, kind="stable")  # far (small depth) first
+    order = np.argsort(depth, kind="stable")
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
            f'viewBox="0 0 {width} {height}">',
            f'<rect width="{width}" height="{height}" fill="#ffffff"/>',

@@ -14,7 +14,7 @@ class TestPerTargetLasso(unittest.TestCase):
     def test_orthonormal_design_is_soft_threshold(self):
         rng = np.random.default_rng(0)
         Q, _ = np.linalg.qr(rng.normal(size=(200, 6)))
-        X = Q * np.sqrt(200)                       # X'X / n = I
+        X = Q * np.sqrt(200)
         y = X @ np.array([1.0, -0.6, 0.0, 0.2, 0.0, -1.5]) + 0.1 * rng.normal(size=200)
         ols = X.T @ y / 200
         b = tool.lasso(X, y, 0.25)

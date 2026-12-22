@@ -84,11 +84,9 @@ def run_demo(seed=7):
     w = np.linalg.lstsq(quad_features(Xtr), ytr, rcond=None)[0]
     ad = ApplicabilityDomain().fit(Xtr)
     Xin = make_correlated(rng, 2000, d)
-    # off-manifold cells: flip the sign of every second gene, so each gene stays inside its
-    # training range but the genes move against the correlation they had in training
     Xoff = Xin.copy()
     Xoff[:, 1::2] *= -1
-    Xfar = make_correlated(rng, 2000, d) * 3.0                # a different, wider population
+    Xfar = make_correlated(rng, 2000, d) * 3.0
     out = {"item": "190-applicability-domain", "seed": seed, "n_train": n, "n_features": d,
            "thresholds": {"leverage": _r(ad.lev_threshold), "knn_distance": _r(ad.knn_threshold)}}
     sets = {"fresh_in_distribution": Xin, "off_manifold_inside_every_range": Xoff, "wider_population": Xfar}

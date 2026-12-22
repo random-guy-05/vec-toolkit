@@ -32,7 +32,6 @@ class TestPseudotimeLeadingEdge(unittest.TestCase):
             for h in (-0.5, 0.0, 0.7):
                 pt = tool.pseudotime(models, np.array([k]), (md["m"] + h * md["d"])[None, :])
                 self.assertAlmostEqual(float(pt[0]), 4.0 + h, places=10)
-        # shifting every cell by h * d raises every pseudotime by exactly h
         pt0 = tool.pseudotime(models, ll, Xl)
         pt1 = tool.pseudotime(models, ll, tool.mean_shift(models, ll, Xl, 0.5))
         np.testing.assert_allclose(pt1 - pt0, 0.5, atol=1e-10)
@@ -56,7 +55,6 @@ class TestPseudotimeLeadingEdge(unittest.TestCase):
             self.assertLess(abs(sp["empirical"] - sp["pearson_closed_form"]), 0.08)
             self.assertLess(abs(null["spearman_pseudotime_vs_maturity"]["empirical"]), 0.1)
             for sel in null["selection"]:
-                # selecting on noise: no real maturity gain, yet a clear pseudotime gain
                 self.assertEqual(sel["true_maturity_gain"]["empirical"], 0.0)
                 self.assertGreater(sel["pseudotime_gain"]["empirical"], 0.2)
 

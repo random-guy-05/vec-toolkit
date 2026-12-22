@@ -44,7 +44,6 @@ class TestConfoundedRegression(unittest.TestCase):
                 self.assertLess(out["naive_regression"], 0.9)
 
     def test_naive_covariate_coefficient_absorbs_biology(self):
-        # closed form: slope of y on c alone = b + a * cov(t, c) / var(c)
         for seed in range(4):
             Y, t, c, a, b = tool.simulate(seed, 2.0)
             _, beta = tool.regress_out(Y, tool.design(c), remove=[1])

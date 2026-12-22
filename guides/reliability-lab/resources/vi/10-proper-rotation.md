@@ -6,8 +6,6 @@ Khớp trực giao tự do có thể dùng phản xạ. Phép quay thực sự c
 
 ## Chạy ví dụ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 10 --seed 7
 ```

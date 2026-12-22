@@ -41,7 +41,7 @@ def run_demo(seed, n_genes=2000, n_teams=30, decimals=4):
     rng = np.random.default_rng(seed)
     n_true = int(rng.integers(30, 120))
     truth = rng.choice(n_genes, n_true, replace=False)
-    w = rng.exponential(1.0, n_true)                      # hidden effect sizes
+    w = rng.exponential(1.0, n_true)
     lat, cont = [], []
     for _ in range(n_teams):
         p = rng.uniform(0.2, 0.7)
@@ -52,7 +52,6 @@ def run_demo(seed, n_genes=2000, n_teams=30, decimals=4):
         cont.append(round(weighted_score(called, truth, w), decimals))
     lat, cont = np.array(lat), np.array(cont)
     top = np.sort(lat)[::-1][:5]
-    # one-flip probe from a base called set
     base = truth[: n_true // 2]
     member, nonmember = int(truth[-1]), int(np.setdiff1d(np.arange(n_genes), truth)[0])
     s0 = lattice_score(base, truth)

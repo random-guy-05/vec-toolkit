@@ -51,7 +51,7 @@ def run(seed=7, se=0.08, g=500, reps=100):
               "random_same_size": lambda t: set(rng.choice(g, len(t), replace=False).tolist())}
     acc = {k: [] for k in makers}
     sizes = []
-    for _ in range(reps):  # truth set and prediction both re-estimated each draw
+    for _ in range(reps):
         truth = de_set(est())
         sizes.append(len(truth))
         for k, f in makers.items():

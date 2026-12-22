@@ -125,7 +125,7 @@ def make_board(seed, n_teams=16, sigma=1.0):
     lvl = rng.normal(68, 4, n_teams)
     vals = np.round(lvl[:, None] + rng.normal(0, 4, (n_teams, len(METRICS))), 4)
     names = list(WORDS[:n_teams])
-    names[3] = "Dahlia & <Co>"  # exercises escaping
+    names[3] = "Dahlia & <Co>"
     half = 1.96 * sigma / np.sqrt(len(METRICS))
     s = vals.mean(1)
     return names, vals, s, s - half, s + half

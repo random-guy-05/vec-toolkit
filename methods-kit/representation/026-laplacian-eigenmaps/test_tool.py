@@ -22,7 +22,7 @@ class TestLaplacianEigenmaps(unittest.TestCase):
     def test_path_graph_fiedler_vector_is_cosine(self):
         n = 30
         Y, w, _ = tool.laplacian_eigenmaps(tool.path_adjacency(n), 1)
-        ref = np.cos(np.pi * (np.arange(n) + 0.5) / n)        # eigenvector of the path Laplacian
+        ref = np.cos(np.pi * (np.arange(n) + 0.5) / n)
         self.assertAlmostEqual(abs(np.corrcoef(Y[:, 0], ref)[0, 1]), 1.0, places=2)
 
     def test_generalised_eigenproblem_and_constraints(self):
@@ -33,11 +33,11 @@ class TestLaplacianEigenmaps(unittest.TestCase):
         Y, w, _ = tool.laplacian_eigenmaps(W, 3)
         L = np.diag(deg) - W
         for j in range(3):
-            self.assertTrue(np.allclose(L @ Y[:, j], w[j + 1] * deg * Y[:, j], atol=1e-9))   # L y = lambda D y
+            self.assertTrue(np.allclose(L @ Y[:, j], w[j + 1] * deg * Y[:, j], atol=1e-9))
         G = Y.T @ (deg[:, None] * Y)
-        self.assertTrue(np.allclose(G, np.eye(3), atol=1e-9))                                # Y^T D Y = I
-        self.assertTrue(np.allclose(Y.T @ deg, 0, atol=1e-9))                                # orthogonal to the trivial vector
-        for j in range(3):                                                                    # Rayleigh quotient
+        self.assertTrue(np.allclose(G, np.eye(3), atol=1e-9))
+        self.assertTrue(np.allclose(Y.T @ deg, 0, atol=1e-9))
+        for j in range(3):
             self.assertAlmostEqual(tool.dirichlet_energy(W, Y[:, j]), w[j + 1], places=9)
 
     def test_components_counted_by_zero_eigenvalues(self):
@@ -57,7 +57,7 @@ class TestLaplacianEigenmaps(unittest.TestCase):
             Y, w, _ = tool.laplacian_eigenmaps(tool.knn_graph(X, 8), 2)
             acc = max(np.mean((Y[:, 0] > 0) == lab), np.mean((Y[:, 0] > 0) != lab))
             self.assertGreater(acc, 0.93)
-            self.assertLess(w[1], 0.5 * w[2])                  # clear spectral gap after the split
+            self.assertLess(w[1], 0.5 * w[2])
 
     def test_ring_embeds_as_circle(self):
         for seed in range(3):

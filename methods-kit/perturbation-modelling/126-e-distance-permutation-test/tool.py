@@ -86,7 +86,6 @@ def run_demo(seed=7):
         pert = f(rng.normal(0, 1, (n, d)))
         E, p = e_test(ctrl, pert, 499, rng)
         rows.append({"perturbation": name, "e_distance": _r(E), "p_value": _r(p, 4)})
-    # sanity: the estimator against the exact 1D normal value
     x = rng.normal(0, 1, (3000, 1))
     y = rng.normal(0.5, 1, (3000, 1))
     return {"item": "126-e-distance-permutation-test", "seed": seed, "cells_per_population": n, "dims": d,

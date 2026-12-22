@@ -6,8 +6,6 @@ Yarıçapı ve log yarıçapı doğrusal aradeğerlemek aynı uçları, farklı 
 
 ## Örneği çalıştırın
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 11 --seed 7
 ```

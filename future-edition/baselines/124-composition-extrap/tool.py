@@ -22,7 +22,7 @@ def counts_at(w, stages, n, rng):
 
 def _ols(stages, Y):
     D = np.stack([np.ones(len(stages)), np.asarray(stages, float)], 1)
-    return np.linalg.lstsq(D, Y, rcond=None)[0]           # (2, K)
+    return np.linalg.lstsq(D, Y, rcond=None)[0]
 
 
 def raw_linear(stages, counts, t):
@@ -54,7 +54,7 @@ def multinomial_logit_fit(stages, counts, ridge=1e-6, n_iter=100, ref=0):
     S, K = counts.shape
     free = [k for k in range(K) if k != ref]
     N = counts.sum(1)
-    D = np.stack([np.ones(S), t], 1)                       # (S, 2)
+    D = np.stack([np.ones(S), t], 1)
     theta = np.zeros((2, K))
 
     def loglik(th):
@@ -65,7 +65,7 @@ def multinomial_logit_fit(stages, counts, ridge=1e-6, n_iter=100, ref=0):
 
     cur = loglik(theta)
     for _ in range(n_iter):
-        P = np.stack([ds.softmax(r) for r in D @ theta])  # (S, K)
+        P = np.stack([ds.softmax(r) for r in D @ theta])
         R = counts - N[:, None] * P
         grad = np.concatenate([D.T @ R[:, k] for k in free]) - 2 * ridge * theta[:, free].T.ravel()
         m = len(free)

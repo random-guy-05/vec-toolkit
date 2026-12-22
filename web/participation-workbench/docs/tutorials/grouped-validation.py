@@ -17,10 +17,6 @@ def make_synthetic_cells(seed=23, n_samples=40, cells_per_sample=30, n_features=
     sample_labels = rng.integers(0, 2, size=n_samples)
     y = np.repeat(sample_labels, cells_per_sample)
 
-    # Each sample has a stable multivariate signature. Nearby cells from the
-    # same sample are very similar, while the sample label is shared by them.
-    # In real data this stands in for sample-specific expression or batch
-    # structure; it is not a literal sample-ID feature.
     signatures = rng.normal(0, 4, size=(n_samples, n_features))
     X = signatures[sample_ids] + rng.normal(0, 0.25, size=(len(y), n_features))
     return X, y, sample_ids
@@ -30,14 +26,12 @@ def main():
     X, y, sample_ids = make_synthetic_cells()
     model = KNeighborsClassifier(n_neighbors=3, weights="distance")
 
-    # Row-wise split: cells from each sample can appear in both sets.
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.25, random_state=7, stratify=y
     )
     model.fit(X_train, y_train)
     rowwise_accuracy = accuracy_score(y_test, model.predict(X_test))
 
-    # Grouped CV: every cell from a sample stays in the same fold.
     grouped_scores = cross_val_score(
         KNeighborsClassifier(n_neighbors=3, weights="distance"),
         X,

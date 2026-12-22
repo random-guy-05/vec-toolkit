@@ -27,13 +27,12 @@ def kendall_tau(a, b):
 def make_teams(rng, n=8):
     """Teams on a trade-off frontier between two raw errors (lower is better)."""
     u = np.linspace(0, 1, n) + rng.normal(0, 0.02, n)
-    raw1 = 0.20 + 0.30 * u + rng.normal(0, 0.005, n)          # metric 1 error
-    raw2 = 0.20 + 0.30 * (1 - u) + rng.normal(0, 0.005, n)    # metric 2 error
+    raw1 = 0.20 + 0.30 * u + rng.normal(0, 0.005, n)
+    raw2 = 0.20 + 0.30 * (1 - u) + rng.normal(0, 0.005, n)
     return raw1, raw2
 
 
 ANCHOR_SETS = {
-    # name: ((floor1, ceil1), (floor2, ceil2))
     "A_metric1_floor_is_strong_baseline": ((0.35, 0.10), (0.60, 0.10)),
     "B_metric2_floor_is_strong_baseline": ((0.60, 0.10), (0.35, 0.10)),
     "C_same_floor_difficulty": ((0.60, 0.10), (0.60, 0.10)),

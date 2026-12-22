@@ -71,7 +71,6 @@ class TestBatchDesign(unittest.TestCase):
             self.assertLess(even["naive_rmse"], skew["naive_rmse"])
             self.assertLess(skew["naive_rmse"], one["naive_rmse"])
             self.assertGreater(skew["naive_rmse"], 4 * skew["within_batch_rmse"])
-            # the within-batch estimate pays in variance when the arms are unbalanced
             self.assertLess(even["within_batch_rmse"], one["within_batch_rmse"])
             for r in (even, skew, one):
                 self.assertAlmostEqual(r["within_batch_rmse"], r["predicted_within_batch_se"],

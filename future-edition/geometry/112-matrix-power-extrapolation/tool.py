@@ -152,7 +152,6 @@ def run_demo(seed=7, n=500, noise=3.0):
     A, _, _ = centred_linear_fit(X1, X2)
     E1 = expm(G)
     th = np.radians(35.0)
-    # pure rotation: straight-line extrapolation inflates the rotation plane
     R = expm(hat([0, 0, 1.0]) * th)
     P = np.column_stack([rng.normal(size=(200, 2)) * 50, np.zeros(200)])
     P -= P.mean(0)

@@ -38,7 +38,7 @@ def clean_string(s):
         s = bytes(s).decode("utf-8")
     s = str(s)
     if s.startswith("b'") and s.endswith("'"):
-        s = s[2:-1]  # undo str(b"...")
+        s = s[2:-1]
     s = unicodedata.normalize("NFC", s)
     for c in INVISIBLE:
         s = s.replace(c, "")
@@ -126,7 +126,7 @@ def make_names(rng, n=40):
             s += "-" + str(int(rng.integers(1, 6)))
         if s not in base:
             base.append(s)
-    return base + ["Mésoderme", "Crête neurale"]  # accented labels (e.g. cell-type names)
+    return base + ["Mésoderme", "Crête neurale"]
 
 
 def corrupt(rng, names):
@@ -188,7 +188,6 @@ def run(seed=7):
     ref = set(names)
     before = sum((b.decode() if isinstance(b, bytes) else b) in ref for b in bad)
     after = sum(clean_string(b) in ref for b in bad)
-    # fixed-width truncation
     a = np.array(["Gata4", "Tbx5", "Hand1"])
     a_naive = a.copy()
     a_naive[1] = "Nkx2-5"

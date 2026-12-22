@@ -31,7 +31,7 @@ class TestDup(unittest.TestCase):
             self.assertAlmostEqual(r["effective_distinct_expression"], 800.0)
 
     def test_effective_number_closed_form(self):
-        X = np.repeat(np.eye(4), [5, 5, 5, 5], axis=0)    # 4 groups of 5
+        X = np.repeat(np.eye(4), [5, 5, 5, 5], axis=0)
         self.assertAlmostEqual(T.duplicate_report(X)["effective_distinct_expression"], 4.0)
         X = np.repeat(np.eye(2), [9, 1], axis=0)
         self.assertAlmostEqual(T.duplicate_report(X)["effective_distinct_expression"], 1 / (0.81 + 0.01))

@@ -35,7 +35,7 @@ class TestSpatialTransfer(unittest.TestCase):
             raw = [g[k]["raw_k10_accuracy"] for k in ("growth=0.25", "growth=0.5", "growth=1.0")]
             rms = [g[k]["rms_k10_accuracy"] for k in g]
             self.assertTrue(raw[0] > raw[1] > raw[2], (s, raw))
-            self.assertEqual(len(set(rms)), 1)  # positions only rescale with growth
+            self.assertEqual(len(set(rms)), 1)
             self.assertGreater(rms[0], 0.85)
             self.assertGreater(g["growth=0.5"]["rms_k10_accuracy"], g["growth=0.5"]["raw_k10_accuracy"])
 
@@ -43,8 +43,8 @@ class TestSpatialTransfer(unittest.TestCase):
         for s in SEEDS:
             m = run(s)["main_scenario_growth_0.25"]
             e = {k: m[f"rms_k{k}"]["expr_rmse_vs_noise_free_mean"] for k in (1, 10, 300)}
-            self.assertLess(e[10], e[1])    # averaging removes reference-cell noise
-            self.assertLess(e[10], e[300])  # too many neighbours blur the spatial gradient
+            self.assertLess(e[10], e[1])
+            self.assertLess(e[10], e[300])
             self.assertGreaterEqual(m["rms_k10"]["label_accuracy"], m["rms_k300"]["label_accuracy"])
 
     def test_type_shift_and_random_floor(self):

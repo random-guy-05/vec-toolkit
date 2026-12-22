@@ -17,7 +17,7 @@ class TestDoubletScore(unittest.TestCase):
             m = ~is_d | het
             self.assertGreater(tool.auc(sc[m], het[m]), 0.97)
             self.assertTrue(np.all((sc >= 0) & (sc <= 1)))
-            top = np.argsort(-sc)[:int(is_d.sum())]
+            top = np.argsort(-sc, kind="stable")[:int(is_d.sum())]
             called = np.zeros(len(sc), bool)
             called[top] = True
             self.assertGreater(called[het].mean(), 0.85)
@@ -28,7 +28,7 @@ class TestDoubletScore(unittest.TestCase):
             X, is_d, het = tool.simulate(seed)
             sc = tool.doublet_scores(X, seed=seed)
             called = np.zeros(len(sc), bool)
-            called[np.argsort(-sc)[:int(is_d.sum())]] = True
+            called[np.argsort(-sc, kind="stable")[:int(is_d.sum())]] = True
             rec_hom.append(called[is_d & ~het].mean())
             rec_het.append(called[het].mean())
         self.assertLess(np.mean(rec_hom), 0.25)
@@ -38,10 +38,9 @@ class TestDoubletScore(unittest.TestCase):
         X, is_d, het = tool.simulate(3, doublet_rate=0.0)
         self.assertFalse(is_d.any())
         sc = tool.doublet_scores(X, seed=3)
-        self.assertLess(sc.max() - np.median(sc), 0.5)          # no clearly separated tail
+        self.assertLess(sc.max() - np.median(sc), 0.5)
 
     def test_heterotypic_scores_exceed_singlet_scores(self):
-        # a heterotypic doublet lies between clusters
         X, is_d, het = tool.simulate(4)
         sc = tool.doublet_scores(X, seed=4)
         self.assertGreater(sc[het].mean(), sc[~is_d].mean() + 0.3)
@@ -51,7 +50,7 @@ class TestDoubletScore(unittest.TestCase):
         a = tool.doublet_scores(X, k=7, seed=1)
         b = tool.doublet_scores(X, k=7, seed=1)
         self.assertTrue(np.array_equal(a, b))
-        self.assertTrue(np.allclose(a * 7, np.round(a * 7)))      # fractions of exactly k neighbours
+        self.assertTrue(np.allclose(a * 7, np.round(a * 7)))
 
 
 if __name__ == "__main__":

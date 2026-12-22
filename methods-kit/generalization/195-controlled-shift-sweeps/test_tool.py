@@ -28,7 +28,7 @@ class TestShiftSweeps(unittest.TestCase):
         rng = np.random.default_rng(2)
         X, y = rng.normal(size=(4000, 20)), rng.integers(0, 4, 4000)
         Xo, _ = tool.apply_shift(X, y, "offset", 1.5, np.random.default_rng(3))
-        self.assertAlmostEqual(np.sqrt(np.mean((Xo - X).mean(0) ** 2)), 1.5, places=9)   # RMS offset per gene
+        self.assertAlmostEqual(np.sqrt(np.mean((Xo - X).mean(0) ** 2)), 1.5, places=9)
         Xd, _ = tool.apply_shift(X, y, "dropout", 0.3, np.random.default_rng(3))
         self.assertAlmostEqual(np.mean(Xd == 0), 0.3, delta=0.01)
         _, yc = tool.apply_shift(X, y, "composition", 0.5, np.random.default_rng(3))
@@ -57,8 +57,6 @@ class TestShiftSweeps(unittest.TestCase):
                 self.assertTrue(np.array_equal(pred(Xs), base), kind)
 
     def test_sweep_exposes_the_composition_assumption(self):
-        # per-batch z-scoring assumes the same cell-type mix: a composition sweep breaks it,
-        # while the raw model (which reads each cell on its own) is unaffected
         raw, std = [], []
         for seed in range(4):
             Xtr, ytr, Xte, yte = _setup(seed)
@@ -73,9 +71,9 @@ class TestShiftSweeps(unittest.TestCase):
         s = np.linspace(0, 1, 11)
         m = 0.9 - 0.1 * s
         self.assertAlmostEqual(tool.breakpoint(s, m, 0.05), 0.5, places=9)
-        self.assertAlmostEqual(tool.breakpoint(s, m, 0.035), 0.35, places=9)        # between grid points
+        self.assertAlmostEqual(tool.breakpoint(s, m, 0.035), 0.35, places=9)
         self.assertEqual(tool.breakpoint(s, m, 0.2), float("inf"))
-        self.assertAlmostEqual(tool.degradation_area(s, m), 0.05, places=9)        # mean of 0.1 * s
+        self.assertAlmostEqual(tool.degradation_area(s, m), 0.05, places=9)
         self.assertEqual(tool.degradation_area(s, np.full(11, 0.8)), 0.0)
 
     def test_common_random_numbers_and_determinism(self):
@@ -84,7 +82,6 @@ class TestShiftSweeps(unittest.TestCase):
         a = tool.shift_sweep(pred, Xte, yte, "noise", [0, 0.5, 1.0], reps=3, seed=9)
         b = tool.shift_sweep(pred, Xte, yte, "noise", [0, 0.5, 1.0], reps=3, seed=9)
         self.assertTrue(np.array_equal(a["mean"], b["mean"]))
-        # with the same draw at every severity, the clean point has zero spread across reps
         self.assertEqual(a["sd"][0], 0.0)
 
 

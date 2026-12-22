@@ -44,7 +44,7 @@ def simulate_frozen_phases(rng, n_cells, dx, T, v, c=None, sd_period=0.0, dt=Non
     dt = T / 400.0 if dt is None else dt
     x = np.arange(n_cells) * dx
     Tj = T * (1.0 + sd_period * rng.standard_normal(n_cells))
-    phase = np.zeros(n_cells) if c is None else -x / (c * T)       # cycles
+    phase = np.zeros(n_cells) if c is None else -x / (c * T)
     active = np.ones(n_cells, bool)
     t = 0.0
     t_end = x[-1] / v + dt
@@ -71,7 +71,7 @@ def segment_lengths(frozen_cycles, dx):
 
 def run_demo(seed=7):
     rng = np.random.default_rng(seed)
-    T, v, dx, n = 30.0, 2.0, 0.25, 2400                  # minutes, um/min, um, cells (600 um body axis)
+    T, v, dx, n = 30.0, 2.0, 0.25, 2400
     out = {"item": "164-clock-and-wavefront-somites", "seed": seed, "period_min": T,
            "front_speed_um_per_min": v, "cell_size_um": dx, "axis_um": n * dx}
 

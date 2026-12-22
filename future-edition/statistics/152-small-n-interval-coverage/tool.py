@@ -96,7 +96,6 @@ def coverage(ci_fn, sampler, true_mean, n, reps, rng):
 
 
 SAMPLERS = {
-    # score noise across seeds, mean 0
     "normal": (lambda rng, n: rng.normal(0, 1, n), 0.0),
     "right_skewed_lognormal": (lambda rng, n: rng.lognormal(0, 0.8, n) - math.exp(0.32), 0.0),
 }

@@ -6,8 +6,6 @@ Riempire con zero un gene assente nasconde se è stato misurato. Una maschera di
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 19 --seed 7
 ```

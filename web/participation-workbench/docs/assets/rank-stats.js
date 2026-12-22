@@ -1,4 +1,3 @@
-/* Shared tie-aware rank and paired-order helpers for local workbench tools. */
 (() => {
   function averageRanks(values) {
     const order = values.map((value, index) => ({ value, index })).sort((a, b) => a.value - b.value || a.index - b.index);

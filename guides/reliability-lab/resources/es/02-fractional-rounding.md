@@ -6,8 +6,6 @@ Truncar recuentos fraccionarios reduce sistemáticamente su media. El redondeo e
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 02 --seed 7
 ```

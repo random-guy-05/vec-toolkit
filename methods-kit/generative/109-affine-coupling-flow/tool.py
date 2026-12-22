@@ -74,7 +74,7 @@ class Adam:
             vh = self.v[i] / (1 - self.b2 ** self.t)
             p -= self.lr * mh / (np.sqrt(vh) + self.eps)
 
-S_SCALE = 2.0                      # s = S_SCALE * tanh(raw) keeps each layer's scaling bounded
+S_SCALE = 2.0
 
 
 def moons(rng, n, noise=0.1):
@@ -92,7 +92,7 @@ class Flow:
         self.masks = []
         for l in range(n_layers):
             m = np.zeros(d)
-            m[(np.arange(d) + l) % 2 == 0] = 1.0              # alternate which half is fixed
+            m[(np.arange(d) + l) % 2 == 0] = 1.0
             self.masks.append(m)
         self.nets = [mlp_init(rng, [d, hidden, hidden, 2 * d], out_scale=0.01) for _ in range(n_layers)]
 
@@ -118,7 +118,7 @@ class Flow:
 
     def inverse(self, z):
         for net, mask in zip(reversed(self.nets), reversed(self.masks)):
-            s, t, _, _ = self._st(net, mask, z)                  # the fixed coordinates are unchanged
+            s, t, _, _ = self._st(net, mask, z)
             z = mask * z + (1 - mask) * ((z - t) * np.exp(-s))
         return z
 
@@ -134,14 +134,14 @@ class Flow:
             z, logdet, caches = self.forward(x)
             n = len(x)
             loss = float(np.mean(0.5 * np.sum(z ** 2, 1) + 0.5 * self.d * math.log(2 * math.pi) - logdet))
-            g = z / n                                            # d loss / d z_final
+            g = z / n
             grads = [None] * len(self.nets)
             for l in range(len(self.nets) - 1, -1, -1):
                 xin, s, raw_s, cache = caches[l]
                 mask, net = self.masks[l], self.nets[l]
                 inv = 1 - mask
                 gx = mask * g + inv * g * np.exp(s)
-                g_s = inv * (g * xin * np.exp(s)) - inv / n          # coupling term minus the log-det term
+                g_s = inv * (g * xin * np.exp(s)) - inv / n
                 g_t = inv * g
                 g_raw = g_s * S_SCALE * (1.0 - np.tanh(raw_s) ** 2)
                 gnet, gin = mlp_backward(net, cache, np.hstack([g_raw, g_t]))
@@ -193,7 +193,6 @@ def run_demo(seed):
     train(flow, xtr)
     nll1 = float(-flow.log_prob(xte).mean())
     xs = flow.sample(1000, rng)
-    # distance of generated points to the nearest real training point, against real-to-real
     dgen = np.sqrt(((xs[:, None, :] - xtr[None]) ** 2).sum(2)).min(1)
     dreal = np.sqrt(((xte[:, None, :] - xtr[None]) ** 2).sum(2)).min(1)
     chk = xte[:50]

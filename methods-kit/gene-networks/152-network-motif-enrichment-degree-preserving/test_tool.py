@@ -37,7 +37,7 @@ class TestMotifEnrichment(unittest.TestCase):
             self.assertTrue(np.array_equal(A.sum(1), B.sum(1)))
             self.assertEqual(int(np.trace(B)), 0)
             self.assertTrue(set(np.unique(B)) <= {0, 1})
-            self.assertLess((A * B).sum() / A.sum(), 0.5)        # the swaps actually mix
+            self.assertLess((A * B).sum() / A.sum(), 0.5)
 
     def test_planted_ffls_are_enriched(self):
         zs = []
@@ -47,7 +47,7 @@ class TestMotifEnrichment(unittest.TestCase):
             z = tool.enrichment(A, rng, 60, "degree")
             zs.append(z["ffl"]["z"])
             self.assertGreater(z["ffl"]["z"], 1.5)
-            self.assertLess(abs(z["cycle3"]["z"]), 3.0)        # the pattern that was not planted
+            self.assertLess(abs(z["cycle3"]["z"]), 3.0)
         self.assertGreater(np.mean(zs), 2.5)
 
     def test_random_graph_is_not_enriched_on_average(self):

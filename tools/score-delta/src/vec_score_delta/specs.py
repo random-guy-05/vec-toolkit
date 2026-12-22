@@ -26,7 +26,6 @@ TASK_METRICS = {
     },
 }
 
-# Published validation-board floor / ceiling anchors, verified 2026-10-01.
 ANCHORS = {
     "T1:val": {
         "task": "T1",

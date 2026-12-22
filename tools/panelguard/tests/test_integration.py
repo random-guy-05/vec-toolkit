@@ -11,7 +11,6 @@ def test_cli_repairs_gene_order_and_expression_columns(tmp_path):
     repaired = tmp_path / "repaired.h5ad"
     panel = tmp_path / "panel.txt"
 
-    # Received genes are c,a,b and expression columns encode that order.
     matrix = np.array(
         [
             [30.0, 10.0, 20.0],

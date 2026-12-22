@@ -6,8 +6,6 @@ k 최근접 이웃은 반지름이 아니라 세포 수를 고정합니다. 같�
 
 ## 예제 실행
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 08 --seed 7
 ```

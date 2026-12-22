@@ -6,8 +6,6 @@ CP10K supprime le total de chaque ligne. Si les comptes positifs partagent un fa
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 01 --seed 7
 ```

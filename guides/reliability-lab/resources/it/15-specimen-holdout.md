@@ -6,8 +6,6 @@ Una divisione casuale può mettere cellule dello stesso embrione in addestrament
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 15 --seed 7
 ```

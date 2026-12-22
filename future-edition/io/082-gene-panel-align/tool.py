@@ -103,17 +103,16 @@ def _j(o):
 
 def run(seed=7, n=500, g=80):
     rng = np.random.default_rng(seed)
-    panel = gene_names(rng, g)                      # official order, not alphabetical
+    panel = gene_names(rng, g)
     Z = rng.normal(size=(n, 6)) @ rng.normal(size=(6, g))
     truth = np.log1p(np.exp(Z / 2))
     pred = truth + rng.normal(0, 0.3, size=truth.shape)
-    order = np.argsort(panel)                       # prediction written alphabetically
+    order = np.argsort(panel)
     pred_genes = [panel[i] for i in order]
     pred_X = pred[:, order]
     positional = _colcorr(pred_X, truth)
     aligned, cols, rep = align_to_panel(pred_X, pred_genes, panel)
     by_name = _colcorr(aligned, truth)
-    # second case: three genes upper-cased, one extra gene
     g2 = list(pred_genes)
     hit = rng.choice(g, size=3, replace=False)
     for i in hit:

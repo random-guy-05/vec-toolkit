@@ -39,7 +39,6 @@ class TestClonalFateBias(unittest.TestCase):
             a, b = tool.fit_beta_prior(k, n)
             eb = tool.posterior_mean(k, n, a, b)
             self.assertLess(np.mean((eb - p) ** 2), np.mean((k / n - p) ** 2))
-            # shrinkage is stronger for small clones
             w = (n + 0.0) / (n + a + b)
             self.assertTrue(np.all(np.diff(w[np.argsort(n)]) >= -1e-12))
 
@@ -52,7 +51,6 @@ class TestClonalFateBias(unittest.TestCase):
             n = rng.integers(1, 30, 1500)
             k = rng.binomial(n, 0.3)
             pv = np.array([tool.binom_test_two_sided(int(a), int(b), 0.3) for a, b in zip(k, n)])
-            # exact tests are conservative: at most alpha (plus Monte Carlo slack)
             for alpha in (0.05, 0.2):
                 self.assertLess(np.mean(pv <= alpha), alpha + 0.02)
 
@@ -67,7 +65,7 @@ class TestClonalFateBias(unittest.TestCase):
             pv = np.array([tool.binom_test_two_sided(int(a), int(b), p0) for a, b in zip(k, n)])
             flag = tool.bh_reject(pv, 0.1)
             strong = np.abs(sim["p"] - p0) > 0.35
-            self.assertEqual(flag[n <= 3].sum(), 0)   # a 3-cell clone cannot reach p < 0.25
+            self.assertEqual(flag[n <= 3].sum(), 0)
             self.assertGreater(flag[strong & (n >= 12)].mean(), 0.4)
 
     def test_counts_from_barcode_table(self):

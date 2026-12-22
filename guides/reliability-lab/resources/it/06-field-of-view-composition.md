@@ -6,8 +6,6 @@ Le proporzioni osservate dipendono dal campo visivo. Togliere cellule di un tipo
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 06 --seed 7
 ```

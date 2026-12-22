@@ -26,7 +26,7 @@ class TestDoseScaling(unittest.TestCase):
             _, ratio = tool.population_scaled(w, g, 1.0, 4.0)
             mask = np.arange(w.G) != g
             np.testing.assert_allclose((d1 - d2)[:, mask], ((1 - ratio)[:, None] * d1)[:, mask], atol=1e-12)
-            np.testing.assert_allclose(d1[:, g], d2[:, g])  # self effect is stage-constant
+            np.testing.assert_allclose(d1[:, g], d2[:, g])
 
     def test_ratio_one_changes_nothing(self):
         d = np.random.default_rng(0).normal(size=(4, 6))
@@ -43,7 +43,6 @@ class TestDoseScaling(unittest.TestCase):
     def test_estimated_ratio_close_to_truth(self):
         for s in SEEDS:
             r = tool.run(s)
-            # rare types give noisier ratios; compare on the log scale
             np.testing.assert_allclose(np.log(r["estimated_dose_ratio_per_type"]),
                                        np.log(r["true_dose_ratio_per_type"]), atol=0.25)
 

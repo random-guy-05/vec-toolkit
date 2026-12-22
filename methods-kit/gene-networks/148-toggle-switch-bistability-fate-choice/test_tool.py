@@ -37,8 +37,7 @@ class TestToggle(unittest.TestCase):
                 self.assertLess(max(abs(dx), abs(dy)), 1e-9)
             xs = tool.symmetric_fixed_point(a, 2.0)
             self.assertAlmostEqual(xs * (1 + xs ** 2), a, places=10)
-            self.assertTrue(any(abs(x - xs) < 1e-6 and abs(y - xs) < 1e-6 and not s for x, y, s in pts))   # saddle
-            # stable states are mirror images
+            self.assertTrue(any(abs(x - xs) < 1e-6 and abs(y - xs) < 1e-6 and not s for x, y, s in pts))
             st = sorted((x, y) for x, y, s in pts if s)
             self.assertAlmostEqual(st[0][0], st[1][1], places=8)
 
@@ -59,7 +58,7 @@ class TestToggle(unittest.TestCase):
             x, y = tool.simulate_cells(3.0, 2.0, 0.0, 0.25, 600, 40.0, 0.02, np.random.default_rng(seed))
             f = (x > y).mean()
             self.assertLess(abs(f - 0.5), 4 * np.sqrt(0.25 / 600))
-            self.assertGreater(np.abs(x - y).mean(), 1.5)          # cells have committed
+            self.assertGreater(np.abs(x - y).mean(), 1.5)
 
     def test_bias_shifts_fate_monotonically_and_no_noise_stays_put(self):
         fr = []
@@ -68,7 +67,7 @@ class TestToggle(unittest.TestCase):
             fr.append((x > y).mean())
         self.assertTrue(np.all(np.diff(fr) > 0))
         x, y = tool.simulate_cells(3.0, 2.0, 0.0, 0.0, 10, 40.0, 0.02, np.random.default_rng(0))
-        self.assertTrue(np.allclose(x, y, atol=1e-6))              # exactly on the saddle's stable manifold
+        self.assertTrue(np.allclose(x, y, atol=1e-6))
 
     def test_monostable_cells_do_not_commit_and_switching_grows_with_noise(self):
         x, y = tool.simulate_cells(1.5, 2.0, 0.0, 0.25, 400, 40.0, 0.02, np.random.default_rng(2))

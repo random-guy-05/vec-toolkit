@@ -115,7 +115,6 @@ def run_demo(seed=7):
     best, ls, ds, fsv = best_fit(llr, lengths, deltas)
     nm = names == "null"
     p_chi = chi2_p(best)
-    # empirical null: LLR of fresh white-noise genes with the same coordinates
     null_llr = best_fit(gp_lr_scan(rng.normal(size=(n, 400)), coords, lengths, deltas), lengths, deltas)[0]
     p_emp = empirical_p(best, null_llr)
     res = {"null_genes": {"rejection_rate_at_0.05_chi2_mixture": _r(np.mean(p_chi[nm] < 0.05), 3),

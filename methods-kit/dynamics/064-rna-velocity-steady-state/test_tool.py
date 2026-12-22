@@ -19,7 +19,6 @@ class TestSteadyState(unittest.TestCase):
         ue, se = tool.kinetics(a, b, g, 2.0, 0.4, 0.7)
         self.assertAlmostEqual(float(ue), u, places=3)
         self.assertAlmostEqual(float(se), s, places=3)
-        # equilibrium: u = alpha / beta, s = alpha / gamma
         ue, se = tool.kinetics(a, b, g, 200.0)
         self.assertAlmostEqual(float(ue), a / b, places=8)
         self.assertAlmostEqual(float(se), a / g, places=8)
@@ -45,7 +44,6 @@ class TestSteadyState(unittest.TestCase):
             v = tool.velocity(u, s, gh, off)
             big = np.abs(ds) > 0.1 * np.abs(ds).max()
             self.assertGreater(np.mean(np.sign(v[big]) == np.sign(ds[big])), 0.9)
-            # induction cells have positive mean velocity, repression cells negative
             self.assertGreater(v[t < 3].mean(), 0)
             self.assertLess(v[(t > 14.5) & (t < 17)].mean(), 0)
 

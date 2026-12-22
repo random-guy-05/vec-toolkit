@@ -6,8 +6,6 @@ Interpolare il raggio o il suo logaritmo adatta gli stessi estremi, ma produce d
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 11 --seed 7
 ```

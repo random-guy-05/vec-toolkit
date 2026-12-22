@@ -15,7 +15,7 @@ import numpy as np
 
 def row_fingerprints(X, decimals=3):
     """One bytes key per row of rounded float32 values (stable across float64/float32 storage)."""
-    R = np.round(np.asarray(X, dtype=np.float64), decimals).astype(np.float32) + np.float32(0.0)  # -0 -> +0
+    R = np.round(np.asarray(X, dtype=np.float64), decimals).astype(np.float32) + np.float32(0.0)
     R = np.ascontiguousarray(R)
     return [R[i].tobytes() for i in range(len(R))]
 
@@ -72,8 +72,8 @@ def make_sources(rng, n_ref=2000, n_allowed=2000, g=40):
 def build_prediction(rng, A, B, n=1500, f_exact=0.10, f_near=0.05, near_sd=0.01):
     k_e, k_n = int(n * f_exact), int(n * f_near)
     base = A[rng.integers(0, len(A), n - k_e - k_n)]
-    base = base + rng.normal(0, 0.3, base.shape)                    # generative model output from A
-    ex = B[rng.choice(len(B), k_e, replace=False)].astype(np.float32)  # verbatim copies (saved as float32)
+    base = base + rng.normal(0, 0.3, base.shape)
+    ex = B[rng.choice(len(B), k_e, replace=False)].astype(np.float32)
     nr = B[rng.choice(len(B), k_n, replace=False)] + rng.normal(0, near_sd, (k_n, B.shape[1]))
     P = np.vstack([base, ex, nr])
     perm = rng.permutation(n)

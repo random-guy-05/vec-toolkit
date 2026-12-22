@@ -48,7 +48,7 @@ def simulate(seed, sizes=(300, 300, 200), n_genes=300, n_markers=30, doublet_rat
     n_d = int(doublet_rate * len(typ) / (1 - doublet_rate))
     a = rng.integers(0, len(typ), n_d)
     b = rng.integers(0, len(typ), n_d)
-    Md = M[a] + M[b]                                  # two cells' worth of RNA
+    Md = M[a] + M[b]
     X = rng.poisson(np.vstack([M, Md])).astype(float)
     is_d = np.r_[np.zeros(len(typ), bool), np.ones(n_d, bool)]
     hetero = np.r_[np.zeros(len(typ), bool), typ[a] != typ[b]]
@@ -86,7 +86,7 @@ def doublet_scores(X, sim_ratio=2.0, k=None, n_pcs=10, seed=0):
     Z = np.vstack([Zo, Zs])
     is_sim = np.r_[np.zeros(n, bool), np.ones(m, bool)]
     d2 = ((Zo[:, None, :] - Z[None, :, :]) ** 2).sum(2)
-    d2[np.arange(n), np.arange(n)] = np.inf              # a cell is not its own neighbour
+    d2[np.arange(n), np.arange(n)] = np.inf
     nn = np.argpartition(d2, k, axis=1)[:, :k]
     return is_sim[nn].mean(1)
 

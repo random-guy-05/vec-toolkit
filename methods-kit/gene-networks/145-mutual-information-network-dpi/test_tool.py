@@ -24,7 +24,7 @@ class TestMiDpi(unittest.TestCase):
                 b = rho * a + np.sqrt(1 - rho ** 2) * rng.normal(size=6000)
                 exact = -0.5 * math.log(1 - rho ** 2)
                 self.assertAlmostEqual(tool.mi_gaussian_copula(a, b), exact, delta=0.03)
-                self.assertLess(abs(tool.mi_binned(a, b, 10) - exact), 0.13 * exact + 0.02)   # binning loses a little at high MI
+                self.assertLess(abs(tool.mi_binned(a, b, 10) - exact), 0.13 * exact + 0.02)
 
     def test_independent_pair_near_zero_and_invariant_to_monotone_maps(self):
         rng = np.random.default_rng(0)

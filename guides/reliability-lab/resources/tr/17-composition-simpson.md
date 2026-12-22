@@ -6,8 +6,6 @@ Toplam ortalama tür içi ifade ve karışım oranlarına bağlıdır. Düşük 
 
 ## Örneği çalıştırın
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 17 --seed 7
 ```

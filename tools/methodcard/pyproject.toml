@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "vec-methodcard"
 version = "1.0.0"
 description = "Structured reproducibility and evidence cards for Virtual Embryo Challenge methods."
-readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 dependencies = []

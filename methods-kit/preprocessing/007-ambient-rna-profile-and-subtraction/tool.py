@@ -98,15 +98,14 @@ def simulate(seed, rho=0.1, n_genes=300, n_per_type=200, n_types=3, n_empty=3000
         q[m] *= 40.0
         prof.append(q)
     prof = np.array(prof)
-    for t in range(n_types):                           # each marker set is silent in the other types
+    for t in range(n_types):
         for h in range(n_types):
             if h != t:
                 prof[t, markers[h]] = 0.0
     prof = prof / prof.sum(1, keepdims=True)
     typ = np.repeat(np.arange(n_types), n_per_type)
     depth = np.exp(rng.normal(np.log(3000), 0.3, len(typ)))
-    soup = prof.mean(0)                                # equal-size types: soup is their average
-    # the cell's own RNA is the rest of its droplet; total expected counts stay depth
+    soup = prof.mean(0)
     mean = depth[:, None] * ((1 - rho) * prof[typ] + rho * soup[None, :])
     X = rng.poisson(mean).astype(float)
     n_e = np.maximum(rng.poisson(40, n_empty), 1)

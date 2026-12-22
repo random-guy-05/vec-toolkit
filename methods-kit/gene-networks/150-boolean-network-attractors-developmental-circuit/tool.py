@@ -27,7 +27,6 @@ def _r(x, d=4):
     return float(round(float(x), d))
 
 
-# state encoding
 def to_bits(code, n):
     """Integer state -> array of n bits (gene 0 is the least significant bit)."""
     return (np.asarray(code)[..., None] >> np.arange(n)) & 1
@@ -43,7 +42,7 @@ class BooleanNetwork:
 
     def __init__(self, names, rules):
         self.names = list(names)
-        self.rules = rules            # dict gene -> function(dict) -> bool
+        self.rules = rules
         self.n = len(names)
 
     def update(self, bits):
@@ -61,7 +60,6 @@ class BooleanNetwork:
         return BooleanNetwork(self.names, rules)
 
 
-# synchronous
 def synchronous_attractors(succ):
     """Attractors (cycles of the functional graph) and the basin label of every state.
 
@@ -82,7 +80,7 @@ def synchronous_attractors(succ):
             s = succ[s]
         if label[s] >= 0:
             lab = label[s]
-        else:                                   # closed a new cycle at s
+        else:
             lab = len(cycles)
             cycles.append(sorted(path[on_path[s]:]))
         for v in path:
@@ -90,7 +88,6 @@ def synchronous_attractors(succ):
     return cycles, label
 
 
-# asynchronous
 def asynchronous_graph(net):
     """Edges of the asynchronous state graph: state -> states differing in one updated gene."""
     m = 2 ** net.n
@@ -161,16 +158,15 @@ def fixed_points(succ):
     return [int(s) for s in np.nonzero(succ == np.arange(len(succ)))[0]]
 
 
-# demo circuit
 def demo_network():
     names = ["Sig", "Fa", "Fb", "Ma", "Mb", "Cy", "Dy"]
     rules = {
-        "Sig": lambda x: x["Sig"],                                   # external input, held fixed
-        "Fa": lambda x: (x["Sig"] or x["Fa"]) and not x["Fb"],      # induced by signal, self-sustaining
-        "Fb": lambda x: (not x["Sig"] or x["Fb"]) and not x["Fa"],  # default fate, self-sustaining
+        "Sig": lambda x: x["Sig"],
+        "Fa": lambda x: (x["Sig"] or x["Fa"]) and not x["Fb"],
+        "Fb": lambda x: (not x["Sig"] or x["Fb"]) and not x["Fa"],
         "Ma": lambda x: x["Fa"],
         "Mb": lambda x: x["Fb"],
-        "Cy": lambda x: x["Fb"] and not x["Dy"],                     # negative loop gated by Fb
+        "Cy": lambda x: x["Fb"] and not x["Dy"],
         "Dy": lambda x: x["Cy"],
     }
     return BooleanNetwork(names, rules)
@@ -218,13 +214,11 @@ def run_demo(seed=7):
     ko = net.knockout("Fb")
     ko_cycles, _ = synchronous_attractors(ko.successor_table())
 
-    # commitment: a naive cell (everything off) given a 3-step signal pulse, then signal removed
     naive = np.zeros(net.n, int)
     pulse = [{"Sig": 1}] * 3 + [{"Sig": 0}] * 17
     after_pulse = run(net, 20, naive, pulse)
     no_pulse = run(net, 20, naive, [{"Sig": 0}] * 20)
 
-    # random starting states, as a population of cells with random initial gene states
     starts = rng.integers(0, len(succ), 1000)
     pop = np.bincount(label[starts], minlength=len(cycles)) / len(starts)
 

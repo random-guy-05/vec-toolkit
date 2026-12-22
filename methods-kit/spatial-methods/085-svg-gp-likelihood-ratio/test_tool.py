@@ -63,7 +63,7 @@ class TestGPLR(unittest.TestCase):
             llr, _, _, fsv = tool.best_fit(tool.gp_lr_scan((amp * f + e)[:, None], coords, L, D), L, D)
             self.assertGreaterEqual(llr[0], prev - 1e-9)
             prev = llr[0]
-        self.assertTrue(0.5 < fsv[0] < 0.95, fsv)        # amp 2 => true spatial share 0.8
+        self.assertTrue(0.5 < fsv[0] < 0.95, fsv)
 
     def test_null_calibration_chi2_not_wildly_off_and_empirical_exact(self):
         lengths = np.geomspace(0.05, 0.4, 5)

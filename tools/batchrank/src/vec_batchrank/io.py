@@ -18,7 +18,6 @@ def discover_predictions(items: list[str]) -> list[Path]:
             found.extend(x for x in matches if x.is_file())
         elif p.is_file():
             found.append(p)
-    # Deduplicate by resolved path while preserving order.
     seen = set()
     unique = []
     for p in found:

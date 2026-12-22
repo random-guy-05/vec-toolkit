@@ -6,8 +6,6 @@ k ближайших соседей задают число клеток, а н�
 
 ## Запустить пример
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 08 --seed 7
 ```

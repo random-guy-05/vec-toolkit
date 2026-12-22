@@ -94,7 +94,6 @@ def top_m_f1(score, truth):
     return float(tp / m) if m else 1.0
 
 
-# shapes with analytic distance to the surface ---------------------------------
 
 def ellipsoid_surface_distance(X, axes):
     """Exact distance from interior points to an ellipsoid surface: the
@@ -110,8 +109,6 @@ def ellipsoid_surface_distance(X, axes):
         hi = np.where(f > 0, hi, t)
     t = 0.5 * (lo + hi)
     P = a2 * X / (a2 + t[:, None])
-    # degenerate case: zero component along the shortest axis and no root
-    # (e.g. the centre): t = -c^2 and that coordinate is free on the surface
     m = int(np.argmin(a2))
     others = [i for i in range(3) if i != m]
     with np.errstate(divide="ignore", invalid="ignore"):
@@ -149,7 +146,7 @@ def bent_tube_shape(rng, n, r=30.0, Rc=100.0, span_deg=270.0):
     rad = np.hypot(X[:, 0], X[:, 1])
     phi = np.mod(np.arctan2(X[:, 1], X[:, 0]), 2 * np.pi)
     d_tube = r - np.sqrt((rad - Rc) ** 2 + X[:, 2] ** 2)
-    d_cap = Rc * np.minimum(phi, phi_max - phi)  # arc length to the nearer end
+    d_cap = Rc * np.minimum(phi, phi_max - phi)
     return X, np.minimum(d_tube, d_cap)
 
 
@@ -178,7 +175,6 @@ def run_demo(seed=7, k=30):
     rng = np.random.default_rng(seed)
     Xe, de = ellipsoid_shape(rng, 4000)
     Xt, dt = bent_tube_shape(rng, 4000)
-    # flat half-space check of the 3/8 law
     H = rng.uniform([-1, -1, 0], [1, 1, 1], (40000, 3)) * 100.0
     Q = np.column_stack([rng.uniform(-40, 40, (300, 2)), np.zeros(300)])
     v = centroid_offset(Q, H, k)

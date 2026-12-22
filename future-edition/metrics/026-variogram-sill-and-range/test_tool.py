@@ -13,7 +13,7 @@ class TestVariogram(unittest.TestCase):
         for seed in range(4):
             rng = np.random.default_rng(seed)
             xyz, z = rng.random((120, 3)), rng.normal(size=120)
-            g, c = tool.semivariogram(xyz, z, np.linspace(0, 2.0, 9))  # covers all pairs
+            g, c = tool.semivariogram(xyz, z, np.linspace(0, 2.0, 9))
             self.assertEqual(c.sum(), 120 * 119 / 2)
             ok = c > 0
             self.assertAlmostEqual(np.sum(c[ok] * g[ok]) / c.sum(), z.var(ddof=1), places=10)

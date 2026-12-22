@@ -32,7 +32,7 @@ class TestSinkhorn(unittest.TestCase):
                 self.assertAlmostEqual(S / (v @ v), 1.0, places=5)
                 raw = tool.sinkhorn(X, X + v, eps, tol=1e-8)["ot"]
                 bias = tool.sinkhorn(X, X, eps, tol=1e-8)["ot"]
-                self.assertGreater(bias, 0.0)  # raw cost of a cloud to itself is not zero
+                self.assertGreater(bias, 0.0)
                 self.assertAlmostEqual((raw - bias) / (v @ v), 1.0, places=5)
 
     def test_divergence_zero_on_self_and_symmetric(self):
@@ -45,10 +45,10 @@ class TestSinkhorn(unittest.TestCase):
     def test_epsilon_limits(self):
         rng = np.random.default_rng(1)
         X = tool.sample_ellipsoid(rng, 150)
-        T, _ = tool.barycentric_map(X, X, 1.0)  # tiny eps on identical clouds -> identity
+        T, _ = tool.barycentric_map(X, X, 1.0)
         self.assertLess(np.abs(T - X).max(), 1e-3)
         Y = tool.sample_ellipsoid(rng, 150)
-        T, _ = tool.barycentric_map(X, Y, 1e7)  # huge eps -> everything maps to the mean
+        T, _ = tool.barycentric_map(X, Y, 1e7)
         self.assertLess(np.linalg.norm(T - Y.mean(0), axis=1).max(), 2.0)
 
     def test_u_shaped_error_and_monotone_shrinkage(self):

@@ -121,7 +121,7 @@ def compare(sim):
                "volume_fitted_power": volume_factors(V, b_hat), "hybrid": hybrid_factors(X, V, lab)}
     res = {k: {kk: _r(vv) for kk, vv in evaluate(f, s, lab).items()} for k, f in methods.items()}
     hk = {}
-    for k, f in methods.items():                       # housekeeping gene: equal concentration in all types
+    for k, f in methods.items():
         m = [np.mean(X[lab == t, 0] / f[lab == t]) for t in np.unique(lab)]
         hk[k] = _r(np.log(max(m) / min(m)))
     return b_hat, res, hk
@@ -132,7 +132,7 @@ def run_demo(seed=7):
     out = {"item": "019-cell-volume-normalisation-imaging", "seed": seed, "cells": 1500, "panel_genes": 150,
            "true_volume_exponent": 1.0, "within_type_log_volume_sd": 0.35, "efficiency_log_sd": 0.15}
     for name, err in (("exact_volume", 0.0), ("noisy_segmentation", 0.25)):
-        sim = simulate(tissue_seed, vol_error_sd=err)        # same cells and counts, only the volume error differs
+        sim = simulate(tissue_seed, vol_error_sd=err)
         b_hat, res, hk = compare(sim)
         pred = predicted_bias(sim)
         out[name] = {"volume_error_log_sd": err,

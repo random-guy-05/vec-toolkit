@@ -86,7 +86,6 @@ def calibration_report(p, thresholds=(0.05, 0.01, 0.001)):
 def generators(rng, m=5000):
     z = rng.normal(size=m)
     p_from_z = lambda zz: np.minimum(1.0, _erfc(np.abs(zz) / math.sqrt(2)))
-    # discrete: Monte Carlo permutation p with B=19 has support {1/20, ..., 1}
     discrete = (1 + rng.binomial(19, rng.random(m))) / 20.0
     mix = z.copy()
     mix[: m // 20] += 3.0

@@ -6,8 +6,6 @@ La médiane des changements entre types sépare un composant commun et des rési
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 13 --seed 7
 ```

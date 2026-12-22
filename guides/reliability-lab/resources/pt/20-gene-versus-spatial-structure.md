@@ -6,8 +6,6 @@ Permutar linhas inteiras conserva alguns resumos entre genes. Com posições fix
 
 ## Executar
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 20 --seed 7
 ```

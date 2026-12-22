@@ -6,8 +6,6 @@ CP10K удаляет сумму строки. Если положительны�
 
 ## Запустить пример
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 01 --seed 7
 ```

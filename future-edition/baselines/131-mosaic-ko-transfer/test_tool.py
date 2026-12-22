@@ -32,7 +32,6 @@ class TestMosaicKOTransfer(unittest.TestCase):
                 self.assertAlmostEqual(rho_hat, rho, delta=0.05)
 
     def test_same_mean_both_transfers(self):
-        # the mean-shift effect equals rho_hat * full effect up to sampling noise
         rng = np.random.default_rng(3)
         w = ds.make_world(3)
         g = int(np.argmax(w.a.mean(0)))

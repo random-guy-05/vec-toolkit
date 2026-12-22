@@ -98,7 +98,7 @@ def sample_truth(rng, n):
 def diagnostics(P, T, radius=20.0, bins=10):
     """Compare cloud P with truth T: radial shell histogram (total variation),
     nearest-neighbour distance KS statistic, mean neighbours within radius."""
-    edges = np.linspace(0, 1, bins + 1) ** (1 / 3)  # equal-volume shells
+    edges = np.linspace(0, 1, bins + 1) ** (1 / 3)
     hp = np.histogram(np.minimum(unit_radius(P), 1 - 1e-9), edges)[0] / len(P)
     ht = np.histogram(np.minimum(unit_radius(T), 1 - 1e-9), edges)[0] / len(T)
     dp, dt = knn_radius(P, P, 1, True), knn_radius(T, T, 1, True)
@@ -122,7 +122,7 @@ def diagnostics(P, T, radius=20.0, bins=10):
 def run_demo(seed=7, n=3000):
     rng = np.random.default_rng(seed)
     truth = sample_truth(rng, n)
-    reference = sample_truth(rng, n)  # a training specimen of the same stage
+    reference = sample_truth(rng, n)
     fills = {
         "uniform_fill": sample_uniform_shape(rng, n),
         "matched_rho_ref_only": density_matched_fill(rng, sample_uniform_shape, reference, n, ratio=False),
@@ -133,7 +133,6 @@ def run_demo(seed=7, n=3000):
     t = diagnostics(truth, truth)
     out["truth_itself"] = {"mean_nn_distance_um": t["mean_nn_distance_um"],
                            "neighbours_within_20um": t["neighbours_within_20um"]}
-    # closed-form spacing check on a uniform ball interior
     R, m = 100.0, 20000
     B = sample_uniform_shape(rng, m) / AXES * R
     lam = m / (4 / 3 * np.pi * R ** 3)

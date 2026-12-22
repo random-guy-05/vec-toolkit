@@ -13,7 +13,7 @@ class TestJackknifePlus(unittest.TestCase):
         for seed in range(4):
             rng = np.random.default_rng(seed)
             s = tool.coverage_simulation(rng, n=6, alpha=0.2, reps=300)
-            self.assertGreaterEqual(s["coverage_jackknife_plus"], 0.6 - 0.04)   # >= 1 - 2 alpha
+            self.assertGreaterEqual(s["coverage_jackknife_plus"], 0.6 - 0.04)
             self.assertGreater(s["coverage_jackknife_plus"], s["coverage_naive"])
 
     def test_interval_ordered_and_contains_point_noise_free_limit(self):

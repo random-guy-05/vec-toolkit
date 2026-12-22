@@ -50,7 +50,6 @@ class TestPairCorrelation(unittest.TestCase):
             self.assertTrue(np.all(tool.pair_correlation(A, C, win, r, h) < 0.05))
 
     def test_cross_g_is_nearly_symmetric(self):
-        # g_AB and g_BA sum over the same unordered pairs; they differ only through the edge weights
         rng = np.random.default_rng(2)
         win, r, h = (1.0, 1.0), np.array([0.05, 0.1]), 0.01
         A, B = rng.random((300, 2)) * win, rng.random((300, 2)) * win

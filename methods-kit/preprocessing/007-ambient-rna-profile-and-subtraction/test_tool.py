@@ -26,7 +26,7 @@ class TestAmbient(unittest.TestCase):
         rng = np.random.default_rng(0)
         p = rng.dirichlet(np.ones(50))
         n = rng.uniform(1000, 5000, 80)
-        X = np.hstack([0.07 * n[:, None] * p[None, :], 0.93 * n[:, None]])   # last column: the cell's own RNA
+        X = np.hstack([0.07 * n[:, None] * p[None, :], 0.93 * n[:, None]])
         p = np.r_[p, 0.0]
         got = tool.estimate_contamination(X, p, np.arange(10, 30), np.arange(80))
         self.assertAlmostEqual(got, 0.07, places=12)
@@ -48,7 +48,7 @@ class TestAmbient(unittest.TestCase):
                 leak = lambda Z: sum(Z[np.ix_(typ == t, np.concatenate([markers[h] for h in markers if h != t]))].sum() for t in markers)
                 self.assertLess(leak(Xc), 0.03 * leak(X))
                 kept = sum(Xc[np.ix_(typ == t, markers[t])].sum() for t in markers) / sum(X[np.ix_(typ == t, markers[t])].sum() for t in markers)
-                want = (1 - rho) / (1 - rho + rho / 3)       # three equal types: soup holds 1/3 of each marker's own share
+                want = (1 - rho) / (1 - rho + rho / 3)
                 self.assertAlmostEqual(kept, want, delta=0.02)
                 self.assertTrue(np.all(Xc <= X) and np.all(Xc >= 0))
 
@@ -65,7 +65,7 @@ class TestAmbient(unittest.TestCase):
         counts, empty, typ, markers, soup, prof = tool.simulate(3, rho=0.1)
         X = counts[~empty]
         p = tool.ambient_profile(counts, empty, pseudo=0.5)
-        own = markers[0]                                  # cells of type 0 DO express these
+        own = markers[0]
         bad = tool.estimate_contamination(X, p, own, np.nonzero(typ == 0)[0])
         self.assertGreater(bad, 3 * 0.1)
 

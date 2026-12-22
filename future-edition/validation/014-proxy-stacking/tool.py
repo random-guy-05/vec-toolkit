@@ -115,12 +115,12 @@ def nested_loo(Xp, y):
 
 def make_anchors(rng, n=12):
     y = rng.uniform(58, 82, n)
-    shared = rng.normal(0, 2.0, n)                     # error shared by proxies 1 and 4
+    shared = rng.normal(0, 2.0, n)
     Xp = np.column_stack([
-        5 + 0.6 * y + 0.6 * shared + rng.normal(0, 0.6, n),   # p1: good, shares an error
-        -10 + 1.1 * y + rng.normal(0, 3.5, n),               # p2: independent, noisier
-        40 + 0.05 * y + rng.normal(0, 1.5, n),               # p3: almost pure noise
-        12 + 0.5 * y + 0.5 * shared + rng.normal(0, 0.8, n),  # p4: near-copy of p1
+        5 + 0.6 * y + 0.6 * shared + rng.normal(0, 0.6, n),
+        -10 + 1.1 * y + rng.normal(0, 3.5, n),
+        40 + 0.05 * y + rng.normal(0, 1.5, n),
+        12 + 0.5 * y + 0.5 * shared + rng.normal(0, 0.8, n),
     ])
     return Xp, y
 

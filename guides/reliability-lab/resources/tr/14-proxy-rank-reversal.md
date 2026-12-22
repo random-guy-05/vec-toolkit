@@ -6,8 +6,6 @@ Yerel vekil ancak sıralaması ilgili değerlendirmeye taşınıyorsa model seç
 
 ## Örneği çalıştırın
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 14 --seed 7
 ```

@@ -24,7 +24,6 @@ class TestDynamical(unittest.TestCase):
         pick = rng.choice(len(times), 100, replace=False)
         lat, d2 = tool.project(curve[pick], curve, times)
         self.assertLess(d2.max(), 1e-20)
-        # the loop self-intersects only near the origin, so check the interior cells
         far = np.linalg.norm(curve[pick], axis=1) > 0.5
         self.assertLess(np.max(np.abs(lat[far] - times[pick][far])), 0.05)
 

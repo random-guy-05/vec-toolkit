@@ -37,17 +37,13 @@ class TestICP(unittest.TestCase):
             self.assertAlmostEqual(np.linalg.det(M), 1.0)
 
     def test_demo_mechanisms(self):
-        # empirical mechanism check on two seeds (about 4 s each)
         for seed in (0, 1):
             out = tool.run_demo(seed, n=1600)
             A = out["A_full_vs_full"]
-            # single start from >= 90 degrees away lands in a wrong basin; multi-start fixes it
             self.assertLess(A["multi_start_rotation_error_deg"], 10.0)
             self.assertGreater(A["single_start_rotation_error_deg"], 30.0)
-            # trimming removes the debris pull
             self.assertLess(out["B_15pct_debris_trimmed_0.85"]["multi_start_rotation_error_deg"],
                             out["B_15pct_debris_untrimmed"]["multi_start_rotation_error_deg"])
-            # identified pose: runner-up clearly worse; cropped solid: runner-up close
             self.assertGreater(A["runner_up_rmse_ratio"], 1.25)
             self.assertLess(out["C_cropped_75pct_vs_full"]["runner_up_rmse_ratio"], A["runner_up_rmse_ratio"])
 

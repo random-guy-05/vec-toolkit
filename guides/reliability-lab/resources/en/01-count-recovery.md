@@ -6,8 +6,6 @@ CP10K normalization removes the row total before applying log1p. The smallest po
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 01 --seed 7
 ```

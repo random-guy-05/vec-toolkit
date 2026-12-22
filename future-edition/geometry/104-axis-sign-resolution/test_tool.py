@@ -23,7 +23,7 @@ class TestAxisSign(unittest.TestCase):
     def test_marker_frame_recovered_under_rotation(self):
         for seed in range(5):
             rng = np.random.default_rng(seed)
-            X, ap, dv = tool.egg_embryo(rng, 1500, 0.0)  # symmetric shape
+            X, ap, dv = tool.egg_embryo(rng, 1500, 0.0)
             R = tool.random_rotation(rng)
             F, z, amb = tool.oriented_frame(X @ R.T, "marker", (ap, dv))
             self.assertLess(tool.frame_error_deg(F, R), 10.0)
@@ -35,8 +35,6 @@ class TestAxisSign(unittest.TestCase):
             X, _, _ = tool.egg_embryo(rng, 2000, 0.5)
             mu, _, V = tool.principal_axes(X)
             s1, z1 = tool.skew_signs(X, mu, V)
-            # reflect through the plane orthogonal to axis 1: projections on
-            # axis 1 negate exactly, the others are unchanged
             v = V[:, 0]
             Xr = X - 2.0 * np.outer((X - mu) @ v, v)
             s2, z2 = tool.skew_signs(Xr, mu, V)
@@ -47,7 +45,7 @@ class TestAxisSign(unittest.TestCase):
     def test_skew_points_to_bulky_end(self):
         for seed in range(4):
             rng = np.random.default_rng(seed)
-            X, _, _ = tool.egg_embryo(rng, 2000, 0.6)  # widens toward +x
+            X, _, _ = tool.egg_embryo(rng, 2000, 0.6)
             F, z, _ = tool.oriented_frame(X, "skew")
             self.assertGreater(F[0, 0], 0.9)
             self.assertGreater(z[0], 3.0)

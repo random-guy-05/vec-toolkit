@@ -46,7 +46,6 @@ class TestGLMPCA(unittest.TestCase):
             Um[i, k] -= e
             num = (tool.objective(x, off, a, Up, V, lam) - tool.objective(x, off, a, Um, V, lam)) / (2 * e)
             self.assertAlmostEqual(grad[i, k], num, delta=1e-4 * (1 + abs(num)))
-        # gene block
         step, P = tool._gene_step(x, off, a, U, V, lam)
         j = 3
         e = 1e-6
@@ -54,7 +53,6 @@ class TestGLMPCA(unittest.TestCase):
         ap[j] += e
         am[j] -= e
         num = (tool.objective(x, off, ap, U, V, lam) - tool.objective(x, off, am, U, V, lam)) / (2 * e)
-        # gradient of a_j is sum_i (x_ij - mu_ij); recompute it
         eta = off[:, None] + a[None, :] + U @ V.T
         self.assertAlmostEqual(float(np.sum(x[:, j] - np.exp(eta[:, j]))), num, delta=1e-4 * (1 + abs(num)))
 
@@ -82,7 +80,6 @@ class TestGLMPCA(unittest.TestCase):
         self.assertGreaterEqual(better, 3)
 
     def test_offset_absorbs_size_factors(self):
-        # multiplying every size factor by 3 only shifts the offset by log 3, which the gene intercepts absorb
         x, f, size = tool.simulate(np.random.default_rng(3), n=120, g=30)
         fit = tool.glmpca_fit(x, k=2, size=size)
         fit2 = tool.glmpca_fit(x, k=2, size=size * 3.0)

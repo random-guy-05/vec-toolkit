@@ -1,10 +1,8 @@
-"""Generate the lesson pages, index and checksums."""
+"""Generate lessons and catalog checksums."""
 
 import hashlib
 import json
 from pathlib import Path
-
-from experiments import experiment
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -43,11 +41,10 @@ def build():
         "translation": "English is the canonical factual source. Other language editions share this executable experiment. They are machine-assisted and have not been certified by native speakers. Corrections are welcome.",
         "topics": source,
     }
+    snapshots = json.loads((ROOT / "examples/expected_seed7.json").read_text())
     results = {
-        lesson["id"]: json.dumps(
-            experiment(lesson["id"], 7), ensure_ascii=False, indent=2
-        )
-        for lesson in source
+        int(k): json.dumps(v, ensure_ascii=False, indent=2)
+        for k, v in snapshots.items()
     }
     records = []
     for lang, tr in sorted(translations.items()):
@@ -80,8 +77,6 @@ def build():
 {topic["concept"]}
 
 ## {tr["run"]}
-
-[Setup and editions](../../README.md)
 
 ```sh
 {cmd}
@@ -134,62 +129,11 @@ def build():
                     kind="teach" if lang == "en" else "expand",
                     shared_code=True,
                     native_speaker_review=False if lang != "en" else None,
-                    application_title=f"Reliability Lab {canonical['id']:02d} — {canonical['title']} ({tr['name']})",
-                    application_description=f"{canonical['concept']} Synthetic data. All editions use the same code. Translations are machine-assisted and have not had native-speaker review.",
-                    application_run=f"From guides/reliability-lab with Python 3.10+ and requirements.txt installed, run {cmd}. Compare the output with the lesson JSON.",
                 )
             )
     (ROOT / "catalog.json").write_text(
         json.dumps(records, ensure_ascii=False, indent=2) + "\n"
     )
-    lines = [
-        "# VEC Reliability Lab",
-        "",
-        f"20 experiments in {len(translations)} languages. Each lesson uses synthetic data and shows the expected output for seed 7. All editions share the same code.",
-        "",
-        "Independent community project. No official affiliation or endorsement.",
-        "",
-        "## Setup",
-        "",
-        "Use Python 3.10 or later. Run these commands once, then run each lesson from `guides/reliability-lab`.",
-        "",
-        "```sh",
-        "git clone https://github.com/random-guy-05/vec-toolkit.git",
-        "cd vec-toolkit/guides/reliability-lab",
-        "python3 -m venv .venv",
-        r"# Windows: .venv\Scripts\activate",
-        ". .venv/bin/activate",
-        "python3 -m pip install -r requirements.txt",
-        "python3 tools/experiments.py --lesson 01 --seed 7",
-        "```",
-        "",
-        "## Editions",
-        "",
-    ]
-    for lang, tr in sorted(translations.items()):
-        lines += ["### " + tr["name"], "", tr["intro"], "", tr["workflow"], ""]
-        lines += [
-            f"- [{r['topic']:02d}. {r['title']}]({r['path']})"
-            for r in records
-            if r["language"] == lang
-        ]
-        lines += [""]
-    lines += [
-        "## Translation status",
-        "",
-        "Translations are machine-assisted first editions. Their scientific examples are tested, but that does not establish linguistic correctness. No native-speaker review is claimed. Corrections are welcome through issues or pull requests. English is the canonical factual source; literal commands, JSON identifiers and mathematical values stay unchanged.",
-        "",
-        "## Reproduce and inspect",
-        "",
-        "```sh",
-        "python3 tools/experiments.py --all --out examples/your_results.json",
-        "python3 -m unittest discover -s tests -v",
-        "```",
-        "",
-        "The catalog records the topic, edition, shared-code relationship and content digest for every resource. Seed 7 outputs are saved in `examples/expected_seed7.json`. Numeric random results may differ across NumPy releases; mathematical assertions are the primary checks. See `SOURCES.md` for related work, scope, and primary documentation. MIT licensed.",
-        "",
-    ]
-    (ROOT / "README.md").write_text("\n".join(lines))
     print(f"Built {len(records)} resources across {len(translations)} languages.")
 
 

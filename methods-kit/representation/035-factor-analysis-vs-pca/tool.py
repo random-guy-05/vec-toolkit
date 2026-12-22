@@ -30,7 +30,7 @@ def covariance(X):
 def gaussian_loglik(S, C, n):
     """Log-likelihood of n centred samples with sample covariance S under N(0, C)."""
     p = len(S)
-    R = np.linalg.cholesky(C)                       # C = R R^T, so log det C = 2 sum log diag R
+    R = np.linalg.cholesky(C)
     logdet = 2.0 * np.sum(np.log(np.diag(R)))
     return float(-0.5 * n * (p * np.log(2 * np.pi) + logdet + np.trace(np.linalg.solve(C, S))))
 
@@ -59,13 +59,13 @@ def factor_analysis(X, k, n_iter=500, tol=1e-8, return_history=False):
     S = covariance(X)
     n, p = X.shape
     U, lam = pca_loadings(X, k)
-    L = U * np.sqrt(np.maximum(lam[:k] - lam[k:].mean(), 1e-6))     # start from PPCA
+    L = U * np.sqrt(np.maximum(lam[:k] - lam[k:].mean(), 1e-6))
     psi = np.maximum(np.diag(S) - np.sum(L ** 2, 1), 1e-3 * np.diag(S))
     hist = []
     prev = -np.inf
     for _ in range(n_iter):
         C = L @ L.T + np.diag(psi)
-        beta = np.linalg.solve(C, L).T                              # k x p
+        beta = np.linalg.solve(C, L).T
         Ezz = np.eye(k) - beta @ L + beta @ S @ beta.T
         L = S @ beta.T @ np.linalg.inv(Ezz)
         psi = np.maximum(np.diag(S - L @ beta @ S), 1e-6)
@@ -124,14 +124,12 @@ def run_demo(seed=7):
     out["fa_loading_weight_on_6_noisy_genes"] = _r(np.sum(L_fa[noisy] ** 2) / np.sum(L_fa ** 2), 3)
     out["true_loading_weight_on_6_noisy_genes"] = _r(np.sum(L[noisy] ** 2) / np.sum(L ** 2), 3)
 
-    # equal noise: all three agree
     Xi, Li, _ = make_fa_data(np.random.default_rng(seed + 1), isotropic=True)
     out["isotropic_max_angle_to_true_loading_subspace_deg"] = {
         "factor_analysis": _r(max_principal_angle(factor_analysis(Xi, 3)[0], Li), 2),
         "pca": _r(max_principal_angle(pca_loadings(Xi, 3)[0], Li), 2),
         "ppca": _r(max_principal_angle(ppca(Xi, 3)[0], Li), 2)}
 
-    # rescale genes (a change of units, e.g. standardising each gene): FA is equivariant, PCA is not
     D = np.exp(np.random.default_rng(seed + 2).uniform(-1.5, 1.5, X.shape[1]))
     L_fa2, psi_fa2 = factor_analysis(X * D, 3)
     U_pca2, _ = pca_loadings(X * D, 3)

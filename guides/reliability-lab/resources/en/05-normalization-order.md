@@ -6,8 +6,6 @@ Mixing raw counts and then normalizing differs from normalizing each endpoint an
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 05 --seed 7
 ```

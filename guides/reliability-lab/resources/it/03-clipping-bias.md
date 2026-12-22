@@ -6,8 +6,6 @@ Spostare tutti i valori e troncare quelli negativi non sposta esattamente la med
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 03 --seed 7
 ```

@@ -153,7 +153,7 @@ def run_demo(seed=7):
                          "dominant_k": _r(ks, 4), "wavelength": _r(2 * np.pi / ks, 3),
                          "wavelength_ratio_simulated_to_linear": _r(kf / ks, 3)}
 
-    Dv_low = 4.0                               # below the Turing threshold
+    Dv_low = 4.0
     Jl = jacobian(a, b)
     ul, _ = simulate(a, b, Du, Dv_low, L, n, T_END, dt, rng)
     out["no_pattern_when_Dv_too_small"] = {"Dv": Dv_low,

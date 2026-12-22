@@ -30,9 +30,9 @@ class TestLeiden(unittest.TestCase):
         for seed in range(5):
             lab = lab0.copy()
             tool.local_moving(A, lab, 1.0, np.random.default_rng(seed))
-            self.assertEqual(lab[10], 1)                               # bridge left for D
+            self.assertEqual(lab[10], 1)
             bad = tool.disconnected_communities(A, lab)
-            self.assertEqual(bad, [(0, 2)])                            # X and Y share label 0
+            self.assertEqual(bad, [(0, 2)])
 
     def test_refinement_is_connected_and_nested(self):
         A, lab0 = tool.bridge_graph()
@@ -43,7 +43,7 @@ class TestLeiden(unittest.TestCase):
             self.assertEqual(tool.disconnected_communities(A, sub), [])
             for s in np.unique(sub):
                 self.assertEqual(len(np.unique(lab[sub == s])), 1)
-            self.assertGreater(sub.max() + 1, lab.max() + 1)           # X and Y now separate
+            self.assertGreater(sub.max() + 1, lab.max() + 1)
 
     def test_leiden_communities_always_connected(self):
         for seed in range(8):

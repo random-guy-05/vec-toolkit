@@ -46,7 +46,7 @@ def diffusion_map(X, eps, alpha=1.0, n_comp=3, t=1.0):
     order = np.argsort(w)[::-1][:n_comp + 1]
     w, V = w[order], V[:, order]
     psi = V / np.sqrt(d)[:, None]
-    psi = psi / np.sqrt((psi ** 2).mean(0))          # unit RMS
+    psi = psi / np.sqrt((psi ** 2).mean(0))
     return psi[:, 1:] * (w[1:] ** t), w
 
 
@@ -91,7 +91,6 @@ def run_demo(seed=7):
     rng = np.random.default_rng(seed)
     X, t = make_uneven_curve(rng)
     L = t.max()
-    # cos(pi t / L) is the first nontrivial Neumann eigenfunction of the Laplace-Beltrami operator on [0, L]
     eps = 0.02
     out = {"item": "025-diffusion-maps-density-normalised", "seed": seed, "n_cells": len(X),
            "sampling": "density along the curve proportional to exp(-5 t / L)",

@@ -28,7 +28,7 @@ class TestSummationOrder(unittest.TestCase):
         ref = tool.exact_sum(x)
         for _ in range(5):
             self.assertEqual(tool.exact_sum(x[rng.permutation(x.size)]), ref)
-        self.assertEqual(tool.exact_sum([1e16, 1.0, -1e16]), 1.0)  # naive left-to-right gives 0.0
+        self.assertEqual(tool.exact_sum([1e16, 1.0, -1e16]), 1.0)
         self.assertEqual((1e16 + 1.0) - 1e16, 0.0)
 
     def test_order_changes_float32_result_somewhere(self):

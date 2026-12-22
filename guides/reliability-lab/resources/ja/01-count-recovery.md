@@ -6,8 +6,6 @@ CP10K は行の総数を取り除きます。正のカウントに共通の整�
 
 ## 実験を実行する
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 01 --seed 7
 ```

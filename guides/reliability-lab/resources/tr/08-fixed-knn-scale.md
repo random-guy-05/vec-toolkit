@@ -6,8 +6,6 @@ En yakın k komşu bir yarıçap değil hücre sayısı belirler. Aynı bölgede
 
 ## Örneği çalıştırın
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 08 --seed 7
 ```

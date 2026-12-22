@@ -55,10 +55,9 @@ def run(seed=7, n=5000, k=1000):
     rng = np.random.default_rng(seed)
     ids = [f"cell_{int(x):08d}" for x in rng.choice(10 ** 8, n, replace=False)]
     labels = rng.choice(4, n, p=[.5, .3, .15, .05])
-    perm = np.argsort(labels, kind="stable")          # e.g. rows re-sorted by cell type
+    perm = np.argsort(labels, kind="stable")
     ids_b = [ids[i] for i in perm]
     salt = f"seed{seed}"
-    # position-based random choice with the same seed in both orders
     r_a = _sel(ids, np.random.default_rng(seed).choice(n, k, replace=False))
     r_b = _sel(ids_b, np.random.default_rng(seed).choice(n, k, replace=False))
     h_a = _sel(ids, hash_top_k(ids, k, salt))

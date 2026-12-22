@@ -14,9 +14,9 @@ class TestDowncast(unittest.TestCase):
     def test_closed_form_float16_facts(self):
         self.assertEqual(float(np.spacing(np.float16(2048))), 2.0)
         r = T.downcast_report(np.array([2049.0, 2050.0, 65519.0, 65520.0, 1e5, 1e-8]), np.float16)
-        self.assertEqual(r["overflow_to_inf"], 2)          # 65520 rounds to inf, as does 1e5
+        self.assertEqual(r["overflow_to_inf"], 2)
         self.assertEqual(r["flush_to_zero"], 1)
-        self.assertEqual(r["integers_no_longer_exact"], 2)  # 2049 and 65519 are not representable
+        self.assertEqual(r["integers_no_longer_exact"], 2)
         self.assertEqual(r["exact_integer_limit"], 2048)
 
     def test_float32_relative_error_bound(self):

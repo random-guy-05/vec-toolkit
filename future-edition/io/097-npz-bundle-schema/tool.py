@@ -124,7 +124,6 @@ def run(seed=7):
         res["roundtrip"] = {"issues": iss, "exact": all(np.array_equal(got[k], arr[k]) for k in arr),
                             "meta": schema["meta"], "file_bytes": os.path.getsize(p),
                             "raw_bytes": int(sum(a.nbytes for a in arr.values()))}
-        # tamper: change one value but keep the old schema
         with np.load(p, allow_pickle=False) as z:
             blob = z[SCHEMA_KEY]; t = {k: z[k] for k in z.files if k != SCHEMA_KEY}
         t["X"] = t["X"].copy(); t["X"][int(rng.integers(500)), int(rng.integers(40))] += 1

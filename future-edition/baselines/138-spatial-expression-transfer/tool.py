@@ -66,7 +66,7 @@ def scenario(seed, growth=0.25, t0=1.0, t1=2.0, n_ref=1500, n_tgt=1000, ks=(1, 1
     tp, tl, tX = ds.sample_spatial(w, t1, n_tgt, rng)
     ap = tp[:, 0] / (2 * np.exp(w.growth * t1))
     t_mean = ds.type_means(w, t1)[tl] + w.grad[None, :] * ap[:, None]
-    shift = ds.type_means(w, t1) - ds.type_means(w, t0)  # e.g. from a scRNA type-mean trend
+    shift = ds.type_means(w, t1) - ds.type_means(w, t0)
     res = {}
     for k in ks:
         res[f"rms_k{k}"] = evaluate(*knn_transfer(rp, rl, rX, tp, k, "rms", w.K), tl, tX, t_mean)

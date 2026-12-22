@@ -28,7 +28,6 @@ class TestGP(unittest.TestCase):
     def test_replicates_shrink_variance(self):
         _, v1 = tool.posterior(np.array([0.0]), np.array([0.0]), np.array([0.0]), 1.0, 1.0, 0.5)
         _, v4 = tool.posterior(np.zeros(4), np.zeros(4), np.array([0.0]), 1.0, 1.0, 0.5)
-        # closed form for repeated observations at one point: 1 / (1/sf^2 + n/sn^2)
         self.assertAlmostEqual(v1[0], 1 / (1 + 1 / 0.25), places=6)
         self.assertAlmostEqual(v4[0], 1 / (1 + 4 / 0.25), places=6)
 
@@ -42,7 +41,7 @@ class TestGP(unittest.TestCase):
         between = np.mean([r["cover_between_stages"] for r in rs])
         beyond = np.mean([r["cover_extrapolation"] for r in rs])
         self.assertGreater(between, 0.85)
-        self.assertLess(beyond, between - 0.1)       # extrapolation intervals are too narrow
+        self.assertLess(beyond, between - 0.1)
         self.assertGreater(beyond, 0.4)
 
     def test_uncertainty_larger_when_extrapolating(self):

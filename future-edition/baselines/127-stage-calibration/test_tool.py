@@ -22,7 +22,6 @@ class TestStageCalibration(unittest.TestCase):
             self.assertGreater(r["spearman_vs_truth"]["calibrated"], r["spearman_vs_truth"]["labels"])
             self.assertLess(r["time_rmse_vs_truth"]["calibrated"], r["time_rmse_vs_truth"]["labels"])
             self.assertGreater(r["within_label_group_spearman"]["calibrated"], 0.5)
-            # placement precision is better than the absolute gauge
             self.assertLessEqual(r["time_rmse_vs_truth"]["calibrated_after_best_affine_map"],
                                  r["time_rmse_vs_truth"]["calibrated"] + 1e-9)
 
@@ -51,7 +50,6 @@ class TestStageCalibration(unittest.TestCase):
         self.assertLess(np.mean(cal_err), np.mean(lab_err))
 
     def test_absolute_extrapolation_not_improved(self):
-        # the time axis is anchored only by the noisy labels, so trajectory extrapolation is about equal
         for s in SEEDS:
             e = tool.run(s)["target"]["trajectory_extrap_rmse"]
             self.assertLess(abs(e["fit_on_labels"] - e["fit_on_calibrated"]),

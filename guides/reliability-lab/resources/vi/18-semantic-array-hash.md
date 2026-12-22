@@ -6,8 +6,6 @@ Ma trận cùng giá trị có thể có thứ tự bộ nhớ khác. Kiểu c�
 
 ## Chạy ví dụ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 18 --seed 7
 ```

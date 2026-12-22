@@ -6,8 +6,6 @@ CP10K loại bỏ tổng mỗi hàng. Nếu các số đếm dương có thừa 
 
 ## Chạy ví dụ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 01 --seed 7
 ```

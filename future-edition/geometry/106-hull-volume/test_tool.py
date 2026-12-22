@@ -43,7 +43,7 @@ class TestHullVolume(unittest.TestCase):
             self.assertLess(dist.max(), 1e-7)
             edges = Counter((a, b) for f in F for a, b in ((f[0], f[1]), (f[1], f[2]), (f[2], f[0])))
             self.assertTrue(all(c == 1 and edges[(b, a)] == 1 for (a, b), c in edges.items()))
-            self.assertEqual(len(F), 2 * len(verts) - 4)  # Euler, triangulated sphere
+            self.assertEqual(len(F), 2 * len(verts) - 4)
             Q = P @ _rot(rng).T + rng.normal(0, 50, 3)
             F2, _ = tool.convex_hull(Q)
             self.assertAlmostEqual(tool.hull_volume(Q, F2) / tool.hull_volume(P, F), 1.0, places=9)

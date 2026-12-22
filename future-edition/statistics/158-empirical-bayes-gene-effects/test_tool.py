@@ -40,7 +40,7 @@ class TestEB(unittest.TestCase):
         b = rng.normal(0, s)
         nb, tau2 = tool.normal_eb(b, s)
         self.assertLess(tau2, 0.005)
-        self.assertGreater(tool.mixture_eb(b, s)["weights"][:3].sum(), 0.9)  # sd <= 0.1 is indistinguishable from 0 at s = 0.2
+        self.assertGreater(tool.mixture_eb(b, s)["weights"][:3].sum(), 0.9)
         self.assertLess(np.abs(tool.mixture_eb(b, s)["posterior_mean"]).max(), 0.1)
 
 

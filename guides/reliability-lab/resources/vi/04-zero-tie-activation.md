@@ -6,8 +6,6 @@ Biến đổi phân vị phải chọn số không nào được kích hoạt. C
 
 ## Chạy ví dụ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 04 --seed 7
 ```

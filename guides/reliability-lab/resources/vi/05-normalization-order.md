@@ -6,8 +6,6 @@ Trộn số đếm rồi chuẩn hóa khác với lấy trung bình biểu hiệ
 
 ## Chạy ví dụ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 05 --seed 7
 ```

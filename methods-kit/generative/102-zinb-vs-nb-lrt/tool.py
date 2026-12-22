@@ -160,7 +160,6 @@ def lrt_zinb_vs_nb(x, s=None):
     nb = nb_fit(x, s)
     zi = zinb_fit(x, s)
     stat = max(0.0, 2.0 * (zi["loglik"] - nb["loglik"]))
-    # P(chi2_1 > stat) = erfc(sqrt(stat / 2)); half of it by the boundary mixture
     p = 0.5 * math.erfc(math.sqrt(stat / 2.0)) if stat > 0 else 1.0
     return {"nb": nb, "zinb": zi, "lrt": stat, "p": p}
 
@@ -171,18 +170,15 @@ def run_demo(seed):
     s = np.exp(rng.normal(0.0, 0.3, n))
     s /= s.mean()
     out = {}
-    # low-mean, over-dispersed NB gene: lots of zeros, no inflation
     x = simulate_zinb(rng, n, 0.5, 0.3, 0.0, s)
     r = lrt_zinb_vs_nb(x, s)
     out["zero_rich_nb_gene"] = {"observed_zero_fraction": round(float((x == 0).mean()), 3),
                                 "nb_expected_zero_fraction": round(float(np.exp(nb_logpmf(0.0, s * r["nb"]["m"], r["nb"]["theta"])).mean()), 3),
                                 "fitted_pi": round(r["zinb"]["pi"], 3), "lrt": round(r["lrt"], 3), "p": round(r["p"], 3)}
-    # a gene with a planted 30% inflation
     x = simulate_zinb(rng, n, 4.0, 3.0, 0.3, s)
     r = lrt_zinb_vs_nb(x, s)
     out["inflated_gene"] = {"true_pi": 0.3, "observed_zero_fraction": round(float((x == 0).mean()), 3),
                             "fitted_pi": round(r["zinb"]["pi"], 3), "lrt": round(r["lrt"], 2), "p": float("%.3g" % r["p"])}
-    # calibration over many null genes and power over inflated genes
     null_p = [lrt_zinb_vs_nb(simulate_zinb(rng, n, 1.0, 1.0, 0.0, s), s)["p"] for _ in range(60)]
     alt_p = [lrt_zinb_vs_nb(simulate_zinb(rng, n, 3.0, 2.0, 0.15, s), s)["p"] for _ in range(20)]
     out["calibration"] = {"null_genes": 60, "fraction_p_below_0.05": round(float(np.mean(np.array(null_p) < 0.05)), 3),

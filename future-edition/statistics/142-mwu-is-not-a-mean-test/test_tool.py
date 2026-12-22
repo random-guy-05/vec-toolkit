@@ -24,14 +24,11 @@ class TestMWUvsMean(unittest.TestCase):
             x, y, lab = tool.simulate_panel(rng, n=400, genes_per_class=25)
             r = tool.de_calls(x, y)
             shape, outl, null, shift = (lab == c for c in ("shape", "outlier", "null", "shift"))
-            # shape change: ranks move, means do not
             self.assertGreater(r["mwu_bh"][shape].mean(), 0.9)
             self.assertLess(r["combined"][shape].mean(), 0.1)
             self.assertLess(abs(r["delta"][shape].mean()), 0.05)
-            # outlier-driven mean: delta passes, ranks mostly do not
             self.assertGreater(r["delta_only"][outl].mean(), 0.7)
             self.assertLess(r["mwu_bh"][outl].mean(), 0.5)
-            # pure shift: both
             self.assertGreater(r["combined"][shift].mean(), 0.95)
             self.assertLess(r["combined"][null].mean(), 0.05)
 

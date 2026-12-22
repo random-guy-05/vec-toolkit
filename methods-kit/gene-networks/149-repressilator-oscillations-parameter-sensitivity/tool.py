@@ -111,7 +111,7 @@ def peak_phases(alpha, n, t_end=300.0, dt=0.05):
     t, tr = rk4(x0, alpha, n, t_end, dt)
     _, T = measure(alpha, n, t_end, dt)
     h = len(t) // 2
-    seg = tr[h:h + int(round(T / dt))]            # exactly one period
+    seg = tr[h:h + int(round(T / dt))]
     pk = np.argmax(seg, axis=0)
     return [((pk[i] - pk[0]) * dt / T) % 1.0 for i in (1, 2)]
 

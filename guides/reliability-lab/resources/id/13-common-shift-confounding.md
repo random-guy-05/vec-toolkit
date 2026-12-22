@@ -6,8 +6,6 @@ Median antartipe memisahkan komponen bersama dan sisa khusus tipe. Menyebut komp
 
 ## Jalankan contoh
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 13 --seed 7
 ```

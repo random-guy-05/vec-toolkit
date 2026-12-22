@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "vec-slim"
 version = "1.0.0"
 description = "Scorer-aware H5AD slimming for Virtual Embryo Challenge submission files."
-readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 dependencies = [

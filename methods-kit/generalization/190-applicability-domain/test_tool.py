@@ -42,7 +42,6 @@ class TestApplicabilityDomain(unittest.TestCase):
         for seed in range(5):
             rng, X, ad = _setup(seed)
             ad.fit(X)
-            # flip every second gene: inside every range, against the training correlation
             Z = tool.make_correlated(rng, 1000, 6)
             Z[:, 1::2] *= -1
             Z = np.clip(Z, ad.lo + 1e-6, ad.hi - 1e-6)

@@ -6,8 +6,6 @@ Misturar contagens e depois normalizar difere de misturar expressões logarítmi
 
 ## Executar
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 05 --seed 7
 ```

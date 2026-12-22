@@ -6,8 +6,6 @@
 
 ## 运行示例
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 09 --seed 7
 ```

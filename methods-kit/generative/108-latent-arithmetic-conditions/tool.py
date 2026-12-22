@@ -118,19 +118,16 @@ def evaluate(rng, interaction):
     """Hold out treated cells of cell type 1 and predict them from control cells of type 1."""
     x, ctype, cond, _ = simulate(rng, interaction=interaction)
     ae = AE(x.shape[1], 3, 16, rng)
-    train_mask = ~((ctype == 1) & (cond == 1))                       # treated type-1 cells are held out
+    train_mask = ~((ctype == 1) & (cond == 1))
     ae.train(x[train_mask])
     z = ae.encode(x)
     ctrl_target = (ctype == 1) & (cond == 0)
     truth = x[(ctype == 1) & (cond == 1)]
-    # global delta, from all cell types seen treated (here: only type 0)
     delta_global = z[(ctype == 0) & (cond == 1)].mean(0) - z[(ctype == 0) & (cond == 0)].mean(0)
     pred_global = ae.decode(z[ctrl_target] + delta_global)
-    # oracle: the type-specific delta, which needs treated type-1 cells and so is not available in practice
     delta_oracle = z[(ctype == 1) & (cond == 1)].mean(0) - z[ctrl_target].mean(0)
     pred_oracle = ae.decode(z[ctrl_target] + delta_oracle)
-    recon_only = ae.decode(z[ctrl_target])                                 # no shift at all
-    # compare mean profiles (the thing a condition effect changes)
+    recon_only = ae.decode(z[ctrl_target])
     t_mean = truth.mean(0)
     return {"no_shift_error": mse(recon_only.mean(0), t_mean),
             "latent_arithmetic_error": mse(pred_global.mean(0), t_mean),

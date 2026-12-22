@@ -38,7 +38,7 @@ class TestConsensusOccupancy(unittest.TestCase):
             for q in (1 / 6, 2 / 6, 0.5, 4 / 6, 5 / 6, 1.0):
                 m = tool.consensus_mask(freq, q)
                 if prev is not None:
-                    self.assertFalse(np.any(m & ~prev))  # higher q -> subset
+                    self.assertFalse(np.any(m & ~prev))
                 prev = m
             union, inter = tool.consensus_mask(freq, 1 / 6), tool.consensus_mask(freq, 1.0)
             for c in clouds:
@@ -65,7 +65,7 @@ class TestConsensusOccupancy(unittest.TestCase):
                 self.assertGreater(res["half_voxel_rule"]["dice_vs_true_shape"], best - 0.03)
                 for r in fixed_ok_both:
                     fixed_ok_both[r] &= res[r]["dice_vs_true_shape"] > best - 0.05
-            self.assertFalse(any(fixed_ok_both.values()))  # no fixed q works at both sizes
+            self.assertFalse(any(fixed_ok_both.values()))
 
     def test_threshold_levels(self):
         V = 4 / 3 * np.pi * AXES.prod()

@@ -41,7 +41,6 @@ class TestGPA(unittest.TestCase):
             self.assertLess(tool.procrustes_distance(a, b), 1e-6)
 
     def test_mirror_is_not_removed(self):
-        # proper rotations only: a reflected specimen keeps a large distance
         rng = np.random.default_rng(1)
         M = tool.base_shape(rng)
         self.assertGreater(tool.procrustes_distance(M * np.array([1, 1, -1.0]), M), 0.1)
@@ -57,7 +56,7 @@ class TestGPA(unittest.TestCase):
     def test_naive_mean_shrinkage_law(self):
         rng = np.random.default_rng(2)
         M = tool.base_shape(rng)
-        for deg in (10, 30, 60, 90):   # at 120 deg the mean is ~0 and |noise| dominates
+        for deg in (10, 30, 60, 90):
             th = np.radians(deg)
             ratios = []
             for _ in range(3):

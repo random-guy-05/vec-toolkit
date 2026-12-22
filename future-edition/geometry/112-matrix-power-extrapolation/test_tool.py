@@ -44,15 +44,15 @@ class TestMatrixPower(unittest.TestCase):
         self.assertTrue(np.allclose(tool.matrix_power(R, 2.5)[0], _rodrigues([1, 2, 3], 2.25), atol=1e-9))
         refl = np.diag([1.0, 1.0, -1.0])
         self.assertFalse(tool.matrix_power(refl, 0.5)[1])
-        self.assertFalse(tool.matrix_power(_rodrigues([0, 0, 1], np.pi), 0.5)[1])  # half turn
+        self.assertFalse(tool.matrix_power(_rodrigues([0, 0, 1], np.pi), 0.5)[1])
         with self.assertRaises(ValueError):
             tool.polar_power(refl, 0.5)
 
     def test_polar_equals_matrix_power_when_commuting(self):
-        A = _rodrigues([0, 0, 1], 0.6) @ np.diag([1.3, 1.3, 0.8])  # rotation about z, z-symmetric stretch
+        A = _rodrigues([0, 0, 1], 0.6) @ np.diag([1.3, 1.3, 0.8])
         for h in (0.5, 2.0, 3.0):
             self.assertTrue(np.allclose(tool.polar_power(A, h), tool.matrix_power(A, h)[0], atol=1e-9))
-        B = _rodrigues([1, 0, 0], 0.6) @ np.diag([1.3, 1.0, 0.8])  # does not commute
+        B = _rodrigues([1, 0, 0], 0.6) @ np.diag([1.3, 1.0, 0.8])
         self.assertFalse(np.allclose(tool.polar_power(B, 2.0), tool.matrix_power(B, 2.0)[0], atol=1e-3))
 
     def test_straight_line_inflation_closed_form(self):

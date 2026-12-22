@@ -28,7 +28,7 @@ def recover_block(X, s, b=10.0):
 def attack(t, n_metrics, k, rng, mode, b=10.0):
     p = t.size
     X = rng.normal(size=(k, p))
-    S = np.array([metric_scores(x, t, n_metrics, b=b) for x in X])     # (k, M)
+    S = np.array([metric_scores(x, t, n_metrics, b=b) for x in X])
     if mode == "per_metric":
         q = p // n_metrics
         return np.concatenate([recover_block(X[:, j * q:(j + 1) * q], S[:, j], b) for j in range(n_metrics)])

@@ -6,8 +6,6 @@ Segmentation or allocation may produce fractional counts. Converting them to int
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 02 --seed 7
 ```

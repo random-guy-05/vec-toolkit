@@ -40,7 +40,6 @@ class TestEnsembles(unittest.TestCase):
         far = self.rbf["far_outside"]
         self.assertLess(far["coverage_1.96_spread"], 0.4)
         self.assertLess(far["mean_spread"], 0.5 * far["mean_abs_error"])
-        # the polynomial ensemble's spread is the same size as its error, the RBF one is not
         pf = self.poly["far_outside"]
         self.assertGreater(pf["mean_spread"], 0.8 * pf["mean_abs_error"])
 
@@ -53,8 +52,8 @@ class TestEnsembles(unittest.TestCase):
     def test_coverage_under_shift_depends_on_the_family(self):
         k = "coverage_spread_plus_noise"
         self.assertGreater(self.rbf["inside_range"][k], 0.9)
-        self.assertLess(self.rbf["far_outside"][k], 0.5)             # collapses under shift
-        self.assertGreater(self.poly["far_outside"][k], 0.9)         # wide, so it keeps covering
+        self.assertLess(self.rbf["far_outside"][k], 0.5)
+        self.assertGreater(self.poly["far_outside"][k], 0.9)
 
     def test_spread_and_error_correlate_across_regions_for_polynomial(self):
         e = [v["mean_abs_error"] for v in self.poly.values()]

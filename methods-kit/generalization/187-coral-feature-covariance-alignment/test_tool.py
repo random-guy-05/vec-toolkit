@@ -21,7 +21,6 @@ class TestCoral(unittest.TestCase):
             self.assertTrue(np.allclose(Xa.mean(0), Xt.mean(0), atol=1e-9))
 
     def test_regularised_form_is_exact_up_to_reg(self):
-        # with reg, cov(aligned) = Cs^-1/2 Ct Cs^-1/2 style product: check the stated map
         rng = np.random.default_rng(0)
         Xs, Xt = rng.normal(size=(300, 4)), rng.normal(size=(300, 4)) * 2
         Xa, A = tool.coral(Xs, Xt, reg=1.0)

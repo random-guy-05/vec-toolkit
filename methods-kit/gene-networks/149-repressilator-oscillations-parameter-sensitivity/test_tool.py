@@ -46,13 +46,11 @@ class TestRepressilator(unittest.TestCase):
             self.assertIsNotNone(per)
 
     def test_hill_coefficient_two_never_oscillates(self):
-        # With n = 2 the loop gain stays below 2, so the complex pair keeps a negative real part
-        # (it approaches 0 as alpha grows, so the decay is slow but always present).
         for alpha in (2.0, 10.0, 80.0):
             self.assertLess(max(tool.eigenvalues_symmetric(alpha, 2.0).real), 0.0)
             x_star = tool.symmetric_fixed_point(alpha, 2.0)
             amp = tool.measure(alpha, 2.0, t_end=300.0)[0]
-            self.assertLess(amp, 0.01 * 0.2 * x_star)   # far below the initial 20% kick
+            self.assertLess(amp, 0.01 * 0.2 * x_star)
 
     def test_period_near_onset_matches_linear_theory(self):
         n = 3.0

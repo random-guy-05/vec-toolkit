@@ -6,8 +6,6 @@ Uma divisão aleatória pode colocar células do mesmo embrião em treino e test
 
 ## Executar
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 15 --seed 7
 ```

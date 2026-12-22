@@ -6,8 +6,6 @@ Deux matrices de mêmes valeurs peuvent avoir des dispositions mémoire différe
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 18 --seed 7
 ```

@@ -92,7 +92,7 @@ def oriented_frame(X, method="skew", markers=None, z_min=3.0):
     F[:, 0] *= s[0] if s[0] != 0 else 1
     F[:, 1] *= s[1] if s[1] != 0 else 1
     F[:, 2] = np.cross(F[:, 0], F[:, 1])
-    z = np.abs(z)  # evidence for the chosen orientation (after flipping)
+    z = np.abs(z)
     amb = bool(min(z[0], z[1]) < z_min)
     return F, z[:2], amb
 
@@ -129,7 +129,7 @@ def success_rates(rng, asym, n=1500, trials=40, tol_deg=20.0):
         X, ap, dv = egg_embryo(rng, n, asym)
         R = random_rotation(rng)
         Y = X @ R.T + rng.normal(0, 50, 3)
-        F_true = R  # columns: world images of x, y, z
+        F_true = R
         for m in res:
             F, _, a = oriented_frame(Y, m, (ap, dv))
             res[m] += frame_error_deg(F, F_true) < tol_deg

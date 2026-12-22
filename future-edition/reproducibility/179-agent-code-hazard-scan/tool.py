@@ -185,7 +185,6 @@ def demo(seed: int = 7) -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         root = pathlib.Path(tmp)
         (root / "agent").mkdir()
-        # the seed only permutes the file names; the findings must not depend on it
         names = [f"step_{i}.py" for i in rng.permutation(3)]
         (root / "agent" / names[0]).write_text(HAZARDOUS)
         (root / "agent" / names[1]).write_text(SAFE)

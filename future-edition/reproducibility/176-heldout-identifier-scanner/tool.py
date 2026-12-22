@@ -34,7 +34,6 @@ def variant_regex(identifier: str) -> re.Pattern:
     parts = []
     for a, b in zip(tokens, tokens[1:]):
         parts.append(re.escape(a))
-        # decimal point may be written as 'p' (E8p25) when it sits between two numbers
         parts.append(r"(?:[._\-\s]|p)?" if (a.isdigit() and b.isdigit()) else SEP)
     parts.append(re.escape(tokens[-1]))
     return re.compile(r"(?<![A-Za-z0-9])" + "".join(parts) + r"(?![A-Za-z0-9])", re.I)

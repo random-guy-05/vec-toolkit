@@ -28,7 +28,6 @@ class TestFactorAnalysis(unittest.TestCase):
         self.assertAlmostEqual(tool.gaussian_loglik(X.T @ X / len(X), C, len(X)), direct, places=6)
 
     def test_ppca_closed_form_is_a_stationary_point_of_the_likelihood(self):
-        # Tipping & Bishop: the ML sigma^2 is the mean discarded eigenvalue; perturbing it lowers the likelihood
         for seed in range(3):
             X, _, _ = tool.make_fa_data(np.random.default_rng(seed), isotropic=True)
             L, s2 = tool.ppca(X, 3)

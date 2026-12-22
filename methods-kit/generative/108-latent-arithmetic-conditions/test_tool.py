@@ -39,9 +39,7 @@ class TestLatentArithmetic(unittest.TestCase):
     def test_interaction_breaks_global_delta(self):
         for seed in range(3):
             r = tool.evaluate(np.random.default_rng(seed), interaction=True)
-            # a global shift moves the held-out type the wrong way: worse than doing nothing
             self.assertGreater(r["latent_arithmetic_error"], 2.0 * r["no_shift_error"])
-            # a type-specific shift fixes most of it (not all: the decoder never saw this region)
             self.assertLess(r["oracle_type_specific_error"], 0.9 * r["no_shift_error"])
             self.assertLess(3.0 * r["oracle_type_specific_error"], r["latent_arithmetic_error"])
 

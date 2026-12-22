@@ -22,7 +22,6 @@ class TestDesync(unittest.TestCase):
             for k in ("rows_shuffled", "off_by_one_random_row_order"):
                 self.assertAlmostEqual(r[k]["ratio"], 1.0, delta=0.03)
                 self.assertEqual(r[k]["verdict"], "no_detectable_alignment")
-            # documented blind spot: rows sorted along an axis hide an off-by-one shift
             self.assertEqual(r["off_by_one_rows_sorted_by_x"]["verdict"], "spatially_coherent")
 
     def test_ratio_is_one_for_unstructured_data(self):

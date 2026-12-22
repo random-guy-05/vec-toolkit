@@ -43,7 +43,7 @@ def _cell_step(x, offset, a, U, V, lam):
     """Newton direction for all U_i at once (batched K x K solves)."""
     eta = np.clip(offset[:, None] + a[None, :] + U @ V.T, -30, 30)
     mu = np.exp(eta)
-    grad = (x - mu) @ V - lam * U                                    # (n, K)
+    grad = (x - mu) @ V - lam * U
     H = np.einsum("jk,ij,jl->ikl", V, mu, V) + lam * np.eye(V.shape[1])
     return np.linalg.solve(H, grad[:, :, None])[:, :, 0], grad
 
@@ -52,8 +52,8 @@ def _gene_step(x, offset, a, U, V, lam):
     """Newton direction for all (a_j, V_j) at once."""
     eta = np.clip(offset[:, None] + a[None, :] + U @ V.T, -30, 30)
     mu = np.exp(eta)
-    D = np.hstack([np.ones((U.shape[0], 1)), U])                      # (n, 1 + K)
-    P = np.hstack([a[:, None], V])                                    # (g, 1 + K)
+    D = np.hstack([np.ones((U.shape[0], 1)), U])
+    P = np.hstack([a[:, None], V])
     grad = (x - mu).T @ D
     grad[:, 1:] -= lam * V
     pen = lam * np.eye(D.shape[1])
@@ -99,7 +99,6 @@ def glmpca_fit(x, k=2, size=None, lam=0.01, iters=100, tol=1e-6, seed=0):
         trace.append(objective(x, offset, a, U, V, lam))
         if abs(trace[-1] - before) < tol * (1 + abs(before)):
             break
-    # orthogonalise the product: U V^T = F L^T with F columns uncorrelated and ordered by size
     Uc = U - U.mean(0)
     uu, ss, vv = np.linalg.svd(Uc @ V.T, full_matrices=False)
     return {"factors": uu[:, :k] * ss[:k], "loadings": vv[:k].T, "a": a, "U": U, "V": V,

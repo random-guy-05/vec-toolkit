@@ -12,7 +12,6 @@ import math
 
 import numpy as np
 
-# value stored in the file = value_in_µm * factor
 UNITS = {"um": 1.0, "mm": 1e-3, "m": 1e-6, "nm": 1e3, "0.1um_px": 10.0}
 
 
@@ -23,8 +22,8 @@ def nn_distances(C, max_n=3000, rng=0):
     out = np.empty(len(q))
     for s in range(0, len(q), 256):
         b = q[s:s + 256]
-        d = ((b[:, None, :] - C[None, :, :]) ** 2).sum(-1)    # direct differences: no cancellation
-        d[d == 0] = np.inf                                      # skip self (and exact duplicates)
+        d = ((b[:, None, :] - C[None, :, :]) ** 2).sum(-1)
+        d[d == 0] = np.inf
         out[s:s + 256] = np.sqrt(d.min(1))
     return out[np.isfinite(out)]
 

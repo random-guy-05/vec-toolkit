@@ -19,7 +19,7 @@ def sqdist(a, b):
 
 def knn_radii(x, k):
     d = sqdist(x, x)
-    return np.sqrt(np.sort(d, 1)[:, k])  # column 0 is the point itself
+    return np.sqrt(np.sort(d, 1)[:, k])
 
 
 def coverage(support, queries, k):

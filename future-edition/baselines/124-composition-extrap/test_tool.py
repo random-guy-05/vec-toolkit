@@ -30,7 +30,6 @@ class TestCompositionExtrap(unittest.TestCase):
                 self.assertGreater(sc["by_target"][-1]["raw_linear_share_reps_with_negative"], 0.5)
 
     def test_ml_score_equations(self):
-        # at the ML fit, expected counts match observed counts in total and t-weighted, per type
         for s in SEEDS:
             w = ds.make_world(s, n_types=6, comp_slope_sd=0.6)
             st = np.arange(5.0)
@@ -69,9 +68,7 @@ class TestCompositionExtrap(unittest.TestCase):
                 total += 1
                 ml.append(e["multinomial_logit_ml"]); lr.append(e["logratio_linear_pseudo0.5"])
             r = sc["by_target"][0]["rarest_type"]["mean_predicted"]
-            # the pseudocount pulls the rarest type up
             self.assertGreater(r["logratio_linear_pseudo0.5"], r["multinomial_logit_ml"])
-        # not in every world (a hard world at 40 cells can flip it), but in most and on average
         self.assertGreaterEqual(wins, 0.7 * total)
         self.assertLess(np.mean(ml), np.mean(lr))
 

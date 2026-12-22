@@ -19,9 +19,9 @@ class TestLadder(unittest.TestCase):
     def test_release_rule(self):
         b = tool.Ladder(0.01)
         self.assertAlmostEqual(b.release(0.553), 0.55)
-        self.assertAlmostEqual(b.release(0.556), 0.55)     # not > best + eta
+        self.assertAlmostEqual(b.release(0.556), 0.55)
         self.assertAlmostEqual(b.release(0.571), 0.57)
-        self.assertAlmostEqual(b.release(0.40), 0.57)      # never goes down
+        self.assertAlmostEqual(b.release(0.40), 0.57)
 
     def test_honest_tracked(self):
         for s in range(3):

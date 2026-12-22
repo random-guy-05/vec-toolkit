@@ -25,7 +25,6 @@ class TestFastICA(unittest.TestCase):
         self.assertTrue(np.allclose(W @ W.T, np.eye(4), atol=1e-8))
 
     def test_noiseless_two_source_mixture_is_unmixed_exactly(self):
-        # closed form: with two independent sources and no noise, the unmixed outputs equal the sources
         for seed in range(3):
             rng = np.random.default_rng(seed)
             S = np.column_stack([rng.laplace(size=5000), rng.uniform(-1, 1, 5000)])
@@ -52,7 +51,6 @@ class TestFastICA(unittest.TestCase):
         self.assertTrue(np.all(np.sum(S_ica ** 3, axis=0) > 0))
 
     def test_equivariant_to_invertible_mixing_of_cells(self):
-        # whitening absorbs any invertible linear map of the cell columns: the programmes do not change
         for seed in range(3):
             rng = np.random.default_rng(seed)
             X, S, _, _ = tool.make_programmes(rng, n_genes=1500, n_cells=8, noise=0.0)

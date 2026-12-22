@@ -36,7 +36,7 @@ class TestAutoencoder(unittest.TestCase):
             rng = np.random.default_rng(seed)
             x = rng.normal(size=(20, 6))
             ae = tool.Autoencoder(6, 2, 5, rng)
-            for p in ae.params:                       # make biases non-zero too
+            for p in ae.params:
                 p += 0.1 * rng.normal(size=p.shape)
             loss, grads = ae.loss_and_grads(x)
             f = lambda params: ae.loss_and_grads(x, params)[0]
@@ -58,7 +58,6 @@ class TestAutoencoder(unittest.TestCase):
             hist = tool.train(ae, x, epochs=1200)
             wins += hist[-1] < 0.5 * tool.pca_reconstruction_loss(x, 1)
         self.assertGreaterEqual(wins, 2)
-        # exactly linear rank-1 data: PCA is already perfect, so the autoencoder cannot do much better
         rng = np.random.default_rng(9)
         x = np.outer(rng.normal(size=200), rng.normal(size=8)) + 0.05 * rng.normal(size=(200, 8))
         self.assertLess(tool.pca_reconstruction_loss(x, 1), 0.02)

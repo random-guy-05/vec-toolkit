@@ -6,8 +6,6 @@ Interpoler le rayon ou son logarithme reproduit les mêmes extrémités, mais pa
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 11 --seed 7
 ```

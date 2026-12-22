@@ -126,7 +126,6 @@ def run_demo(seed=7):
     sp = module_score(X, sig_p, rng)
     sa = module_score(X, sig_a, rng)
     b, d, g = rates_from_scores(sp, sa)
-    # a null signature of highly expressed genes with no biology behind it
     null = rng.choice(np.argsort(X.mean(0))[-250:], 30, replace=False)
     raw_null = X[:, null].mean(1) - X.mean()
     ctrl_null = module_score(X, null, rng)

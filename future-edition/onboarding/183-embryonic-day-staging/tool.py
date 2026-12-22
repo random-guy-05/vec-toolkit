@@ -12,11 +12,11 @@ import math
 import numpy as np
 
 DEFAULTS = {
-    "sd_litter_days": 0.20,     # shared offset per litter (toy)
-    "sd_embryo_days": 0.10,     # per-embryo offset within a litter (toy)
-    "somite_onset_day": 7.75,   # toy onset of the somite clock
-    "somites_per_day": 12.0,    # toy: about one pair every ~2 h
-    "somite_count_sd": 1.0,     # counting / biological noise (toy)
+    "sd_litter_days": 0.20,
+    "sd_embryo_days": 0.10,
+    "somite_onset_day": 7.75,
+    "somites_per_day": 12.0,
+    "somite_count_sd": 1.0,
 }
 
 
@@ -72,7 +72,6 @@ def run(seed):
     ok = ~np.isnan(est)
     rmse_nom = float(np.sqrt(np.mean((nom[ok] - age[ok]) ** 2)))
     rmse_som = float(np.sqrt(np.mean((est[ok] - age[ok]) ** 2)))
-    # empirical out-of-order rate for E8.0 vs E8.25, pairs from different litters
     a = age[nom == 8.0]
     b = age[nom == 8.25]
     i = rng.integers(0, a.size, 20000)

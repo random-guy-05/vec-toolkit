@@ -84,9 +84,9 @@ class TestContactScores(unittest.TestCase):
             _, pe = tool.permutation_pvalues(L, R, types, src, dst, 4, 99, rng, contact=False)
             self.assertLessEqual(pc[0, 1, 0], 0.02)
             self.assertLessEqual(pe[0, 1, 0], 0.02)
-            self.assertEqual(float(tool.contact_scores(L, R, types, src, dst, 4)[1][0, 3]), 0.0)   # no contacts 0 -> 3
-            self.assertLessEqual(pe[0, 3, 1], 0.02)               # expression alone cannot tell
-            self.assertGreater(pc[0, 3, 1], 0.5)                  # contact scoring does
+            self.assertEqual(float(tool.contact_scores(L, R, types, src, dst, 4)[1][0, 3]), 0.0)
+            self.assertLessEqual(pe[0, 3, 1], 0.02)
+            self.assertGreater(pc[0, 3, 1], 0.5)
 
     def test_bad_stat(self):
         rng = np.random.default_rng(0)

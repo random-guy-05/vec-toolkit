@@ -89,7 +89,6 @@ def verify_manifest(root, m: dict, output_dir: str | None = None) -> dict:
     return {"ok": ok, "digest_ok": manifest_digest_ok(m), "files": status, "undeclared_outputs": undeclared}
 
 
-# ---------------------------------------------------------------- demo
 def _toy_pipeline(root: pathlib.Path, params: dict) -> list[str]:
     counts = np.load(root / "inputs/counts.npy")
     labels = np.load(root / "inputs/labels.npy")
@@ -118,7 +117,6 @@ def demo(seed: int = 7) -> dict:
         m2 = build_manifest(root, ins, outs, params, cmd, volatile={"started_utc": "2000-01-02T09:30:00Z"})
         clean = verify_manifest(root, m1, "outputs")
 
-        # tamper: flip one byte of an input, delete an output, add an undeclared file
         p = root / "inputs/labels.npy"
         b = bytearray(p.read_bytes()); b[-1] ^= 0x01; p.write_bytes(bytes(b))
         (root / "outputs/summary.json").unlink()

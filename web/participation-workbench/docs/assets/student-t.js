@@ -1,4 +1,3 @@
-/* Small, dependency-free Student t CDF and quantile helper for the workbench. */
 (() => {
   const c = [
     676.5203681218851, -1259.1392167224028, 771.3234287776531,

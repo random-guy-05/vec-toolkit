@@ -6,8 +6,6 @@ Un substitut local aide à choisir un modèle si son classement se transfère à
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 14 --seed 7
 ```

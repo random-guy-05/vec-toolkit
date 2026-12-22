@@ -44,7 +44,6 @@ class TestDDPM(unittest.TestCase):
             self.assertLess(max_rel_grad_err(f, params, grads, n_check=60, seed=seed), 1e-6)
 
     def test_one_shot_forward_matches_step_by_step_chain(self):
-        # q(x_t | x0) in closed form agrees with running q(x_s | x_{s-1}) t times
         for seed, T in enumerate([30, 100]):
             rng = np.random.default_rng(seed)
             sched = tool.Schedule(T=T)
@@ -66,7 +65,6 @@ class TestDDPM(unittest.TestCase):
         self.assertTrue(np.all(sched.beta_tilde <= sched.beta + 1e-15))
 
     def test_oracle_noise_predictor_recovers_gaussian_data(self):
-        # with the exact E[eps | x_t], ancestral sampling returns the data distribution
         sched = tool.Schedule()
         for seed, (mu, s) in enumerate([(1.5, 0.5), (-1.0, 1.2), (0.3, 0.2)]):
             rng = np.random.default_rng(seed)

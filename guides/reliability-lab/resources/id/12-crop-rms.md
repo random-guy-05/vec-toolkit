@@ -6,8 +6,6 @@ Radius RMS merangkum awan teramati terhadap pusatnya. Pemotongan pusat membuang 
 
 ## Jalankan contoh
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 12 --seed 7
 ```

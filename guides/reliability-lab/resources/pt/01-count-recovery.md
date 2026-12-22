@@ -6,8 +6,6 @@ CP10K remove o total da linha. Se as contagens positivas compartilham um fator i
 
 ## Executar
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 01 --seed 7
 ```

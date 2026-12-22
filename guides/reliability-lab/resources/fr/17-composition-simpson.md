@@ -6,8 +6,6 @@ La moyenne globale combine expression par type et composition. Un déplacement v
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 17 --seed 7
 ```

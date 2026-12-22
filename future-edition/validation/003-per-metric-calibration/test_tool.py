@@ -15,8 +15,8 @@ class TestPerMetric(unittest.TestCase):
             Xp, Y = tool.make_files(rng, 10, [0.3, 1.6, 0.8], [40, -30, 10], noise_sd=0.0)
             pp, ya = tool.loo_per_metric(Xp, Y)
             pa, _ = tool.loo_aggregate(Xp, Y)
-            self.assertLess(np.max(np.abs(pp - ya)), 1e-8)       # per-metric is exact
-            self.assertGreater(np.mean(np.abs(pa - ya)), 0.2)    # aggregate is not
+            self.assertLess(np.max(np.abs(pp - ya)), 1e-8)
+            self.assertGreater(np.mean(np.abs(pa - ya)), 0.2)
 
     def test_noise_free_equal_slopes_both_exact(self):
         for seed in range(4):

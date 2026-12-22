@@ -6,8 +6,6 @@ Yüksek birleşik korelasyon birkaç aile arasındaki farklardan kaynaklanabilir
 
 ## Örneği çalıştırın
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 16 --seed 7
 ```

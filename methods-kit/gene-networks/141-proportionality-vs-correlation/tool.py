@@ -102,7 +102,6 @@ def closure_artifact(rng, n_cells=400, n_genes=30):
     shares = ab / ab.sum(1, keepdims=True)
     c_abs = np.corrcoef(ab.T)[0, 1:].mean()
     c_sh = np.corrcoef(shares.T)[0, 1:].mean()
-    # rho_p on shares: clr(shares) == clr(abundance), so shares can be passed with pseudo=0
     rp = rho_p(shares, pseudo=0.0)[0, 1:].mean()
     rp_abs = rho_p(ab, pseudo=0.0)[0, 1:].mean()
     return c_abs, c_sh, rp, rp_abs

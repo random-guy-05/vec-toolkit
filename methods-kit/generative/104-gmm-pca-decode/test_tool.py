@@ -84,7 +84,7 @@ class TestGMMPCA(unittest.TestCase):
             sim = np.log1p(ys / size[:, None])
             self.assertGreater(tool.corr_of_corr(real, sim), 0.6)
             self.assertAlmostEqual(float((ys / size[:, None]).mean() / (x / size[:, None]).mean()), 1.0, delta=0.06)
-            self.assertLess(abs(float(real.mean() - sim.mean())), 0.2)   # noise is added twice, so log means sit a little low
+            self.assertLess(abs(float(real.mean() - sim.mean())), 0.2)
             ind = np.log1p(rng.poisson(size[:, None] * (x.sum(0) / size.sum())[None, :]).astype(float) / size[:, None])
             self.assertGreater(tool.corr_of_corr(real, sim), tool.corr_of_corr(real, ind) + 0.2)
 

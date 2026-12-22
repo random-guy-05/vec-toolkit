@@ -6,8 +6,6 @@ Permuter des lignes entières conserve certains résumés entre gènes. Si les p
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 20 --seed 7
 ```

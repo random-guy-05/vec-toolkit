@@ -6,8 +6,6 @@ Restar una constante y limitar los resultados a cero no equivale a restarla de l
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 03 --seed 7
 ```

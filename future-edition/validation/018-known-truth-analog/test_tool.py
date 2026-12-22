@@ -28,7 +28,6 @@ class TestAnalog(unittest.TestCase):
         self.assertNotIn(a.target, a.B)
 
     def test_no_bias_without_assumption_noise_free(self):
-        # if the generating curve is linear in time and noise is 0, proxy = truth -> zero bias
         a = tool.Atlas(np.random.default_rng(1), noise=0.0)
         a.amp[:] = 0.0
         a.A = {s: a.truth(s) + 0.1 * s for s in a.A}

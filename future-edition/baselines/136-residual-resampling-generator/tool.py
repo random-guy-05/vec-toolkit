@@ -80,8 +80,6 @@ def run(seed=7, n=600, t_train=3.0, t_target=4.0):
     w = ds.make_world(seed)
     tl, tX = ds.sample_cells(w, t_train, n, rng)
     truth_l, truth_X = ds.sample_cells(w, t_target, n, rng)
-    # Same predicted means and labels for every generator: the true target means,
-    # so the only thing that differs is how cells are spread around them.
     pred_means = ds.type_means(w, t_target)
     labels_out = rng.choice(w.K, size=n, p=ds.composition(w, t_target))
     comp = ds.composition(w, t_target)

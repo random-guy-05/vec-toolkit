@@ -6,8 +6,6 @@ Korelasi gabungan kuat bisa berasal dari perbedaan beberapa keluarga saja. Itu t
 
 ## Jalankan contoh
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 16 --seed 7
 ```

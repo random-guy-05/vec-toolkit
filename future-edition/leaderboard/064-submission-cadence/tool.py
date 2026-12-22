@@ -17,7 +17,7 @@ import json
 
 import numpy as np
 
-T_MIN = 30 * 24 * 60.0  # board open for 30 days, times in minutes
+T_MIN = 30 * 24 * 60.0
 
 
 def make_events(seed, n_background=24, n_bursts=8):
@@ -108,7 +108,7 @@ def scan(events, w=10.0, alpha=0.05):
                          "significant": bool(p * m <= alpha),
                          "median_lag_min": round(float(np.median(lags)), 2) if len(lags) else None})
     rows.sort(key=lambda r: (r["p_session"], -r["sessions_following"]))
-    for r in rows[:6]:  # single-shift null for comparison (floor ~ w/T)
+    for r in rows[:6]:
         ta, tb = events[r["from"]], events[r["to"]]
         vals, probs = exact_shift_null(ta, tb, w)
         r["p_single_shift"] = float("%.3g" % probs[vals >= follow_count(ta, tb, w)].sum())

@@ -19,7 +19,7 @@ class TestScale(unittest.TestCase):
             Y = 2.5 * X @ q.T + rng.normal(0, 10, 3)
             for name, f in tool.ESTIMATORS.items():
                 if name == "bbox_diagonal":
-                    continue  # bbox is not rotation invariant, only scale equivariant
+                    continue
                 self.assertAlmostEqual(f(Y) / f(X), 2.5, places=5, msg=name)
             self.assertAlmostEqual(tool.bbox_diagonal(2.5 * X + 3) / tool.bbox_diagonal(X), 2.5, places=9)
 

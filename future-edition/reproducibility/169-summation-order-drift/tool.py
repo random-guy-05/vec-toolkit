@@ -66,8 +66,7 @@ def demo(seed: int = 7) -> dict:
 
     shuffled_fsums = {exact_sum(x[rng.permutation(n)]) for _ in range(4)}
 
-    # Decision flip: genes come in exactly tied pairs (column b is a row-permutation of a).
-    cells, pairs, k = 3000, 60, 31   # odd k: the cut falls inside a tied pair
+    cells, pairs, k = 3000, 60, 31
     base = rng.gamma(0.6, 1.0, (cells, pairs)).astype(np.float32)
     perm = rng.permutation(cells)
     X = np.empty((cells, 2 * pairs), np.float32)
@@ -76,7 +75,7 @@ def demo(seed: int = 7) -> dict:
     naive_sets, exact_sets = set(), set()
     for _ in range(8):
         rows = rng.permutation(cells)
-        m32 = X[rows].sum(0) / np.float32(cells)                     # float32, row-order dependent
+        m32 = X[rows].sum(0) / np.float32(cells)
         naive_sets.add(tuple(sorted(np.argsort(-m32, kind="stable")[:k].tolist())))
         mex = np.array([exact_sum(X[rows, j]) for j in range(X.shape[1])]) / cells
         exact_sets.add(tuple(top_k(mex, names, k)))

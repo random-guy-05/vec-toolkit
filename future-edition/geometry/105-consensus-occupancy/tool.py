@@ -132,7 +132,7 @@ def evaluate(clouds, truth_axes, h, n_cells, extent):
     for rule in RULES:
         q = rule_threshold(rule, K, n_cells, V, h)
         m = consensus_mask(freq, q)
-        loo = []  # leave one specimen out: predict the held-out specimen's occupancy
+        loo = []
         for i in range(K):
             fo = np.mean([o for j, o in enumerate(occs) if j != i], 0)
             loo.append(dice(consensus_mask(fo, rule_threshold(rule, K - 1, n_cells, V, h)), occs[i]))

@@ -29,7 +29,6 @@ class TestZSections(unittest.TestCase):
             self.assertFalse(tool.detect_sections(X[:, 2])["sectioned"])
 
     def test_sheppard_excess_variance_gaussian(self):
-        # smooth density: Var(slab centre) = Var(z) + h^2/12; dequantising adds another h^2/12
         ex1, ex2 = [], []
         for seed in range(6):
             rng = np.random.default_rng(seed)
@@ -82,7 +81,6 @@ class TestZSections(unittest.TestCase):
         L, n = 200.0, 8000
         X = rng.uniform(0, L, (n, 3))
         inner = np.all((X > 30) & (X < L - 30), axis=1)
-        # use only interior queries to avoid the boundary deficit
         Xi = X[inner][:1500]
         sq = (X ** 2).sum(1)
         d2 = (Xi ** 2).sum(1)[:, None] + sq[None, :] - 2 * Xi @ X.T

@@ -23,7 +23,7 @@ WORDS = ("Aster", "Birch", "Cedar", "Dahlia", "Elm", "Fern", "Ginkgo", "Hazel", 
 def make_board(seed, n_teams=24):
     rng = np.random.default_rng(seed)
     skill = rng.normal(0, 1, n_teams)
-    trade = rng.uniform(-1, 1, n_teams)  # +: expression-leaning, -: geometry-leaning
+    trade = rng.uniform(-1, 1, n_teams)
     expr = 65 + 4 * skill + 6 * trade
     geo = 65 + 4 * skill - 6 * trade
     X = np.column_stack([expr, expr, geo, geo, (expr + geo) / 2]) + rng.normal(0, 1.5, (n_teams, 5))
@@ -37,7 +37,7 @@ def dominates(a, b):
 def dominance_matrix(X):
     ge = np.all(X[:, None, :] >= X[None, :, :], axis=2)
     gt = np.any(X[:, None, :] > X[None, :, :], axis=2)
-    return ge & gt  # D[i, j]: i dominates j
+    return ge & gt
 
 
 def nondominated_sort(X):

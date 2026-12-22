@@ -37,14 +37,11 @@ def _r(x, d=4):
     return float(round(float(x), d))
 
 
-# -
-# 1. critical birth-death clones
-# -
 def clone_size_pmf(n, x):
     """Closed-form P(n | x = r t) for a critical birth-death clone from one cell."""
     n = np.asarray(n)
     p0 = x / (1.0 + x)
-    m = np.maximum(n, 1).astype(float)               # log form avoids overflow for large n
+    m = np.maximum(n, 1).astype(float)
     pos = np.where(n >= 1, np.exp((m - 1) * np.log(x) - (m + 1) * np.log1p(x)), 0.0)
     return np.where(n == 0, p0, pos)
 
@@ -61,13 +58,12 @@ def simulate_clones(rng, n_clones, r, obs_times, n0=1):
     obs = np.sort(np.asarray(obs_times, float))
     n = np.full(n_clones, int(n0), np.int64)
     t = np.zeros(n_clones)
-    ptr = np.zeros(n_clones, np.int64)               # next observation index per clone
+    ptr = np.zeros(n_clones, np.int64)
     sizes = np.zeros((len(obs), n_clones), np.int64)
     active = np.arange(n_clones)
     while active.size:
         na = n[active]
         t_new = t[active] + rng.exponential(1.0 / (2.0 * r * na))
-        # record the pre-event size at every observation time passed by this jump
         for _ in range(len(obs)):
             p = ptr[active]
             hit = (p < len(obs)) & (t_new > obs[np.minimum(p, len(obs) - 1)])
@@ -80,7 +76,7 @@ def simulate_clones(rng, n_clones, r, obs_times, n0=1):
         active = active[keep]
         step = np.where(rng.random(active.size) < 0.5, 1, -1)
         n[active] += step
-        active = active[n[active] > 0]               # extinct clones keep size 0 for later times
+        active = active[n[active] > 0]
     return sizes
 
 
@@ -91,7 +87,7 @@ def clone_statistics(sizes, x):
     nmax = 30
     emp = np.bincount(np.minimum(sizes, nmax), minlength=nmax + 1)[: nmax + 1] / sizes.size
     th = clone_size_pmf(np.arange(nmax + 1), x)
-    th[-1] = 1.0 - th[:-1].sum()                     # lump the tail
+    th[-1] = 1.0 - th[:-1].sum()
     return {"surviving_fraction": float(surv.size / sizes.size), "surviving_fraction_theory": 1.0 / (1.0 + x),
             "mean_surviving_size": float(mean_surv), "mean_surviving_size_theory": 1.0 + x,
             "mean_size_all_clones": float(sizes.mean()),
@@ -100,9 +96,6 @@ def clone_statistics(sizes, x):
             "cv_surviving_sizes_theory": float(np.sqrt(x / (1.0 + x)))}
 
 
-# -
-# 2. Moran ring of stem cells
-# -
 def moran_ring(rng, n_crypts, n_stem, max_events, record_every):
     """Neutral Moran dynamics on a ring of n_stem stem cells in each of n_crypts.
 

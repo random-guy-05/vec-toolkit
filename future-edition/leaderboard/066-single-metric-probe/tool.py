@@ -19,7 +19,7 @@ from collections import defaultdict
 import numpy as np
 
 METRICS = ("de", "dir", "mmd", "vario", "d2", "dice", "nbhd")
-CONTINUOUS = (1, 2, 3, 5, 6)  # de is k/46, d2 is capped at 100
+CONTINUOUS = (1, 2, 3, 5, 6)
 
 
 def make_board(seed, n_accounts=40, subs=6, plant=True):
@@ -39,15 +39,15 @@ def make_board(seed, n_accounts=40, subs=6, plant=True):
     times = np.array(times)
     planted = []
     if plant:
-        src = int(np.argmin(np.where(times < 300, -vals.mean(1), np.inf)))   # a strong early row
-        for k, m in enumerate((0, 0, 0, 2)):                                   # de series + one mmd probe
+        src = int(np.argmin(np.where(times < 300, -vals.mean(1), np.inf)))
+        for k, m in enumerate((0, 0, 0, 2)):
             row = vals[src].copy()
             row[m] = round(row[m] + (100.0 / 46 if m == 0 else 0.37) * (k + 1), 4)
             vals = np.vstack([vals, row])
             acct.append("Probe-sim")
             times = np.append(times, times[src] + 5 + 3 * k)
             planted.append((src, len(vals) - 1, METRICS[m]))
-        own = int(rng.integers(0, len(vals) - 4))                              # benign own edit
+        own = int(rng.integers(0, len(vals) - 4))
         row = vals[own].copy()
         row[6] = round(row[6] + 1.234, 4)
         vals = np.vstack([vals, row])
@@ -80,7 +80,7 @@ def find_probes(acct, times, vals, min_bits=15.0):
             src = rows[0]
             for p in rows[1:]:
                 if vals[p, m] == vals[src, m]:
-                    continue  # full copy, not a single-metric change
+                    continue
                 b = tie_bits(vals, src, p)
                 if b >= min_bits:
                     out.append({"source": int(src), "probe": int(p), "metric": METRICS[m],

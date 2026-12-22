@@ -78,7 +78,7 @@ def permutation_pvalues(L, R, types, src, dst, n_types, n_perm, rng, stat="mean"
     if null not in ("labels", "expression"):
         raise ValueError("null must be 'labels' or 'expression'")
 
-    prod = L[src] * R[dst]               # edge products do not change when only labels move
+    prod = L[src] * R[dst]
 
     def score(t, Lp, Rp, pr=None):
         if contact:

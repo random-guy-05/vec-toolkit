@@ -103,7 +103,6 @@ def run_demo(seed=7):
     b1, c1 = weighted_ridge(xs, ys, w)
     mse = lambda b, c: float(np.mean((b + xt @ c - yt) ** 2))
     wmean = float(np.sum(w * xs[:, 0]) / w.sum())
-    # no shift: weights should be close to 1
     w_null = density_ratio(rng.normal(0, 1, (ns, 1)), rng.normal(0, 1, (nt, 1)))
     return {"item": "182-importance-weighting-covariate-shift", "seed": seed,
             "source": {"mean": ms, "sd": ss}, "target": {"mean": mt, "sd": st},

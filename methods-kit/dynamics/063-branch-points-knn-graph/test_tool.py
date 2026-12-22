@@ -19,7 +19,6 @@ class TestBranches(unittest.TestCase):
             self.assertEqual(len(res["tips"]), 2)
             self.assertEqual(len(res["branch_points"]), 1)
             self.assertLess(np.linalg.norm(X[res["branch_points"][0]] - junction), 0.2)
-            # the tips are the far ends of the two arms
             for t in res["tips"]:
                 self.assertGreater(np.linalg.norm(X[t]), 0.8)
 

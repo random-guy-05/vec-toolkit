@@ -53,7 +53,7 @@ def run(seed=7):
     zero_idx = rng.choice(np.where(de)[0], de.sum() // 2, replace=False)
     part[zero_idx] = 0.0
     preds["half_genes_left_at_zero"] = part
-    sigma, m = 1.0, 15  # per-cell sd on log scale, cells per group in the prediction
+    sigma, m = 1.0, 15
     se = sigma * math.sqrt(2.0 / m)
     preds["estimated_from_15_cells"] = dt + rng.normal(0, se, g)
     table = {k: {z: (None if (v := direction_score(p, dt, de, z)) is None else round(v, 4))

@@ -36,7 +36,7 @@ class TestGuideMixture(unittest.TestCase):
             p1, r1 = tool.precision_recall(C >= 1, truth)
             self.assertGreater(p, 0.97)
             self.assertGreater(r, 0.97)
-            self.assertLess(p1, 0.5)          # ambient counts make ">= 1 UMI" a poor rule here
+            self.assertLess(p1, 0.5)
 
     def test_rescaling_exposure_leaves_posterior_unchanged(self):
         rng = np.random.default_rng(3)

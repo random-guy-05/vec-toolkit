@@ -6,8 +6,6 @@ Bei gleichen Eigenwerten sind einzelne Richtungen im Unterraum nicht eindeutig. 
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 09 --seed 7
 ```

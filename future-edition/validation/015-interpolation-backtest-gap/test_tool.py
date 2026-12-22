@@ -29,7 +29,7 @@ class TestInterpBacktest(unittest.TestCase):
     def test_target_never_observed(self):
         s = tool.Series(np.random.default_rng(0))
         self.assertIsNone(s.get(s.target))
-        self.assertIsNone(tool.predict(s, s.target + 0.5, 0.5, "linear"))   # stencil hits target
+        self.assertIsNone(tool.predict(s, s.target + 0.5, 0.5, "linear"))
 
     def test_matched_gap_agrees_more_than_small_gap(self):
         for seed in range(2):

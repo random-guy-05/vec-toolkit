@@ -6,8 +6,6 @@ Um transporte de quantis precisa decidir quais zeros ativar. Escolha aleatória 
 
 ## Executar
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 04 --seed 7
 ```

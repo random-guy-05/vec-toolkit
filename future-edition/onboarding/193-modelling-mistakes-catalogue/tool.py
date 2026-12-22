@@ -29,7 +29,6 @@ def make_population(rng, n=1200, g=25, comp=(0.55, 0.3, 0.12, 0.03)):
     return X, labels, centres
 
 
-# ---- checks (use on your own arrays: cells x features) ---------------------
 
 def check_spread(pred, truth):
     """Median per-feature SD ratio pred/truth; well below 1 signals collapse."""
@@ -66,7 +65,6 @@ def check_correlation_structure(pred, truth):
     return float(np.mean(np.abs(cp[iu] - ct[iu])))
 
 
-# ---- demos -----------------------------------------------------------------
 
 def demo_mean_collapse(rng):
     X, lab, _ = make_population(rng)
@@ -83,7 +81,7 @@ def demo_mean_collapse(rng):
 def demo_in_sample(rng):
     X, _, _ = make_population(rng, n=900)
     train, fresh = X[:450], X[450:]
-    pred = train[rng.integers(0, 450, 450)]  # "model" = resample training cells
+    pred = train[rng.integers(0, 450, 450)]
     return {"nn_distance_vs_training_cells": _r(mean_nn_distance(pred, train)),
             "nn_distance_vs_fresh_cells_same_stage": _r(mean_nn_distance(pred, fresh)),
             "fraction_exact_training_copies": _r(check_memorisation(pred, train))}

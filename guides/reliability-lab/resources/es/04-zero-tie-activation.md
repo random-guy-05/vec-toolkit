@@ -6,8 +6,6 @@ Los ceros empatados requieren una regla para decidir qué células se activan en
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 04 --seed 7
 ```

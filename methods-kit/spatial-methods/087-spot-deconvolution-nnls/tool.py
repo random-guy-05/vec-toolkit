@@ -115,7 +115,6 @@ def run_demo(seed=7):
             "corr_weighted_nnls": _r(np.corrcoef(pw.ravel(), P.ravel())[0, 1], 4),
             "fraction_exact_zeros_nnls": _r(np.mean(pw == 0), 3), "fraction_true_zeros": _r(np.mean(P < 1e-3), 3)}
     out["by_depth"] = by_depth
-    # collinearity: make type 7 an increasingly close copy of type 6
     col = {}
     for mix in (0.0, 0.7, 0.95):
         S2 = S.copy()

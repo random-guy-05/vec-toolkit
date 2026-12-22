@@ -28,7 +28,6 @@ def _r(x, d=4):
     return float(round(float(x), d))
 
 
-# distances and classifiers
 def _sqdist(A, B):
     return np.maximum((A ** 2).sum(1)[:, None] - 2 * A @ B.T + (B ** 2).sum(1)[None, :], 0.0)
 
@@ -79,7 +78,6 @@ def spearman(a, b):
     return float(np.corrcoef(ra, rb)[0, 1])
 
 
-# validation splits
 def split_random(Xs, groups, Xt, frac, rng):
     return rng.permutation(len(Xs))[:int(round(frac * len(Xs)))]
 
@@ -108,7 +106,6 @@ def split_adversarial(Xs, groups, Xt, frac, rng):
 SPLITS = {"random": split_random, "group_mmd": split_group_mmd, "adversarial": split_adversarial}
 
 
-# candidate models and the task
 def poly(X, degree):
     u = X[:, 0] / 3.0
     return np.c_[np.vander(u, degree + 1, increasing=True), X[:, 1:]]
@@ -162,7 +159,7 @@ def select_model(Xs, ys, groups, Xt, split, frac, rng, degrees=DEGREES):
 def compare(seed, frac=0.2, shift=True, degrees=DEGREES):
     rng = np.random.default_rng(seed)
     Xs, ys, groups, Xt, yt = make_domains(rng, shift=shift)
-    target_err = np.array([mse(Xt, yt, d, fit(Xs, ys, d)) for d in degrees])    # refit on all source cells
+    target_err = np.array([mse(Xt, yt, d, fit(Xs, ys, d)) for d in degrees])
     out = {"target_error_by_degree": target_err}
     for name in SPLITS:
         errs, val = select_model(Xs, ys, groups, Xt, name, frac, np.random.default_rng([seed, 1]), degrees)

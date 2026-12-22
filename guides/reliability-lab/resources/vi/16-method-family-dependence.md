@@ -6,8 +6,6 @@ Tương quan gộp mạnh có thể chỉ phản ánh khác biệt giữa ít h�
 
 ## Chạy ví dụ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 16 --seed 7
 ```

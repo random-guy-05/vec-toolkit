@@ -40,7 +40,6 @@ class TestCriticalBirthDeath(unittest.TestCase):
             self.assertLess(abs(sizes.mean() - 1.0), 4 * se)
 
     def test_time_scales_with_rate(self):
-        # only r t matters: rate 2 observed at t gives the same law as rate 1 at 2t
         a = tool.simulate_clones(np.random.default_rng(1), 30000, 2.0, [1.5])[0]
         b = tool.clone_size_pmf(np.arange(0, 4), 3.0)
         emp = np.array([np.mean(a == k) for k in range(4)])
@@ -58,12 +57,12 @@ class TestMoranRing(unittest.TestCase):
     def test_monoclonal_and_fixation_one_over_N(self):
         for seed, n_stem in ((0, 4), (1, 6), (2, 8)):
             lab, trace = tool.moran_ring(np.random.default_rng(seed), 3000, n_stem, 200000, 20)
-            self.assertTrue(np.all(lab == lab[:, :1]))                  # every crypt monoclonal
+            self.assertTrue(np.all(lab == lab[:, :1]))
             winners = np.bincount(lab[:, 0], minlength=n_stem) / 3000
             se = np.sqrt((1 / n_stem) * (1 - 1 / n_stem) / 3000)
             self.assertLess(np.max(np.abs(winners - 1 / n_stem)), 4 * se)
             clones = [q[1] for q in trace]
-            self.assertTrue(all(b <= a + 1e-12 for a, b in zip(clones, clones[1:])))   # labels are only lost
+            self.assertTrue(all(b <= a + 1e-12 for a, b in zip(clones, clones[1:])))
             self.assertEqual(clones[-1], 1.0)
 
     def test_labelled_fraction_is_a_martingale(self):

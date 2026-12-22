@@ -95,7 +95,6 @@ def run_demo(seed=7):
                           "i1_leak": 0.2}}
     t_delay = threshold_crossing_time(1.0, 1.0, 0.5)
     out["closed_form_y_threshold_delay"] = _r(t_delay)
-    # step on at t = 1, off at t = 11; half-times of the on and off responses
     t, s = step_signal(1.0, 11.0, 21.0, dt)
     resp = {}
     for kind in KINDS:
@@ -106,8 +105,6 @@ def run_demo(seed=7):
     out["step_response_half_times"] = resp
     out["closed_form_c1_and_on_half_time"] = _r(t_delay + np.log(2.0), 3)
 
-    # incoherent FFL: pulse then lower steady state, and faster rise than simple regulation with
-    # the same steady state (beta_z = i1_leak)
     _, z_i1 = simulate(s, "i1", dt)
     _, z_slow = simulate(s, "simple", dt, beta_z=0.2)
     win = (t >= 1.0) & (t < 11.0)
@@ -116,7 +113,6 @@ def run_demo(seed=7):
                      "time_to_half_steady_state": _r(np.argmax(z_i1[win] >= 0.1) * dt, 3),
                      "simple_regulation_same_steady_state_time": _r(np.argmax(z_slow[win] >= 0.1) * dt, 3)}
 
-    # persistence detection: pulses of increasing length, peak Z
     durations = [0.25, 0.5, 0.75, 1.0, 1.5, 2.0]
     pulses = np.array([step_signal(0.0, d, 5.0, dt)[1] for d in durations])
     _, z_simple = simulate(pulses, "simple", dt)
@@ -124,13 +120,12 @@ def run_demo(seed=7):
     out["peak_z_by_pulse_length"] = {"%.2f" % d: {"simple": _r(a, 3), "c1_and": _r(b, 3)}
                                      for d, a, b in zip(durations, z_simple.max(1), z_and.max(1))}
 
-    # filtering spurious input pulses of random length (exponential, mean 0.4)
     n, mean_len, thresh = 400, 0.4, 0.2
     lens = rng.exponential(mean_len, n)
     sig = np.array([step_signal(0.0, d, 4.0, dt)[1] for d in np.minimum(lens, 3.0)])
     _, zs = simulate(sig, "simple", dt)
     _, za = simulate(sig, "c1_and", dt)
-    need_simple = -np.log(1 - thresh)                      # pulse length for simple Z to reach thresh
+    need_simple = -np.log(1 - thresh)
     out["spurious_pulse_filtering"] = {
         "n_pulses": n, "mean_length": mean_len, "z_threshold": thresh,
         "fraction_responding_simple": _r((zs.max(1) > thresh).mean(), 3),

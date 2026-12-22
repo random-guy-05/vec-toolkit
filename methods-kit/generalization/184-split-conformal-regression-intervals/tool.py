@@ -37,7 +37,7 @@ def ridge_fit(F, y, lam=1e-3):
 def conformal_quantile(scores, alpha):
     """The ceil((n + 1)(1 - alpha))-th smallest score; +inf if that rank exceeds n."""
     s = np.sort(np.asarray(scores, float))
-    k = math.ceil((len(s) + 1) * (1 - alpha) - 1e-9)        # tolerance guards against float round-up
+    k = math.ceil((len(s) + 1) * (1 - alpha) - 1e-9)
     return float("inf") if k > len(s) else float(s[k - 1])
 
 
@@ -71,7 +71,7 @@ def fit_split_conformal(rng, n_train, n_cal, alpha, normalised):
     tca, yca = simulate(rng, n_cal)
     beta = ridge_fit(basis(ttr), ytr)
     mu = lambda t: basis(t) @ beta
-    gam = ridge_fit(basis(ttr, 3), np.abs(ytr - mu(ttr)))           # noise-scale model
+    gam = ridge_fit(basis(ttr, 3), np.abs(ytr - mu(ttr)))
     sig = lambda t: np.maximum(basis(t, 3) @ gam, 0.05)
 
     def predict(t):
@@ -105,7 +105,6 @@ def run_demo(seed=7):
         out[name] = {"mean_coverage_60_repeats": _r(np.mean(covs)),
                      "coverage_in_quiet_region_t_0_to_0.25": _r(bins[0]),
                      "coverage_in_noisy_region_t_0.75_to_1": _r(bins[1])}
-    # shift: new cells come from a later, noisier time window outside the calibration range
     pr = fit_split_conformal(np.random.default_rng(seed), 300, n_cal, alpha, False)
     out["plain_coverage_on_new_window_t_1_to_1.3"] = _r(coverage_shift(pr))
     return out

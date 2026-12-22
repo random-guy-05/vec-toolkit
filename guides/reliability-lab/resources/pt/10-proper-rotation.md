@@ -6,8 +6,6 @@ Um ajuste ortogonal livre pode usar reflexão. Rotações próprias exigem deter
 
 ## Executar
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 10 --seed 7
 ```

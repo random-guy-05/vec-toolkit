@@ -29,7 +29,6 @@ class TestGaussianCopula(unittest.TestCase):
             np.testing.assert_allclose(F, np.cumsum(pmf), rtol=1e-10, atol=1e-14)
 
     def test_normal_scores_are_standard_normal(self):
-        # randomised PIT of counts from the fitted NB gives N(0, 1) scores, even for low-count genes
         for seed in range(3):
             rng = np.random.default_rng(seed)
             mu, size = np.array([0.3, 2.0, 15.0]), np.array([0.8, 3.0, 5.0])
@@ -42,7 +41,7 @@ class TestGaussianCopula(unittest.TestCase):
         for seed in range(3):
             rng = np.random.default_rng(seed)
             G = 6
-            R = np.full((G, G), -0.2)               # two modules, negatively related to each other
+            R = np.full((G, G), -0.2)
             R[:3, :3], R[3:, 3:] = 0.6, 0.4
             np.fill_diagonal(R, 1.0)
             mu = np.full(G, 12.0)

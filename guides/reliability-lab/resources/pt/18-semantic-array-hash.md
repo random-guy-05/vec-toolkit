@@ -6,8 +6,6 @@ Matrizes de valores iguais podem ter disposições de memória distintas. Canoni
 
 ## Executar
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 18 --seed 7
 ```

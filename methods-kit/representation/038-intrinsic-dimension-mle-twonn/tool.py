@@ -102,23 +102,23 @@ def random_embedding(rng, Z, D):
 
 def make_manifold(rng, kind, n=1000, D=50, noise=0.0):
     """Synthetic expression manifolds embedded in D genes (orthonormal map + optional isotropic noise)."""
-    if kind == "trajectory_curve":                # 1D: a curved differentiation path
+    if kind == "trajectory_curve":
         t = rng.uniform(0, 1, n)
         Z = np.column_stack([np.cos(3 * t), np.sin(3 * t), t, np.sin(5 * t) * 0.5])
         true_d = 1
-    elif kind == "cycle_ring":                    # 1D closed loop
+    elif kind == "cycle_ring":
         t = rng.uniform(0, 2 * np.pi, n)
         Z = np.column_stack([np.cos(t), np.sin(t)])
         true_d = 1
-    elif kind == "swiss_roll_sheet":              # 2D curled sheet
+    elif kind == "swiss_roll_sheet":
         t = 1.5 * np.pi * (1 + 2 * rng.uniform(0, 1, n))
         h = rng.uniform(0, 10, n)
         Z = np.column_stack([t * np.cos(t), h, t * np.sin(t)]) / 5.0
         true_d = 2
-    elif kind.startswith("cube_"):                # uniform d-dimensional cube
+    elif kind.startswith("cube_"):
         true_d = int(kind.split("_")[1])
         Z = rng.uniform(0, 1, (n, true_d))
-    elif kind.startswith("gaussian_"):            # non-uniform density, flat
+    elif kind.startswith("gaussian_"):
         true_d = int(kind.split("_")[1])
         Z = rng.standard_normal((n, true_d))
     else:
@@ -141,14 +141,12 @@ def run_demo(seed=7):
                        "mle_k20": _r(mle_dimension(X, 20)[0], 2), "twonn_mle": _r(dm, 2), "twonn_fit": _r(df, 2)}
     out["noise_free_manifolds"] = table
 
-    # noise: a 2D sheet with isotropic noise in all 50 genes, estimate across neighbourhood size
     X, _ = make_manifold(rng, "swiss_roll_sheet", noise=0.02)
     T = knn_distances(X, 80)
     out["swiss_roll_with_noise_sd_0.02_per_gene"] = {
         "mle_by_k": {"k%d" % k: _r(mle_dimension(X, k, T)[0], 2) for k in (5, 10, 20, 40, 80)},
         "twonn_mle": _r(twonn_dimension(X)[0], 2)}
 
-    # sampling law check: synthetic Pareto ratios with known d
     d_true, n = 4.0, 1000
     mus = [(1 - rng.uniform(0, 1, n)) ** (-1 / d_true) for _ in range(200)]
     est = np.array([twonn_dimension(mu=m)[0] for m in mus])

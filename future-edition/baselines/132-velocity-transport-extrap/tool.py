@@ -37,8 +37,8 @@ def velocity_transport(X_prev, X_last, h, k=25, dt=1.0):
     (prev -> last) pair and looked up at the destinations (the last-stage cells)."""
     D, col = displacements(X_prev, X_last)
     v_at_dest = np.empty_like(D)
-    v_at_dest[col] = D / dt                      # velocity carried by each last-stage cell
-    v = knn_smooth(X_last, X_last, v_at_dest, k)  # smooth over last-stage neighbours
+    v_at_dest[col] = D / dt
+    v = knn_smooth(X_last, X_last, v_at_dest, k)
     return X_last + h * v
 
 
@@ -65,7 +65,6 @@ def constant_velocity_check(seed, n=300, h=2):
 
 def run(seed=7, n=300, t_prev=3.0, t_last=4.0, horizons=(1, 2), k=25):
     rng = np.random.default_rng(seed)
-    # frozen composition keeps the comparison about expression velocity (labels are carried along)
     w = ds.make_world(seed, slope_sd=0.4, comp_slope_sd=0.0)
     L0, X0 = ds.sample_cells(w, t_prev, n, rng)
     L1, X1 = ds.sample_cells(w, t_last, n, rng)
@@ -82,8 +81,6 @@ def run(seed=7, n=300, t_prev=3.0, t_last=4.0, horizons=(1, 2), k=25):
         out[f"h={h}"] = {name: {"type_mean_rmse": round(rmse_type_means(L1, P, w, t), 4),
                                 "energy": round(ds.energy_distance(P, Xt, rng), 4)}
                          for name, P in preds.items()}
-    # k sweep at h=1: small k keeps OT noise in the velocities (wider cells),
-    # large k averages across types (velocities blur toward the global shift)
     k0 = int(np.bincount(L1).argmax())
     sweep = {}
     for kk in (3, 10, 25, 75, n):

@@ -6,8 +6,6 @@ Con autovalores repetidos, las direcciones individuales de PCA no son únicas de
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 09 --seed 7
 ```

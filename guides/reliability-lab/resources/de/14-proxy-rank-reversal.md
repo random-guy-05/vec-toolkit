@@ -6,8 +6,6 @@ Ein lokaler Ersatz hilft bei der Modellauswahl nur, wenn seine Rangfolge übertr
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 14 --seed 7
 ```

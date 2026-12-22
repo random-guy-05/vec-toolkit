@@ -90,7 +90,7 @@ def deform(X):
 
 def matching_experiment(rng, n=300, eps_grid=(20.0, 80.0, 320.0, 1280.0, 5120.0, 20480.0), noise=3.0):
     X = sample_ellipsoid(rng, n)
-    Y = deform(sample_ellipsoid(rng, n)) + rng.normal(0, noise, (n, 3))  # independent cells
+    Y = deform(sample_ellipsoid(rng, n)) + rng.normal(0, noise, (n, 3))
     target = deform(X)
     Yc = Y - Y.mean(0)
     spacing = float(np.sqrt(np.sort(sqdist(Y, Y), 1)[:, 1]).mean())
@@ -111,7 +111,7 @@ def matching_experiment(rng, n=300, eps_grid=(20.0, 80.0, 320.0, 1280.0, 5120.0,
 
 def debias_experiment(rng, n=300, eps=400.0, shift=(20.0, 0.0, 0.0)):
     X = sample_ellipsoid(rng, n)
-    X2 = sample_ellipsoid(rng, n)  # same shape, different cells
+    X2 = sample_ellipsoid(rng, n)
     v = np.asarray(shift)
     return {
         "eps_um2": eps,

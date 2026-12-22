@@ -35,7 +35,6 @@ class TestMoransI(unittest.TestCase):
             self.assertAlmostEqual(tool.morans_i(x, i, j), -1.0 / (n - 1), places=12)
 
     def test_null_moments_exact_by_enumeration(self):
-        # all 7! permutations of a small weighted graph
         rng = np.random.default_rng(0)
         n = 7
         i, j = np.triu_indices(n, 1)

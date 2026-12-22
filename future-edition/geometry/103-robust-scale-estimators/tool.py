@@ -81,7 +81,6 @@ ESTIMATORS = {
     "cov_det_root": cov_det_root,
 }
 
-# closed forms for a uniform solid ball of radius R (value / R)
 BALL_CLOSED_FORM = {
     "rms_radius": np.sqrt(3 / 5),
     "mean_radius": 0.75,

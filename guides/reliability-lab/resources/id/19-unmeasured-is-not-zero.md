@@ -6,8 +6,6 @@ Mengisi gen absen dengan nol menyembunyikan apakah pengukuran dilakukan. Masker 
 
 ## Jalankan contoh
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 19 --seed 7
 ```

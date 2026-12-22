@@ -62,7 +62,7 @@ def smoothed_bootstrap(x, m, h, rng, corrected=False):
 
 def _mahal2(a, b, S):
     """Squared Mahalanobis distances between rows of a and rows of b under S."""
-    W = np.linalg.cholesky(np.linalg.inv(S))          # S^-1 = W W^T
+    W = np.linalg.cholesky(np.linalg.inv(S))
     aw, bw = a @ W, b @ W
     return np.maximum((aw ** 2).sum(1)[:, None] + (bw ** 2).sum(1)[None] - 2 * aw @ bw.T, 0.0)
 
@@ -85,7 +85,7 @@ def loo_loglik(x, hs):
     S = cov0(x)
     n, d = x.shape
     D2 = _mahal2(x, x, S)
-    np.fill_diagonal(D2, np.inf)                       # leave cell i out of its own estimate
+    np.fill_diagonal(D2, np.inf)
     base = -0.5 * d * math.log(2 * math.pi) - 0.5 * np.linalg.slogdet(S)[1] - math.log(n - 1)
     return np.array([float(np.mean(_logsumexp(-D2 / (2 * h * h), 1) + base - d * math.log(h))) for h in hs])
 
@@ -119,7 +119,6 @@ def run_demo(seed):
     gens = {"plain_bootstrap": plain_bootstrap(x, m, rng),
             "smoothed": smoothed_bootstrap(x, m, h_loo, rng),
             "smoothed_corrected": smoothed_bootstrap(x, m, h_loo, rng, corrected=True)}
-    # reference: a second independent sample from the true population
     fresh = toy_cells(rng, m, d)
     rows = {}
     for name, y in list(gens.items()) + [("fresh_real_sample", fresh)]:

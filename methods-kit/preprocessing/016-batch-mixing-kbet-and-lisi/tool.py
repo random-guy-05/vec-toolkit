@@ -39,7 +39,7 @@ def gammaincc(a, x):
             if abs(term) < abs(s) * 1e-15:
                 break
         return max(0.0, 1.0 - s * math.exp(-x + a * math.log(x) - lg))
-    b, c, d = x + 1.0 - a, 1e300, 1.0 / (x + 1.0 - a)        # modified Lentz
+    b, c, d = x + 1.0 - a, 1e300, 1.0 / (x + 1.0 - a)
     h = d
     for i in range(1, 1000):
         an = -i * (i - a)
@@ -105,7 +105,7 @@ def _perplexity_weights(d2, perplexity, tol=1e-5, n_iter=60):
         H = -(P[P > 0] * np.log(P[P > 0])).sum()
         if abs(H - target) < tol:
             break
-        if H > target:                      # too flat: sharpen
+        if H > target:
             lo = beta
             beta = beta * 2 if hi == np.inf else (beta + hi) / 2
         else:

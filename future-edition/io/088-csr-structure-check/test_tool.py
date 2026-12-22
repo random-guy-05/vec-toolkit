@@ -15,7 +15,7 @@ class TestCSR(unittest.TestCase):
         for s in SEEDS:
             rng = np.random.default_rng(s)
             A = T.make_counts(rng, 50, 30, 0.2)
-            A[3] = 0  # empty row
+            A[3] = 0
             d, i, p = T.csr_from_dense(A)
             self.assertEqual(T.check_csr(d, i, p, A.shape), [])
             self.assertTrue(np.array_equal(T.csr_to_dense(d, i, p, A.shape), A))

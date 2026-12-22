@@ -6,8 +6,6 @@ Tekrarlı özdeğerlerde tekil eksenler benzersiz değildir. Çok küçük kovar
 
 ## Örneği çalıştırın
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 09 --seed 7
 ```

@@ -39,7 +39,7 @@ class TestStrings(unittest.TestCase):
         a = np.array(["Gata4", "Tbx5"])
         n = a.copy()
         n[1] = "Nkx2-5"
-        self.assertEqual(str(n[1]), "Nkx2-")  # NumPy silently truncates
+        self.assertEqual(str(n[1]), "Nkx2-")
         self.assertEqual(str(T.safe_set(a.copy(), 1, "Nkx2-5")[1]), "Nkx2-5")
         self.assertIn(1, T.audit_strings(n)["at_width_limit"])
 

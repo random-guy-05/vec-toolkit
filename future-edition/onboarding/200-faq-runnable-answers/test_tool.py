@@ -37,7 +37,6 @@ class TestFAQ(unittest.TestCase):
             n = tool.cells_needed(p, m)
             self.assertGreaterEqual(tool.binom_tail(n, p, m), 0.95)
             self.assertLess(tool.binom_tail(n - 1, p, m), 0.95)
-        # m = 1 has the closed form n = ceil(log(0.05) / log(1 - p))
         self.assertEqual(tool.cells_needed(0.002, 1), math.ceil(math.log(0.05) / math.log(1 - 0.002)))
 
     def test_noise_floor_formula(self):

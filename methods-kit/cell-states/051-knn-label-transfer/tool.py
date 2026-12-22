@@ -68,7 +68,7 @@ def make_task(rng, n_ref=60, n_q=40, dim=10, sep=2.5):
     """Reference with 4 types; query with the same 4 types plus a novel type (label -1)."""
     X, y = make_blobs(rng, 5, n_ref + n_q, dim, sep)
     direction = rng.normal(size=dim)
-    X[y == 4] += 4.0 * sep * direction / np.linalg.norm(direction)   # the unseen type sits off to one side
+    X[y == 4] += 4.0 * sep * direction / np.linalg.norm(direction)
     ref = np.concatenate([np.nonzero(y == t)[0][:n_ref] for t in range(4)])
     qry = np.concatenate([np.nonzero(y == t)[0][n_ref:] for t in range(5)])
     yq = y[qry].copy()

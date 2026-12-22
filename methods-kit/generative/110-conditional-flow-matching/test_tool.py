@@ -41,7 +41,6 @@ class TestFlowMatching(unittest.TestCase):
             self.assertLess(max_rel_grad_err(f, params, grads, n_check=60, seed=seed), 1e-6)
 
     def test_closed_form_field_transports_noise_to_target(self):
-        # integrating the exact Gaussian CFM field maps N(0,1) onto N(mu, s^2)
         for seed, (mu, s) in enumerate([(1.5, 0.5), (-2.0, 1.3), (0.3, 0.2)]):
             rng = np.random.default_rng(seed)
             x0 = rng.normal(size=(20000, 1))
@@ -50,7 +49,6 @@ class TestFlowMatching(unittest.TestCase):
             self.assertAlmostEqual(float(x1.std()), s * float(x0.std()), delta=2e-3 * max(1.0, s))
 
     def test_closed_form_field_minimises_the_cfm_loss(self):
-        # the conditional-mean field beats nearby perturbed fields on the regression loss
         rng = np.random.default_rng(4)
         mu, s = 1.0, 0.6
         x1 = mu + s * rng.normal(size=(200000, 1))

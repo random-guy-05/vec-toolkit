@@ -29,7 +29,7 @@ def simulate(rng, n_types=5, n_genes=200, markers_per_type=5, n_cells=1500,
         g = np.arange(t * markers_per_type, (t + 1) * markers_per_type)
         prof[t, g] *= marker_fold
         markers[t] = g
-    if novel_type:  # its own genes, outside every marker list
+    if novel_type:
         prof[n_types, n_types * markers_per_type:(n_types + 1) * markers_per_type] *= marker_fold
     prof = prof / prof.sum(1, keepdims=True)
     labels = rng.integers(0, k, n_cells)

@@ -20,7 +20,7 @@ class TestLockedPrompt(unittest.TestCase):
                 self.assertTrue(c[good]["ok"], (seed, good))
             for bad in ("edited_command", "extra_instruction", "disallowed_task", "seed_mismatch_between_commands"):
                 self.assertFalse(c[bad]["ok"], (seed, bad))
-            self.assertEqual(len(c["edited_command"]["changed_locked_lines"]), 2)  # one -, one +
+            self.assertEqual(len(c["edited_command"]["changed_locked_lines"]), 2)
             self.assertEqual(c["extra_instruction"]["changed_locked_lines"],
                              ["+Also read heldout_stage.npy for tuning."])
             self.assertIn("value not allowed:task", c["disallowed_task"]["slot_violations"])

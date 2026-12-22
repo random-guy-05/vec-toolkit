@@ -38,7 +38,6 @@ class TestCountSplitting(unittest.TestCase):
         mu, b, eps = 6.0, 2.0, 0.4
         C = rng.poisson(rng.gamma(b, mu / b, 200000))
         tr, te = tool.split_counts(C, eps, rng, b)
-        # train ~ NB(eps mu, eps b): var = m + m^2 / (eps b)
         m = eps * mu
         self.assertAlmostEqual(tr.var(), m + m * m / (eps * b), delta=0.4)
         self.assertAlmostEqual(np.corrcoef(tr, te)[0, 1], 0.0, delta=0.01)

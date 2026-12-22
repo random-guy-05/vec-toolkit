@@ -34,7 +34,7 @@ class TestChirality(unittest.TestCase):
             X, lab = tool.asymmetric_organ(rng, 2000, tool.STRONG)
             W = tool.one_hot(lab, (1, 2, 3))
             c = tool.chirality_index(X, W)
-            M = _reflection(rng) @ tool.random_rotation(rng)      # improper, det -1
+            M = _reflection(rng) @ tool.random_rotation(rng)
             self.assertAlmostEqual(np.linalg.det(M), -1.0, places=10)
             self.assertAlmostEqual(tool.chirality_index(X @ M.T, W), -c, places=10)
 
@@ -47,7 +47,6 @@ class TestChirality(unittest.TestCase):
         self.assertLessEqual(abs(c), 1.0)
 
     def test_closed_form_orthogonal_centroids(self):
-        # octahedron vertices, overall centroid 0; fields on +x, +y, +z -> chi = det(I) = +1
         X2 = np.array([[1.0, 0, 0], [0, 1.0, 0], [0, 0, 1.0], [-1.0, 0, 0], [0, -1.0, 0], [0, 0, -1.0]])
         W2 = np.zeros((6, 3))
         W2[0, 0] = W2[1, 1] = W2[2, 2] = 1.0
@@ -58,7 +57,7 @@ class TestChirality(unittest.TestCase):
         rng = np.random.default_rng(2)
         planar = [(170.0, 0.0, 0.0), (-60.0, 140.0, 0.0), (-60.0, -140.0, 0.0)]
         X, lab = tool.asymmetric_organ(rng, 3000, planar)
-        X[:, 2] *= np.where(rng.random(3000) < 0.5, 1, -1)        # z-symmetric: no handedness
+        X[:, 2] *= np.where(rng.random(3000) < 0.5, 1, -1)
         W = tool.one_hot(lab, (1, 2, 3))
         b = tool.bootstrap_chirality(X, W, n_boot=200)
         self.assertLess(abs(b[0]), 0.05)

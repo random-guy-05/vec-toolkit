@@ -20,9 +20,8 @@ def _int_frac(v, x_for_tol=None, eps=0.0):
     if not nz.any():
         return 1.0
     v = v[nz]
-    # float rounding of x (relative eps/2) moves expm1(x) by about (1+v)*x*eps/2; allow 4x that
     tol = 1e-6 + 2 * eps * (1 + np.abs(v)) * (1 + (np.asarray(x_for_tol)[nz] if x_for_tol is not None else 0))
-    informative = tol < 0.05          # a random value lands within 0.05 of an integer only 10% of the time
+    informative = tol < 0.05
     if informative.sum() < min(30, v.size):
         return float("nan")
     return float((np.abs(v - np.round(v))[informative] <= tol[informative]).mean())

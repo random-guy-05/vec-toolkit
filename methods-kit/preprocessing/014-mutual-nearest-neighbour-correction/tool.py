@@ -42,8 +42,8 @@ def find_mnn_pairs(A, B, k=20):
     """
     D = _sqdist(A, B)
     k1, k2 = min(k, len(B)), min(k, len(A))
-    nn_ab = np.argpartition(D, k1 - 1, axis=1)[:, :k1]            # for each A cell, its k nearest B cells
-    nn_ba = np.argpartition(D, k2 - 1, axis=0)[:k2, :].T          # for each B cell, its k nearest A cells
+    nn_ab = np.argpartition(D, k1 - 1, axis=1)[:, :k1]
+    nn_ba = np.argpartition(D, k2 - 1, axis=0)[:k2, :].T
     in_ab = np.zeros(D.shape, bool)
     in_ab[np.repeat(np.arange(len(A)), k1), nn_ab.ravel()] = True
     in_ba = np.zeros(D.shape, bool)
@@ -70,7 +70,7 @@ def mnn_correct(A, B, k=20, sigma=1.0, pairs=None):
     v_cell = np.stack([np.bincount(pairs[:, 1], weights=vec[:, g], minlength=len(B))[cells]
                        for g in range(B.shape[1])], 1) / cnt[:, None]
     logw = -_sqdist(B, B[cells]) / (2.0 * sigma ** 2)
-    w = np.exp(logw - logw.max(1, keepdims=True))                  # stable for cells far from every pair
+    w = np.exp(logw - logw.max(1, keepdims=True))
     corr = (w @ v_cell) / w.sum(1, keepdims=True)
     return B + corr, pairs, corr
 
@@ -122,7 +122,6 @@ def run_demo(seed=7):
     Bm = mean_centre_correct(A, B)
     shared = t2 < 3
     same_type = float((t1[pairs[:, 0]] == t2[pairs[:, 1]]).mean())
-    # closed form for the mean-centring error with a constant shift: the composition-weighted centre difference
     p1 = np.bincount(t1, minlength=4) / len(t1)
     p2 = np.bincount(t2, minlength=4) / len(t2)
     comp_bias = float(np.linalg.norm((p1 - p2) @ centres))

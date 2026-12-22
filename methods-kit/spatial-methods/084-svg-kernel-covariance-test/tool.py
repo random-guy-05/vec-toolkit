@@ -114,7 +114,7 @@ def run_demo(seed=7):
         "gradient_along_y": y - 0.5,
     }
     sd = 0.5
-    log_lib = 0.8 * (x - 0.5) + rng.normal(0, 0.1, n)      # technical depth varies across the tissue
+    log_lib = 0.8 * (x - 0.5) + rng.normal(0, 0.1, n)
     genes, names = [], []
     for _ in range(150):
         genes.append(rng.normal(0, sd, n) + rng.normal(0, 1))
@@ -123,7 +123,7 @@ def run_demo(seed=7):
         f = (f - f.mean()) / f.std()
         genes.append(rng.normal(0, sd, n) + 0.45 * f)
         names.append(k)
-    for _ in range(30):                                  # depth-driven, not biology
+    for _ in range(30):
         genes.append(rng.normal(0, sd, n) + 1.0 * log_lib)
         names.append("depth_only")
     Y = np.array(genes).T
@@ -140,7 +140,6 @@ def run_demo(seed=7):
                            "p_combined": float("%.3g" % c1[names == k][0])} for k in patterns},
            "depth_only_genes_flagged_at_0.05": {"without_covariate": rate(c0, names == "depth_only"),
                                                 "with_log_library_covariate": rate(c1, names == "depth_only")}}
-    # exactness of the Imhof tail against a Monte Carlo draw of the same weighted sum
     K = gaussian_kernel(coords, 0.3)
     M, _ = residual_projector(cov, n)
     lam = np.linalg.eigvalsh(M @ K @ M)

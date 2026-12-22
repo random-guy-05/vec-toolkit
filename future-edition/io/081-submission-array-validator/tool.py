@@ -108,8 +108,8 @@ def make_submission(rng, n=400, g=60):
     genes = [f"G{j:03d}" for j in range(g)]
     cells = [f"c{i:05d}" for i in range(n)]
     X = rng.poisson(rng.gamma(0.6, 2.0, size=g), size=(n, g)).astype(np.float32)
-    X[:, 0] += 1  # guarantee no all-zero cell
-    X[np.arange(g) % n, np.arange(g)] += 1  # guarantee no all-zero gene
+    X[:, 0] += 1
+    X[np.arange(g) % n, np.arange(g)] += 1
     coords = rng.normal(0, 150, size=(n, 3)).astype(np.float32)
     return X, genes, cells, coords
 

@@ -6,8 +6,6 @@ Abrunden verringert den Mittelwert systematisch. Eine Bernoulli-Ziehung für den
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 02 --seed 7
 ```

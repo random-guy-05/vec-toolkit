@@ -47,11 +47,11 @@ def scenarios(rng, n=500, d=8):
     mean_shift = rng.normal(size=(n, d)) + 0.25
     var_change = rng.normal(size=(n, d))
     var_change[:, :3] *= 1.6
-    var_change = var_change - var_change.mean(0) + truth.mean(0)  # same empirical mean
+    var_change = var_change - var_change.mean(0) + truth.mean(0)
     bim = rng.normal(size=(n, d))
-    for j in (0, 1, 2):  # three genes become bimodal with unit variance
+    for j in (0, 1, 2):
         bim[:, j] = np.where(rng.random(n) < 0.5, -0.98, 0.98) + 0.2 * rng.normal(size=n)
-    shape_only = match_moments(bim, truth)  # same mean and covariance as truth
+    shape_only = match_moments(bim, truth)
     return truth, {"mean_shift": mean_shift, "variance_change": var_change,
                    "shape_only_bimodal": shape_only}
 
@@ -66,8 +66,6 @@ def run(seed=7, n_null=20):
                "gaussian_quarter_median": lambda a, b: k_gauss(a, b, 0.25 * sigma)}
     null = {k: [] for k in kernels}
     for _ in range(n_null):
-        # null replicate: Gaussian cells with exactly the truth's empirical mean and
-        # covariance, so the threshold measures only differences beyond 2nd moments
         rep = match_moments(rng.normal(size=truth.shape), truth)
         for k, f in kernels.items():
             null[k].append(mmd2_v(rep, truth, f))

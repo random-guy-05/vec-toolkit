@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np  # noqa: E402
 import devsim as ds  # noqa: E402
 
-THETA_MAX = 1e6  # "no overdispersion detected" -> effectively Poisson
+THETA_MAX = 1e6
 
 
 def fit_theta_mom(Y):
@@ -57,11 +57,8 @@ def run(seed=7, n=1500, t_train=3.0, t_target=4.0, depth=1.0):
     w = ds.make_world(seed)
     tl, tX = ds.sample_cells(w, t_train, n, rng)
     tY = ds.to_counts(tX, rng, depth)
-    # truth: Poisson-lognormal counts at the target stage
     gl, gX = ds.sample_cells(w, t_target, n, rng)
     gY = ds.to_counts(gX, rng, depth)
-    # predicted mean counts: the exact target means (lognormal mean exp(mu + s2/2)),
-    # so the only thing being tested is the count model around the mean.
     s2 = np.array([np.diag(ds.type_cov(w, k)) for k in range(w.K)])
     pred_mu = depth * np.exp(ds.type_means(w, t_target) + s2 / 2)
     theta_hat = np.full((w.K, w.G), THETA_MAX)
@@ -69,7 +66,7 @@ def run(seed=7, n=1500, t_train=3.0, t_target=4.0, depth=1.0):
         m = tl == k
         if m.sum() >= 10:
             theta_hat[k] = fit_theta_mom(tY[m])[1]
-    theta_true = 1.0 / np.expm1(s2)  # Poisson-lognormal: var = mu + mu^2 (e^{s2} - 1)
+    theta_true = 1.0 / np.expm1(s2)
     gens = {"poisson": generate(pred_mu, gl, rng), "nb_mom": generate(pred_mu, gl, rng, theta_hat)}
     comp = ds.composition(w, t_target)
     k = int(np.argmax(comp))

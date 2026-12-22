@@ -81,7 +81,7 @@ def run_demo(seed=7):
     C = sq_cost(X1, X2)
     C = C / np.median(C)
     a = np.full(n1, 1.0 / n1)
-    b = np.full(n2, 1.0 / n1)            # each t2 cell weighs as much as one t1 cell
+    b = np.full(n2, 1.0 / n1)
     out = {"item": "068-unbalanced-ot-growth", "seed": seed, "n_t1": n1, "n_t2": n2,
            "true_growth_ratio_A_over_B": 3.0}
     eps = 0.05
@@ -96,19 +96,17 @@ def run_demo(seed=7):
                 "ratio_A_over_B": _r(g[lab == 0].mean() / g[lab == 1].mean()),
             }
         out[name] = rows
-    bn = np.full(n2, 1.0 / n2)           # balanced: both marginals normalised to total mass 1
+    bn = np.full(n2, 1.0 / n2)
     pib = unbalanced_sinkhorn(a, bn, C, eps, np.inf)
     gb = growth_from_plan(pib, a)
     out["balanced_with_normalised_masses"] = {
         "ratio_A_over_B": _r(gb[lab == 0].mean() / gb[lab == 1].mean()),
         "max_row_marginal_error": _r(np.abs(pib.sum(1) - a).max(), 10),
     }
-    # the single-pair closed form
     aa, bb, cc, ee, la, lb = 0.5, 2.0, 0.7, 0.1, 2.0, 3.0
     x = unbalanced_sinkhorn(np.array([aa]), np.array([bb]), np.array([[cc]]), ee, la, lb)[0, 0]
     out["single_pair_check"] = {"solver": _r(x, 10),
                                 "closed_form": _r(np.exp((la * np.log(aa) + lb * np.log(bb) - cc) / (ee + la + lb)), 10)}
-    # with equal penalties and zero cost the plan mass is the geometric mean sqrt(a b)
     x = unbalanced_sinkhorn(np.array([0.5]), np.array([2.0]), np.array([[0.0]]), 0.3, 5.0)[0, 0]
     out["equal_penalties_single_pair_mass_vs_sqrt_ab"] = {"solver": _r(x, 4), "sqrt_ab": _r(np.sqrt(0.5 * 2.0), 4)}
     return out

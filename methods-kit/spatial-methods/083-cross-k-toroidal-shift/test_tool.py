@@ -12,8 +12,6 @@ _SPEC.loader.exec_module(tool)
 
 class TestCrossK(unittest.TestCase):
     def test_mean_over_all_shifts_is_pi_r2(self):
-        # Averaging K_AB over a fine lattice of translations of B gives pi r^2 (up to lattice error),
-        # whatever the internal structure of A and B.
         win = np.array([1.5, 1.0])
         r = np.array([0.1, 0.2, 0.35])
         for seed in range(3):

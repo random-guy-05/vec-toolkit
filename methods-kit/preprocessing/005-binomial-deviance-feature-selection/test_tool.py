@@ -27,7 +27,7 @@ class TestBinomialDeviance(unittest.TestCase):
     def test_matches_brute_force_loop(self):
         for seed in range(3):
             X, *_ = tool.simulate(seed, n_cells=40, n_genes=30, n_var=5)
-            X[:, 0] = 0                          # an all-zero gene
+            X[:, 0] = 0
             self.assertTrue(np.allclose(tool.binomial_deviance(X), _brute(X)))
             self.assertEqual(tool.binomial_deviance(X)[0], 0.0)
 

@@ -52,7 +52,7 @@ class TestGraphicalLasso(unittest.TestCase):
         S, _ = _problem(1)
         counts = [int((np.abs(tool.graphical_lasso(S, lam)[0]) > 1e-8).sum()) for lam in (0.05, 0.1, 0.2, 0.4, 0.8)]
         self.assertTrue(all(a >= b for a, b in zip(counts, counts[1:])))
-        self.assertEqual(counts[-1], S.shape[0])        # only the diagonal remains
+        self.assertEqual(counts[-1], S.shape[0])
 
     def test_large_lambda_gives_diagonal(self):
         S, _ = _problem(2)

@@ -6,8 +6,6 @@ k 近邻固定的是细胞数量，而不是半径。同一区域的采样密度
 
 ## 运行示例
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 08 --seed 7
 ```

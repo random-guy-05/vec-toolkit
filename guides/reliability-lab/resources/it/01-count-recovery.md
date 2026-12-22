@@ -6,8 +6,6 @@ CP10K elimina il totale di riga. Se tutti i conteggi positivi condividono un fat
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 01 --seed 7
 ```

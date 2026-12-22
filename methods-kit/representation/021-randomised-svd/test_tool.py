@@ -37,7 +37,7 @@ class TestRandomizedSVD(unittest.TestCase):
             for q in (0, 2, 5):
                 U, s, Vt = tool.randomized_svd(A, k, oversample=10, n_iter=q, seed=seed)
                 errs.append(tool.spectral_norm_error(A, U, s, Vt))
-            self.assertTrue(all(e >= sv[k] - 1e-9 for e in errs))   # Eckart-Young floor
+            self.assertTrue(all(e >= sv[k] - 1e-9 for e in errs))
             self.assertLess(errs[2], errs[0])
             self.assertLess(errs[2], 1.05 * sv[k])
 

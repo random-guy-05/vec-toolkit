@@ -27,7 +27,7 @@ class TestPrototypes(unittest.TestCase):
         self.assertTrue(np.allclose(pr.sum(1), 1.0))
         nearest = np.array([np.argmin(((P - z) ** 2).sum(1)) for z in Z])
         self.assertTrue(np.array_equal(pr.argmax(1), nearest))
-        self.assertTrue(np.allclose(tool.proto_proba(Z, P, 1e-6).max(1), 1.0))      # cold softmax = hard label
+        self.assertTrue(np.allclose(tool.proto_proba(Z, P, 1e-6).max(1), 1.0))
 
     def test_whitening_makes_base_within_type_covariance_identity(self):
         rng = np.random.default_rng(2)
@@ -43,7 +43,7 @@ class TestPrototypes(unittest.TestCase):
         acc = np.mean([np.r_[r["euclidean"], r["base_type_whitening"]] for r in (tool.compare(s, SHOTS, 20) for s in range(3))], 0)
         for a in (acc[:3], acc[3:]):
             self.assertTrue(np.all(np.diff(a) > 0.03), a)
-            self.assertGreater(a[0], 0.2)                       # above 5-way chance even with one cell
+            self.assertGreater(a[0], 0.2)
 
     def test_base_type_metric_transfers_to_novel_types(self):
         for s in range(4):

@@ -30,11 +30,11 @@ def fit(E_train, F_train, k, ridge=1e-3):
     b = E_train.mean(1, keepdims=True)
     U, S, Vt = np.linalg.svd(E_train - b, full_matrices=False)
     G = U[:, :k]
-    T = (G.T @ (E_train - b)).T                      # (n_train, k): training perturbations in gene-embedding coordinates
-    fm = F_train.mean(0, keepdims=True)              # features are centred so the mean effect b is the intercept
+    T = (G.T @ (E_train - b)).T
+    fm = F_train.mean(0, keepdims=True)
     Fc = F_train - fm
     d = F_train.shape[1]
-    Wt = np.linalg.solve(Fc.T @ Fc + ridge * np.eye(d), Fc.T @ T)   # (d, k)
+    Wt = np.linalg.solve(Fc.T @ Fc + ridge * np.eye(d), Fc.T @ T)
     return {"b": b, "G": G, "W": Wt.T, "f_mean": fm}
 
 

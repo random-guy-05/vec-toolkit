@@ -54,8 +54,8 @@ def mixture_eb(b, s, grid=GRID, n_iter=300, tol=1e-9):
     m_k = b[:, None] * shrink
     sd_k = np.sqrt(grid[None, :] ** 2 * s[:, None] ** 2 / var)
     safe = np.where(sd_k > 0, sd_k, 1.0)
-    p_pos = np.where(sd_k > 0, phi_cdf(m_k / safe), 1.0)   # P(beta >= 0 | component)
-    p_neg = np.where(sd_k > 0, phi_cdf(-m_k / safe), 1.0)  # P(beta <= 0 | component)
+    p_pos = np.where(sd_k > 0, phi_cdf(m_k / safe), 1.0)
+    p_neg = np.where(sd_k > 0, phi_cdf(-m_k / safe), 1.0)
     lfsr = np.minimum((w * p_pos).sum(1), (w * p_neg).sum(1))
     return {"weights": pi, "posterior_mean": (w * m_k).sum(1), "lfsr": lfsr, "loglik": trace}
 

@@ -6,10 +6,9 @@
     "kind": "build",
     "summary": "Three size-factor estimators in NumPy, scored against counts with known true depth factors. When one cell type raises a block of genes, library size shifts that type's factors by exactly the closed-form composition ratio, median-of-ratios halves the error in dense data, and pooled deconvolution removes most of it in dense and sparse data.",
     "path": "methods-kit/preprocessing/001-size-factors-compared",
-    "readme": "methods-kit/preprocessing/001-size-factors-compared/README.md",
     "run": "python3 methods-kit/preprocessing/001-size-factors-compared/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/001-size-factors-compared -p 'test_*.py'",
-    "sha256": "c2988a61bd9309ec0aa3ee0c4479007dc1b75464d3979b0215a004c8fcbe1435"
+    "sha256": "4d0ab74f7949adc12057733b027aabed58145b1736094bcf8c0f4edb62eba86a"
   },
   {
     "id": "002",
@@ -18,10 +17,9 @@
     "kind": "build",
     "summary": "Pearson residuals computed from the count matrix margins alone, with clipping, checked on simulated negative-binomial counts. Null genes get variance near 1 at every expression level, depth drops out, and a planted marker gene stands out, whereas log-normalised values have expression-dependent variance and keep a depth trend.",
     "path": "methods-kit/preprocessing/002-analytic-pearson-residuals",
-    "readme": "methods-kit/preprocessing/002-analytic-pearson-residuals/README.md",
     "run": "python3 methods-kit/preprocessing/002-analytic-pearson-residuals/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/002-analytic-pearson-residuals -p 'test_*.py'",
-    "sha256": "87f5055738ebc8d8c163ef079290a0dc40ab7fb6e8a75f68c6ef8bae1a1da553"
+    "sha256": "64ab6f4b04cc0b0f13ec8eb9dd25b78fb7bd6d3a2c4a98181229001d323ff398"
   },
   {
     "id": "003",
@@ -30,10 +28,9 @@
     "kind": "teach",
     "summary": "Exact variances of four count transforms under a negative-binomial noise law, computed from the probability mass function, then checked by simulation with unequal depths. Shows where each transform flattens the mean-variance relation, where it fails (low means, depth differences), and that the dispersion-matched shifted log and acosh are close relatives.",
     "path": "methods-kit/preprocessing/003-variance-stabilising-transforms",
-    "readme": "methods-kit/preprocessing/003-variance-stabilising-transforms/README.md",
     "run": "python3 methods-kit/preprocessing/003-variance-stabilising-transforms/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/003-variance-stabilising-transforms -p 'test_*.py'",
-    "sha256": "ae2118a72eb33d37e3e37373071fe6d2a15423f8cfd6a3adbbc28346e10038de"
+    "sha256": "4814d68d57c71449267b988b5ecb8d6e687a6fd6476d538e8d5eee1c7a81a939"
   },
   {
     "id": "004",
@@ -42,10 +39,9 @@
     "kind": "build",
     "summary": "Three ways to rank genes by variability (variance/mean, mean-binned dispersion, Pearson-residual variance) tested on counts with planted variable genes and on counts with none. Variance/mean tracks expression level; the binned and residual scores do not, and they recover planted genes better.",
     "path": "methods-kit/preprocessing/004-highly-variable-genes",
-    "readme": "methods-kit/preprocessing/004-highly-variable-genes/README.md",
     "run": "python3 methods-kit/preprocessing/004-highly-variable-genes/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/004-highly-variable-genes -p 'test_*.py'",
-    "sha256": "a92472d59d21e853ee65826b8099a12be598edf2eb2d2fad6fe49aadc3cd0544"
+    "sha256": "8554f0d845345c8dfede2093b5d203309356d22bb25e4df6852f0a721affe527"
   },
   {
     "id": "005",
@@ -54,10 +50,9 @@
     "kind": "build",
     "summary": "Per-gene deviance of a constant-proportion binomial null, which needs no size factors, log transform or dispersion estimate. Checked against a brute-force loop, a closed-form zero, the expected value of about n_cells - 1 under the null, and planted-gene recovery.",
     "path": "methods-kit/preprocessing/005-binomial-deviance-feature-selection",
-    "readme": "methods-kit/preprocessing/005-binomial-deviance-feature-selection/README.md",
     "run": "python3 methods-kit/preprocessing/005-binomial-deviance-feature-selection/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/005-binomial-deviance-feature-selection -p 'test_*.py'",
-    "sha256": "1f45240e4a3617d0d47660ac8d1b4d9b37b5edbc9f14a493ba8975445be2ff4d"
+    "sha256": "549e92437dbe696a737173fac12461e6b3cc59c42a001455261e18980e373470"
   },
   {
     "id": "006",
@@ -66,10 +61,9 @@
     "kind": "build",
     "summary": "Artificial doublets are built by summing random pairs of observed cells and embedded with the real cells; a cell is called doublet-like if many of its nearest neighbours are artificial. On planted data it finds heterotypic doublets almost perfectly and shows why homotypic doublets are mostly invisible to it.",
     "path": "methods-kit/preprocessing/006-simulated-doublets-knn-score",
-    "readme": "methods-kit/preprocessing/006-simulated-doublets-knn-score/README.md",
     "run": "python3 methods-kit/preprocessing/006-simulated-doublets-knn-score/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/006-simulated-doublets-knn-score -p 'test_*.py'",
-    "sha256": "03d8c51e281a70fccb03fc4c91c6bde692f6bc5943694f06b1b3742a2254e121"
+    "sha256": "fceb0bdd383db5a3fa5b653c264a3b2dda025f0d28022c60875cbb474c42b30b"
   },
   {
     "id": "007",
@@ -78,10 +72,9 @@
     "kind": "build",
     "summary": "Estimates the ambient profile from empty droplets, the contamination fraction from genes that a cell group cannot express, and removes the expected ambient counts group by group. On planted contamination the fraction is recovered to within 1% and over 98% of the leaked counts are removed.",
     "path": "methods-kit/preprocessing/007-ambient-rna-profile-and-subtraction",
-    "readme": "methods-kit/preprocessing/007-ambient-rna-profile-and-subtraction/README.md",
     "run": "python3 methods-kit/preprocessing/007-ambient-rna-profile-and-subtraction/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/007-ambient-rna-profile-and-subtraction -p 'test_*.py'",
-    "sha256": "da539652d9e90429ef5d660ee436f58d8e4fde05f5c098507ffdf854497bfce9"
+    "sha256": "9f8bb463a2337e0c23d4e53b75bd0580f1a4cd4b55d89db71ab9d0fe337072b0"
   },
   {
     "id": "008",
@@ -90,10 +83,9 @@
     "kind": "build",
     "summary": "Two ways to call real cells among barcodes: a knee on the rank plot, and a Monte Carlo Dirichlet-multinomial test against the ambient profile with Benjamini-Hochberg control. On a simulation with small cells and RNA-rich empty droplets the knee misses every small cell while the profile test recovers them with almost no empty droplets called.",
     "path": "methods-kit/preprocessing/008-calling-cells-vs-empty-droplets",
-    "readme": "methods-kit/preprocessing/008-calling-cells-vs-empty-droplets/README.md",
     "run": "python3 methods-kit/preprocessing/008-calling-cells-vs-empty-droplets/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/008-calling-cells-vs-empty-droplets -p 'test_*.py'",
-    "sha256": "be52c48628f93f41274a03c29446194ac4d7180aaff6155df2ef5269a8973f79"
+    "sha256": "a108a6585234d0795ca11ccc631b8232ebdb5dcd2a558c1730f10aa494bf616d"
   },
   {
     "id": "009",
@@ -102,10 +94,9 @@
     "kind": "build",
     "summary": "Summarize cell-cycle expression with abundance-matched controls, then remove the measured linear association with those scores. The simulation exposes when cell-type differences also change.",
     "path": "methods-kit/preprocessing/009-cell-cycle-scoring-and-regression",
-    "readme": "methods-kit/preprocessing/009-cell-cycle-scoring-and-regression/README.md",
     "run": "python3 methods-kit/preprocessing/009-cell-cycle-scoring-and-regression/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/009-cell-cycle-scoring-and-regression -p 'test_*.py'",
-    "sha256": "7e22c75e690a2f33f9c7f1219b59b7284f3ee00fc3ddcd70beee183d8837a845"
+    "sha256": "7beb0d85ed5c1afc3e0384fdd0ce5c34c287ea6b1e1c6978c065082868d8a9d4"
   },
   {
     "id": "010",
@@ -114,10 +105,9 @@
     "kind": "teach",
     "summary": "Shows that regressing genes on a covariate that differs between cell types keeps exactly a fraction 1 - R^2 of the type difference, checks the formula on simulated cells across confounding strengths, and shows the fix of putting the biology in the design and removing only the covariate column.",
     "path": "methods-kit/preprocessing/010-regressing-confounded-covariate",
-    "readme": "methods-kit/preprocessing/010-regressing-confounded-covariate/README.md",
     "run": "python3 methods-kit/preprocessing/010-regressing-confounded-covariate/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/010-regressing-confounded-covariate -p 'test_*.py'",
-    "sha256": "8400e7565c059ef2bf6de7175363b9efd20f0878e36e5173fe65fde231165cda"
+    "sha256": "503e7b85d1ec98970767ca87ae88cc9ce4f51d37a041004ce06e45b44844e0b0"
   },
   {
     "id": "011",
@@ -126,10 +116,9 @@
     "kind": "build",
     "summary": "A MAGIC-style diffusion imputation (adaptive kernel, Markov matrix, M^t X) in NumPy, with a closed-form chance level for gene-gene correlation after smoothing. On a simulated trajectory, imputation lifts signal genes' agreement with truth while correlations between independent genes grow from the 1/(n-1) level to values that look like strong co-expression.",
     "path": "methods-kit/preprocessing/011-knn-diffusion-imputation",
-    "readme": "methods-kit/preprocessing/011-knn-diffusion-imputation/README.md",
     "run": "python3 methods-kit/preprocessing/011-knn-diffusion-imputation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/011-knn-diffusion-imputation -p 'test_*.py'",
-    "sha256": "5d0b9e7a65460b5e9761ce1051e915dcf761dca382e1663c4a97f8d5facd8392"
+    "sha256": "b6cd5799d66f0d5ec1303ca5393d238e18a45f0a2f8749a57db51a878b2be7c4"
   },
   {
     "id": "012",
@@ -138,10 +127,9 @@
     "kind": "build",
     "summary": "Binomial thinning and exact downsampling in NumPy, with the exact depth bias of log-normalised counts computed from the negative-binomial pmf. Between two groups sequenced to different depths, log normalisation calls most unchanged genes and hides real changes, while thinning to a common depth removes the false calls at the cost of discarded reads.",
     "path": "methods-kit/preprocessing/012-binomial-thinning-vs-normalising",
-    "readme": "methods-kit/preprocessing/012-binomial-thinning-vs-normalising/README.md",
     "run": "python3 methods-kit/preprocessing/012-binomial-thinning-vs-normalising/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/012-binomial-thinning-vs-normalising -p 'test_*.py'",
-    "sha256": "ed715fdc679b903e84f05b83fa236f95c52801014f63731abfe0c65ed22a18c7"
+    "sha256": "6f994f0beb012c4d161089c04754fabe5ba766730de123c07d667f7d93a58c52"
   },
   {
     "id": "013",
@@ -150,10 +138,9 @@
     "kind": "build",
     "summary": "Estimate batch-level location and scale shifts and stabilize small-batch estimates by pooling across genes. The synthetic example compares retaining a biological covariate in the correction to leaving it out.",
     "path": "methods-kit/preprocessing/013-empirical-bayes-location-scale-batch",
-    "readme": "methods-kit/preprocessing/013-empirical-bayes-location-scale-batch/README.md",
     "run": "python3 methods-kit/preprocessing/013-empirical-bayes-location-scale-batch/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/013-empirical-bayes-location-scale-batch -p 'test_*.py'",
-    "sha256": "c4bf14f2496daf312c9da07503b96a2fca6b555cee577a2cbdeb566a40c36252"
+    "sha256": "be07ba67671722237612bc4bd6d575a5704f6c5c50e4741fa7b8f00d5967d566"
   },
   {
     "id": "014",
@@ -162,10 +149,9 @@
     "kind": "build",
     "summary": "Pairs of cells that are mutual nearest neighbours across two batches estimate the local batch vector, which is kernel-smoothed and applied to every cell of the second batch. On planted data with different cell-type compositions MNN removes most of a varying batch shift, while subtracting the batch means is off by exactly the composition term; the item also measures the edge bias of MNN pairs and how it shrinks with k.",
     "path": "methods-kit/preprocessing/014-mutual-nearest-neighbour-correction",
-    "readme": "methods-kit/preprocessing/014-mutual-nearest-neighbour-correction/README.md",
     "run": "python3 methods-kit/preprocessing/014-mutual-nearest-neighbour-correction/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/014-mutual-nearest-neighbour-correction -p 'test_*.py'",
-    "sha256": "21d2f666debf412d2a37d5b353c8f90ce6f3fa844d9c58c0ece25e0b2cbd61f1"
+    "sha256": "c3a051a95d14527e6094ac715b43220b5df86a604ee4426ac93c3cf60bf1b7e6"
   },
   {
     "id": "015",
@@ -174,10 +160,9 @@
     "kind": "build",
     "summary": "A NumPy version of the Harmony idea: soft k-means with a batch-diversity penalty alternates with a per-cluster ridge regression that removes batch terms from a PC embedding. On three batches with different cell-type compositions it removes most of the type-wise batch gap while keeping types apart, shows what the diversity penalty adds, and shows where it starts mixing types when the batch effect is large.",
     "path": "methods-kit/preprocessing/015-iterative-soft-cluster-integration",
-    "readme": "methods-kit/preprocessing/015-iterative-soft-cluster-integration/README.md",
     "run": "python3 methods-kit/preprocessing/015-iterative-soft-cluster-integration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/015-iterative-soft-cluster-integration -p 'test_*.py'",
-    "sha256": "80d3eb35f21970c5b754e384229c0674af85e1c41d42b22b1e1ea3eea89899ec"
+    "sha256": "2e1e1c92990acca0d392c28fba3d64663bd590a953e056d0ccb4c5f8ad6899c7"
   },
   {
     "id": "016",
@@ -186,10 +171,9 @@
     "kind": "build",
     "summary": "A kBET-style chi-square test of neighbourhood batch counts (with the chi-square tail computed from scratch) and the perplexity-weighted local inverse Simpson index, for batches and for cell types. A batch-shift sweep shows both moving monotonically, random labels give a rejection rate near alpha, and a type present in only one batch shows why kBET should be run within cell types.",
     "path": "methods-kit/preprocessing/016-batch-mixing-kbet-and-lisi",
-    "readme": "methods-kit/preprocessing/016-batch-mixing-kbet-and-lisi/README.md",
     "run": "python3 methods-kit/preprocessing/016-batch-mixing-kbet-and-lisi/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/016-batch-mixing-kbet-and-lisi -p 'test_*.py'",
-    "sha256": "6e2e3666bfa9753ff84bdb7e3527a34a4137a7a76e2c9ff937dedabb6f342bdb"
+    "sha256": "390c05e06ca3b6cdbcb29abf56f6c20042880581aa576a7fa31bd9955e9a718d"
   },
   {
     "id": "017",
@@ -198,10 +182,9 @@
     "kind": "build",
     "summary": "Calculate centered principal components of a sparse cell-by-gene matrix by applying the centering correction inside matrix products. The example checks the leading singular values and subspace against a dense reference.",
     "path": "methods-kit/preprocessing/017-sparse-pca-implicit-centring",
-    "readme": "methods-kit/preprocessing/017-sparse-pca-implicit-centring/README.md",
     "run": "python3 methods-kit/preprocessing/017-sparse-pca-implicit-centring/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/017-sparse-pca-implicit-centring -p 'test_*.py'",
-    "sha256": "fa13cf81b86a53199bf6d6b1fbe02c4efe4e79eaa77b82fb0bad7a190ea150ed"
+    "sha256": "8624213047689760881120934a7191685c79b7291a5854efd93517ea1bbe637b"
   },
   {
     "id": "018",
@@ -210,10 +193,9 @@
     "kind": "teach",
     "summary": "Centring, unit-variance scaling and clipping compared on a planted rare sub-type with four marker genes, with closed forms for an on/off gene. Without scaling the rare markers never enter the top PCs; with scaling they do; clipping at 10 removes most of their weight once the type is rarer than 1/(1+c^2) of the cells, while a clip at sqrt(n-1) never bites.",
     "path": "methods-kit/preprocessing/018-scaling-and-clipping-before-pca",
-    "readme": "methods-kit/preprocessing/018-scaling-and-clipping-before-pca/README.md",
     "run": "python3 methods-kit/preprocessing/018-scaling-and-clipping-before-pca/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/018-scaling-and-clipping-before-pca -p 'test_*.py'",
-    "sha256": "d8650f11c111ddfc07ccf802fba1715f49fc9dac1a289aa4eecdfbfd5c8f07f0"
+    "sha256": "ffe69433a1bdc9b20222b0a5365dd536692aed82095a2f06024a9ccfc589d8ac"
   },
   {
     "id": "019",
@@ -222,10 +204,9 @@
     "kind": "build",
     "summary": "Total-count, volume, fitted-power-of-volume and hybrid normalisers for imaging-based gene panels, measured against known per-cell scales. Total counts are biased by the panel composition of each type (closed form), volume is unbiased but inherits segmentation error in quadrature, a fitted volume exponent is attenuated by that error, and a hybrid of within-type totals and between-type volumes keeps the strengths of both.",
     "path": "methods-kit/preprocessing/019-cell-volume-normalisation-imaging",
-    "readme": "methods-kit/preprocessing/019-cell-volume-normalisation-imaging/README.md",
     "run": "python3 methods-kit/preprocessing/019-cell-volume-normalisation-imaging/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/019-cell-volume-normalisation-imaging -p 'test_*.py'",
-    "sha256": "47694a3cbb0f6a6898be16cb4aa526967403a1b1b4ff3217355b90f1a7da5d2c"
+    "sha256": "3f644575215225cdaaf9f16335efded93716ac9cf046eade9010496b8faa82c8"
   },
   {
     "id": "020",
@@ -234,10 +215,9 @@
     "kind": "build",
     "summary": "Model transcript sharing across neighbouring segmented cells and estimate a global sharing rate from type-specific markers. Given that rate, undo the expected mixing through nonnegative least squares.",
     "path": "methods-kit/preprocessing/020-transcript-spillover-correction",
-    "readme": "methods-kit/preprocessing/020-transcript-spillover-correction/README.md",
     "run": "python3 methods-kit/preprocessing/020-transcript-spillover-correction/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/preprocessing/020-transcript-spillover-correction -p 'test_*.py'",
-    "sha256": "c18eacbc6f10f8193db4995e55e8fd8e1ea863ee025e29ceafe1afc7b0383432"
+    "sha256": "c9c32da8a7722ba5232fd4fd6f6f085a82778605511cccf4d137ffa960f71848"
   },
   {
     "id": "021",
@@ -246,10 +226,9 @@
     "kind": "build",
     "summary": "A NumPy randomised SVD (Gaussian sketch, QR-stabilised power iterations, small exact SVD) measured against the exact SVD and the Eckart-Young floor. Shows how power iterations and oversampling control the error on a slowly decaying spectrum.",
     "path": "methods-kit/representation/021-randomised-svd",
-    "readme": "methods-kit/representation/021-randomised-svd/README.md",
     "run": "python3 methods-kit/representation/021-randomised-svd/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/021-randomised-svd -p 'test_*.py'",
-    "sha256": "e4e03417c41c4bfc44b53797b039db4fb2f06db996cc174e72dc561290be6559"
+    "sha256": "9e9108fa01ecc0320cbf40f8e763b9d7424214ef53f5be2977a0aec5e96b5bb0"
   },
   {
     "id": "022",
@@ -258,10 +237,9 @@
     "kind": "build",
     "summary": "Two rules for the number of PCs: Horn's parallel analysis on column-permuted data, and the Marchenko-Pastur edge with an estimated noise variance. Shows planted factors recovered, the finite-sample liberalism of parallel analysis, and how gene-specific noise breaks both until genes are scaled.",
     "path": "methods-kit/representation/022-pca-dimension-parallel-analysis-mp",
-    "readme": "methods-kit/representation/022-pca-dimension-parallel-analysis-mp/README.md",
     "run": "python3 methods-kit/representation/022-pca-dimension-parallel-analysis-mp/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/022-pca-dimension-parallel-analysis-mp -p 'test_*.py'",
-    "sha256": "2479704e03ee5862b7ec99a5b690c6ac53b679cb2b6035633ec82d956f17d4ab"
+    "sha256": "0eea9562e9afdba6f3dc5c69d918ff8e1e7de7c579a42f7561567c024fe3535a"
   },
   {
     "id": "023",
@@ -270,10 +248,9 @@
     "kind": "build",
     "summary": "A forest of median-split random-projection trees gives candidate neighbours, which are ranked by exact distance; recall against brute force is measured against the number of trees and the leaf size.",
     "path": "methods-kit/representation/023-random-projection-tree-knn",
-    "readme": "methods-kit/representation/023-random-projection-tree-knn/README.md",
     "run": "python3 methods-kit/representation/023-random-projection-tree-knn/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/023-random-projection-tree-knn -p 'test_*.py'",
-    "sha256": "a9cd97400b59579413e5cbea1d82ec16f797152f7b1946c539c4232775bdeab9"
+    "sha256": "039436a46a87648521afa1613dc041858b88ad37e51a18d9975750f720bfb4a7"
   },
   {
     "id": "024",
@@ -282,10 +259,9 @@
     "kind": "build",
     "summary": "Re-weights kNN edges by the Jaccard overlap of the two cells' neighbour sets and checks the result against a set-based reference. On a tight and a diffuse population the weights are comparable across densities while edge lengths are not.",
     "path": "methods-kit/representation/024-snn-jaccard-graph",
-    "readme": "methods-kit/representation/024-snn-jaccard-graph/README.md",
     "run": "python3 methods-kit/representation/024-snn-jaccard-graph/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/024-snn-jaccard-graph -p 'test_*.py'",
-    "sha256": "9d30c3b0602589d1765cb11d1b8ae8409afbe9447df63f7961c77629cadcbd2e"
+    "sha256": "7fa5b0275387673e1144ab69d5485a00c7057fa4c34c7ac4a4bfc57fdb9ae6bb"
   },
   {
     "id": "025",
@@ -294,10 +270,9 @@
     "kind": "build",
     "summary": "Diffusion-map coordinates from the eigenvectors of a density-normalised Gaussian random walk (alpha = 0, 1/2, 1). On a curve with a steep sampling-density gradient, only alpha = 1 recovers the closed-form Laplace-Beltrami eigenfunction.",
     "path": "methods-kit/representation/025-diffusion-maps-density-normalised",
-    "readme": "methods-kit/representation/025-diffusion-maps-density-normalised/README.md",
     "run": "python3 methods-kit/representation/025-diffusion-maps-density-normalised/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/025-diffusion-maps-density-normalised -p 'test_*.py'",
-    "sha256": "cdd79dab391a7e4b49b22a9f1ca28e77950279e576abda306221a6f09547e17f"
+    "sha256": "267962d761329ebaae3b72cf7dd89ba97506f2ef4b3086392ae82678be145b38"
   },
   {
     "id": "026",
@@ -306,10 +281,9 @@
     "kind": "build",
     "summary": "Normalised Laplacian eigenmaps of a kNN cell graph, verified against the closed-form spectra of cycle and path graphs. Recovers a closed trajectory as a ring, splits two communities with the Fiedler vector and counts components by zero eigenvalues.",
     "path": "methods-kit/representation/026-laplacian-eigenmaps",
-    "readme": "methods-kit/representation/026-laplacian-eigenmaps/README.md",
     "run": "python3 methods-kit/representation/026-laplacian-eigenmaps/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/026-laplacian-eigenmaps -p 'test_*.py'",
-    "sha256": "183cb932f3fc20abb510f04d31f36a53f79b75dd2274f602966cab7d34a77d7b"
+    "sha256": "0a852d35bc6985eeb39d5794a5f9eee123736b22c43bd809a9cc1efe444805ed"
   },
   {
     "id": "027",
@@ -318,10 +292,9 @@
     "kind": "build",
     "summary": "Torgerson classical MDS (exact for Euclidean input) and SMACOF stress majorisation with the Guttman transform. Tests check exact recovery, monotone stress, equivalence to PCA and the advantage of SMACOF on non-Euclidean geodesic dissimilarities.",
     "path": "methods-kit/representation/027-classical-and-stress-mds",
-    "readme": "methods-kit/representation/027-classical-and-stress-mds/README.md",
     "run": "python3 methods-kit/representation/027-classical-and-stress-mds/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/027-classical-and-stress-mds -p 'test_*.py'",
-    "sha256": "57d63eaab338075daddaa2641e00ec83a7f6bc0627c788e04034765da8c3b89b"
+    "sha256": "f44ec8aa3f6d7353bea6a13ab2c34d85afb3332ba1ca58dd46221c2d057c6e92"
   },
   {
     "id": "028",
@@ -330,10 +303,9 @@
     "kind": "build",
     "summary": "Exact t-SNE with bisection perplexity calibration, analytic gradient checked by finite differences, momentum, gains and early exaggeration. Runs four perplexities on a two-level cluster hierarchy and reports local overlap, fragmentation and global distance preservation.",
     "path": "methods-kit/representation/028-exact-tsne-perplexity",
-    "readme": "methods-kit/representation/028-exact-tsne-perplexity/README.md",
     "run": "python3 methods-kit/representation/028-exact-tsne-perplexity/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/028-exact-tsne-perplexity -p 'test_*.py'",
-    "sha256": "80f655a5943af46ab13fbfb4c9937646be53a0bc1680c830e1fcaa66af6f4e7d"
+    "sha256": "1e7d40091847f30c833ea76081d07732493a9d5d67dca539292f6fcb034926a6"
   },
   {
     "id": "029",
@@ -342,10 +314,9 @@
     "kind": "build",
     "summary": "Draw a cell-neighbour graph with a force-directed layout and check the forces against an energy gradient. Diagnostics characterize local edge lengths and agreement with graph distances.",
     "path": "methods-kit/representation/029-force-directed-layout",
-    "readme": "methods-kit/representation/029-force-directed-layout/README.md",
     "run": "python3 methods-kit/representation/029-force-directed-layout/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/029-force-directed-layout -p 'test_*.py'",
-    "sha256": "cdcfe7a55788545aef1b6c1fad8266d1a2a11a2cfa8da745c0431d120befbe68"
+    "sha256": "83bd92db970bad6c6ac040b9043d9544f2f75baf7080a8fc0031d52b8011dbcc"
   },
   {
     "id": "030",
@@ -354,10 +325,9 @@
     "kind": "build",
     "summary": "Rank-based trustworthiness (false neighbours in the map) and continuity (data neighbours lost in the map), computed from rank matrices and checked against the co-ranking matrix, a brute-force loop and a closed-form random-map expectation. A fold and a tear of a ring of cells move the two measures in opposite directions.",
     "path": "methods-kit/representation/030-trustworthiness-continuity",
-    "readme": "methods-kit/representation/030-trustworthiness-continuity/README.md",
     "run": "python3 methods-kit/representation/030-trustworthiness-continuity/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/030-trustworthiness-continuity -p 'test_*.py'",
-    "sha256": "9d7cef7ed93423733742d5f7e14442b144c8bf31776e41f8a117e8808546e22e"
+    "sha256": "8c546a6a0883f167f97db400794b9d5abf056ab0f67122825e3110ed668c0e20"
   },
   {
     "id": "031",
@@ -366,10 +336,9 @@
     "kind": "teach",
     "summary": "Three planted configurations with known answers (clusters differing only in spread, only in distance, only in cell number) embedded with PCA and with a small exact t-SNE at three perplexities. t-SNE keeps neighbours but equalises spreads, flattens between-cluster distances and sizes clusters by cell number; PCA keeps the ratios when structure is near a plane.",
     "path": "methods-kit/representation/031-embedding-distortions",
-    "readme": "methods-kit/representation/031-embedding-distortions/README.md",
     "run": "python3 methods-kit/representation/031-embedding-distortions/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/031-embedding-distortions -p 'test_*.py'",
-    "sha256": "c951b6b9250f9fc6bbf02c68ac566c0276c528cc6ec10430335812f29809b4f1"
+    "sha256": "e8618d66ce76d320715560a553b4e0c3cbe77fa16e8c331ef628353bddfdfdab"
   },
   {
     "id": "032",
@@ -378,10 +347,9 @@
     "kind": "build",
     "summary": "Build a diffusion representation from local distances, transform transition probabilities into potentials, and embed the resulting distances. Synthetic chain and branching examples show how diffusion time changes the geometry.",
     "path": "methods-kit/representation/032-phate-potential-distance",
-    "readme": "methods-kit/representation/032-phate-potential-distance/README.md",
     "run": "python3 methods-kit/representation/032-phate-potential-distance/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/032-phate-potential-distance -p 'test_*.py'",
-    "sha256": "51442e4491ea266d51cd09d0c8df33fb4c4ef9de9c5475961705db0f3a720be5"
+    "sha256": "e16b8b1227a5dbd01f0ed8774b4b96a7b7a33cb8c44655d6c7fa014cb5cf5ca2"
   },
   {
     "id": "033",
@@ -390,10 +358,9 @@
     "kind": "build",
     "summary": "Poisson (KL) NMF by Lee-Seung multiplicative updates, with a check that the objective never increases and recovery of planted gene programmes. The number of programmes is chosen by refitting from many random starts and measuring how reproducibly programmes come back.",
     "path": "methods-kit/representation/033-nmf-programmes-stability",
-    "readme": "methods-kit/representation/033-nmf-programmes-stability/README.md",
     "run": "python3 methods-kit/representation/033-nmf-programmes-stability/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/033-nmf-programmes-stability -p 'test_*.py'",
-    "sha256": "3e0e8842421ae4a9b42f2b1cbdb69867396828acfa095e7314e08f27bfdfd7bf"
+    "sha256": "bd51f3c06f4d85990cfc82ed2d44d0f913640bfac9128d84b55a20e30fd57f32"
   },
   {
     "id": "034",
@@ -402,10 +369,9 @@
     "kind": "build",
     "summary": "Whitening plus the symmetric FastICA fixed-point iteration (log-cosh contrast) applied with genes as samples, so each independent component is a gene programme and its mixing row is a per-cell activity. Recovers planted sparse programmes that PCA mixes together, and shows that Gaussian programmes cannot be identified.",
     "path": "methods-kit/representation/034-fastica-gene-programmes",
-    "readme": "methods-kit/representation/034-fastica-gene-programmes/README.md",
     "run": "python3 methods-kit/representation/034-fastica-gene-programmes/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/034-fastica-gene-programmes -p 'test_*.py'",
-    "sha256": "8b26d97fb9a1a7e4d75ef259b0bfa210fed4fc1b5f12c100bdceeeb6f31ba2bc"
+    "sha256": "96da3a14924aea6c8cb951a4bc6b13f68b6762301a40ba3b985c356edb2469f9"
   },
   {
     "id": "035",
@@ -414,10 +380,9 @@
     "kind": "build",
     "summary": "Maximum-likelihood factor analysis by EM, compared with PCA and closed-form probabilistic PCA when a few genes are much noisier than the rest. Shows that FA recovers per-gene noise and the true loading subspace, that all three agree under equal noise, and that FA is equivariant to rescaling genes while PCA is not.",
     "path": "methods-kit/representation/035-factor-analysis-vs-pca",
-    "readme": "methods-kit/representation/035-factor-analysis-vs-pca/README.md",
     "run": "python3 methods-kit/representation/035-factor-analysis-vs-pca/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/035-factor-analysis-vs-pca -p 'test_*.py'",
-    "sha256": "f56e235d25d90b93f7cefd70b53f56457019856789988f002e035cb3c87bcb7b"
+    "sha256": "7c2a4382b23c18a9faa44742ffef3fe5af001fe147b13083c8204f991dbe8cb0"
   },
   {
     "id": "036",
@@ -426,10 +391,9 @@
     "kind": "build",
     "summary": "Classical CCA by whitening and SVD, checked against the eigenvalue form, invariance and the exact canonical correlations of a latent-factor model. Diagonal CCA on shared genes embeds two batches together, with a per-component support check that removes a programme only one batch carries.",
     "path": "methods-kit/representation/036-cca-integration",
-    "readme": "methods-kit/representation/036-cca-integration/README.md",
     "run": "python3 methods-kit/representation/036-cca-integration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/036-cca-integration -p 'test_*.py'",
-    "sha256": "1b22f94aabde6423fe41e228bbc81bf74f5976015c49abda648125ee493b814b"
+    "sha256": "5cd0fb81f96c0924422fc20fdeccd5f6142227d072c01a336483e8ef99549f0e"
   },
   {
     "id": "037",
@@ -438,10 +402,9 @@
     "kind": "build",
     "summary": "Kernel PCA with feature-space centring and exact out-of-sample projection, checked against ordinary PCA (linear kernel) and the explicit feature map of a degree-2 polynomial kernel. Shows how the RBF bandwidth decides whether a population nested inside another is separated, and why in-sample scores of a local kernel should not set thresholds for new cells.",
     "path": "methods-kit/representation/037-kernel-pca-rbf",
-    "readme": "methods-kit/representation/037-kernel-pca-rbf/README.md",
     "run": "python3 methods-kit/representation/037-kernel-pca-rbf/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/037-kernel-pca-rbf -p 'test_*.py'",
-    "sha256": "888db006401af41d2c4c3e0e28b0bab2c9864e5e1c58d1599c2ba05a26f4214c"
+    "sha256": "7ef9c8c346a36df1aa5081f8e3a8daee7c15564e9f3a0f8e96388a71f1151525"
   },
   {
     "id": "038",
@@ -450,10 +413,9 @@
     "kind": "build",
     "summary": "Estimate how many local coordinates describe a sampled manifold using nearest-neighbour distance ratios. Examples compare the effect of noise, neighbourhood size and finite sampling.",
     "path": "methods-kit/representation/038-intrinsic-dimension-mle-twonn",
-    "readme": "methods-kit/representation/038-intrinsic-dimension-mle-twonn/README.md",
     "run": "python3 methods-kit/representation/038-intrinsic-dimension-mle-twonn/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/038-intrinsic-dimension-mle-twonn -p 'test_*.py'",
-    "sha256": "13292da3faf5445f09687859ff01702cdea40ad46e3ace7ce8162643874418be"
+    "sha256": "89b4444f58f457d49032626ed9b1bb87e4a94f861d46f6d9d8ddc0b6dcf32d11"
   },
   {
     "id": "039",
@@ -462,10 +424,9 @@
     "kind": "build",
     "summary": "Embed samples using shortest-path distances through a neighbour graph. A folded synthetic trajectory demonstrates how a graph shortcut can collapse the distance between different ends.",
     "path": "methods-kit/representation/039-isomap-geodesics",
-    "readme": "methods-kit/representation/039-isomap-geodesics/README.md",
     "run": "python3 methods-kit/representation/039-isomap-geodesics/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/039-isomap-geodesics -p 'test_*.py'",
-    "sha256": "d2cc31abeb1e30a054a0b783750f328269ac0c9a785afdde11baee61fbd014d6"
+    "sha256": "318af67e7798f49ead9a02a4f774e9b16c5e862d36b1cdd44f40409571966252"
   },
   {
     "id": "040",
@@ -474,10 +435,9 @@
     "kind": "build",
     "summary": "Subsample a low-dimensional cell representation by giving occupied regions an equal opportunity to contribute. Compare rare-state coverage with the same number of uniformly selected cells.",
     "path": "methods-kit/representation/040-geometric-sketching-rare-states",
-    "readme": "methods-kit/representation/040-geometric-sketching-rare-states/README.md",
     "run": "python3 methods-kit/representation/040-geometric-sketching-rare-states/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/040-geometric-sketching-rare-states -p 'test_*.py'",
-    "sha256": "5117aa673fe3ff3d6c2f1d362d8174542cafc5122d7cead9c246a1d21484a3a4"
+    "sha256": "3262c54167864b603721079136da7d4e9ffafef0ffce6b19f6ea78cd839953f3"
   },
   {
     "id": "041",
@@ -486,10 +446,9 @@
     "kind": "build",
     "summary": "This example clusters a weighted cell graph by optimising modularity. A ring of cliques shows how changing the resolution can recover smaller connected groups.",
     "path": "methods-kit/cell-states/041-louvain-from-scratch",
-    "readme": "methods-kit/cell-states/041-louvain-from-scratch/README.md",
     "run": "python3 methods-kit/cell-states/041-louvain-from-scratch/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/041-louvain-from-scratch -p 'test_*.py'",
-    "sha256": "a8a7bafdaffbaf322c0f9975cb5d01797db40501df23aa92c6ac8175960d7cca"
+    "sha256": "d7185ddfb3f2384a6bae161d2fc7f22b23291659b2a3bd1942c612e191d72771"
   },
   {
     "id": "042",
@@ -498,10 +457,9 @@
     "kind": "build",
     "summary": "A local modularity move can leave the previous community disconnected. This example shows how the Leiden refinement stage rebuilds connected groups inside a provisional partition.",
     "path": "methods-kit/cell-states/042-leiden-refinement",
-    "readme": "methods-kit/cell-states/042-leiden-refinement/README.md",
     "run": "python3 methods-kit/cell-states/042-leiden-refinement/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/042-leiden-refinement -p 'test_*.py'",
-    "sha256": "af70a8317c70f66123183f6dee5a8a187e6627077243ba4c1b3e38de35723937"
+    "sha256": "61ed89723d50e41ff11e94068a6c8a1d7886a1ffd337a60e755a972044e7e93b"
   },
   {
     "id": "043",
@@ -510,10 +468,9 @@
     "kind": "build",
     "summary": "Repeated cell subsampling measures how sensitive a graph partition is to imperfect sampling. The example compares candidate resolutions on planted groups and a single smooth population.",
     "path": "methods-kit/cell-states/043-resolution-by-subsample-stability",
-    "readme": "methods-kit/cell-states/043-resolution-by-subsample-stability/README.md",
     "run": "python3 methods-kit/cell-states/043-resolution-by-subsample-stability/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/043-resolution-by-subsample-stability -p 'test_*.py'",
-    "sha256": "5d4fbd05b6a45e938cce486c1045aec1114f497444e951e4df2eea6237c236c4"
+    "sha256": "5b4ab44c935bc705d9bd49044f896f32243e0324d71f2970e45c2a1182c1dcb2"
   },
   {
     "id": "044",
@@ -522,10 +479,9 @@
     "kind": "build",
     "summary": "This example clusters a kNN graph in the coordinates of its smallest Laplacian eigenvectors. A gap in the eigenvalues suggests a plausible number of communities.",
     "path": "methods-kit/cell-states/044-spectral-eigengap",
-    "readme": "methods-kit/cell-states/044-spectral-eigengap/README.md",
     "run": "python3 methods-kit/cell-states/044-spectral-eigengap/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/044-spectral-eigengap -p 'test_*.py'",
-    "sha256": "64d972a19249ad43b730e4e2efd87d10e851db219809d95721fe6097aa3b3764"
+    "sha256": "a868d716a232a3af106adf8ebed6eb1604cdf81901be73fa3901a4f79252eac2"
   },
   {
     "id": "045",
@@ -534,10 +490,9 @@
     "kind": "build",
     "summary": "This example fits Gaussian mixtures with spherical, diagonal and full covariance. The BIC scan shows how the chosen number of components depends on covariance assumptions.",
     "path": "methods-kit/cell-states/045-gmm-bic",
-    "readme": "methods-kit/cell-states/045-gmm-bic/README.md",
     "run": "python3 methods-kit/cell-states/045-gmm-bic/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/045-gmm-bic -p 'test_*.py'",
-    "sha256": "4172527697960bdbdb3bc4697736ecf21682067c5e54f89bf50af838fcea8791"
+    "sha256": "db4b34c44bd4fb023dc841a15abfb2f7d7c9dd1037a59f45f59b25ade06be640"
   },
   {
     "id": "046",
@@ -546,10 +501,9 @@
     "kind": "build",
     "summary": "A consensus matrix tracks how often a pair clusters together when both cells appear in a subsample. This example uses the matrix to spot ambiguous group assignments and obtain a final partition.",
     "path": "methods-kit/cell-states/046-consensus-clustering",
-    "readme": "methods-kit/cell-states/046-consensus-clustering/README.md",
     "run": "python3 methods-kit/cell-states/046-consensus-clustering/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/046-consensus-clustering -p 'test_*.py'",
-    "sha256": "9766e77a7bba6f11b4d957fc7f862230028534d266e9c047e634e9d7a1998c45"
+    "sha256": "989b6eb487647c27ba0e4ac6ec9161b4250c8a1fcf9819a39c02fc089c43cf5a"
   },
   {
     "id": "047",
@@ -558,10 +512,9 @@
     "kind": "teach",
     "summary": "This example compares partitions of the same cells by pair agreement and mutual information. The simulations show how adjusting for chance changes the interpretation as the candidate partition gets finer.",
     "path": "methods-kit/cell-states/047-ari-nmi-ami",
-    "readme": "methods-kit/cell-states/047-ari-nmi-ami/README.md",
     "run": "python3 methods-kit/cell-states/047-ari-nmi-ami/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/047-ari-nmi-ami -p 'test_*.py'",
-    "sha256": "b90dd9a2ef829521704c59ba16e56fa82b3d3671d230b37142f7f2c1bd2da5d0"
+    "sha256": "edadbdefcbccf474712095bd651a6d65115033a58ef9568ce48f39bb23f19451"
   },
   {
     "id": "048",
@@ -570,10 +523,9 @@
     "kind": "build",
     "summary": "This example compares four marker-ranking criteria on genes with different detection profiles. The ranking differences help distinguish candidates for identity markers from candidates for strong differential expression.",
     "path": "methods-kit/cell-states/048-marker-gene-ranking",
-    "readme": "methods-kit/cell-states/048-marker-gene-ranking/README.md",
     "run": "python3 methods-kit/cell-states/048-marker-gene-ranking/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/048-marker-gene-ranking -p 'test_*.py'",
-    "sha256": "2a0dda2221f42804856335f5add0a060650bbb5eed1a175cafd7ff8a9786a04a"
+    "sha256": "4f4819e9132103a68d9e9793c37e95f69f2baa0d0a70e04aff2090d9d41ab883"
   },
   {
     "id": "049",
@@ -582,10 +534,9 @@
     "kind": "teach",
     "summary": "Clustering and marker tests on the same measurements can manufacture low p-values in a homogeneous population. This simulation contrasts data-derived labels with independent labels and a feature split.",
     "path": "methods-kit/cell-states/049-double-dipping",
-    "readme": "methods-kit/cell-states/049-double-dipping/README.md",
     "run": "python3 methods-kit/cell-states/049-double-dipping/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/049-double-dipping -p 'test_*.py'",
-    "sha256": "f88c4ea0d63fce14ca724d23a9ae7e676f0688a5b74fdfe79e12b3db9dd78761"
+    "sha256": "50fdf750818dd167f872e61a1f51a5feff16e2ca9453212f0c4c3e48009a4e6f"
   },
   {
     "id": "050",
@@ -594,10 +545,9 @@
     "kind": "build",
     "summary": "This example divides a count matrix into one copy for clustering and one for inference. It compares binomial thinning with a negative-binomial-aware split under known dispersion.",
     "path": "methods-kit/cell-states/050-count-splitting",
-    "readme": "methods-kit/cell-states/050-count-splitting/README.md",
     "run": "python3 methods-kit/cell-states/050-count-splitting/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/050-count-splitting -p 'test_*.py'",
-    "sha256": "09878f1ad0e4e1f9403cb25133428fc0c404301c7c942752d7dd7f8e44160ea8"
+    "sha256": "b92ffd2376168362737031091f544f46842605cbe1340562cf2903c0cded1b3c"
   },
   {
     "id": "051",
@@ -606,10 +556,9 @@
     "kind": "build",
     "summary": "A neighbour vote transfers cell labels from a reference embedding. This example compares rejection by vote share, reference distance and their combination.",
     "path": "methods-kit/cell-states/051-knn-label-transfer",
-    "readme": "methods-kit/cell-states/051-knn-label-transfer/README.md",
     "run": "python3 methods-kit/cell-states/051-knn-label-transfer/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/051-knn-label-transfer -p 'test_*.py'",
-    "sha256": "71c001ecf834c1d9b61893f9314bee0ef8f1ff50e148cf4265b8ff694cf3c1fa"
+    "sha256": "ba23a41f1ae30f81edc560a54032dd063b2b3362e2ee000a987ecf37d9eb318f"
   },
   {
     "id": "052",
@@ -618,10 +567,9 @@
     "kind": "build",
     "summary": "This example labels cells by Spearman correlation with reference profiles. Near-tied labels trigger additional rounds using genes that distinguish only the remaining candidate types.",
     "path": "methods-kit/cell-states/052-correlation-annotation-finetuning",
-    "readme": "methods-kit/cell-states/052-correlation-annotation-finetuning/README.md",
     "run": "python3 methods-kit/cell-states/052-correlation-annotation-finetuning/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/052-correlation-annotation-finetuning -p 'test_*.py'",
-    "sha256": "b24157624159ac90525f41962934031a8092a5f9b84970efb7ff243fa8c76cfc"
+    "sha256": "c879dbe1802688114bc45f3a42f9b436e8b7b097c7091769c0eeeaeb3df38631"
   },
   {
     "id": "053",
@@ -630,10 +578,9 @@
     "kind": "build",
     "summary": "Hierarchical annotation represents cell identity at multiple levels of specificity. This example stops at a parent label when the posterior among its children is too diffuse.",
     "path": "methods-kit/cell-states/053-hierarchical-annotation",
-    "readme": "methods-kit/cell-states/053-hierarchical-annotation/README.md",
     "run": "python3 methods-kit/cell-states/053-hierarchical-annotation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/053-hierarchical-annotation -p 'test_*.py'",
-    "sha256": "8413360722bae86ae94f154e9d735bd10500a1a85f6048c5189ed0418339597d"
+    "sha256": "4e25f3c69f4b00fa94053b52044d37e8b1229bfe8ed95085f8e9a09c4cf2c41a"
   },
   {
     "id": "054",
@@ -642,10 +589,9 @@
     "kind": "build",
     "summary": "Local outlier factor compares a cell’s local density with the densities of its neighbours. This example shows how the choice of neighbourhood size changes sensitivity to a small, internally dense group.",
     "path": "methods-kit/cell-states/054-rare-cells-lof",
-    "readme": "methods-kit/cell-states/054-rare-cells-lof/README.md",
     "run": "python3 methods-kit/cell-states/054-rare-cells-lof/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/054-rare-cells-lof -p 'test_*.py'",
-    "sha256": "53f888f0b2f5a3c174253ed871805522df9ef9324acd87812f00a9958154f5e2"
+    "sha256": "dc225af6ea91dc034ba7dbf77e01de18f8ee63dfc84fe273745e84b376a6ad59"
   },
   {
     "id": "055",
@@ -654,10 +600,9 @@
     "kind": "build",
     "summary": "A significance-of-split test asks whether two-means finds a stronger partition than expected from one Gaussian population. This example contrasts spherical and covariance-aware null distributions.",
     "path": "methods-kit/cell-states/055-significance-of-split",
-    "readme": "methods-kit/cell-states/055-significance-of-split/README.md",
     "run": "python3 methods-kit/cell-states/055-significance-of-split/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/055-significance-of-split -p 'test_*.py'",
-    "sha256": "d1160f33c67c64ce3437fe307466d4b909dc1b6e2e8b2a6358563e50a411fb17"
+    "sha256": "bfc5b2531819658839ffcf31f9e547019f067b589b7cd6df9cd26418017d9aaf"
   },
   {
     "id": "056",
@@ -666,10 +611,9 @@
     "kind": "build",
     "summary": "This example tests sample-level cell frequencies in overlapping neighbourhoods of a cell graph. It shows how changes localised to one end of a state can be diluted in whole-cluster comparisons.",
     "path": "methods-kit/cell-states/056-differential-abundance-knn",
-    "readme": "methods-kit/cell-states/056-differential-abundance-knn/README.md",
     "run": "python3 methods-kit/cell-states/056-differential-abundance-knn/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/056-differential-abundance-knn -p 'test_*.py'",
-    "sha256": "fab553c62e35700baad3bb1da8f9b13edb9e99d032ed25c142dec73a3914a376"
+    "sha256": "0577588eaa60fb1af5c955b310bb603b87b836f433ab70307db7b2ab69fecc75"
   },
   {
     "id": "057",
@@ -678,10 +622,9 @@
     "kind": "build",
     "summary": "Metacells average comparable cell profiles to reduce sampling noise. This example separates noise variance from the signal distortion introduced when pooling across a state boundary.",
     "path": "methods-kit/cell-states/057-metacell-aggregation",
-    "readme": "methods-kit/cell-states/057-metacell-aggregation/README.md",
     "run": "python3 methods-kit/cell-states/057-metacell-aggregation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/057-metacell-aggregation -p 'test_*.py'",
-    "sha256": "aff1ed7e1fbe26f49ff34ae6dbeb754bfec8bba3230b544aaa3d1601ec7fbbda"
+    "sha256": "c193e1aff2ede1cd601578352c34d8d0e83548ca9c17b625c05a63463a5978bc"
   },
   {
     "id": "058",
@@ -690,10 +633,9 @@
     "kind": "build",
     "summary": "This example constructs agglomerative trees by single, complete and average linkage. A chain between two dense groups illustrates how linkage changes the cut.",
     "path": "methods-kit/cell-states/058-hierarchical-linkage",
-    "readme": "methods-kit/cell-states/058-hierarchical-linkage/README.md",
     "run": "python3 methods-kit/cell-states/058-hierarchical-linkage/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/058-hierarchical-linkage -p 'test_*.py'",
-    "sha256": "ea009918b5aab6ecf4ba5fd1429148c92e8b7a6ed94ef6c55561adb273bcb185"
+    "sha256": "d2c84ffbe9d646b0dee21494b2b5569d9aded5c6d26fb5ab2efbd53eb73e561e"
   },
   {
     "id": "059",
@@ -702,10 +644,9 @@
     "kind": "build",
     "summary": "The gap statistic compares clustering dispersion with dispersion in a reference cloud. This example uses a uniform cloud aligned to the data’s principal axes and implements the one-standard-error rule.",
     "path": "methods-kit/cell-states/059-gap-statistic",
-    "readme": "methods-kit/cell-states/059-gap-statistic/README.md",
     "run": "python3 methods-kit/cell-states/059-gap-statistic/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/059-gap-statistic -p 'test_*.py'",
-    "sha256": "646a67b08a2ac42b34d5251f429b3e0db7dc7833dea9c75c4e5a84975f51ab12"
+    "sha256": "3872381e5e9878860ca4be9c83591889c5484106fc22a7585f7499131aeb3747"
   },
   {
     "id": "060",
@@ -714,10 +655,9 @@
     "kind": "build",
     "summary": "This example normalises centroid similarities into model-based class assignments. Entropy flags ambiguous assignments, and reference distance exposes a confidently assigned query far from every centroid.",
     "path": "methods-kit/cell-states/060-soft-assignment-entropy",
-    "readme": "methods-kit/cell-states/060-soft-assignment-entropy/README.md",
     "run": "python3 methods-kit/cell-states/060-soft-assignment-entropy/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/cell-states/060-soft-assignment-entropy -p 'test_*.py'",
-    "sha256": "f7e00daa6572e48d3959260336304964cf9e612aea4bf2e3a1e63773b63646ab"
+    "sha256": "57bb0483af49f53f2d6189c73aff875567b79550f6af9431103eaa6dcb5ca0ff"
   },
   {
     "id": "061",
@@ -726,10 +666,9 @@
     "kind": "build",
     "summary": "A fast, self-contained diffusion pseudotime (DPT): adaptive kernel, diffusion eigenvectors, and a random-walk distance from a chosen root cell.",
     "path": "methods-kit/dynamics/061-diffusion-pseudotime",
-    "readme": "methods-kit/dynamics/061-diffusion-pseudotime/README.md",
     "run": "python3 methods-kit/dynamics/061-diffusion-pseudotime/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/061-diffusion-pseudotime -p 'test_*.py'",
-    "sha256": "d43db8e1f2bfa15c5301c683873cca20957a185f33ffba54f24357312e118e92"
+    "sha256": "a957c9d7697d44990dada2346b4f44a92c7d27cac91fbccc089df32bbb085a5e"
   },
   {
     "id": "062",
@@ -738,10 +677,9 @@
     "kind": "build",
     "summary": "A principal-curve fitter: smooth a path through a cloud of cells and give each cell its arc-length position along it.",
     "path": "methods-kit/dynamics/062-principal-curve",
-    "readme": "methods-kit/dynamics/062-principal-curve/README.md",
     "run": "python3 methods-kit/dynamics/062-principal-curve/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/062-principal-curve -p 'test_*.py'",
-    "sha256": "499b4a54b6c5a121c1bf27c73f9114b354aa0bf8216d4e4f1e317fa50dd70de0"
+    "sha256": "0a4077b6d3524b4af99fbc005fc5cb2e9d5578c994c24a0e5233b5f0a0cd4ad9"
   },
   {
     "id": "063",
@@ -750,10 +688,9 @@
     "kind": "build",
     "summary": "Find tips and branch points of a tree-like cell cloud from geodesic distances on a kNN graph.",
     "path": "methods-kit/dynamics/063-branch-points-knn-graph",
-    "readme": "methods-kit/dynamics/063-branch-points-knn-graph/README.md",
     "run": "python3 methods-kit/dynamics/063-branch-points-knn-graph/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/063-branch-points-knn-graph -p 'test_*.py'",
-    "sha256": "e74caecc09eb668281950fae27b2aae2ad237f7e573a7d415de1cbea20a12dff"
+    "sha256": "33882ffb0d296fd5cb881f10c27816c2bd3f792da19bc084e982d575d29edd81"
   },
   {
     "id": "064",
@@ -762,10 +699,9 @@
     "kind": "build",
     "summary": "The original steady-state RNA velocity model for one gene: fit the equilibrium line from extreme cells, then read velocity as distance from it.",
     "path": "methods-kit/dynamics/064-rna-velocity-steady-state",
-    "readme": "methods-kit/dynamics/064-rna-velocity-steady-state/README.md",
     "run": "python3 methods-kit/dynamics/064-rna-velocity-steady-state/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/064-rna-velocity-steady-state -p 'test_*.py'",
-    "sha256": "bffe32fe80f45ab3ed4458cab9e3c68548acbe09e6b52a6cd1189a1c22e0ae27"
+    "sha256": "29d1b44ba39f6cd96d62fffd77a1f81662190a88d3e33b4a9cfcdeae916662e1"
   },
   {
     "id": "065",
@@ -774,10 +710,9 @@
     "kind": "build",
     "summary": "Fit the full induction-and-repression kinetic loop of a gene to its spliced/unspliced cloud, with a latent time per cell, using only a pattern search.",
     "path": "methods-kit/dynamics/065-rna-velocity-dynamical-model",
-    "readme": "methods-kit/dynamics/065-rna-velocity-dynamical-model/README.md",
     "run": "python3 methods-kit/dynamics/065-rna-velocity-dynamical-model/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/065-rna-velocity-dynamical-model -p 'test_*.py'",
-    "sha256": "13aa02f46a689f6a9fd7111a16d6038d9ea194c7f08ce35b6e1f74a1ca4d95c1"
+    "sha256": "4c0587fb77351bd539c0a735605c2096f504d29282d69ea4a53ad19d25901937"
   },
   {
     "id": "066",
@@ -786,10 +721,9 @@
     "kind": "teach",
     "summary": "How velocity arrows are computed on a 2D embedding from neighbour cosines, and four artefacts to know before trusting a velocity plot.",
     "path": "methods-kit/dynamics/066-velocity-embedding-artefacts",
-    "readme": "methods-kit/dynamics/066-velocity-embedding-artefacts/README.md",
     "run": "python3 methods-kit/dynamics/066-velocity-embedding-artefacts/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/066-velocity-embedding-artefacts -p 'test_*.py'",
-    "sha256": "a410b36cb85f2541a2158ec00797cfcec6738e39b6f28406ca665374fd5b5f2f"
+    "sha256": "7f8249e2e2acf64c9b8dd8d21305e2b9d05394d2d3003ffbbe984480de73d44c"
   },
   {
     "id": "067",
@@ -798,10 +732,9 @@
     "kind": "build",
     "summary": "Exact fate probabilities and expected steps to absorption from a cell transition matrix with terminal cells made absorbing, B = (I - Q)^-1 R. Checked against the gambler's-ruin closed form and Monte Carlo walks on a branching point cloud.",
     "path": "methods-kit/dynamics/067-fate-probabilities-absorbing-chain",
-    "readme": "methods-kit/dynamics/067-fate-probabilities-absorbing-chain/README.md",
     "run": "python3 methods-kit/dynamics/067-fate-probabilities-absorbing-chain/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/067-fate-probabilities-absorbing-chain -p 'test_*.py'",
-    "sha256": "6c741565211cf4e32d5bb43004bfda836afdb089419d2415f1a04a4d08441fec"
+    "sha256": "1368c1c0a976bf459e182d007fb562c52103268e64260a383bbb1dadef2345e1"
   },
   {
     "id": "068",
@@ -810,10 +743,9 @@
     "kind": "build",
     "summary": "Entropic unbalanced optimal transport with separate KL penalties on ancestors and descendants, solved by log-domain scaling. Shows that fixing descendants and freeing ancestor mass recovers a planted growth difference, while equal penalties pull it towards 1 and balanced transport cannot see it.",
     "path": "methods-kit/dynamics/068-unbalanced-ot-growth",
-    "readme": "methods-kit/dynamics/068-unbalanced-ot-growth/README.md",
     "run": "python3 methods-kit/dynamics/068-unbalanced-ot-growth/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/068-unbalanced-ot-growth -p 'test_*.py'",
-    "sha256": "0cef8edbe1cee67319c7a7c7c1ae5f2c08f9fe7a9864c832805f9254a36d01fd"
+    "sha256": "a8bbb49b1c41db5b7c4c04d5396b64c0c8783ee79e2ab9dc1cbda3f660ad049b"
   },
   {
     "id": "069",
@@ -822,10 +754,9 @@
     "kind": "build",
     "summary": "Signature scores with expression-matched control genes, mapped to bounded birth and death rates and an exp(g dt) growth multiplier. Tested on synthetic counts with planted proliferating and apoptotic cells and a null signature of highly expressed genes.",
     "path": "methods-kit/dynamics/069-growth-rates-from-signatures",
-    "readme": "methods-kit/dynamics/069-growth-rates-from-signatures/README.md",
     "run": "python3 methods-kit/dynamics/069-growth-rates-from-signatures/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/069-growth-rates-from-signatures -p 'test_*.py'",
-    "sha256": "d2429eec3b20c98153c153b3880889adc4357658a3ba7aa7519453e0e2cf29f6"
+    "sha256": "da1275f3c42f3cf9cb79e13b1f171fb1f937ae74ff5cb96b4f9dad3e825d6fd8"
   },
   {
     "id": "070",
@@ -834,10 +765,9 @@
     "kind": "build",
     "summary": "Turns a late-cell barcode table into a fate bias per clone and per early sister cell, with empirical-Bayes beta-binomial shrinkage for small clones and an exact binomial test with Benjamini-Hochberg control. Checks prior recovery, shrinkage gain and test calibration across seeds.",
     "path": "methods-kit/dynamics/070-clonal-fate-bias-barcodes",
-    "readme": "methods-kit/dynamics/070-clonal-fate-bias-barcodes/README.md",
     "run": "python3 methods-kit/dynamics/070-clonal-fate-bias-barcodes/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/070-clonal-fate-bias-barcodes -p 'test_*.py'",
-    "sha256": "d27410ef60634c321d23dd324870f8431deae483417d8157bc661d205b1e1f56"
+    "sha256": "ba929881e1479432c1f751f587da27e0b43fdb2c2699c832e39683a5a7d0ceae"
   },
   {
     "id": "071",
@@ -846,10 +776,9 @@
     "kind": "build",
     "summary": "This example turns observed categorical readouts into pairwise dissimilarities and reconstructs an unrooted lineage tree. A synthetic clade matrix isolates the effect of missing observations on the recovered topology.",
     "path": "methods-kit/dynamics/071-lineage-neighbour-joining",
-    "readme": "methods-kit/dynamics/071-lineage-neighbour-joining/README.md",
     "run": "python3 methods-kit/dynamics/071-lineage-neighbour-joining/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/071-lineage-neighbour-joining -p 'test_*.py'",
-    "sha256": "10132d2eaae51ffa0a202baeaaad4ea7e20a50c2e192bc86f86516234c020b57"
+    "sha256": "c6a54f222db63e48b16f1fa08422451447fb490f676bf78d988d5bf35084f28c"
   },
   {
     "id": "072",
@@ -858,10 +787,9 @@
     "kind": "build",
     "summary": "Two phase-associated activity scores can define a circular coordinate when their peaks are approximately a quarter cycle apart. This example reconstructs an angle and reports radial support.",
     "path": "methods-kit/dynamics/072-circular-cell-cycle",
-    "readme": "methods-kit/dynamics/072-circular-cell-cycle/README.md",
     "run": "python3 methods-kit/dynamics/072-circular-cell-cycle/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/072-circular-cell-cycle -p 'test_*.py'",
-    "sha256": "68baf96dcd60a762890b340b96ffb581bb9b2a8fd12d9ee64cccb494d3e413d8"
+    "sha256": "1acf6ead027e1e85b4099e9cf8e599d31dda987b89147f75337f8cc1d2468270"
   },
   {
     "id": "073",
@@ -870,10 +798,9 @@
     "kind": "build",
     "summary": "This example fits smooth expression curves along a single ordered lineage. Repeated permutations estimate whether the observed variance explained is unusually large.",
     "path": "methods-kit/dynamics/073-spline-pseudotime-association",
-    "readme": "methods-kit/dynamics/073-spline-pseudotime-association/README.md",
     "run": "python3 methods-kit/dynamics/073-spline-pseudotime-association/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/073-spline-pseudotime-association -p 'test_*.py'",
-    "sha256": "50f72e99c11941385581f8169047036484ed55efe11813fd78412970ed7b1e96"
+    "sha256": "df2e79c11001e23570746a5bf92c286ce2f131a71a4a35b795e7ef9845a8ad73"
   },
   {
     "id": "074",
@@ -882,10 +809,9 @@
     "kind": "build",
     "summary": "Dynamic time warping aligns comparable trajectories sampled with different timing. This example exposes the monotone path so you can inspect how much each series was stretched.",
     "path": "methods-kit/dynamics/074-dynamic-time-warping",
-    "readme": "methods-kit/dynamics/074-dynamic-time-warping/README.md",
     "run": "python3 methods-kit/dynamics/074-dynamic-time-warping/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/074-dynamic-time-warping -p 'test_*.py'",
-    "sha256": "f77e9b6253bb6918208f66cd9801e8da70906d521490c378a5740c28970af5a4"
+    "sha256": "12b4b6f434b44abbd9411f865acd11775383237fc9878ee44afa88bbf525af44"
   },
   {
     "id": "075",
@@ -894,10 +820,9 @@
     "kind": "build",
     "summary": "This example uses the pool-adjacent-violators algorithm to fit a nondecreasing map from pseudotime to measured time. The synthetic case illustrates a nonlinear map and gives a check on held-out observations.",
     "path": "methods-kit/dynamics/075-monotone-time-calibration",
-    "readme": "methods-kit/dynamics/075-monotone-time-calibration/README.md",
     "run": "python3 methods-kit/dynamics/075-monotone-time-calibration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/075-monotone-time-calibration -p 'test_*.py'",
-    "sha256": "3172eb20cd9b33687a6e2d68499e8492bf18a0fc46279ffbfd2ee98ec93b0eab"
+    "sha256": "6083ba25738494a6afd7d621d58870d4391c603ce2763d8b27d429d4a2c16039"
   },
   {
     "id": "076",
@@ -906,10 +831,9 @@
     "kind": "build",
     "summary": "Adjacent abundance profiles can constrain a common transition matrix. This example estimates the matrix under row-sum and positivity constraints and checks whether the observed series provides enough independent compositions.",
     "path": "methods-kit/dynamics/076-transition-from-compositions",
-    "readme": "methods-kit/dynamics/076-transition-from-compositions/README.md",
     "run": "python3 methods-kit/dynamics/076-transition-from-compositions/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/076-transition-from-compositions -p 'test_*.py'",
-    "sha256": "49edcedcfb7e8b487f69392051bd87c19f428554182d040a29e5868cf358b202"
+    "sha256": "2f7d42a0323052b4d5a30900222a7d1afea44e025b167a158e2c3a5bb3d60797"
   },
   {
     "id": "077",
@@ -918,10 +842,9 @@
     "kind": "build",
     "summary": "This example draws stationary expression counts for a two-state promoter model. It uses the sample mean and variance to recover switching rates when synthesis and decay are treated as known.",
     "path": "methods-kit/dynamics/077-transcription-telegraph",
-    "readme": "methods-kit/dynamics/077-transcription-telegraph/README.md",
     "run": "python3 methods-kit/dynamics/077-transcription-telegraph/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/077-transcription-telegraph -p 'test_*.py'",
-    "sha256": "a125da4e4f9ee53cc0f7613b8b3bf9559b6e6635fa9ecfbd82cefd5489c3635f"
+    "sha256": "6d119b6f25e80389b60d9ec7009b1aa78370d28e5fc19c193d16cbc1c9c40a13"
   },
   {
     "id": "078",
@@ -930,10 +853,9 @@
     "kind": "build",
     "summary": "This example evolves a density along a synthetic developmental coordinate with prescribed drift and local growth or loss. It contrasts mass-conserving transport with changing population mass.",
     "path": "methods-kit/dynamics/078-pseudotime-population-balance",
-    "readme": "methods-kit/dynamics/078-pseudotime-population-balance/README.md",
     "run": "python3 methods-kit/dynamics/078-pseudotime-population-balance/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/078-pseudotime-population-balance -p 'test_*.py'",
-    "sha256": "90eb686f94b9db65a26d8e1241f1a89c99e65ea12b8936d529f4b51cfe0621d3"
+    "sha256": "5bc1be1df5dd53f9c67381c2c7f465f4993b7c33b774b3d05276e60ddc655914"
   },
   {
     "id": "079",
@@ -942,10 +864,9 @@
     "kind": "build",
     "summary": "This example uses slow modes of a reversible graph walk to identify two metastable sets. It measures how much stationary probability leaks out of either set in one step.",
     "path": "methods-kit/dynamics/079-metastable-markov-macrostates",
-    "readme": "methods-kit/dynamics/079-metastable-markov-macrostates/README.md",
     "run": "python3 methods-kit/dynamics/079-metastable-markov-macrostates/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/079-metastable-markov-macrostates -p 'test_*.py'",
-    "sha256": "d7310b27395452672e30b6d5cf69875b5e5d92d771c0df96f4748693597167e4"
+    "sha256": "4b28861576b42d5c29e1db90eef7facdeba2794976e2b16f597a4471a4cdbe2e"
   },
   {
     "id": "080",
@@ -954,10 +875,9 @@
     "kind": "teach",
     "summary": "This example estimates a two-dimensional developmental landscape from the occupancy of a noisy two-activity model. Its known double well makes the inferred barrier directly testable.",
     "path": "methods-kit/dynamics/080-stochastic-fate-landscape",
-    "readme": "methods-kit/dynamics/080-stochastic-fate-landscape/README.md",
     "run": "python3 methods-kit/dynamics/080-stochastic-fate-landscape/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/dynamics/080-stochastic-fate-landscape -p 'test_*.py'",
-    "sha256": "911dc742a3b95766314347df01071eb953d8f39dcf71afe1c95f3efaf3333394"
+    "sha256": "8a80a59c710c05e9a5f2d1adcf7adf60ce6b6c93e57fe511084de02aa2c970a6"
   },
   {
     "id": "081",
@@ -966,10 +886,9 @@
     "kind": "build",
     "summary": "Measure whether cells cluster or disperse at different distances from each other. A rectangular edge correction and random-placement simulations provide a reference envelope.",
     "path": "methods-kit/spatial-methods/081-ripley-k-l-envelopes",
-    "readme": "methods-kit/spatial-methods/081-ripley-k-l-envelopes/README.md",
     "run": "python3 methods-kit/spatial-methods/081-ripley-k-l-envelopes/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/081-ripley-k-l-envelopes -p 'test_*.py'",
-    "sha256": "c116503c7c3174fcc3a88bd91e7ef92ca37e935cdb0e6711526a7f361223d0de"
+    "sha256": "e30a910fada73170950114b4b676bd3a814bfb26c73c81c4f55e079146c49a76"
   },
   {
     "id": "082",
@@ -978,10 +897,9 @@
     "kind": "build",
     "summary": "Estimate the distances at which two cell types co-localise or avoid each other. The example checks a kernel-smoothed pair correlation against spatial patterns with known answers.",
     "path": "methods-kit/spatial-methods/082-pair-correlation-colocalisation",
-    "readme": "methods-kit/spatial-methods/082-pair-correlation-colocalisation/README.md",
     "run": "python3 methods-kit/spatial-methods/082-pair-correlation-colocalisation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/082-pair-correlation-colocalisation -p 'test_*.py'",
-    "sha256": "cb3efa0909263c98b10a7f7697a967d446ff035b258e4eecbcae93a559affdd2"
+    "sha256": "12cbf046bb0e536e58d5ece0aa2f5fef4538da964eed57e2dceb5401cb3b059f"
   },
   {
     "id": "083",
@@ -990,10 +908,9 @@
     "kind": "build",
     "summary": "Test whether two spatial cell types are independently distributed while preserving clustering within each type. The example compares a toroidal-shift null with a cell-label shuffle.",
     "path": "methods-kit/spatial-methods/083-cross-k-toroidal-shift",
-    "readme": "methods-kit/spatial-methods/083-cross-k-toroidal-shift/README.md",
     "run": "python3 methods-kit/spatial-methods/083-cross-k-toroidal-shift/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/083-cross-k-toroidal-shift -p 'test_*.py'",
-    "sha256": "bdd75454c26347e66fc298be0871bf2d1c200179ea950e2a94b39ad4ee64465f"
+    "sha256": "4c6658bf94709f91f9676a139485f72799992660a0c1b9d992d6df51e9512000"
   },
   {
     "id": "084",
@@ -1002,10 +919,9 @@
     "kind": "build",
     "summary": "Find genes with spatial expression patterns using a kernel covariance statistic. The example compares several spatial scales and shows how accounting for sequencing depth changes the result.",
     "path": "methods-kit/spatial-methods/084-svg-kernel-covariance-test",
-    "readme": "methods-kit/spatial-methods/084-svg-kernel-covariance-test/README.md",
     "run": "python3 methods-kit/spatial-methods/084-svg-kernel-covariance-test/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/084-svg-kernel-covariance-test -p 'test_*.py'",
-    "sha256": "d8062c04c4463a69be7d8835633671432bfefdc087e27ef8e48d532692b2860b"
+    "sha256": "944e9b3f89e794aeaec79e87c7c02cdef4c4df3be1848aba3eb36a5b2b55fe31"
   },
   {
     "id": "085",
@@ -1014,10 +930,9 @@
     "kind": "build",
     "summary": "Use Gaussian-process likelihood ratios to find spatially structured expression and estimate the scale of each pattern. The example compares a simulated null with the boundary-mixture approximation.",
     "path": "methods-kit/spatial-methods/085-svg-gp-likelihood-ratio",
-    "readme": "methods-kit/spatial-methods/085-svg-gp-likelihood-ratio/README.md",
     "run": "python3 methods-kit/spatial-methods/085-svg-gp-likelihood-ratio/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/085-svg-gp-likelihood-ratio -p 'test_*.py'",
-    "sha256": "eca8c0f80ff035500812269d44a3a797ac3f2c527ba33fd88e95f1b546b80810"
+    "sha256": "18589288929b2f37ef1db4d09991636bb664a7a57fdb69c08ca0bca722189906"
   },
   {
     "id": "086",
@@ -1026,10 +941,9 @@
     "kind": "build",
     "summary": "Describe spatial niches by clustering local cell-type compositions. The example examines how neighbour count and the composition transform change the recovered niches.",
     "path": "methods-kit/spatial-methods/086-cellular-niches-composition-clustering",
-    "readme": "methods-kit/spatial-methods/086-cellular-niches-composition-clustering/README.md",
     "run": "python3 methods-kit/spatial-methods/086-cellular-niches-composition-clustering/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/086-cellular-niches-composition-clustering -p 'test_*.py'",
-    "sha256": "ee9fcdd2f5cc3b560e6a0e53c5e280f37ec018151ea2cba56b16270fb769b1ff"
+    "sha256": "43053817f2fa151abd52bf4f9ff8f1b605383a8c2767eb4c5730873e87182c69"
   },
   {
     "id": "087",
@@ -1038,10 +952,9 @@
     "kind": "build",
     "summary": "Estimate cell-type mixtures in spatial spots using non-negative least squares and a single-cell reference. Synthetic spots demonstrate the effects of read depth and similar reference profiles.",
     "path": "methods-kit/spatial-methods/087-spot-deconvolution-nnls",
-    "readme": "methods-kit/spatial-methods/087-spot-deconvolution-nnls/README.md",
     "run": "python3 methods-kit/spatial-methods/087-spot-deconvolution-nnls/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/087-spot-deconvolution-nnls -p 'test_*.py'",
-    "sha256": "ab86ea6eb0d87f3a950319e3bdf8688881a33ee5ac092b309324be79c9b3d9d6"
+    "sha256": "aa24b456a663276a88adf01ea52847e73060fe5d7796c68683cd8e63cd26b54e"
   },
   {
     "id": "088",
@@ -1050,10 +963,9 @@
     "kind": "build",
     "summary": "Estimate spot composition and gene-specific platform capture effects under a Poisson model. The example shows how differences in tissue composition make these effects easier to distinguish.",
     "path": "methods-kit/spatial-methods/088-spot-deconvolution-poisson-platform",
-    "readme": "methods-kit/spatial-methods/088-spot-deconvolution-poisson-platform/README.md",
     "run": "python3 methods-kit/spatial-methods/088-spot-deconvolution-poisson-platform/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/088-spot-deconvolution-poisson-platform -p 'test_*.py'",
-    "sha256": "5b70443d4988d9e9ed251e2b864355b8d2ab449b4e785e9c34924dd2a7b9d4bd"
+    "sha256": "1848b883d86d4ee5a8a8b91c442fcdab3561e01b9b059b663e1dc13269adb0ba"
   },
   {
     "id": "089",
@@ -1062,10 +974,9 @@
     "kind": "build",
     "summary": "Compare ligand and receptor co-expression along spatial contacts. The example contrasts expression and cell-type label permutations on synthetic tissue.",
     "path": "methods-kit/spatial-methods/089-ligand-receptor-contact-permutation",
-    "readme": "methods-kit/spatial-methods/089-ligand-receptor-contact-permutation/README.md",
     "run": "python3 methods-kit/spatial-methods/089-ligand-receptor-contact-permutation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/089-ligand-receptor-contact-permutation -p 'test_*.py'",
-    "sha256": "2c5f9c63c1ccd302403ae6fc4ee233b4e049f681ed2c66d5fd3954f8bb0f53fd"
+    "sha256": "7f33fe30870a4381d08d38a41dcb5509f667feb9321b3bfb037db879dd299b15"
   },
   {
     "id": "090",
@@ -1074,10 +985,9 @@
     "kind": "build",
     "summary": "Estimate spatial co-expression between a ligand in one cell type and a receptor in another using distance-decaying weights. A synthetic tissue illustrates how an independently measured response can inform the distance scale.",
     "path": "methods-kit/spatial-methods/090-distance-weighted-communication",
-    "readme": "methods-kit/spatial-methods/090-distance-weighted-communication/README.md",
     "run": "python3 methods-kit/spatial-methods/090-distance-weighted-communication/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/090-distance-weighted-communication -p 'test_*.py'",
-    "sha256": "0c34ac5131b1fddb971c71c5524d940f6d1c86812bc70f766b504c545d3b42a1"
+    "sha256": "9656c49c5ecf53608591f4240aa34c013263805016e90dde96d234322764f3ee"
   },
   {
     "id": "091",
@@ -1086,10 +996,9 @@
     "kind": "build",
     "summary": "Segment noisy spatial observations into coherent regions with a Gaussian Potts hidden Markov random field. Compare how weak and strong neighbour agreement penalties affect domain recovery.",
     "path": "methods-kit/spatial-methods/091-potts-hmrf-spatial-domains",
-    "readme": "methods-kit/spatial-methods/091-potts-hmrf-spatial-domains/README.md",
     "run": "python3 methods-kit/spatial-methods/091-potts-hmrf-spatial-domains/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/091-potts-hmrf-spatial-domains -p 'test_*.py'",
-    "sha256": "55564a34f536a22b165b81a61efc32e9ec017e6fb0c76ae677f08ca83e8030f6"
+    "sha256": "004b2f571534b5efadfb6d73bbe1d5c21de547e24b4f7c608c23a6492497ca98"
   },
   {
     "id": "092",
@@ -1098,10 +1007,9 @@
     "kind": "build",
     "summary": "Smooth spatial expression by penalising differences between neighbouring observations. A planted boundary shows how denoising and preserving local contrast can favour different smoothing strengths.",
     "path": "methods-kit/spatial-methods/092-laplacian-smoothing-oversmoothing",
-    "readme": "methods-kit/spatial-methods/092-laplacian-smoothing-oversmoothing/README.md",
     "run": "python3 methods-kit/spatial-methods/092-laplacian-smoothing-oversmoothing/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/092-laplacian-smoothing-oversmoothing -p 'test_*.py'",
-    "sha256": "6171565804d4f4924feca0aabf05a16bbdff4377100f939657b5f5fc7d31d41d"
+    "sha256": "d4922b1461eae224e9e7ffb3315b121510a2f7279e0d32255195fb7667cb160b"
   },
   {
     "id": "093",
@@ -1110,10 +1018,9 @@
     "kind": "build",
     "summary": "Predict unmeasured spatial genes from a transcriptomic reference linked by shared panel genes. The example uses masked measured genes to check how much the panel supports.",
     "path": "methods-kit/spatial-methods/093-spatial-gene-imputation-reference",
-    "readme": "methods-kit/spatial-methods/093-spatial-gene-imputation-reference/README.md",
     "run": "python3 methods-kit/spatial-methods/093-spatial-gene-imputation-reference/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/093-spatial-gene-imputation-reference -p 'test_*.py'",
-    "sha256": "cf34a1d6f133cb70e6667b93f361820b26327de372c1bb231c12e65484b24edd"
+    "sha256": "f8027fe3561d99a30ca472c1ea134882a207085f100536b73ac96cbabe0fe97b"
   },
   {
     "id": "094",
@@ -1122,10 +1029,9 @@
     "kind": "build",
     "summary": "Place dissociated cells probabilistically into a tissue using shared expression and a capacity constraint. The coupling records how much cell mass is assigned to each candidate location.",
     "path": "methods-kit/spatial-methods/094-entropic-transport-cell-placement",
-    "readme": "methods-kit/spatial-methods/094-entropic-transport-cell-placement/README.md",
     "run": "python3 methods-kit/spatial-methods/094-entropic-transport-cell-placement/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/094-entropic-transport-cell-placement -p 'test_*.py'",
-    "sha256": "a95c5ad25ec5d24ec184878a5e253852c9f326c71a4758dadbe705b536664aef"
+    "sha256": "f77a8c00d47121804a95ed39e1792bdcd55eba6015f74af5872f047d358d429d"
   },
   {
     "id": "095",
@@ -1134,10 +1040,9 @@
     "kind": "build",
     "summary": "Test for spatial expression trends toward or away from a segmented tissue boundary. The example fits within-specimen slopes and separates them from specimen-level shifts.",
     "path": "methods-kit/spatial-methods/095-genes-vs-boundary-distance",
-    "readme": "methods-kit/spatial-methods/095-genes-vs-boundary-distance/README.md",
     "run": "python3 methods-kit/spatial-methods/095-genes-vs-boundary-distance/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/095-genes-vs-boundary-distance -p 'test_*.py'",
-    "sha256": "0e9350a0745333fe56e85bba8823e28ac413fb5d52e179a4dc4617e15917b891"
+    "sha256": "3bb9dadae35cfd7b0c1be458d301a5d960ce90cab70c10deb5ea9ae5195fcd8b"
   },
   {
     "id": "096",
@@ -1146,10 +1051,9 @@
     "kind": "build",
     "summary": "Locate internal interfaces in a segmented tissue and measure physical contact lengths between region labels. An anisotropic grid shows why edge direction and spacing matter.",
     "path": "methods-kit/spatial-methods/096-domain-interfaces",
-    "readme": "methods-kit/spatial-methods/096-domain-interfaces/README.md",
     "run": "python3 methods-kit/spatial-methods/096-domain-interfaces/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/096-domain-interfaces -p 'test_*.py'",
-    "sha256": "a510b5e0af5c2c1b82dbfb88df79cdc90fae8bc9427d02a6f29e3335543376a5"
+    "sha256": "ad77f9ddc9eba409e00d5c1f5dbd82836996e27d3c882285691127b3790d6b79"
   },
   {
     "id": "097",
@@ -1158,10 +1062,9 @@
     "kind": "teach",
     "summary": "Compare how square and hexagonal grids change spatial summaries of the same tissue cells. The example varies bin size and alignment while keeping the underlying measurements fixed.",
     "path": "methods-kit/spatial-methods/097-square-hex-binning-maup",
-    "readme": "methods-kit/spatial-methods/097-square-hex-binning-maup/README.md",
     "run": "python3 methods-kit/spatial-methods/097-square-hex-binning-maup/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/097-square-hex-binning-maup -p 'test_*.py'",
-    "sha256": "6b5f111b80c18d11030cb607a4770aebb80be8fe921ac2ee4f9c7f68497dbf35"
+    "sha256": "b2c9b4f8def45a72d2302ee5cc2e5865797ccdc759aa451c8f617a9d31dfdae1"
   },
   {
     "id": "098",
@@ -1170,10 +1073,9 @@
     "kind": "build",
     "summary": "Estimate three-dimensional cell density with Gaussian kernels and choose bandwidth by leave-one-out likelihood. The example checks whether smoothing keeps two tissue density peaks distinct.",
     "path": "methods-kit/spatial-methods/098-kde-3d-density-bandwidth",
-    "readme": "methods-kit/spatial-methods/098-kde-3d-density-bandwidth/README.md",
     "run": "python3 methods-kit/spatial-methods/098-kde-3d-density-bandwidth/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/098-kde-3d-density-bandwidth -p 'test_*.py'",
-    "sha256": "802b5d0df348a4eae9ab2f0670fe69efb93c109facb9d2ee81bfbe6a8a24b237"
+    "sha256": "17a4f1d9386495ffc42246f209420f8c7f5c2514da4913c5b1ac8a19c05d4812"
   },
   {
     "id": "099",
@@ -1182,10 +1084,9 @@
     "kind": "build",
     "summary": "Compare random cell folds with contiguous and buffered spatial folds. A synthetic expression field illustrates how nearby observations change estimates of out-of-region prediction error.",
     "path": "methods-kit/spatial-methods/099-spatially-blocked-cross-validation",
-    "readme": "methods-kit/spatial-methods/099-spatially-blocked-cross-validation/README.md",
     "run": "python3 methods-kit/spatial-methods/099-spatially-blocked-cross-validation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/099-spatially-blocked-cross-validation -p 'test_*.py'",
-    "sha256": "d83cf832deba3b8ce6f82bab764e57b8f11ff261bab3f7a065cb9e00b7cbc026"
+    "sha256": "73164969482a202e858937d4269d704a09a4ebafb0c029686bcd489278ecec90"
   },
   {
     "id": "100",
@@ -1194,10 +1095,9 @@
     "kind": "build",
     "summary": "Measure whether cells of the same type share spatial edges more often than expected from the types found at edge ends. Compare local enrichment with shuffles that preserve how often each type occurs at each node degree.",
     "path": "methods-kit/spatial-methods/100-cell-type-assortativity",
-    "readme": "methods-kit/spatial-methods/100-cell-type-assortativity/README.md",
     "run": "python3 methods-kit/spatial-methods/100-cell-type-assortativity/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/spatial-methods/100-cell-type-assortativity -p 'test_*.py'",
-    "sha256": "353517dc7b29d1a77d317888fe997b617574b2fe5561b4a1bb5fb4b929fb668d"
+    "sha256": "afef376d021fad8eaacb9dda38fe8935dd5ee4846c33449688a1b36ce13f7235"
   },
   {
     "id": "101",
@@ -1206,10 +1106,9 @@
     "kind": "build",
     "summary": "Fits a negative-binomial mean and size per gene by maximum likelihood with size factors, starting from the method-of-moments estimate. Uses hand-written digamma and trigamma for exact Newton steps, and shows how much the moments estimate misses on sparse, overdispersed genes.",
     "path": "methods-kit/generative/101-nb-mle-moments-start",
-    "readme": "methods-kit/generative/101-nb-mle-moments-start/README.md",
     "run": "python3 methods-kit/generative/101-nb-mle-moments-start/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/101-nb-mle-moments-start -p 'test_*.py'",
-    "sha256": "a79466761bb6f3fb0a54097e49fabd492a8168729d93b571ce7421f6ef164a7e"
+    "sha256": "ac69333ea739d827dff122912d57e250c84ba4923e02ec4a9588cabcb586ef8a"
   },
   {
     "id": "102",
@@ -1218,10 +1117,9 @@
     "kind": "build",
     "summary": "Fits a zero-inflated negative binomial by EM and tests it against the plain NB with a likelihood-ratio test, using the correct boundary null (half chi-square with one degree of freedom). Shows that a low-mean over-dispersed gene has many zeros without any inflation, and that the test stays calibrated on such genes.",
     "path": "methods-kit/generative/102-zinb-vs-nb-lrt",
-    "readme": "methods-kit/generative/102-zinb-vs-nb-lrt/README.md",
     "run": "python3 methods-kit/generative/102-zinb-vs-nb-lrt/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/102-zinb-vs-nb-lrt -p 'test_*.py'",
-    "sha256": "dc92d3361acdb555ff3cbf14fed3b408117d45b0f192d23b1fb1c487c3e91919"
+    "sha256": "476dc4abc84aa41c4762812abe125d6bf1c0a8af41ba78e4bc136b106b5b9334"
   },
   {
     "id": "103",
@@ -1230,10 +1128,9 @@
     "kind": "build",
     "summary": "A compact negative-binomial count simulator in which each gene has a base level, optional group markers, a smooth response along a pseudotime path and a per-batch shift, with per-cell size factors. It returns the true mean matrix so that any estimator can be checked against the generating model.",
     "path": "methods-kit/generative/103-count-simulator-groups-paths-batches",
-    "readme": "methods-kit/generative/103-count-simulator-groups-paths-batches/README.md",
     "run": "python3 methods-kit/generative/103-count-simulator-groups-paths-batches/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/103-count-simulator-groups-paths-batches -p 'test_*.py'",
-    "sha256": "9738693a266c289dd66dc3a76faf506f96f2bdde01075d3f56895d9f6fdd1440"
+    "sha256": "5642886f4af5cda5e83e3c8067639b19c825798d963d759218710b5872af1ea9"
   },
   {
     "id": "104",
@@ -1242,10 +1139,9 @@
     "kind": "build",
     "summary": "Fits a full-covariance Gaussian mixture by EM in a low-dimensional PCA space of log-normalised counts, samples new latent points, and decodes them back to gene-level counts. Compared with a per-gene independent model, it keeps the gene-gene correlation structure and the cluster means.",
     "path": "methods-kit/generative/104-gmm-pca-decode",
-    "readme": "methods-kit/generative/104-gmm-pca-decode/README.md",
     "run": "python3 methods-kit/generative/104-gmm-pca-decode/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/104-gmm-pca-decode -p 'test_*.py'",
-    "sha256": "3e97f7e2c162cf65ee84dee1d41231ea88f2e5102d34f9e4b25718ef57af52b9"
+    "sha256": "e190f88cd11a9b835e1856004ddea21ac18ad28fb4dcfde8efbbf1f28de843c5"
   },
   {
     "id": "105",
@@ -1254,10 +1150,9 @@
     "kind": "build",
     "summary": "Fits a low-rank Poisson model log mu = log s + a + U V^T directly to counts by alternating damped Newton steps, so no log transform is needed and size factors enter as offsets. On sparse synthetic counts it recovers planted latent factors more faithfully than PCA of log1p-normalised data.",
     "path": "methods-kit/generative/105-glm-pca-poisson",
-    "readme": "methods-kit/generative/105-glm-pca-poisson/README.md",
     "run": "python3 methods-kit/generative/105-glm-pca-poisson/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/105-glm-pca-poisson -p 'test_*.py'",
-    "sha256": "3307b85760fbf076691773c5ca6cab32b4dcdc4d4a5edea7bfb2b09289099066"
+    "sha256": "1fee1139da7c16ae74450b07d92db790d0e05e1206ce853d7d9b767aa1a742c7"
   },
   {
     "id": "106",
@@ -1266,10 +1161,9 @@
     "kind": "build",
     "summary": "A one-hidden-layer tanh encoder and decoder trained with Adam, with every gradient written by hand and checked against finite differences. On a curved one-dimensional cell trajectory embedded in many genes, a one-dimensional autoencoder reconstructs far better than one-dimensional PCA.",
     "path": "methods-kit/generative/106-tiny-autoencoder",
-    "readme": "methods-kit/generative/106-tiny-autoencoder/README.md",
     "run": "python3 methods-kit/generative/106-tiny-autoencoder/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/106-tiny-autoencoder -p 'test_*.py'",
-    "sha256": "e4ef8dd4997401fb32cbc570a364c652f097b5116e2c6db0fed8f6fa266ae579"
+    "sha256": "4831c6b4d5da33d4d5f6f566043b25a79e31c36e9f8e28566d4d836b76526327"
   },
   {
     "id": "107",
@@ -1278,10 +1172,9 @@
     "kind": "build",
     "summary": "A small VAE for count data with hand-written backprop: a Gaussian encoder on log-normalised counts and a decoder that outputs the log mean of a negative binomial with a learned per-gene size. The ELBO gradients, including the reparameterisation and digamma terms, are checked against finite differences.",
     "path": "methods-kit/generative/107-vae-negative-binomial",
-    "readme": "methods-kit/generative/107-vae-negative-binomial/README.md",
     "run": "python3 methods-kit/generative/107-vae-negative-binomial/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/107-vae-negative-binomial -p 'test_*.py'",
-    "sha256": "763c93107bf9124d25b0191f22ce5b271215ea44659e92f5f6d37295d5dcc314"
+    "sha256": "60d6e75ac3dc7e06c83868ca60016da1f4724aea53e99693103c967280311e2c"
   },
   {
     "id": "108",
@@ -1290,10 +1183,9 @@
     "kind": "teach",
     "summary": "Predicts how a condition changes cells by adding a mean latent shift (treated minus control) to control cells in an autoencoder latent space. It works when the effect is the same in every cell type, and fails when the effect depends on cell type, which the item shows with a matched control for both cases.",
     "path": "methods-kit/generative/108-latent-arithmetic-conditions",
-    "readme": "methods-kit/generative/108-latent-arithmetic-conditions/README.md",
     "run": "python3 methods-kit/generative/108-latent-arithmetic-conditions/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/108-latent-arithmetic-conditions -p 'test_*.py'",
-    "sha256": "7d35fc44c795e512f46ff2ec466a64c39c552a60df5ee9e7b574f6ef1e14067b"
+    "sha256": "77907d61da318e8db719a160ccfa457370c88bc6b1d9ab0ab75dfe2afc35b4f3"
   },
   {
     "id": "109",
@@ -1302,10 +1194,9 @@
     "kind": "build",
     "summary": "A RealNVP-style flow with alternating affine coupling layers, an exact log-determinant, an exact inverse and hand-written backprop, trained by maximum likelihood on a two-moons toy population. The test suite checks invertibility, the log-determinant against a numerical Jacobian, and the gradients.",
     "path": "methods-kit/generative/109-affine-coupling-flow",
-    "readme": "methods-kit/generative/109-affine-coupling-flow/README.md",
     "run": "python3 methods-kit/generative/109-affine-coupling-flow/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/109-affine-coupling-flow -p 'test_*.py'",
-    "sha256": "6d2ddc86df59e0724561a6a8d96f20b8f365dd0456175473698b6d19f186d7ea"
+    "sha256": "67329f0679e7c2eccd61c02926c8ecaa6414dba2b0a13f2c7ae65bd7ffa9b0f9"
   },
   {
     "id": "110",
@@ -1314,10 +1205,9 @@
     "kind": "build",
     "summary": "A velocity MLP with hand-written backprop trained by conditional flow matching (straight noise-to-data paths, regression on x1 - x0), sampled by integrating the ODE. On a three-state 2D cell population it matches held-out cells as closely as fresh real cells; tests check gradients and the closed-form optimal field for a Gaussian target.",
     "path": "methods-kit/generative/110-conditional-flow-matching",
-    "readme": "methods-kit/generative/110-conditional-flow-matching/README.md",
     "run": "python3 methods-kit/generative/110-conditional-flow-matching/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/110-conditional-flow-matching -p 'test_*.py'",
-    "sha256": "a89b17ead361c777cd2d3ee4f5eebdef42e561888da8535e978a440b851ed8bb"
+    "sha256": "30c0cb8085234a9547bf16077fa059125a97440d05bb5b1952b2a92ce52e4184"
   },
   {
     "id": "111",
@@ -1326,10 +1216,9 @@
     "kind": "build",
     "summary": "A DDPM with a linear noise schedule, a noise-prediction MLP with hand-written backprop and ancestral sampling, trained on a 2D bifurcating cell population. Samples stay on the branches where a Gaussian fills the gaps; tests check gradients, the closed-form forward process and the sampler against the exact noise predictor for Gaussian data.",
     "path": "methods-kit/generative/111-ddpm-2d-toy",
-    "readme": "methods-kit/generative/111-ddpm-2d-toy/README.md",
     "run": "python3 methods-kit/generative/111-ddpm-2d-toy/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/111-ddpm-2d-toy -p 'test_*.py'",
-    "sha256": "2f73e97ec583a23486156665d60fb89c02130e00ceadd8e336a817d35801031d"
+    "sha256": "22ff31c768f3aeea51146d51ab3629b0f5764c105447b00baf42b63fa2cc7d28"
   },
   {
     "id": "112",
@@ -1338,10 +1227,9 @@
     "kind": "build",
     "summary": "Generates new cells by resampling observed cells and adding Gaussian kernel noise, i.e. sampling from a kernel density estimate, with the bandwidth set by Silverman's rule or by leave-one-out likelihood. Compares the plain bootstrap (exact copies), the smoothed bootstrap (inflated covariance) and the variance-corrected smoothed bootstrap (no copies, covariance kept).",
     "path": "methods-kit/generative/112-smoothed-bootstrap-kde",
-    "readme": "methods-kit/generative/112-smoothed-bootstrap-kde/README.md",
     "run": "python3 methods-kit/generative/112-smoothed-bootstrap-kde/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/112-smoothed-bootstrap-kde -p 'test_*.py'",
-    "sha256": "22663083f6b2cb91982dea1b983a9d28c742b329238dfb43889e99b72f294587"
+    "sha256": "b071c543133a9df4ffaa8b9ff302633332ebdbba9563feacbff388127282e373"
   },
   {
     "id": "113",
@@ -1350,10 +1238,9 @@
     "kind": "build",
     "summary": "Fits negative-binomial marginals per gene, maps counts to normal scores with the randomised probability integral transform, estimates their correlation and simulates new cells through a Gaussian copula. On counts with a planted co-expression module, copula simulation keeps the module's correlation while independent per-gene simulation loses it; both keep the per-gene distributions.",
     "path": "methods-kit/generative/113-gaussian-copula-genes",
-    "readme": "methods-kit/generative/113-gaussian-copula-genes/README.md",
     "run": "python3 methods-kit/generative/113-gaussian-copula-genes/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/113-gaussian-copula-genes -p 'test_*.py'",
-    "sha256": "e626f4ef830ba5899a0322a5ae5e4dae90a26e81eca6774e4e85150895c2c89c"
+    "sha256": "a9c2d54bff348dcfebf93926df94486b513261b8f55c1ac321fc787899ac5bb5"
   },
   {
     "id": "114",
@@ -1362,10 +1249,9 @@
     "kind": "build",
     "summary": "Compare Poisson and negative-binomial mixtures by their log likelihood on cells set aside before fitting. The example reports paired differences for models evaluated on the same synthetic cells.",
     "path": "methods-kit/generative/114-held-out-likelihood-count-models",
-    "readme": "methods-kit/generative/114-held-out-likelihood-count-models/README.md",
     "run": "python3 methods-kit/generative/114-held-out-likelihood-count-models/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/114-held-out-likelihood-count-models -p 'test_*.py'",
-    "sha256": "2121d79161b89a5777d7697ce5ec6e7683e09d8918c4a5bb496c6a0ecefb1e36"
+    "sha256": "2fb623fd2f0ac47789a653b394c9da0b6f40b2bd0bc2d9a332e8a0f47ebf2aaa"
   },
   {
     "id": "115",
@@ -1374,10 +1260,9 @@
     "kind": "build",
     "summary": "Fit two Gaussian regression components and learn how their probabilities vary with a continuous condition. The toy example recovers two responses at the same condition.",
     "path": "methods-kit/generative/115-conditional-mixture-density-regression",
-    "readme": "methods-kit/generative/115-conditional-mixture-density-regression/README.md",
     "run": "python3 methods-kit/generative/115-conditional-mixture-density-regression/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/115-conditional-mixture-density-regression -p 'test_*.py'",
-    "sha256": "d8a49175c147942afbc07afdbd06e939d0245c954314e9b92c9cc16b9c288cd4"
+    "sha256": "e06b640d2d4de5b76b6d6f8460bdeff067e852a878e48ab7e7da9bd8217f93ec"
   },
   {
     "id": "116",
@@ -1386,10 +1271,9 @@
     "kind": "build",
     "summary": "Estimate between-specimen and within-specimen variance with a Gaussian random-intercept model. Then simulate specimens whose cells share the same specimen effect.",
     "path": "methods-kit/generative/116-hierarchical-specimen-simulation",
-    "readme": "methods-kit/generative/116-hierarchical-specimen-simulation/README.md",
     "run": "python3 methods-kit/generative/116-hierarchical-specimen-simulation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/116-hierarchical-specimen-simulation -p 'test_*.py'",
-    "sha256": "e0486e3dac3a3e2bec333be190860f3b1e18be04067c66d1ae047cab34f91d3d"
+    "sha256": "0d7ce89e8d5c5bf4dcb84c5f0dabaa8513def164198107fa5b6f515e8e31dfd7"
   },
   {
     "id": "117",
@@ -1398,10 +1282,9 @@
     "kind": "build",
     "summary": "Interpolate the full mean and covariance of a Gaussian model between measured conditions using Gaussian optimal transport. The two endpoints describe distributions of synthetic cell measurements.",
     "path": "methods-kit/generative/117-gaussian-interpolation-continuous-condition",
-    "readme": "methods-kit/generative/117-gaussian-interpolation-continuous-condition/README.md",
     "run": "python3 methods-kit/generative/117-gaussian-interpolation-continuous-condition/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/117-gaussian-interpolation-continuous-condition -p 'test_*.py'",
-    "sha256": "cc9a818edd27d71d64924fe8a539d4fd40c23e0de2f9229dc1341d560e845122"
+    "sha256": "08aec92325733dac094a7adab071299329734ea2e4f1eeebe70045ad78bdbe37"
   },
   {
     "id": "118",
@@ -1410,10 +1293,9 @@
     "kind": "build",
     "summary": "Estimate a local conditional distribution by fitting a Gaussian kernel density estimate to outcomes at nearby conditions. The density and interval capture uncertainty or multiple responses at the same condition.",
     "path": "methods-kit/generative/118-local-conditional-density-neighbours",
-    "readme": "methods-kit/generative/118-local-conditional-density-neighbours/README.md",
     "run": "python3 methods-kit/generative/118-local-conditional-density-neighbours/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/118-local-conditional-density-neighbours -p 'test_*.py'",
-    "sha256": "841566c6cf8b8fdaca698b868de5daebdc8f4fb84691ab25c694957e88d21108"
+    "sha256": "ac5f117840312004209cc5e3e37c3dcb595a94568bc9f6e8833f9d1558ee2ec7"
   },
   {
     "id": "119",
@@ -1422,10 +1304,9 @@
     "kind": "build",
     "summary": "Infer mixture membership of specimens with composition counts using a collapsed Gibbs sampler. Each component is a Dirichlet-multinomial distribution with fixed concentration parameters.",
     "path": "methods-kit/generative/119-gibbs-dirichlet-multinomial-mixture",
-    "readme": "methods-kit/generative/119-gibbs-dirichlet-multinomial-mixture/README.md",
     "run": "python3 methods-kit/generative/119-gibbs-dirichlet-multinomial-mixture/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/119-gibbs-dirichlet-multinomial-mixture -p 'test_*.py'",
-    "sha256": "94a1ec86971ae069f10bafa8c90f9a7a1bb0f0091aebbdfca8c1bbc616e54492"
+    "sha256": "5fe43bcd07535223e54f2631b8de5d7ba0ce8402ce507321c786b650bfef0741"
   },
   {
     "id": "120",
@@ -1434,10 +1315,9 @@
     "kind": "build",
     "summary": "Learn the gradient of a smoothed, synthetic point density by predicting Gaussian noise. The density has a known analytic gradient, which lets you check the model before sampling.",
     "path": "methods-kit/generative/120-denoising-score-matching",
-    "readme": "methods-kit/generative/120-denoising-score-matching/README.md",
     "run": "python3 methods-kit/generative/120-denoising-score-matching/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generative/120-denoising-score-matching -p 'test_*.py'",
-    "sha256": "d267b179f838437d888ed02f3be8f21fc58cfa012eefd295051e71828dc1d3e9"
+    "sha256": "4db6c173be46fe3306875fd03a4a9eba8e5e175763debc86448e01abc47e2541"
   },
   {
     "id": "121",
@@ -1446,10 +1326,9 @@
     "kind": "build",
     "summary": "Fits, per guide, an EM mixture of an ambient Poisson and a signal Poisson (with an optional depth factor) to guide UMI counts and calls cells by posterior probability. On synthetic data it matches the planted ambient rate, signal rate and carrier fraction, and beats every fixed UMI cut-off.",
     "path": "methods-kit/perturbation-modelling/121-guide-assignment-count-mixture",
-    "readme": "methods-kit/perturbation-modelling/121-guide-assignment-count-mixture/README.md",
     "run": "python3 methods-kit/perturbation-modelling/121-guide-assignment-count-mixture/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/121-guide-assignment-count-mixture -p 'test_*.py'",
-    "sha256": "c6142370584922c75bc20d3bc8d5c9aa28ce2e5895c4023137ec8c8a4f086f2d"
+    "sha256": "31103462a28cb53f2d0e43f1d77292488e8b234fe517ed33ada3ab077b28dd41"
   },
   {
     "id": "122",
@@ -1458,10 +1337,9 @@
     "kind": "build",
     "summary": "Regresses each gene on all guide indicators and covariates at once, so a cell's several guides each get their own adjusted effect and standard error. On synthetic co-occurring guides the naive present-versus-absent contrast is biased and the regression is not.",
     "path": "methods-kit/perturbation-modelling/122-multi-guide-linear-model",
-    "readme": "methods-kit/perturbation-modelling/122-multi-guide-linear-model/README.md",
     "run": "python3 methods-kit/perturbation-modelling/122-multi-guide-linear-model/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/122-multi-guide-linear-model -p 'test_*.py'",
-    "sha256": "81d99444d52f0e08d88b6daa6f957bb70ddc982419a5627ea7e7639b111b5ffe"
+    "sha256": "f81f1ecb1f1276401d9b842ff3db3c072a472af28a76df95b1b817412c2d4b78"
   },
   {
     "id": "123",
@@ -1470,10 +1348,9 @@
     "kind": "build",
     "summary": "Subtracts each cell's nearest-control-cell mean, projects the signatures on the mean perturbation direction, and fits a mixture with a escape component fixed at the control distribution. It returns a responder posterior per guide-carrying cell and removes the dilution of the effect.",
     "path": "methods-kit/perturbation-modelling/123-escaped-cell-posterior",
-    "readme": "methods-kit/perturbation-modelling/123-escaped-cell-posterior/README.md",
     "run": "python3 methods-kit/perturbation-modelling/123-escaped-cell-posterior/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/123-escaped-cell-posterior -p 'test_*.py'",
-    "sha256": "4b7954567509e04da35e831967f8238a9531cc7846a76da7c3908a91a1f152bb"
+    "sha256": "a31130ea215b140da59ba343acac007f4417c7bd268a29c25ffd5b8441067e2e"
   },
   {
     "id": "124",
@@ -1482,10 +1359,9 @@
     "kind": "build",
     "summary": "Regresses a double perturbation's effect vector on the two single effects across genes, giving coefficients (c1, c2), a goodness of fit and a distance from the additive null. The pair is labelled additive, synergistic, buffering, dominant or neomorphic, and all six cases are recovered on synthetic pairs.",
     "path": "methods-kit/perturbation-modelling/124-double-perturbation-interaction",
-    "readme": "methods-kit/perturbation-modelling/124-double-perturbation-interaction/README.md",
     "run": "python3 methods-kit/perturbation-modelling/124-double-perturbation-interaction/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/124-double-perturbation-interaction -p 'test_*.py'",
-    "sha256": "9912cdf03275d03cf2624ee5d7be7889cd55388405183159bf8e7a745e61800b"
+    "sha256": "3de9f58533008229a0f059ff9bd1807d1f50c602473b5c8973d26da20f8cc214"
   },
   {
     "id": "125",
@@ -1494,10 +1370,9 @@
     "kind": "build",
     "summary": "Predicts unmeasured double perturbations from measured singles and a subset of measured doubles, with an additive baseline and a graph-prior baseline that smooths the interaction over neighbours in a prior gene graph. It shows when the prior helps (smooth interactions) and when it only adds noise.",
     "path": "methods-kit/perturbation-modelling/125-double-from-singles-baselines",
-    "readme": "methods-kit/perturbation-modelling/125-double-from-singles-baselines/README.md",
     "run": "python3 methods-kit/perturbation-modelling/125-double-from-singles-baselines/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/125-double-from-singles-baselines -p 'test_*.py'",
-    "sha256": "e611a781056a73dbe3dcbfb640c0104c0ff25eeafda6379efe291f0bf7c6e930"
+    "sha256": "ae2ec386a56766d3284811d298ab6d52ec38bc5a11eda8675fd48aa1085fb06f"
   },
   {
     "id": "126",
@@ -1506,10 +1381,9 @@
     "kind": "build",
     "summary": "Computes the energy distance between two cell populations in a low-dimensional space and a vectorised permutation test with the +1 rule. It is checked against the closed form for one-dimensional normals and against its own null calibration.",
     "path": "methods-kit/perturbation-modelling/126-e-distance-permutation-test",
-    "readme": "methods-kit/perturbation-modelling/126-e-distance-permutation-test/README.md",
     "run": "python3 methods-kit/perturbation-modelling/126-e-distance-permutation-test/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/126-e-distance-permutation-test -p 'test_*.py'",
-    "sha256": "0396aed8ec955ebea5b36b023aaaf45d38606c3c2f3c98fc577c6405e86caba4"
+    "sha256": "e765f01caf7b9c57d8eb314632a2a57d5ac74158fa71792241af35c368c3e8b6"
   },
   {
     "id": "127",
@@ -1518,10 +1392,9 @@
     "kind": "build",
     "summary": "Fits a low-rank linear model E ~ b + G W F^T, where G is a gene embedding from training effects and F holds side features of each perturbation, and predicts held-out perturbations from F alone. Error is compared with the pooled-mean baseline across noise levels in the features.",
     "path": "methods-kit/perturbation-modelling/127-linear-gene-embedding-unseen-perturbation",
-    "readme": "methods-kit/perturbation-modelling/127-linear-gene-embedding-unseen-perturbation/README.md",
     "run": "python3 methods-kit/perturbation-modelling/127-linear-gene-embedding-unseen-perturbation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/127-linear-gene-embedding-unseen-perturbation -p 'test_*.py'",
-    "sha256": "a39866add141468e18d76d7b940d1a434de26709b2acd78af597a5247fa332b1"
+    "sha256": "7d814e7c2ccbda66e1461a7e593abc1a481d5ffc981bfd7b52c1b08a53fb7cfb"
   },
   {
     "id": "128",
@@ -1530,10 +1403,9 @@
     "kind": "build",
     "summary": "Filters perturbations without a detectable effect, clusters the rest by average-linkage hierarchical clustering on correlation distance, picks the number of clusters by silhouette and scores against planted programmes with the adjusted Rand index. A signed and a sign-blind distance show how opposite-acting members are treated.",
     "path": "methods-kit/perturbation-modelling/128-perturbation-programme-clustering",
-    "readme": "methods-kit/perturbation-modelling/128-perturbation-programme-clustering/README.md",
     "run": "python3 methods-kit/perturbation-modelling/128-perturbation-programme-clustering/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/128-perturbation-programme-clustering -p 'test_*.py'",
-    "sha256": "f47fab7fde403cb4d32ed9c2306beec6ef595c8cbb64117a6c268834ded399ed"
+    "sha256": "7570af71251aee45b310d479b0373297e0cbf3bcdbe388fc45cab9b0a0b887d4"
   },
   {
     "id": "129",
@@ -1542,10 +1414,9 @@
     "kind": "build",
     "summary": "Estimate the geometric mean of paired treatment-to-control response ratios across donors. Each donor contributes one effect, even when the number of measured cells varies.",
     "path": "methods-kit/perturbation-modelling/129-donor-stratified-response-ratios",
-    "readme": "methods-kit/perturbation-modelling/129-donor-stratified-response-ratios/README.md",
     "run": "python3 methods-kit/perturbation-modelling/129-donor-stratified-response-ratios/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/129-donor-stratified-response-ratios -p 'test_*.py'",
-    "sha256": "dbc7d3bde2d32d5bec6ae4b14db6294a40727744be308267011d6bdde38fe14c"
+    "sha256": "1b0c73feabeba2a4748aeb448cd26f83b39a82cde54e5a5d01789333ab91a0ea"
   },
   {
     "id": "130",
@@ -1554,10 +1425,9 @@
     "kind": "build",
     "summary": "Pool independent cohort effect estimates with common-effect and random-effects models. The example shows how disagreement changes weighting and uncertainty.",
     "path": "methods-kit/perturbation-modelling/130-cohort-heterogeneity-meta-analysis",
-    "readme": "methods-kit/perturbation-modelling/130-cohort-heterogeneity-meta-analysis/README.md",
     "run": "python3 methods-kit/perturbation-modelling/130-cohort-heterogeneity-meta-analysis/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/130-cohort-heterogeneity-meta-analysis -p 'test_*.py'",
-    "sha256": "1ffb0e189e734079b1e63a8489ed06d4fdf5d1d0af43c0c7b2ee915b0698beab"
+    "sha256": "b5f08f21e83322bc27d8fb366caa2431d25d46470f94b909b9cf8d44f65b801f"
   },
   {
     "id": "131",
@@ -1566,10 +1436,9 @@
     "kind": "build",
     "summary": "Estimates the effect of gene A's expression on gene B with two-stage least squares using guides against A as instruments, and with the single-guide Wald ratio. On synthetic data with a shared cell state and noisy measurement of A, the plain regression is biased and the IV estimate is not.",
     "path": "methods-kit/perturbation-modelling/131-guides-as-instruments-iv",
-    "readme": "methods-kit/perturbation-modelling/131-guides-as-instruments-iv/README.md",
     "run": "python3 methods-kit/perturbation-modelling/131-guides-as-instruments-iv/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/131-guides-as-instruments-iv -p 'test_*.py'",
-    "sha256": "fd8ee5ed7ac6d28f83d0b138afd432d24b95d85c07b180c645bf6eaa63b1e4a0"
+    "sha256": "2a5be4060bb0090255d3afddbfa515b0db60fd28d787b71c472f8f6573849e10"
   },
   {
     "id": "132",
@@ -1578,10 +1447,9 @@
     "kind": "build",
     "summary": "Measures the time to half of the final change for each gene after a step loss of a regulator, then splits responding genes into early (direct) and late (indirect) groups with a one-dimensional two-means split. A first-order closed form (ln 2 / k) and the extra delay of a cascade are checked.",
     "path": "methods-kit/perturbation-modelling/132-direct-indirect-targets-time-course",
-    "readme": "methods-kit/perturbation-modelling/132-direct-indirect-targets-time-course/README.md",
     "run": "python3 methods-kit/perturbation-modelling/132-direct-indirect-targets-time-course/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/132-direct-indirect-targets-time-course -p 'test_*.py'",
-    "sha256": "7a5a5d05a187214c0120e68af910633fad83a3eaea8fe85b1a0443dd4300d2ba"
+    "sha256": "d82cf93662e447899b43efcff763cedc092492c344cc2f5f58b5faaf19d73378"
   },
   {
     "id": "133",
@@ -1590,10 +1458,9 @@
     "kind": "teach",
     "summary": "Compare pooled and within-batch treatment effects when existing control and treatment observations are unevenly distributed. The example uses synthetic readouts with a known effect.",
     "path": "methods-kit/perturbation-modelling/133-within-batch-treatment-effects",
-    "readme": "methods-kit/perturbation-modelling/133-within-batch-treatment-effects/README.md",
     "run": "python3 methods-kit/perturbation-modelling/133-within-batch-treatment-effects/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/133-within-batch-treatment-effects -p 'test_*.py'",
-    "sha256": "ed60b43fb1f705f22f9dfa7092bad0b535809fc630968e4090025e9bf7391dd2"
+    "sha256": "b22de573882b1d8c2b04c1f241adedfef851cda86aa98f9165529d3fa05e0cc7"
   },
   {
     "id": "134",
@@ -1602,10 +1469,9 @@
     "kind": "build",
     "summary": "Closed-form power and cells-per-perturbation for a Wald test of a log fold change on negative-binomial counts, with Bonferroni correction for many genes and unequal control arms. The formula is checked against simulated gamma-Poisson screens and shows how expression level, dispersion and extra controls move the requirement.",
     "path": "methods-kit/perturbation-modelling/134-screen-power-cells-per-perturbation",
-    "readme": "methods-kit/perturbation-modelling/134-screen-power-cells-per-perturbation/README.md",
     "run": "python3 methods-kit/perturbation-modelling/134-screen-power-cells-per-perturbation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/134-screen-power-cells-per-perturbation -p 'test_*.py'",
-    "sha256": "318ce154f30e026d1fd1885ab2bb858a025897fd5ce635bd94bf46935eea7d6c"
+    "sha256": "329227fe779d943d7c810670a46531b05dbd281d0c4fde458dab07a65b8b107b"
   },
   {
     "id": "135",
@@ -1614,10 +1480,9 @@
     "kind": "build",
     "summary": "Compares a mean test, Brown-Forsythe on log counts and a count-level negative-binomial dispersion test on planted mean-only, dispersion-only and null genes. It shows that log-scale tests mix spread with mean and that per-cell dispersion terms centred on each group's own mean isolate the change in variability.",
     "path": "methods-kit/perturbation-modelling/135-variability-not-mean",
-    "readme": "methods-kit/perturbation-modelling/135-variability-not-mean/README.md",
     "run": "python3 methods-kit/perturbation-modelling/135-variability-not-mean/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/135-variability-not-mean -p 'test_*.py'",
-    "sha256": "fdaa020ebaa62ab900032065fa445b8a6113d480aef8250182a2de705858c200"
+    "sha256": "12971e647df8be21eafe3d23e7c0820c9352a285300607f616a5e41141d5e1b9"
   },
   {
     "id": "136",
@@ -1626,10 +1491,9 @@
     "kind": "build",
     "summary": "Fits a linear structural equation model x = Bx + e on observational cells given a regulatory graph and predicts a knockout as do(x_k = v), propagated through (I - B_k)^{-1}. Predictions match simulated knockout cells, and a correlation-based baseline is shown to move genes that only share a regulator with the knocked-out gene.",
     "path": "methods-kit/perturbation-modelling/136-linear-sem-in-silico-knockout",
-    "readme": "methods-kit/perturbation-modelling/136-linear-sem-in-silico-knockout/README.md",
     "run": "python3 methods-kit/perturbation-modelling/136-linear-sem-in-silico-knockout/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/136-linear-sem-in-silico-knockout -p 'test_*.py'",
-    "sha256": "c710e9d0e47aa52a7daf2a1538642e1783efea8a838e8e9868ff6bcee0ecc029"
+    "sha256": "30cd50d90ddc2fbd2af031fc42bc8afb0117142fdf4f4ea69459c5bf2c3614f9"
   },
   {
     "id": "137",
@@ -1638,10 +1502,9 @@
     "kind": "build",
     "summary": "Implements latent vector arithmetic with a PCA encoder and tests it by leaving each cell type out. It shows that a linear latent shift is the projected gene-level shift, that error grows with the type-specific part of the response, and that a latent space learned from control cells only discards responses along new directions.",
     "path": "methods-kit/perturbation-modelling/137-latent-shift-counterfactuals",
-    "readme": "methods-kit/perturbation-modelling/137-latent-shift-counterfactuals/README.md",
     "run": "python3 methods-kit/perturbation-modelling/137-latent-shift-counterfactuals/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/137-latent-shift-counterfactuals -p 'test_*.py'",
-    "sha256": "b0e5167f21f2206223f76668234759dcc46c09156cd3c2e122d535520abe7da7"
+    "sha256": "7a2708798afb2cd6e731929c4d2a4784108c073e098cf66ebf7214b95de61beb"
   },
   {
     "id": "138",
@@ -1650,10 +1513,9 @@
     "kind": "build",
     "summary": "Compare a candidate response profile with measured reference profiles along the reference subspace and off it. The example distinguishes novel directions from unusual positions in familiar directions.",
     "path": "methods-kit/perturbation-modelling/138-reference-support-for-response-profiles",
-    "readme": "methods-kit/perturbation-modelling/138-reference-support-for-response-profiles/README.md",
     "run": "python3 methods-kit/perturbation-modelling/138-reference-support-for-response-profiles/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/138-reference-support-for-response-profiles -p 'test_*.py'",
-    "sha256": "584790d82d0dcabcc98412f82bac2b65641ce447b32fcb4ef70208918beddd58"
+    "sha256": "79fe9a29bb842e0f683ab9dc89c9168e21fb3b825db18e248cf04262b3b826de"
   },
   {
     "id": "139",
@@ -1662,10 +1524,9 @@
     "kind": "build",
     "summary": "Summarize observed response effects using a signed prior footprint and a stratified gene-label null. Positive and negative footprint weights represent expected directions of change.",
     "path": "methods-kit/perturbation-modelling/139-signed-pathway-footprint-activity",
-    "readme": "methods-kit/perturbation-modelling/139-signed-pathway-footprint-activity/README.md",
     "run": "python3 methods-kit/perturbation-modelling/139-signed-pathway-footprint-activity/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/139-signed-pathway-footprint-activity -p 'test_*.py'",
-    "sha256": "8db9182d616a67e3283b31f90c4cc48b857d1a2c8756ca21598ef604a5504c17"
+    "sha256": "b6e0d6d41a36af2d470426d756898208beb0898b71c27f4843f006fbcdbe763f"
   },
   {
     "id": "140",
@@ -1674,10 +1535,9 @@
     "kind": "build",
     "summary": "Estimate departure from Bliss independence for two observed fractional responses. The example resamples paired replicates to retain shared variation across conditions.",
     "path": "methods-kit/perturbation-modelling/140-bliss-independence-paired-readouts",
-    "readme": "methods-kit/perturbation-modelling/140-bliss-independence-paired-readouts/README.md",
     "run": "python3 methods-kit/perturbation-modelling/140-bliss-independence-paired-readouts/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/perturbation-modelling/140-bliss-independence-paired-readouts -p 'test_*.py'",
-    "sha256": "d695b9bad15c068ac930bcbfb2bd1ba14cb489894aeb515a1d20563cd4904027"
+    "sha256": "5fe15a8078426f9326d66fad8cbfe955d69b0cacf4b567981d1b39e9a7e512b4"
   },
   {
     "id": "141",
@@ -1686,10 +1546,9 @@
     "kind": "build",
     "summary": "Implements the clr transform and the rho_p proportionality coefficient and compares them with Pearson correlation on depth-scaled synthetic counts with planted co-regulated pairs. rho_p is exactly invariant to per-cell rescaling and is unaffected by closure, which makes shares look negatively correlated.",
     "path": "methods-kit/gene-networks/141-proportionality-vs-correlation",
-    "readme": "methods-kit/gene-networks/141-proportionality-vs-correlation/README.md",
     "run": "python3 methods-kit/gene-networks/141-proportionality-vs-correlation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/141-proportionality-vs-correlation -p 'test_*.py'",
-    "sha256": "49b4fbd213a4b1eff719157043ff56cba037a8dcf5856056b7e558707a92974b"
+    "sha256": "c7fc006e6d94f7757ea18bc78fbff349b03a45ca9a933b418d03a396d437cb87"
   },
   {
     "id": "142",
@@ -1698,10 +1557,9 @@
     "kind": "build",
     "summary": "Implements the Ledoit-Wolf analytic shrinkage toward a scaled identity and uses it to get stable partial correlations when cells are barely more than genes. On planted sparse networks it recovers edges far better than the pseudo-inverse of the sample covariance at small sample size.",
     "path": "methods-kit/gene-networks/142-partial-correlation-ledoit-wolf",
-    "readme": "methods-kit/gene-networks/142-partial-correlation-ledoit-wolf/README.md",
     "run": "python3 methods-kit/gene-networks/142-partial-correlation-ledoit-wolf/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/142-partial-correlation-ledoit-wolf -p 'test_*.py'",
-    "sha256": "8e49cbc97aee50095c1de6b53b15aa39a91a7589b25abc090b56419683a9327f"
+    "sha256": "8019e63b6b5c48670cf1299a39a0813d0d7605cc1b7f5443df0db78eb3f86312"
   },
   {
     "id": "143",
@@ -1710,10 +1568,9 @@
     "kind": "build",
     "summary": "A from-scratch graphical lasso (block coordinate descent with a lasso inner solver) with a numerical check of the optimality conditions. On a planted sparse network with fewer cells than twice the gene count, ranking edges over a lambda path beats the plain inverse correlation matrix.",
     "path": "methods-kit/gene-networks/143-graphical-lasso-coordinate-descent",
-    "readme": "methods-kit/gene-networks/143-graphical-lasso-coordinate-descent/README.md",
     "run": "python3 methods-kit/gene-networks/143-graphical-lasso-coordinate-descent/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/143-graphical-lasso-coordinate-descent -p 'test_*.py'",
-    "sha256": "05176bd3bbd1ec16666771bd9b4259028861e150d7975bc902eb455b194a29d2"
+    "sha256": "c40781ce2b724cdf164010a120d89ad5d5f47d47192c0f874795083dc9e4f2a3"
   },
   {
     "id": "144",
@@ -1722,10 +1579,9 @@
     "kind": "build",
     "summary": "One lasso regression per target gene by coordinate descent, with stability selection over half-samples to give edge confidences. On planted networks with correlated regulators it beats marginal correlation at recovering the true regulator-to-target edges.",
     "path": "methods-kit/gene-networks/144-per-target-lasso-network-inference",
-    "readme": "methods-kit/gene-networks/144-per-target-lasso-network-inference/README.md",
     "run": "python3 methods-kit/gene-networks/144-per-target-lasso-network-inference/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/144-per-target-lasso-network-inference -p 'test_*.py'",
-    "sha256": "75d0ed8d990a45e6943ffff83bd442851944ca9794e1149b15f0aae8ff0816df"
+    "sha256": "556d4c1d419307454005613a287e01f684ec04dc83185f015f53547f113828a5"
   },
   {
     "id": "145",
@@ -1734,10 +1590,9 @@
     "kind": "build",
     "summary": "Implements binned and Gaussian-copula mutual information and ARACNE-style data-processing-inequality pruning, with a brute-force check. On linear gene cascades the relevance network has many indirect edges and pruning returns the true chain edges.",
     "path": "methods-kit/gene-networks/145-mutual-information-network-dpi",
-    "readme": "methods-kit/gene-networks/145-mutual-information-network-dpi/README.md",
     "run": "python3 methods-kit/gene-networks/145-mutual-information-network-dpi/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/145-mutual-information-network-dpi -p 'test_*.py'",
-    "sha256": "440adab2e9f82a40fa602d40469147bd9f513e8fb19fc2d983e5438b55e21435"
+    "sha256": "e013ce2948f99b333f001085de9f3a2137e273687e59e182cb4a1936bdce5d3d"
   },
   {
     "id": "146",
@@ -1746,10 +1601,9 @@
     "kind": "teach",
     "summary": "Average precision, AUROC and the exact random-ranking baseline for sparse network evaluation, with tie handling and directed versus undirected conventions. A fixed-quality method keeps its AUROC while its AP changes severalfold across edge densities.",
     "path": "methods-kit/gene-networks/146-aupr-network-evaluation-random-baseline",
-    "readme": "methods-kit/gene-networks/146-aupr-network-evaluation-random-baseline/README.md",
     "run": "python3 methods-kit/gene-networks/146-aupr-network-evaluation-random-baseline/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/146-aupr-network-evaluation-random-baseline -p 'test_*.py'",
-    "sha256": "18508df2d56788e64b0c567d8d8a28549e230c6b28f5c2df30b4e748805f4481"
+    "sha256": "134bcfe69411edd40f231da3daa06e29b9f5a7b553f90bb846865474fdf1f786"
   },
   {
     "id": "147",
@@ -1758,10 +1612,9 @@
     "kind": "build",
     "summary": "A small Hill-function ODE simulator for gene networks with AND/OR logic, RK4 integration, steady states and knockouts, checked against closed forms and convergence order. Knockout outcomes follow the wiring of a five-gene demo circuit.",
     "path": "methods-kit/gene-networks/147-hill-function-ode-network-simulator",
-    "readme": "methods-kit/gene-networks/147-hill-function-ode-network-simulator/README.md",
     "run": "python3 methods-kit/gene-networks/147-hill-function-ode-network-simulator/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/147-hill-function-ode-network-simulator -p 'test_*.py'",
-    "sha256": "c593771a9f9802a0274ef519746fbad4389c3e84259a417b602e7de4b6a2eae9"
+    "sha256": "a410c38bab3dc635a6c2e658339355293c45816115213d4e7e69da877994f7c2"
   },
   {
     "id": "148",
@@ -1770,10 +1623,9 @@
     "kind": "teach",
     "summary": "Finds all fixed points and their stability for a two-gene mutual-repression circuit, gives the closed-form bifurcation (a = 2 for Hill coefficient 2), and simulates noisy cells. Symmetric noise splits fates evenly, a small bias shifts the split, and noise flips committed cells at a rate that grows with its amplitude.",
     "path": "methods-kit/gene-networks/148-toggle-switch-bistability-fate-choice",
-    "readme": "methods-kit/gene-networks/148-toggle-switch-bistability-fate-choice/README.md",
     "run": "python3 methods-kit/gene-networks/148-toggle-switch-bistability-fate-choice/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/148-toggle-switch-bistability-fate-choice -p 'test_*.py'",
-    "sha256": "840c8df18bef8d09e497ef3a58ebd84340564de7615231de381fb30fed4c1192"
+    "sha256": "8cf617407ae9f41887fa07f632dcb69a5803e970bd1d6fa77a522ce4cb7b8bfc"
   },
   {
     "id": "149",
@@ -1782,10 +1634,9 @@
     "kind": "teach",
     "summary": "Derives the exact Hopf threshold of a three-gene repressor ring (oscillation needs loop gain above 2, so Hill coefficient above 2), confirms it by simulation, and measures how amplitude, period and phase change with production rate and steepness. Amplitude responds far more strongly to production than period does.",
     "path": "methods-kit/gene-networks/149-repressilator-oscillations-parameter-sensitivity",
-    "readme": "methods-kit/gene-networks/149-repressilator-oscillations-parameter-sensitivity/README.md",
     "run": "python3 methods-kit/gene-networks/149-repressilator-oscillations-parameter-sensitivity/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/149-repressilator-oscillations-parameter-sensitivity -p 'test_*.py'",
-    "sha256": "b5934abbd2e5f420c237c2bf1ad3e7988865c38ffcd3b803ea93553ccaca08bc"
+    "sha256": "ded548319817dd317475c2efc965c6dec79c6af6f971bc7fb731b69c041829ca"
   },
   {
     "id": "150",
@@ -1794,10 +1645,9 @@
     "kind": "build",
     "summary": "Finds every attractor and basin of a small Boolean network under synchronous updating (cycles of the functional graph) and asynchronous updating (terminal strongly connected components), checked against brute force on random networks. An invented signal-biased fate circuit shows memory of a transient signal, a knockout that removes the oscillating fate, and a synchronous-only artefact cycle.",
     "path": "methods-kit/gene-networks/150-boolean-network-attractors-developmental-circuit",
-    "readme": "methods-kit/gene-networks/150-boolean-network-attractors-developmental-circuit/README.md",
     "run": "python3 methods-kit/gene-networks/150-boolean-network-attractors-developmental-circuit/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/150-boolean-network-attractors-developmental-circuit -p 'test_*.py'",
-    "sha256": "1caeed14b7c5caa4f3977f6f64ae888ff829197761e483226381ecbbaf212e2a"
+    "sha256": "27752751df011077b6a88672d8808b2e64e28dcff861129c12ab26decea0b22b"
   },
   {
     "id": "151",
@@ -1806,10 +1656,9 @@
     "kind": "teach",
     "summary": "Simulates coherent (AND and OR) and incoherent type-1 feed-forward loops exactly in the logic approximation and checks delays, peaks and steady states against closed forms. Shows sign-sensitive delay, filtering of short input pulses with a closed-form responding fraction, and pulse generation with a faster rise.",
     "path": "methods-kit/gene-networks/151-feed-forward-loop-pulse-delay-dynamics",
-    "readme": "methods-kit/gene-networks/151-feed-forward-loop-pulse-delay-dynamics/README.md",
     "run": "python3 methods-kit/gene-networks/151-feed-forward-loop-pulse-delay-dynamics/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/151-feed-forward-loop-pulse-delay-dynamics -p 'test_*.py'",
-    "sha256": "19bb0eed98f72f5caebfcb063c9746ebb6cdd7f4d767964069844c509c694c75"
+    "sha256": "8ee58bbf22f168c199666c8b692963b55a00bd05509bacbdf0b56e8a9c85e05e"
   },
   {
     "id": "152",
@@ -1818,10 +1667,9 @@
     "kind": "build",
     "summary": "Counts feed-forward loops, feedback 3-cycles and mutual pairs with matrix algebra (checked against brute force) and computes z-scores against a degree-preserving edge-swap null and an Erdos-Renyi null. Planted feed-forward loops are detected, while a hub-dominated network with no planted motif looks hugely enriched only under the naive null.",
     "path": "methods-kit/gene-networks/152-network-motif-enrichment-degree-preserving",
-    "readme": "methods-kit/gene-networks/152-network-motif-enrichment-degree-preserving/README.md",
     "run": "python3 methods-kit/gene-networks/152-network-motif-enrichment-degree-preserving/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/152-network-motif-enrichment-degree-preserving -p 'test_*.py'",
-    "sha256": "979129a02208b34d984d69abf4a6f0bd78f8bba75f8f33ff51d7bf4f41ec4edf"
+    "sha256": "43ec93ddce1cb626495b258163659d8f660cc19d2f7d2452c4edbf13a5ba208e"
   },
   {
     "id": "153",
@@ -1830,10 +1678,9 @@
     "kind": "build",
     "summary": "Group co-expressed features using a soft-powered correlation graph and topological overlap. The example illustrates the sensitivity of module recovery to the graph power.",
     "path": "methods-kit/gene-networks/153-coexpression-modules-soft-threshold-tom",
-    "readme": "methods-kit/gene-networks/153-coexpression-modules-soft-threshold-tom/README.md",
     "run": "python3 methods-kit/gene-networks/153-coexpression-modules-soft-threshold-tom/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/153-coexpression-modules-soft-threshold-tom -p 'test_*.py'",
-    "sha256": "c5d61a71637f47215459f52f9f9520369654ffda71924b4e521d163419fa503d"
+    "sha256": "48c0c11558ad2937950c80ddb4766d84da70a8cd8531ceb630821fbb6d227e51"
   },
   {
     "id": "154",
@@ -1842,10 +1689,9 @@
     "kind": "build",
     "summary": "Infer latent activity from normalized expression and a supplied signed target matrix. This example uses a ridge fit to handle overlap between regulator footprints.",
     "path": "methods-kit/gene-networks/154-transcription-factor-activity-prior-regression",
-    "readme": "methods-kit/gene-networks/154-transcription-factor-activity-prior-regression/README.md",
     "run": "python3 methods-kit/gene-networks/154-transcription-factor-activity-prior-regression/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/154-transcription-factor-activity-prior-regression -p 'test_*.py'",
-    "sha256": "89cabe9448175c8b382294d3942534b531c9f1e8defb871459669ae624ec3c92"
+    "sha256": "7a8eb152a807247d1af29badff7674c0a3941b069ca3ab3e9efba8f7f330ecc9"
   },
   {
     "id": "155",
@@ -1854,10 +1700,9 @@
     "kind": "build",
     "summary": "Compare directional lagged prediction after conditioning on the past of the response itself. Ordered synthetic profiles show the difference between direction-sensitive prediction and simultaneous correlation.",
     "path": "methods-kit/gene-networks/155-time-lagged-pseudotime-dependence",
-    "readme": "methods-kit/gene-networks/155-time-lagged-pseudotime-dependence/README.md",
     "run": "python3 methods-kit/gene-networks/155-time-lagged-pseudotime-dependence/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/155-time-lagged-pseudotime-dependence -p 'test_*.py'",
-    "sha256": "82b6fa9eb039c5f763389644f0cdeac271c48c1a11be79a4fe8a6bc01f5919de"
+    "sha256": "93314721b962728418927de9b755c9251cf6618f09310eff6f7a2bee64f8d762"
   },
   {
     "id": "156",
@@ -1866,10 +1711,9 @@
     "kind": "build",
     "summary": "Infer an undirected dependency skeleton by deleting edges whose endpoints become conditionally independent. The synthetic example checks when a correlation disappears after accounting for a shared neighbour.",
     "path": "methods-kit/gene-networks/156-pc-stable-skeleton-partial-correlations",
-    "readme": "methods-kit/gene-networks/156-pc-stable-skeleton-partial-correlations/README.md",
     "run": "python3 methods-kit/gene-networks/156-pc-stable-skeleton-partial-correlations/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/156-pc-stable-skeleton-partial-correlations -p 'test_*.py'",
-    "sha256": "46f929dfb3367cb4e7a2105f25c5f4567600309161a69a5ec479e88ede49ffb8"
+    "sha256": "ab2d2ef03871c443d775507556683d56e0c9f8fbd14925517bff182a3bad6d42"
   },
   {
     "id": "157",
@@ -1878,10 +1722,9 @@
     "kind": "build",
     "summary": "Measure degree and eigenvector centrality and estimate how often each feature ranks as a hub after resampling observations. The example includes one planted highly connected feature.",
     "path": "methods-kit/gene-networks/157-bootstrap-stability-of-network-hubs",
-    "readme": "methods-kit/gene-networks/157-bootstrap-stability-of-network-hubs/README.md",
     "run": "python3 methods-kit/gene-networks/157-bootstrap-stability-of-network-hubs/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/157-bootstrap-stability-of-network-hubs -p 'test_*.py'",
-    "sha256": "a32f2a87717d61107881eabfeee7a3c9418bae6adfba372480f876c09989c800"
+    "sha256": "4dba9eac9bb07f41c51f246aabe4a5a3195551d4f64bfd3e352f6614f6bc58c9"
   },
   {
     "id": "158",
@@ -1890,10 +1733,9 @@
     "kind": "build",
     "summary": "Test whether a feature pair’s Pearson association differs between groups. Compare Fisher-transformed correlations and adjust the full set of pairwise tests for multiplicity.",
     "path": "methods-kit/gene-networks/158-differential-coexpression-fisher-transform",
-    "readme": "methods-kit/gene-networks/158-differential-coexpression-fisher-transform/README.md",
     "run": "python3 methods-kit/gene-networks/158-differential-coexpression-fisher-transform/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/158-differential-coexpression-fisher-transform -p 'test_*.py'",
-    "sha256": "38c8390bcac72204f29ac56c54b9f9279103a7f7dd57e14fe61efa8c3a03223e"
+    "sha256": "65f0966e1d1067a0325457992d739ca5fd956624f0df91b1fe29b3bf6a1c3501"
   },
   {
     "id": "159",
@@ -1902,10 +1744,9 @@
     "kind": "build",
     "summary": "Rank nodes by stationary proximity to a supplied set of seed nodes in a developmental co-expression graph. A restart step keeps probability centred on the supplied seeds.",
     "path": "methods-kit/gene-networks/159-random-walk-with-restart",
-    "readme": "methods-kit/gene-networks/159-random-walk-with-restart/README.md",
     "run": "python3 methods-kit/gene-networks/159-random-walk-with-restart/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/159-random-walk-with-restart -p 'test_*.py'",
-    "sha256": "22683f707ae5c1224befd583897bc9be7b26bf73f6aaffd4d1605c2adeae0902"
+    "sha256": "b492604d2737dd0acfb188274e506d044f415110a8c48037e1ac58156ce84333"
   },
   {
     "id": "160",
@@ -1914,10 +1755,9 @@
     "kind": "teach",
     "summary": "Decompose observed variance from paired readouts into shared and readout-specific components. A synthetic example shows how the decomposition behaves when both measurements share a cell-level effect.",
     "path": "methods-kit/gene-networks/160-intrinsic-extrinsic-noise-dual-readouts",
-    "readme": "methods-kit/gene-networks/160-intrinsic-extrinsic-noise-dual-readouts/README.md",
     "run": "python3 methods-kit/gene-networks/160-intrinsic-extrinsic-noise-dual-readouts/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/gene-networks/160-intrinsic-extrinsic-noise-dual-readouts -p 'test_*.py'",
-    "sha256": "9a8f2df645d483d922aa934ab123480a04d43f5417c1fbf12c4344c819e9a663"
+    "sha256": "24ac505afc93cd052c21e7330078c3c45a718e85db3e6ab712c593214db7033b"
   },
   {
     "id": "161",
@@ -1926,10 +1766,9 @@
     "kind": "teach",
     "summary": "A finite-difference solver for a source-diffusion-degradation gradient, checked against the cosh steady state, an erfc transient and a stated stability limit. It shows that the decay length is sqrt(D/k), that a threshold moves by lambda ln f when the source changes by f, and that scaling with tissue length needs k tied to L.",
     "path": "methods-kit/developmental-models/161-morphogen-gradient-decay-length",
-    "readme": "methods-kit/developmental-models/161-morphogen-gradient-decay-length/README.md",
     "run": "python3 methods-kit/developmental-models/161-morphogen-gradient-decay-length/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/161-morphogen-gradient-decay-length -p 'test_*.py'",
-    "sha256": "6e978437883e41d666bfae245cddbc1113527b77ebc9dd2a5f71d3a95bf249c4"
+    "sha256": "681fcaf4d28fdc20b68f98bfde5d89a9ae2dc741c247e3f8c950301dd14f50ef"
   },
   {
     "id": "162",
@@ -1938,10 +1777,9 @@
     "kind": "teach",
     "summary": "A threshold read-out of an exponential gradient with noise in the source amplitude and in each cell's reading. The boundary sd is lambda times the log-amplitude sd, the ragged zone follows a normal CDF of width lambda times the reading noise, and counting cells averages that raggedness away.",
     "path": "methods-kit/developmental-models/162-french-flag-boundary-precision",
-    "readme": "methods-kit/developmental-models/162-french-flag-boundary-precision/README.md",
     "run": "python3 methods-kit/developmental-models/162-french-flag-boundary-precision/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/162-french-flag-boundary-precision -p 'test_*.py'",
-    "sha256": "5f60268f2a9f13aab3beda6d723313cdd0de4bc1e6de9d23667afb94f5c0ff4d"
+    "sha256": "629bd19fa500e971d533df5761dfbc20f7a7c0908b5bc05496a087e985fe7ec5"
   },
   {
     "id": "163",
@@ -1950,10 +1788,9 @@
     "kind": "teach",
     "summary": "Linear-stability analysis (Turing conditions, unstable band, fastest-growing wavelength) of Schnakenberg kinetics, followed by a semi-implicit Fourier simulation on a periodic 2D grid. Tests check the dispersion relation against a single-mode growth rate and the band against the simulated pattern.",
     "path": "methods-kit/developmental-models/163-turing-activator-inhibitor-2d",
-    "readme": "methods-kit/developmental-models/163-turing-activator-inhibitor-2d/README.md",
     "run": "python3 methods-kit/developmental-models/163-turing-activator-inhibitor-2d/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/163-turing-activator-inhibitor-2d -p 'test_*.py'",
-    "sha256": "e3bb00e0daf2c07c897a09b11240cc9dca1c7bf0bb287ad995263e18663db060"
+    "sha256": "51df532b908e28bf0f7b261c9c605674b41c8aeeaaad7007c7f36da1aec1cea2"
   },
   {
     "id": "164",
@@ -1962,10 +1799,9 @@
     "kind": "teach",
     "summary": "A row of phase oscillators and a moving determination front that freezes each cell's phase. Segment length is period times front speed, a phase wave along the axis gives the Doppler-like correction vT/(1 - v/c), and independent period noise between uncoupled cells ruins the boundaries.",
     "path": "methods-kit/developmental-models/164-clock-and-wavefront-somites",
-    "readme": "methods-kit/developmental-models/164-clock-and-wavefront-somites/README.md",
     "run": "python3 methods-kit/developmental-models/164-clock-and-wavefront-somites/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/164-clock-and-wavefront-somites -p 'test_*.py'",
-    "sha256": "df93551268575fc224b153a8fe4490545cd1e7077755353a427e91b5ce5c4bda"
+    "sha256": "5d478e23a043c6c1db821f777c1f5e1ff1d3c87399125b91c8529261e3fb2f5d"
   },
   {
     "id": "165",
@@ -1974,10 +1810,9 @@
     "kind": "teach",
     "summary": "The Collier et al. 1996 two-variable lateral-inhibition model on a periodic hexagonal lattice. The uniform state is unstable when the loop gain exceeds 1/|mu_min| of the neighbour-average operator, and the resulting pattern has no two adjacent high-Delta cells and at most one in three.",
     "path": "methods-kit/developmental-models/165-notch-delta-lateral-inhibition",
-    "readme": "methods-kit/developmental-models/165-notch-delta-lateral-inhibition/README.md",
     "run": "python3 methods-kit/developmental-models/165-notch-delta-lateral-inhibition/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/165-notch-delta-lateral-inhibition -p 'test_*.py'",
-    "sha256": "901f05f79611d329bc725b0e00a297db4704731ffcdca2720bb1d5e007b9c468"
+    "sha256": "e361721b6f1d381eca572dd026b8d450b0b5aaa6ac14da0a59e37fbcd133cf7b"
   },
   {
     "id": "166",
@@ -1986,10 +1821,9 @@
     "kind": "teach",
     "summary": "Simulate the sorting of mixed animal cells whose boundary sites can copy neighbouring cell identities. The contact penalty competes with a target-volume term, and the demo tracks interfaces between different types.",
     "path": "methods-kit/developmental-models/166-cellular-potts-cell-sorting",
-    "readme": "methods-kit/developmental-models/166-cellular-potts-cell-sorting/README.md",
     "run": "python3 methods-kit/developmental-models/166-cellular-potts-cell-sorting/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/166-cellular-potts-cell-sorting -p 'test_*.py'",
-    "sha256": "a1571a8532f90f975bb101b60e342d99eb904109c51cc7cb6a52f4edaf08ae0b"
+    "sha256": "086e595af473ccff2861ff7a0997791e7d1387fd4654697007c7479fd131d3ac"
   },
   {
     "id": "167",
@@ -1998,10 +1832,9 @@
     "kind": "teach",
     "summary": "An exact, vectorised Gillespie simulation of critical birth-death progenitor clones and a Moran ring of crypt stem cells. Survival 1/(1+rt), linear growth 1+rt of surviving clones, the geometric size law and fixation probability 1/N are checked against closed forms.",
     "path": "methods-kit/developmental-models/167-neutral-clonal-drift",
-    "readme": "methods-kit/developmental-models/167-neutral-clonal-drift/README.md",
     "run": "python3 methods-kit/developmental-models/167-neutral-clonal-drift/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/167-neutral-clonal-drift -p 'test_*.py'",
-    "sha256": "db9b8227b1dd092f66ca78844fda49d384937bb0c8f92569ed50d6b31e578034"
+    "sha256": "5bccc95bb7457e791526427dfcc4c3457240e290f2cff3533a8dd4c47f1d0198"
   },
   {
     "id": "168",
@@ -2010,10 +1843,9 @@
     "kind": "build",
     "summary": "Simulate stem-cell lineage trees with symmetric and asymmetric divisions, then compare population summaries with branching-process calculations. A timed fate model relates between-clone composition variance to a commitment generation.",
     "path": "methods-kit/developmental-models/168-asymmetric-lineage-trees",
-    "readme": "methods-kit/developmental-models/168-asymmetric-lineage-trees/README.md",
     "run": "python3 methods-kit/developmental-models/168-asymmetric-lineage-trees/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/168-asymmetric-lineage-trees -p 'test_*.py'",
-    "sha256": "e2eb2a01796c0b8c8182074e9d702b6a2caf63664eaf0d969ed32d7768e1582c"
+    "sha256": "84f68acb22cf0ef3bd3a6c947b03c7a7444ae4f56defa419e2bf932d65fce687"
   },
   {
     "id": "169",
@@ -2022,10 +1854,9 @@
     "kind": "build",
     "summary": "Simulate fixed-speed tracks whose directions persist across steps. Compare motion over different time lags with the exact mean-squared displacement of the walk.",
     "path": "methods-kit/developmental-models/169-persistent-random-walk-msd",
-    "readme": "methods-kit/developmental-models/169-persistent-random-walk-msd/README.md",
     "run": "python3 methods-kit/developmental-models/169-persistent-random-walk-msd/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/169-persistent-random-walk-msd -p 'test_*.py'",
-    "sha256": "b7ba76c9bb36d50996e81e369bbf4eece458b459ce3acc9205a54f15123e2e57"
+    "sha256": "9ec54e4824d693ce6af7401a2ef44b85767e15af182c46f214009fab65549412"
   },
   {
     "id": "170",
@@ -2034,10 +1865,9 @@
     "kind": "teach",
     "summary": "Simulate a cell density that diffuses and drifts up the gradient of a diffusible cue. A conservative face-flux update makes it possible to distinguish redistribution from a change in total cell number.",
     "path": "methods-kit/developmental-models/170-keller-segel-chemotaxis",
-    "readme": "methods-kit/developmental-models/170-keller-segel-chemotaxis/README.md",
     "run": "python3 methods-kit/developmental-models/170-keller-segel-chemotaxis/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/170-keller-segel-chemotaxis -p 'test_*.py'",
-    "sha256": "2f3a6a7d6dd79bb24d4ab49ea58358aadcf78b1c2c51134a0351f3f0ec03fd9e"
+    "sha256": "c2bf0e95bc6394d658d0499a9c11ea2d84f6b8db7921327adf828257a64660e0"
   },
   {
     "id": "171",
@@ -2046,10 +1876,9 @@
     "kind": "teach",
     "summary": "Test whether a transient lateral cue leaves an asymmetric response in a self-activating, self-inhibiting developmental circuit. The reflecting model also shows what happens with mirrored and symmetric inputs.",
     "path": "methods-kit/developmental-models/171-nodal-lefty-symmetry-breaking",
-    "readme": "methods-kit/developmental-models/171-nodal-lefty-symmetry-breaking/README.md",
     "run": "python3 methods-kit/developmental-models/171-nodal-lefty-symmetry-breaking/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/171-nodal-lefty-symmetry-breaking -p 'test_*.py'",
-    "sha256": "db9b42cc2716993c0c5afb685e07540e3b81deae15e692f422047b8ad833ee10"
+    "sha256": "7b227e2fa5b137e90e088876602e32736023174110c63f6a30c9fe39c212fef2"
   },
   {
     "id": "172",
@@ -2058,10 +1887,9 @@
     "kind": "teach",
     "summary": "A 1D morphogen whose degradation is slowed by a fast-diffusing expander that the morphogen itself represses. With a slowly degraded expander the loop acts as integral feedback, pins the far end of the gradient near the repression threshold and makes the decay length grow with tissue length, so read-out boundaries sit at a fixed fraction of the tissue; without the expander, or with a leaky one, they do not.",
     "path": "methods-kit/developmental-models/172-expansion-repression-scaling",
-    "readme": "methods-kit/developmental-models/172-expansion-repression-scaling/README.md",
     "run": "python3 methods-kit/developmental-models/172-expansion-repression-scaling/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/172-expansion-repression-scaling -p 'test_*.py'",
-    "sha256": "f5e0463e6728c333c8e2cae4185753b464ec03bb9c52aca576489470e737575e"
+    "sha256": "382e469a34998f382f7d106385396aa06040b0f600aac40e21052d4aed16dd32"
   },
   {
     "id": "173",
@@ -2070,10 +1898,9 @@
     "kind": "teach",
     "summary": "Place cells along a growing axis while recording which sequentially activated genes were already on when each cell left the growth zone. The model predicts how elongation rate and timing variability affect the spatial code.",
     "path": "methods-kit/developmental-models/173-hox-collinearity-sequential-activation",
-    "readme": "methods-kit/developmental-models/173-hox-collinearity-sequential-activation/README.md",
     "run": "python3 methods-kit/developmental-models/173-hox-collinearity-sequential-activation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/173-hox-collinearity-sequential-activation -p 'test_*.py'",
-    "sha256": "f2c412c76d4c6208a0b0e75ad448aa8a71881ceb8d99cf8cc46b3bf3768b130c"
+    "sha256": "a8712e126c83d044454590bf0efbf0f4e9a30b7c5f65a4ebcc1f7c42c4d3e52c"
   },
   {
     "id": "174",
@@ -2082,10 +1909,9 @@
     "kind": "teach",
     "summary": "Represent a flat epithelial sheet as polygons with shared vertices and relax a simple mechanical energy. The demo compares the energy and force residual before and after moving a small patch of cells.",
     "path": "methods-kit/developmental-models/174-vertex-model-epithelium",
-    "readme": "methods-kit/developmental-models/174-vertex-model-epithelium/README.md",
     "run": "python3 methods-kit/developmental-models/174-vertex-model-epithelium/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/174-vertex-model-epithelium -p 'test_*.py'",
-    "sha256": "63962a548a48d1efe3574459b1dac5df1cd6ee4ae98d01b57d0d23c07fea5799"
+    "sha256": "cdac82570a76eea98ce1dd2f16bc403962641bfa6755c401ee94e44f0249ff05"
   },
   {
     "id": "175",
@@ -2094,10 +1920,9 @@
     "kind": "teach",
     "summary": "Compare a short high cue and a prolonged weaker cue with equal total exposure. A saturating response with memory can distinguish their duration above a response threshold.",
     "path": "methods-kit/developmental-models/175-dose-versus-duration",
-    "readme": "methods-kit/developmental-models/175-dose-versus-duration/README.md",
     "run": "python3 methods-kit/developmental-models/175-dose-versus-duration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/175-dose-versus-duration -p 'test_*.py'",
-    "sha256": "c891b9bcbd2cc672b74fd463d0b2819580c631074709a86428c3eed2a99ed7e5"
+    "sha256": "190c20990bba1da9178048bfd28da256295e97471557faf1ad4d2030f1d9d1b9"
   },
   {
     "id": "176",
@@ -2106,10 +1931,9 @@
     "kind": "teach",
     "summary": "Model a tissue population whose proliferation rate falls as it grows. The same feedback law moves differently sized initial populations toward a predictable equilibrium.",
     "path": "methods-kit/developmental-models/176-organ-size-negative-feedback",
-    "readme": "methods-kit/developmental-models/176-organ-size-negative-feedback/README.md",
     "run": "python3 methods-kit/developmental-models/176-organ-size-negative-feedback/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/176-organ-size-negative-feedback -p 'test_*.py'",
-    "sha256": "e2d240ed8329d702b6c5af961d8aa51e9f7c62c9b9448ba368fecb8a7ae6c9a1"
+    "sha256": "5466985cded326d25dba2bba005757775474a71a0a2bff658b4d6bbd5acd1c46"
   },
   {
     "id": "177",
@@ -2118,10 +1942,9 @@
     "kind": "build",
     "summary": "Estimate the spacing of recurring structures from an equally sampled expression profile. A Fourier peak identifies the strongest periodic component after a linear trend is removed.",
     "path": "methods-kit/developmental-models/177-fourier-period-counting",
-    "readme": "methods-kit/developmental-models/177-fourier-period-counting/README.md",
     "run": "python3 methods-kit/developmental-models/177-fourier-period-counting/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/177-fourier-period-counting -p 'test_*.py'",
-    "sha256": "e76b7a7df25ebe160e0841de62eb6e2cea754256728b58e42b85cbc5e4b4e60f"
+    "sha256": "4efb8780252757fc11d8b165486542d9af097ab7f9f9138d7b8d60372558b2dc"
   },
   {
     "id": "178",
@@ -2130,10 +1953,9 @@
     "kind": "teach",
     "summary": "Simulate fluctuations around the operating point of a two-stage expression cascade. The exact Gaussian transition makes it possible to separate the upstream noise that propagates downstream from fluctuations introduced in the second stage.",
     "path": "methods-kit/developmental-models/178-noise-propagation-cascades",
-    "readme": "methods-kit/developmental-models/178-noise-propagation-cascades/README.md",
     "run": "python3 methods-kit/developmental-models/178-noise-propagation-cascades/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/178-noise-propagation-cascades -p 'test_*.py'",
-    "sha256": "06df0709445f892c2d01e9ae83c4f23df901fa14ca4a78ad66d9ee44ee86fb8e"
+    "sha256": "432149b447820130bc0a4b0a643d8c8b3680889901a2e8017019a38121ef20bc"
   },
   {
     "id": "179",
@@ -2142,10 +1964,9 @@
     "kind": "teach",
     "summary": "Model how local interactions align cell orientations in the plane of a tissue. A weak directional cue can align the resulting pattern to a shared axis.",
     "path": "methods-kit/developmental-models/179-planar-cell-polarity-feedback",
-    "readme": "methods-kit/developmental-models/179-planar-cell-polarity-feedback/README.md",
     "run": "python3 methods-kit/developmental-models/179-planar-cell-polarity-feedback/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/179-planar-cell-polarity-feedback -p 'test_*.py'",
-    "sha256": "9d46f91726460f5d9ae2d582476ded2c39ec14acce927e797da9ca8d9f1a6ca6"
+    "sha256": "a1201ef83cedda2e4b3e9e8c80f1c9d4df8c6f7c6ad6e626b2b0960f530f3dea"
   },
   {
     "id": "180",
@@ -2154,10 +1975,9 @@
     "kind": "build",
     "summary": "Estimate the decay length of a steady one-dimensional diffusion–degradation gradient with a constant measurement background. With an independent diffusion estimate, the fitted length determines the corresponding decay rate.",
     "path": "methods-kit/developmental-models/180-fit-reaction-diffusion-gradient",
-    "readme": "methods-kit/developmental-models/180-fit-reaction-diffusion-gradient/README.md",
     "run": "python3 methods-kit/developmental-models/180-fit-reaction-diffusion-gradient/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/developmental-models/180-fit-reaction-diffusion-gradient -p 'test_*.py'",
-    "sha256": "fc93bc754650af59805832e72c92ee70df2277efb0b23c3e3335bf23932f9497"
+    "sha256": "f8fd3f700bb301e867952509aaba613e27355dbb64b8886f90645ba185ec8cf3"
   },
   {
     "id": "181",
@@ -2166,10 +1986,9 @@
     "kind": "build",
     "summary": "Test whether expression profiles from two datasets are distinguishable with held-out predictions. Mean and variance shifts show which patterns a linear or quadratic classifier can detect.",
     "path": "methods-kit/generalization/181-classifier-two-sample-test",
-    "readme": "methods-kit/generalization/181-classifier-two-sample-test/README.md",
     "run": "python3 methods-kit/generalization/181-classifier-two-sample-test/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/181-classifier-two-sample-test -p 'test_*.py'",
-    "sha256": "d5167f484a5c3d7d48075783a7ca3e679f1ef12f0dc1bb2c6be776b6136a0aee"
+    "sha256": "d7f0922d1501a655625bc5ef2e1b5a320f090bdfc11731ad07d755c6d5ecaa2c"
   },
   {
     "id": "182",
@@ -2178,10 +1997,9 @@
     "kind": "build",
     "summary": "Fit a model for a target dataset by weighting labelled source cells according to their density in the target. The example reports both target prediction error and the effective size of the weighted source sample.",
     "path": "methods-kit/generalization/182-importance-weighting-covariate-shift",
-    "readme": "methods-kit/generalization/182-importance-weighting-covariate-shift/README.md",
     "run": "python3 methods-kit/generalization/182-importance-weighting-covariate-shift/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/182-importance-weighting-covariate-shift -p 'test_*.py'",
-    "sha256": "3bb5718e514b9bb9bc7c8c41998ce267ada511a1eeccafa5cc4d08a6fc02bf8e"
+    "sha256": "7f803d61340d91e8a59b7757d1dbbf4a853bd94e898e1dc6e5cc030422767db9"
   },
   {
     "id": "183",
@@ -2190,10 +2008,9 @@
     "kind": "build",
     "summary": "Estimate changes in cell-type proportions from classifier outputs on unlabelled cells. The example compares EM prior adjustment with a confusion-matrix estimate.",
     "path": "methods-kit/generalization/183-label-shift-em-priors",
-    "readme": "methods-kit/generalization/183-label-shift-em-priors/README.md",
     "run": "python3 methods-kit/generalization/183-label-shift-em-priors/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/183-label-shift-em-priors -p 'test_*.py'",
-    "sha256": "4a090cc35b0f9486f5866fc658723aa88104164a8a6c075488d3c28057c321ec"
+    "sha256": "e682de6d3acfc8a1f862821e008a2673f199dc138ac573d69e347db066343ab5"
   },
   {
     "id": "184",
@@ -2202,10 +2019,9 @@
     "kind": "build",
     "summary": "Construct split-conformal intervals for a continuous expression prediction. The synthetic time course compares constant-width intervals with widths that adapt to changes in measurement variability.",
     "path": "methods-kit/generalization/184-split-conformal-regression-intervals",
-    "readme": "methods-kit/generalization/184-split-conformal-regression-intervals/README.md",
     "run": "python3 methods-kit/generalization/184-split-conformal-regression-intervals/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/184-split-conformal-regression-intervals -p 'test_*.py'",
-    "sha256": "90dd36c8fbdf5506f5b8c10b4abbab092191cbf10be36ab4fa578ee28c70a066"
+    "sha256": "5fa54c4c4c66b5abf2d500a62354633b7bb85706c2fad534e2fabbb41afc0990"
   },
   {
     "id": "185",
@@ -2214,10 +2030,9 @@
     "kind": "build",
     "summary": "Return sets of plausible cell types with split-conformal prediction. The example compares two score rules and shows why coverage and set size both matter.",
     "path": "methods-kit/generalization/185-conformal-sets-cell-type-annotation",
-    "readme": "methods-kit/generalization/185-conformal-sets-cell-type-annotation/README.md",
     "run": "python3 methods-kit/generalization/185-conformal-sets-cell-type-annotation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/185-conformal-sets-cell-type-annotation -p 'test_*.py'",
-    "sha256": "b231829ee00ebb141954ee86047e07326757c1d1d4ce3b2dc20f168e1bc4df44"
+    "sha256": "c365a098c9e206746df24b05950a89ff28c7e46ec91d16c69c1a46e1ed59857c"
   },
   {
     "id": "186",
@@ -2226,10 +2041,9 @@
     "kind": "build",
     "summary": "Calibrate conformal prediction sets separately for each cell type. A rare-class example shows how good average coverage can coexist with poor coverage of one type.",
     "path": "methods-kit/generalization/186-class-conditional-mondrian-conformal",
-    "readme": "methods-kit/generalization/186-class-conditional-mondrian-conformal/README.md",
     "run": "python3 methods-kit/generalization/186-class-conditional-mondrian-conformal/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/186-class-conditional-mondrian-conformal -p 'test_*.py'",
-    "sha256": "8fe8ade3cd783bffa7276a22122f4821281f74bc5e5d7b39c70ff32c29a7a005"
+    "sha256": "c281b5fe712e5da0b1083fc006f5db2bdf123d59bce02dd9c634ea034d38c1e5"
   },
   {
     "id": "187",
@@ -2238,10 +2052,9 @@
     "kind": "build",
     "summary": "Align covariance across two expression datasets with CORAL. The example shows how a source-trained classifier responds to a simulated difference in feature covariance.",
     "path": "methods-kit/generalization/187-coral-feature-covariance-alignment",
-    "readme": "methods-kit/generalization/187-coral-feature-covariance-alignment/README.md",
     "run": "python3 methods-kit/generalization/187-coral-feature-covariance-alignment/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/187-coral-feature-covariance-alignment -p 'test_*.py'",
-    "sha256": "c4ee98719fa5336ca7dd1ab6f77e92d9b568943d5ff20074c5c6dba714b74584"
+    "sha256": "26648b3460d86b19045e3e0818442def624a903216b7316a38cc713ec02b5c24"
   },
   {
     "id": "188",
@@ -2250,10 +2063,9 @@
     "kind": "build",
     "summary": "Adapt a linear prediction model to a small labelled target dataset by shrinking coefficients toward source weights. Exact leave-one-out calculations select the strength of that shrinkage.",
     "path": "methods-kit/generalization/188-fine-tuning-toward-source-weights",
-    "readme": "methods-kit/generalization/188-fine-tuning-toward-source-weights/README.md",
     "run": "python3 methods-kit/generalization/188-fine-tuning-toward-source-weights/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/188-fine-tuning-toward-source-weights -p 'test_*.py'",
-    "sha256": "1114ccaf90c5ad87001e1dc75216e69766f98aef48615175df352c176da9bbe3"
+    "sha256": "d573e48d4e7462e8a185b1ed47a8e8a4d35d8e750b43f2c1e33fe78a760abe39"
   },
   {
     "id": "189",
@@ -2262,10 +2074,9 @@
     "kind": "build",
     "summary": "Measure how the size and composition of a shared gene panel affect cell-type transfer between platforms. Synthetic panels contrast random selection with ranking genes on the labelled reference.",
     "path": "methods-kit/generalization/189-shared-genes-needed-platform-integration",
-    "readme": "methods-kit/generalization/189-shared-genes-needed-platform-integration/README.md",
     "run": "python3 methods-kit/generalization/189-shared-genes-needed-platform-integration/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/189-shared-genes-needed-platform-integration -p 'test_*.py'",
-    "sha256": "f15a099309fa398cb09d59bf8c63359808ad45ef69e42887817b5baa3c53b7e5"
+    "sha256": "38ccda32ce084ef80c28bdc6a0e50360ff7981dd58cf6def08645cf843ac13a3"
   },
   {
     "id": "190",
@@ -2274,10 +2085,9 @@
     "kind": "build",
     "summary": "Flag query cells outside the support of the reference used to train a model. The example contrasts per-gene ranges, linear leverage and neighbourhood distance when expression correlations change.",
     "path": "methods-kit/generalization/190-applicability-domain",
-    "readme": "methods-kit/generalization/190-applicability-domain/README.md",
     "run": "python3 methods-kit/generalization/190-applicability-domain/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/190-applicability-domain -p 'test_*.py'",
-    "sha256": "6895833d309ed5bae80a98efbe67f8991caf31e6e0c6bc86a2598678db721a59"
+    "sha256": "80f31c8fd42ea87d11cc7892acd1b113bc5265e235a5bcbcb79511d2ce74a4a7"
   },
   {
     "id": "191",
@@ -2286,10 +2096,9 @@
     "kind": "build",
     "summary": "Use bootstrap model ensembles to compare predictive spread inside and outside the training range. Polynomial and radial-basis models illustrate how their extrapolation assumptions affect the spread.",
     "path": "methods-kit/generalization/191-bootstrap-ensembles-uncertainty-under-shift",
-    "readme": "methods-kit/generalization/191-bootstrap-ensembles-uncertainty-under-shift/README.md",
     "run": "python3 methods-kit/generalization/191-bootstrap-ensembles-uncertainty-under-shift/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/191-bootstrap-ensembles-uncertainty-under-shift -p 'test_*.py'",
-    "sha256": "7233842e2c8eeee8eb93c57b6dbf26b196ca24a5af4d4734cccb41210aaca9d7"
+    "sha256": "a1b3e341dc247514d11e9eade4ab9fbc1568156088197cc8784529a51658fdab"
   },
   {
     "id": "192",
@@ -2298,10 +2107,9 @@
     "kind": "build",
     "summary": "Fit a Gaussian process to expression across developmental time and inspect uncertainty between and beyond measured stages. The example compares known and fitted covariance parameters.",
     "path": "methods-kit/generalization/192-gaussian-process-developmental-time",
-    "readme": "methods-kit/generalization/192-gaussian-process-developmental-time/README.md",
     "run": "python3 methods-kit/generalization/192-gaussian-process-developmental-time/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/192-gaussian-process-developmental-time -p 'test_*.py'",
-    "sha256": "83317c84c0f90384218922578a4af72c1030dc8c4a550286fc27377675aa3ef2"
+    "sha256": "459a3f194289f2a20a5494723e4007972b76e046fdd8972b95a86be04b3afd2c"
   },
   {
     "id": "193",
@@ -2310,10 +2118,9 @@
     "kind": "build",
     "summary": "Fit separate cell-type regressions while shrinking coefficients toward a shared model. Synthetic rare and common populations show how partial pooling changes prediction error.",
     "path": "methods-kit/generalization/193-multitask-shrinkage-across-cell-types",
-    "readme": "methods-kit/generalization/193-multitask-shrinkage-across-cell-types/README.md",
     "run": "python3 methods-kit/generalization/193-multitask-shrinkage-across-cell-types/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/193-multitask-shrinkage-across-cell-types -p 'test_*.py'",
-    "sha256": "3a55e251cfd3c49cf383e28f40af115008bb62dc5a81e8a2ae45ea27362b0bb2"
+    "sha256": "989accf331cc12b6f992e6229edca7beba5fe3d71015e84c3eb0e4545eb0740c"
   },
   {
     "id": "194",
@@ -2322,10 +2129,9 @@
     "kind": "build",
     "summary": "Look for predictors whose outcome relationship holds across environments. In synthetic environments, a residual-invariance test separates the planted parents from correlated features.",
     "path": "methods-kit/generalization/194-invariant-causal-prediction",
-    "readme": "methods-kit/generalization/194-invariant-causal-prediction/README.md",
     "run": "python3 methods-kit/generalization/194-invariant-causal-prediction/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/194-invariant-causal-prediction -p 'test_*.py'",
-    "sha256": "85ffdda8ac0b38b63e15c551ff7d2e7bc827c75a3c0dc5ca95d3af6960c6cd35"
+    "sha256": "a0939d1623e550395b613a1ada146d2cb9bf995f84cb0ed5b5393a0e7bd2464d"
   },
   {
     "id": "195",
@@ -2334,10 +2140,9 @@
     "kind": "build",
     "summary": "Measure how a fixed cell-type classifier responds to controlled changes in expression data. Severity sweeps and reference comparisons reveal which shifts matter for an intended use.",
     "path": "methods-kit/generalization/195-controlled-shift-sweeps",
-    "readme": "methods-kit/generalization/195-controlled-shift-sweeps/README.md",
     "run": "python3 methods-kit/generalization/195-controlled-shift-sweeps/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/195-controlled-shift-sweeps -p 'test_*.py'",
-    "sha256": "0f23381348fb242c4a312cba9c31fce02534e3135549f11f016a484b03f5e0bc"
+    "sha256": "2ac9367b27a4ef5ff5b4008de937dd1738501e030c127cb01d946b920874f85a"
   },
   {
     "id": "196",
@@ -2346,10 +2151,9 @@
     "kind": "build",
     "summary": "Annotate new cell types from a small labelled support set using class prototypes. The example tests whether whitening variation within established types improves annotation of held-out types.",
     "path": "methods-kit/generalization/196-few-shot-annotation-prototypes",
-    "readme": "methods-kit/generalization/196-few-shot-annotation-prototypes/README.md",
     "run": "python3 methods-kit/generalization/196-few-shot-annotation-prototypes/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/196-few-shot-annotation-prototypes -p 'test_*.py'",
-    "sha256": "10c26aa238a8f7ce72354f2db26d8f64360bf92744cfa579770ba55cefdb2790"
+    "sha256": "20f6217c503b74907a64b46478daa22d62b53c796b8a199ad45e554f967ba146"
   },
   {
     "id": "197",
@@ -2358,10 +2162,9 @@
     "kind": "build",
     "summary": "Give an atlas annotator an explicit unknown-type outcome. Two novelty scores illustrate complementary failure modes when a query class lies between known types or beyond them.",
     "path": "methods-kit/generalization/197-open-set-rejection",
-    "readme": "methods-kit/generalization/197-open-set-rejection/README.md",
     "run": "python3 methods-kit/generalization/197-open-set-rejection/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/197-open-set-rejection -p 'test_*.py'",
-    "sha256": "5c14ba60cf06ebb4dc61029de00823cd3b30df9fa402e74df9a8beadb175d135"
+    "sha256": "6fb429e311e5eb245057ef36f34f160108b95c156c39c4123444769c7a277c6b"
   },
   {
     "id": "198",
@@ -2370,10 +2173,9 @@
     "kind": "build",
     "summary": "Estimate how prediction error changes with the number of labelled observations. Two examples compare power-law fits with and without an irreducible error floor.",
     "path": "methods-kit/generalization/198-learning-curves-extrapolation",
-    "readme": "methods-kit/generalization/198-learning-curves-extrapolation/README.md",
     "run": "python3 methods-kit/generalization/198-learning-curves-extrapolation/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/198-learning-curves-extrapolation -p 'test_*.py'",
-    "sha256": "82a78b045067e695c73a160cc5c45171c27850c515c13eb0555433d464d25eb1"
+    "sha256": "51c5fee2f71b868edea5c96c23fd2b2a14a60b6856b2fb26526bdbb161ff01c4"
   },
   {
     "id": "199",
@@ -2382,10 +2184,9 @@
     "kind": "build",
     "summary": "Use unlabelled target profiles to identify validation cells that resemble an intended application domain. The example compares random, whole-group and classifier-selected splits while exposing the loss of training coverage.",
     "path": "methods-kit/generalization/199-target-like-validation-set",
-    "readme": "methods-kit/generalization/199-target-like-validation-set/README.md",
     "run": "python3 methods-kit/generalization/199-target-like-validation-set/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/199-target-like-validation-set -p 'test_*.py'",
-    "sha256": "05c72a62a73cb3a76734b4b217c48f21480a1797d5e39a3ed43f6cbd9bf42cc8"
+    "sha256": "dec186f7bce657e14b8c7b02141319975d3aa1027416d42af56f262f62e209b2"
   },
   {
     "id": "200",
@@ -2394,9 +2195,8 @@
     "kind": "build",
     "summary": "Screen individual features for their ability to identify an acquisition batch. The example shows how filtering affects both batch prediction and cell-state information under balanced and confounded designs.",
     "path": "methods-kit/generalization/200-domain-classifier-feature-screen",
-    "readme": "methods-kit/generalization/200-domain-classifier-feature-screen/README.md",
     "run": "python3 methods-kit/generalization/200-domain-classifier-feature-screen/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/generalization/200-domain-classifier-feature-screen -p 'test_*.py'",
-    "sha256": "ab99873c7bb322c0c7d6e331ea84d03281e792aed29443d7f1c673fc657ee429"
+    "sha256": "ea4579a29bdc924adbb73fe282a5051736d16984f630cca41e0b61cb88e9d990"
   }
 ]

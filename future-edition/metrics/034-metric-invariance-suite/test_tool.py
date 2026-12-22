@@ -6,8 +6,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tool  # noqa: E402
 
 T, F = True, False
-# columns: cell_perm, rot_pred, trans_pred, mirror_pred, rot_both, scale_coords, scale_expr,
-#          shift_expr, gene_perm_both, gene_perm_pred_only
 EXPECTED = {
     "mean_profile_mse":     [T, T, T, T, T, T, F, F, T, F],
     "mmd_fixed_sigma":      [T, T, T, T, T, T, F, F, T, F],

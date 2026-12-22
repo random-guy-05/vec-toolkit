@@ -29,8 +29,8 @@ class TestPotentialDistance(unittest.TestCase):
         D = np.sqrt(tool.sq_dists(X))
         eps = np.sort(D, 1)[:, 5]
         A = tool.alpha_decay_kernel(X, knn=5, alpha=200)
-        inside = (D < 0.98 * eps[:, None]) & (D < 0.98 * eps[None, :])     # within both cells' k-th distance
-        far = (D > 1.02 * eps[:, None]) & (D > 1.02 * eps[None, :])         # outside both
+        inside = (D < 0.98 * eps[:, None]) & (D < 0.98 * eps[None, :])
+        far = (D > 1.02 * eps[:, None]) & (D > 1.02 * eps[None, :])
         self.assertTrue(np.all(A[inside] > 0.98))
         self.assertTrue(np.all(A[far] < 0.02))
 
@@ -42,7 +42,7 @@ class TestPotentialDistance(unittest.TestCase):
             self.assertTrue(np.all(np.diff(v) <= 1e-12))
             d = K.sum(1)
             n_nonzero = np.sum(np.abs(np.linalg.eigvalsh(K / np.sqrt(np.outer(d, d)))) > 1e-12)
-            self.assertAlmostEqual(v[0], np.log(n_nonzero), places=10)   # t = 0: uniform over eigenvalues
+            self.assertAlmostEqual(v[0], np.log(n_nonzero), places=10)
 
     def test_knee_point_on_known_curve(self):
         x = np.arange(1, 41)
@@ -51,8 +51,6 @@ class TestPotentialDistance(unittest.TestCase):
             self.assertEqual(tool.knee_point(x, y), knee)
 
     def test_diffusion_distance_saturation_closed_form(self):
-        # hard nearest-neighbour chain: P^t row i has support within t hops, so for |i - j| > 2t the rows are
-        # disjoint and the diffusion distance is exactly sqrt(|p_i|^2 + |p_j|^2), whatever the separation
         n = 60
         K = np.eye(n) + np.eye(n, k=1) + np.eye(n, k=-1)
         P = tool.diffusion_operator(K)
@@ -66,8 +64,6 @@ class TestPotentialDistance(unittest.TestCase):
             self.assertLess(far.std(), 1e-9 + 0.01 * far.mean())
 
     def test_potential_distance_linear_on_gaussian_chain(self):
-        # log of a Gaussian-like diffused profile is quadratic, so differences of potentials are linear in the
-        # separation: potential distance proportional to separation, while diffusion distance flattens out
         Pc = tool.diffusion_operator(tool.alpha_decay_kernel(tool.chain(80), knn=4, alpha=2.0))
         sel = np.r_[20:40, 41:61]
         for t in (5, 10, 20):
@@ -78,7 +74,7 @@ class TestPotentialDistance(unittest.TestCase):
             r_dif = np.corrcoef(Dd[40, sel], sep)[0, 1]
             self.assertGreater(r_pot, 0.995)
             self.assertGreater(r_pot, r_dif + 0.01)
-            self.assertGreater(Dfree[40, 70] / Dfree[40, 50], 2.5)      # separation 30 vs 10
+            self.assertGreater(Dfree[40, 70] / Dfree[40, 50], 2.5)
             self.assertLess(Dd[40, 70] / Dd[40, 50], 1.6)
 
     def test_classical_mds_exact_and_smacof_lowers_stress(self):
@@ -104,7 +100,7 @@ class TestPotentialDistance(unittest.TestCase):
             sp_phate = tool.spearman(np.sqrt(tool.sq_dists(Y))[iu], G[iu])
             sp_pca = tool.spearman(np.sqrt(tool.sq_dists(tool.classical_mds(De)))[iu], G[iu])
             sp_pot = tool.spearman(info["potential_distance"][iu], G[iu])
-            self.assertGreater(sp_pot, tool.spearman(De[iu], G[iu]) + 0.05)   # diffusion denoises the noisy genes
+            self.assertGreater(sp_pot, tool.spearman(De[iu], G[iu]) + 0.05)
             self.assertGreater(sp_phate, sp_pca)
             self.assertGreater(sp_phate, 0.85)
             self.assertTrue(3 <= info["t"] <= 30)
@@ -113,7 +109,6 @@ class TestPotentialDistance(unittest.TestCase):
         X, lab, s, G = tool.make_tree(np.random.default_rng(0), n_per=20)
         self.assertTrue(np.allclose(G, G.T))
         self.assertTrue(np.allclose(np.diag(G), 0))
-        # two daughter tips meet at the branch point: distance s_i + s_j
         i, j = np.where(lab == 1)[0][-1], np.where(lab == 2)[0][-1]
         self.assertAlmostEqual(G[i, j], s[i] + s[j])
 

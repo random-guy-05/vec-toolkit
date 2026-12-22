@@ -6,8 +6,6 @@ Un tirage aléatoire de cellules peut placer des cellules du même embryon dans 
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 15 --seed 7
 ```

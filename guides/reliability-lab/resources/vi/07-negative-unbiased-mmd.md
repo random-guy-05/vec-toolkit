@@ -6,8 +6,6 @@ Khoảng cách bình phương của tổng thể không âm. Ước lượng kh�
 
 ## Chạy ví dụ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 07 --seed 7
 ```

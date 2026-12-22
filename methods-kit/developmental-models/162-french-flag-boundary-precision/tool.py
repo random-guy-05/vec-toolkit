@@ -82,8 +82,8 @@ def expected_ragged_fraction(x, x_b, lam, sd_local):
 
 def run_demo(seed=7):
     rng = np.random.default_rng(seed)
-    thresholds = [0.5, 0.15]                         # blue | white | red, in units of c0
-    dx = 0.02                                       # cell size as a fraction of tissue length
+    thresholds = [0.5, 0.15]
+    dx = 0.02
     n_cells = 100
     out = {"item": "162-french-flag-boundary-precision", "seed": seed, "thresholds": thresholds,
            "cell_size_over_L": dx}

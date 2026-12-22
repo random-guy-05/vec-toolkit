@@ -59,7 +59,6 @@ def betabinom_loglik(k, n, a, b):
     b = np.asarray(b, float)[..., None]
     nmax = int(n.max())
     i = np.arange(nmax)
-    # cumulative sums of log(a + i), log(b + i), log(a + b + i) for i < m
     La = np.concatenate([np.zeros(a.shape[:-1] + (1,)), np.cumsum(np.log(a + i), -1)], -1)
     Lb = np.concatenate([np.zeros(b.shape[:-1] + (1,)), np.cumsum(np.log(b + i), -1)], -1)
     Lab = np.concatenate([np.zeros(a.shape[:-1] + (1,)), np.cumsum(np.log(a + b + i), -1)], -1)
@@ -115,7 +114,6 @@ def spearman(a, b):
 def run_demo(seed=7):
     rng = np.random.default_rng(seed)
     sim = simulate_clones(600, rng)
-    # write the late cells as a barcode table and count them back, as you would with real data
     clone_id = np.repeat(np.arange(600), sim["n_late"])
     fate = np.concatenate([np.r_[np.zeros(kk, int), np.ones(nn - kk, int)] for kk, nn in zip(sim["k"], sim["n_late"])])
     perm = rng.permutation(len(clone_id))
@@ -129,7 +127,6 @@ def run_demo(seed=7):
     pv = np.array([binom_test_two_sided(int(kk), int(nn), p0) for kk, nn in zip(k, n)])
     flag = bh_reject(pv, 0.1)
     strong = np.abs(p_true - p0) > 0.35
-    # per early cell: every early cell inherits its clone's estimate
     early_state = np.repeat(sim["s"], sim["n_early"])
     early_eb = np.repeat(eb, sim["n_early"])
     small = n <= 2
@@ -149,7 +146,6 @@ def run_demo(seed=7):
                                      "flagged_among_strong_clones_with_at_least_12_late_cells": _r(flag[strong & (n >= 12)].mean())},
            "spearman_early_state_vs_fate_bias": {"true_bias_per_clone": _r(spearman(sim["s"], p_true)),
                                                  "eb_bias_per_early_cell": _r(spearman(early_state, early_eb))}}
-    # null check: clones with no bias at all; the binomial test should reject about 5% or fewer at 0.05
     kn = rng.binomial(n, p0)
     pn = np.array([binom_test_two_sided(int(kk), int(nn), p0) for kk, nn in zip(kn, n)])
     out["null_clones_fraction_p_below_0.05"] = _r(np.mean(pn < 0.05))

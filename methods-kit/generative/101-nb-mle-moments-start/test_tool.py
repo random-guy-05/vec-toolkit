@@ -89,7 +89,7 @@ class TestNBMLE(unittest.TestCase):
             fit = tool.nb_fit(x)
             ll_pois = np.sum(-x.mean() + x * np.log(x.mean()) - tool._lgamma(x + 1.0))
             self.assertGreater(fit["theta"], 30)
-            self.assertLess(fit["loglik"] - ll_pois, 4.0)       # no real gain over Poisson
+            self.assertLess(fit["loglik"] - ll_pois, 4.0)
             self.assertAlmostEqual(fit["m"], x.mean(), places=3)
 
     def test_mle_beats_naive_moments_on_overdispersed_genes(self):

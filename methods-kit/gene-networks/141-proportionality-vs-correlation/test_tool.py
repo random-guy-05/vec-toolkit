@@ -60,7 +60,6 @@ class TestProportionality(unittest.TestCase):
             c_abs, c_sh, rp, rp_abs = tool.closure_artifact(np.random.default_rng(seed))
             self.assertLess(abs(c_abs), 0.15)
             self.assertLess(c_sh, -0.4)
-            # clr of shares equals clr of abundance, so the answer does not move
             self.assertAlmostEqual(rp, rp_abs, places=8)
 
     def test_auc_helper(self):

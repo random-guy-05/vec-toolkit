@@ -25,7 +25,7 @@ class TestDrift(unittest.TestCase):
             zs.extend(tool.standardized_residuals(x, y, min_fit=6))
         zs = np.array(zs)
         self.assertLess(abs(zs.mean()), 0.1)
-        self.assertAlmostEqual(zs.std(), 1.0, delta=0.2)   # t-like tails, so loose
+        self.assertAlmostEqual(zs.std(), 1.0, delta=0.2)
 
     def test_detection_and_false_alarms(self):
         for seed in range(3):
@@ -40,8 +40,8 @@ class TestDrift(unittest.TestCase):
 
     def test_cusum_closed_cases(self):
         self.assertEqual(tool.cusum([0.0] * 20), -1)
-        self.assertEqual(tool.cusum([3.0] * 5), 2)    # 2.5, 5.0, 7.5 > 5
-        self.assertEqual(tool.cusum([9.0, 0.0, 0.0]), -1)  # one wild z is clipped to 3
+        self.assertEqual(tool.cusum([3.0] * 5), 2)
+        self.assertEqual(tool.cusum([9.0, 0.0, 0.0]), -1)
 
 
 if __name__ == "__main__":

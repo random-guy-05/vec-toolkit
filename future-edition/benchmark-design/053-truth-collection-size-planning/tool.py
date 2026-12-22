@@ -29,7 +29,7 @@ def reliability(S, n, rng, n_teams=12, d=30, tau=0.15, sigma=1.0, bias_sd=0.3, r
     taus = []
     for _ in range(reps):
         b = rng.normal(0, bias_sd, (n_teams, d))
-        ea, eb = rng.normal(0, sd, d), rng.normal(0, sd, d)       # exact in distribution
+        ea, eb = rng.normal(0, sd, d), rng.normal(0, sd, d)
         taus.append(kendall_tau(((b - ea) ** 2).sum(1), ((b - eb) ** 2).sum(1)))
     return float(np.mean(taus))
 

@@ -6,8 +6,6 @@ La distance quadratique de noyau dans la population est non négative. Son estim
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 07 --seed 7
 ```

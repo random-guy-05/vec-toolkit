@@ -45,7 +45,7 @@ class TestProgrammeClustering(unittest.TestCase):
             missed_active += int((~act & (lab >= 0)).sum())
             caught_inactive += int((~act & (lab < 0)).sum())
         self.assertEqual(caught_inactive, 50)
-        self.assertLessEqual(missed_active, 5)       # of 225 genuinely active perturbations
+        self.assertLessEqual(missed_active, 5)
 
     def test_sign_blind_merges_opposite_members(self):
         rng = np.random.default_rng(1)

@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "vec-runlog"
 version = "1.0.0"
 description = "Append-only experiment and artifact provenance ledger for VEC."
-readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 dependencies = []

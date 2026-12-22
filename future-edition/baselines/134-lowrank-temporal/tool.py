@@ -16,7 +16,6 @@ import numpy as np  # noqa: E402
 import devsim as ds  # noqa: E402
 
 
-# composition drift is damped so every type has cells at every stage (see Limits)
 COMP_SD = 0.1
 
 
@@ -43,8 +42,8 @@ def lowrank_fit(M, scale=None):
 def lowrank_extrap(ts, M, t_star, r, deg=1, scale=None):
     scale = np.ones(M.shape[1]) if scale is None else scale
     mbar, U, s, Vt = lowrank_fit(M, scale)
-    F = U[:, :r] * s[:r]                       # S x r temporal scores
-    f_star = poly_extrap(ts, F, t_star, deg)   # 1 x r
+    F = U[:, :r] * s[:r]
+    f_star = poly_extrap(ts, F, t_star, deg)
     return mbar + (f_star @ Vt[:r])[0] * scale
 
 

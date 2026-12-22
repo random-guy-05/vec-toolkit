@@ -17,10 +17,10 @@ class TestSnapshots(unittest.TestCase):
     def test_demo_across_seeds(self):
         for seed in (0, 7, 50):
             r = tool.demo(seed)
-            self.assertEqual(r["snapshot_1"], {"files": 4, "new_objects": 3})   # duplicate deduplicated
+            self.assertEqual(r["snapshot_1"], {"files": 4, "new_objects": 3})
             self.assertTrue(r["same_tree_same_id"])
             self.assertEqual(r["resnapshot_new_objects"], 0)
-            self.assertEqual(r["snapshot_2_new_objects"], 2)                    # new config + candidate_B
+            self.assertEqual(r["snapshot_2_new_objects"], 2)
             d = r["diff_1_to_2"]
             self.assertEqual(d["added"], ["preds/candidate_B.npy"])
             self.assertEqual(d["modified"], ["config.json"])

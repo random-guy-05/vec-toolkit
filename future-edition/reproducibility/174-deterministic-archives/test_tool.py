@@ -48,8 +48,8 @@ class TestArchives(unittest.TestCase):
 
     def test_gzip_header_fields(self):
         g = tool.deterministic_gzip(b"abc")
-        self.assertEqual(g[4:8], b"\x00\x00\x00\x00")     # MTIME field
-        self.assertEqual(g[3] & 0x08, 0)                   # FNAME flag not set
+        self.assertEqual(g[4:8], b"\x00\x00\x00\x00")
+        self.assertEqual(g[3] & 0x08, 0)
         self.assertEqual(gzip.decompress(g), b"abc")
 
     def test_tar_roundtrip(self):

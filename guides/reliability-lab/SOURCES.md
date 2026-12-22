@@ -1,5 +1,7 @@
 # Sources, related work and scope
 
+English is the source edition. The translations are machine-assisted and have not had a verified native-speaker review.
+
 These exercises are independently written synthetic demonstrations, not implementations of the official metric suite. No measured challenge cells, private project data, user correspondence, credentials, hidden labels or returned-score inversions are included.
 
 Primary references:

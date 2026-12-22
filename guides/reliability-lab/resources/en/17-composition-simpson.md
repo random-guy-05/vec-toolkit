@@ -6,8 +6,6 @@ An aggregate expression mean depends on both within-type expression and cell-typ
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 17 --seed 7
 ```

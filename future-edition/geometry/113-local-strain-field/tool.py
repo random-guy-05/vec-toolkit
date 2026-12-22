@@ -179,8 +179,6 @@ def run_demo(seed=7):
             "median_abs_err_log_J_transition_band": _r(np.nanmedian(e[band])),
         }
 
-    # a locally mirrored matching (e.g. a lobe matched the wrong way round)
-    # folds the field: J = -1 inside, J <= 0 flagged
     Yb = Y.copy()
     centre = np.array([-150.0, 0.0, 0.0])
     dist_c = np.linalg.norm(X - centre, axis=1)

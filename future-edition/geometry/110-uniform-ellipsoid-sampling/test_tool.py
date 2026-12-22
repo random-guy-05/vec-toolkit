@@ -32,7 +32,6 @@ class TestEllipsoidSampling(unittest.TestCase):
             self.assertAlmostEqual((((E / axes) ** 2).sum(1) < 0.25).mean(), 0.125, delta=0.008)
             X, rate = tool.box_rejection(rng, 20000, axes)
             self.assertAlmostEqual(rate, np.pi / 6, delta=0.01)
-            # both correct samplers agree on the x-marginal
             self.assertAlmostEqual(np.abs(X[:, 0]).mean() / np.abs(E[:, 0]).mean(), 1.0, delta=0.02)
 
     def test_surface_points_lie_on_surface(self):
@@ -61,7 +60,6 @@ class TestEllipsoidSampling(unittest.TestCase):
                 self.assertLess(ku, 0.015)
                 if a != c:
                     self.assertGreater(kn, 0.03)
-                # naive scaling makes z/c uniform (Archimedes), whatever the axes
                 g = np.linspace(-1, 1, 2001)
                 self.assertLess(tool.ks_against_cdf(tool.ellipsoid_surface_naive(rng, 20000, ax)[:, 2] / c, g, (g + 1) / 2), 0.015)
         self.assertAlmostEqual(tool.spheroid_area(1.0, 1.0), 4 * np.pi)

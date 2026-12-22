@@ -6,8 +6,6 @@ Il raggio RMS descrive la nube osservata rispetto al suo centro. Un ritaglio cen
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 12 --seed 7
 ```

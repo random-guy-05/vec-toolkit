@@ -158,7 +158,6 @@ def run_demo(seed):
                      "median_abs_log_error_theta_naive_mean_var": round(float(np.median(err_naive)), 3),
                      "median_loglik_gain_over_moments": round(float(np.median(gain)), 3),
                      "median_iterations": int(np.median(nit))})
-    # a truly Poisson gene: the likelihood is nearly flat in large theta, so the fit gains almost nothing over Poisson
     x = rng.poisson(3.0 * s).astype(float)
     pois = nb_fit(x, s)
     ll_pois = float(np.sum(-s * x.sum() / s.sum() + x * np.log(s * x.sum() / s.sum()) - _lgamma(x + 1.0)))

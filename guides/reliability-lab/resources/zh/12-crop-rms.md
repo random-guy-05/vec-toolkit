@@ -6,8 +6,6 @@ RMS 半径相对于观测点云自身中心计算。中心裁剪移除远处点�
 
 ## 运行示例
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 12 --seed 7
 ```

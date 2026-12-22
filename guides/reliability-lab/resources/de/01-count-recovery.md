@@ -6,8 +6,6 @@ CP10K entfernt die Zeilensumme. Teilen positive Zählwerte einen ganzzahligen Fa
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 01 --seed 7
 ```

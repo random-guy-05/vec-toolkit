@@ -6,8 +6,6 @@ Nội suy tuyến tính bán kính và log bán kính cùng khớp hai đầu nh
 
 ## Chạy ví dụ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 11 --seed 7
 ```

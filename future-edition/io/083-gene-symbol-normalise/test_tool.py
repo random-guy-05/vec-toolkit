@@ -15,7 +15,6 @@ class TestNormalise(unittest.TestCase):
         for s in SEEDS:
             r = T.run(s)
             self.assertEqual(r["wrong"], 0)
-            # only the two "1-Mar" sources (March1, Marc1) stay unresolved
             self.assertEqual(r["unresolved"], 2)
             self.assertEqual(len(r["ambiguous"]), 2)
             self.assertEqual(r["ambiguous"][0]["candidates"], ["Marc1", "March1"])

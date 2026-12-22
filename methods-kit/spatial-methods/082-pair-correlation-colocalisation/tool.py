@@ -95,10 +95,9 @@ def run_demo(seed=7):
     kappa, mu, sigma, h = 30.0, 10.0, 0.03, 0.01
     r = np.array([0.02, 0.04, 0.06, 0.09, 0.14, 0.2])
     A, B = thomas_with_parents(kappa, mu, sigma, window, rng)
-    # C avoids A: uniform cells with any cell within 0.04 of an A cell removed
     C = rng.random((600, 2)) * window
     C = C[np.sqrt(((C[:, None, :] - A[None]) ** 2).sum(2)).min(1) > 0.04]
-    Dn = rng.random((400, 2)) * window            # independent uniform cells
+    Dn = rng.random((400, 2)) * window
     out = {
         "A_parents_vs_B_offspring": {"estimated": [_r(v, 3) for v in pair_correlation(A, B, window, r, h)],
                                      "closed_form": [_r(v, 3) for v in g_parent_offspring(r, kappa, sigma)]},
@@ -107,7 +106,6 @@ def run_demo(seed=7):
         "A_vs_C_avoiding": [_r(v, 3) for v in pair_correlation(A, C, window, r, h)],
         "A_vs_D_independent": [_r(v, 3) for v in pair_correlation(A, Dn, window, r, h)],
     }
-    # bandwidth sensitivity at the shortest distance
     sens = {}
     for hh in (0.005, 0.01, 0.02):
         sens["h=%g" % hh] = _r(pair_correlation(A, B, window, np.array([0.04]), hh)[0], 3)

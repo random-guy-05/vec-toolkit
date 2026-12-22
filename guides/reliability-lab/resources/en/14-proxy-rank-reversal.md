@@ -6,8 +6,6 @@ A local surrogate is useful for model selection only to the extent that its orde
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 14 --seed 7
 ```

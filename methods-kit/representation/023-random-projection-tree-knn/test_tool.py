@@ -25,7 +25,7 @@ class TestRPForest(unittest.TestCase):
         leaf = tool.build_tree(X, 30, np.random.default_rng(2))
         sizes = np.bincount(leaf)
         self.assertLessEqual(sizes.max(), 30)
-        self.assertGreaterEqual(sizes.min(), 15)         # median splits halve until <= 30
+        self.assertGreaterEqual(sizes.min(), 15)
 
     def test_one_leaf_is_exact(self):
         rng = np.random.default_rng(2)
@@ -40,7 +40,7 @@ class TestRPForest(unittest.TestCase):
             X = tool.make_data(rng, 800, 30)
             exact = tool.brute_knn(X, 10)
             rec = [tool.recall(tool.forest_knn(X, 10, T, 25, seed=seed)[0], exact) for T in (1, 3, 9)]
-            self.assertLessEqual(rec[0], rec[1])         # prefix property: candidate sets only grow
+            self.assertLessEqual(rec[0], rec[1])
             self.assertLessEqual(rec[1], rec[2])
             self.assertGreater(rec[2], rec[0] + 0.1)
 
@@ -49,7 +49,6 @@ class TestRPForest(unittest.TestCase):
         X = tool.make_data(rng, 800, 30)
         exact = tool.brute_knn(X, 10)
         idx, _, nc = tool.forest_knn(X, 10, 6, 25, seed=1)
-        # random candidate sets of the same size would find a fraction nc / (n - 1) of the true neighbours
         self.assertGreater(tool.recall(idx, exact), 3 * nc.mean() / 799)
 
     def test_returned_distances_are_exact_and_sorted(self):

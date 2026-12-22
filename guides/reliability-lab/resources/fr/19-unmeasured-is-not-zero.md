@@ -6,8 +6,6 @@ Remplir d'un zéro un gène absent rend la matrice rectangulaire, mais cache si 
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 19 --seed 7
 ```

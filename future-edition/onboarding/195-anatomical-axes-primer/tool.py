@@ -98,7 +98,7 @@ def run(seed):
         rec[axis]["_u"] = u
     u_unif, r2u = gradient_axis(genes["uniform_gene"], xyz)
     coords, frame = anatomical_coordinates(xyz, rec["posterior"]["_u"], rec["ventral"]["_u"])
-    lr_sign = float(np.sign(np.dot(frame[:, 2], rec["left"]["_u"])))  # -1: cross product = right
+    lr_sign = float(np.sign(np.dot(frame[:, 2], rec["left"]["_u"])))
     long_axis = np.linalg.eigh(np.cov((xyz - xyz.mean(0)).T))[1][:, -1]
     for v in rec.values():
         v.pop("_u")

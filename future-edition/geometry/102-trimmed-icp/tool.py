@@ -176,7 +176,7 @@ def _case(src_body, dst, R_true, t_true, trim, seed):
 def run_demo(seed=7, n=1600):
     rng = np.random.default_rng(seed)
     dst = heart_like(rng, n) + rng.normal(0, 3, (n, 3))
-    other = heart_like(rng, n)                        # independent sample, no shared cells
+    other = heart_like(rng, n)
     R_true = random_rotation(rng)
     while rotation_angle_deg(R_true) < 90:
         R_true = random_rotation(rng)

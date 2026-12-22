@@ -29,7 +29,6 @@ class TestAnchorSelection(unittest.TestCase):
             self.assertTrue(r["far_candidate_check_greedy"][0]["extrapolation"])
 
     def test_1d_extremes(self):
-        # one proxy, targets spread: greedy picks the two ends first (D/I-optimal for a line)
         x = np.linspace(0, 1, 11)
         F = tool.features(x[:, None])
         sel = tool.greedy_i_optimal(F, F, 2)

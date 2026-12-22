@@ -62,7 +62,7 @@ def f_statistic(X, y):
 
 def accuracy_curve(XA, yA, XB, yB, sizes, rng, reps=12, strategy="random", standardise=True):
     G = XA.shape[1]
-    order = np.argsort(-f_statistic(XA, yA))                 # best genes first, from the reference only
+    order = np.argsort(-f_statistic(XA, yA))
     out = []
     for m in sizes:
         if strategy == "informed":

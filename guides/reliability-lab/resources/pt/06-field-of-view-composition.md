@@ -6,8 +6,6 @@ O campo observado altera as proporções. Remover células de um tipo aumenta a 
 
 ## Executar
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 06 --seed 7
 ```

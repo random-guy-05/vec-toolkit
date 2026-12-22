@@ -43,7 +43,6 @@ class TestPrincipalCurve(unittest.TestCase):
         X = np.c_[t * 4, t * 2] + rng.normal(0, 0.05, (300, 2))
         fit = tool.principal_curve(X)
         K = fit["knots"]
-        # points on the fitted curve are nearly collinear
         c = K - K.mean(0)
         s = np.linalg.svd(c, compute_uv=False)
         self.assertLess(s[1] / s[0], 0.03)

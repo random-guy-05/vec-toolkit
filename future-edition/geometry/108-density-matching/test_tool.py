@@ -52,7 +52,7 @@ class TestDensityMatching(unittest.TestCase):
             rat = tool.diagnostics(tool.density_matched_fill(rng, tool.sample_uniform_shape, ref, n), truth)
             self.assertLess(rat["radial_shell_tv"], uni["radial_shell_tv"])
             self.assertLess(rat["radial_shell_tv"], raw["radial_shell_tv"])
-            self.assertLess(raw["outer_shell_share_ratio"], 0.8)  # surface depleted
+            self.assertLess(raw["outer_shell_share_ratio"], 0.8)
             self.assertGreater(rat["outer_shell_share_ratio"], 0.8)
 
     def test_uniform_reference_gives_uniform_fill(self):

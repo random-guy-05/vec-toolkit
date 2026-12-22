@@ -42,7 +42,6 @@ CAVEATS = (
 )
 
 
-# evidence combination
 def bits(p):
     return -math.log2(p)
 
@@ -82,7 +81,6 @@ def grade(expected_chance):
     return None
 
 
-# pseudonyms
 def pseudonymise(ids, salt, length=6):
     """Salted SHA-256 pseudonyms, lengthened until one-to-one."""
     while True:
@@ -92,7 +90,6 @@ def pseudonymise(ids, salt, length=6):
         length += 2
 
 
-# wording
 def statement(p1, p2, comb, gb, efp, n_pairs, g):
     srcs = ", ".join("%s %.1f bits" % (k, v) for k, v in sorted(gb.items(), key=lambda kv: -kv[1]))
     return ("%s and %s: combined evidence %.1f bits from %d independent source group(s) (%s). "
@@ -117,7 +114,6 @@ def lint(texts, raw_ids=()):
     return issues
 
 
-# synthetic input
 def make_input(seed, n_entities=40, plant=True):
     """{(a, b): {source: p}} for every pair; null pairs have uniform p-values."""
     rng = np.random.default_rng(seed)
@@ -141,7 +137,6 @@ def make_input(seed, n_entities=40, plant=True):
     return ids, ev, planted
 
 
-# report
 def components(edges):
     adj = defaultdict(set)
     for a, b in edges:

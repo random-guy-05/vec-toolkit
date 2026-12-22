@@ -171,7 +171,6 @@ def run_demo(seed=7):
                       "best_k_by_AIC": int(min(fits, key=lambda k: fits[k]["aic"]))}
     f3 = scan_k(X, [3], "full", seed)[3]
     hard = f3["resp"].argmax(1)
-    # non-Gaussian states: one log-normal (skewed) population is read as several Gaussians
     Y = np.exp(rng.normal(0, 0.9, (400, 3)))
     fy = scan_k(Y, list(range(1, 7)), "full", seed)
     skew = {"true_states": 1, "best_k_by_BIC": int(min(fy, key=lambda k: fy[k]["bic"]))}

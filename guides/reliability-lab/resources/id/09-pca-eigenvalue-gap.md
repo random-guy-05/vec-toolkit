@@ -6,8 +6,6 @@ Nilai eigen berulang tidak menentukan sumbu individual secara unik. Gangguan kov
 
 ## Jalankan contoh
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 09 --seed 7
 ```

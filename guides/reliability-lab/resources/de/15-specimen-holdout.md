@@ -6,8 +6,6 @@ Eine zufällige Zellaufteilung kann Zellen desselben Embryos in Training und Tes
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 15 --seed 7
 ```

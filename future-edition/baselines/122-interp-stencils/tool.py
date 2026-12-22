@@ -82,7 +82,7 @@ def select_per_gene(W, M, V, stages, t):
     """Plug-in choice: estimate curvature from the cubic fit's second derivative
     (least squares over all stages), then pick the stencil with lowest expected MSE."""
     stages = np.asarray(stages, float)
-    D = np.vander(stages, 3, increasing=True)              # 1, t, t^2
+    D = np.vander(stages, 3, increasing=True)
     coef = np.linalg.lstsq(D, M.reshape(len(stages), -1), rcond=None)[0]
     c_hat = coef[2].reshape(M.shape[1:])
     names = list(W)

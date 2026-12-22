@@ -32,8 +32,8 @@ def evaluate(sub, truth, m, K, rng, truth_idx=None):
 def run_demo(seed, n=3000, d=6, ms=(100, 300), Ks=(1, 4, 16), reps=24, shift_a=0.10, shift_b=0.20):
     rng = np.random.default_rng(seed)
     truth = rng.normal(size=(n, d))
-    sub_a = rng.normal(size=(n, d)); sub_a[:, 0] += shift_a     # better
-    sub_b = rng.normal(size=(n, d)); sub_b[:, 0] += shift_b     # worse
+    sub_a = rng.normal(size=(n, d)); sub_a[:, 0] += shift_a
+    sub_b = rng.normal(size=(n, d)); sub_b[:, 0] += shift_b
     table = {}
     for m in ms:
         for K in Ks:

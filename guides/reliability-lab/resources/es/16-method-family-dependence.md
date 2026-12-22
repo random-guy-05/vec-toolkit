@@ -6,8 +6,6 @@ Una tabla puede contener numerosos ajustes de pocas familias. Una correlación g
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 16 --seed 7
 ```

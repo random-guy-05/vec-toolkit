@@ -40,7 +40,7 @@ def deterministic_npz(path, arrays: dict, compress: bool = False) -> None:
         for name in sorted(arrays):
             info = zipfile.ZipInfo(f"{name}.npy", date_time=FIXED_ZIP_TIME)
             info.compress_type = method
-            info.create_system = 3                  # constant across operating systems
+            info.create_system = 3
             info.external_attr = 0o644 << 16
             with zf.open(info, "w", force_zip64=True) as f:
                 np.lib.format.write_array(f, np.asanyarray(arrays[name]), allow_pickle=False)
@@ -82,7 +82,7 @@ def demo(seed: int = 7) -> dict:
               "genes": np.array([f"Gene{i}" for i in range(8)])}
     reordered = {k: arrays[k] for k in reversed(list(arrays))}
     t1 = 1.7e9 + float(rng.integers(0, 10**6))
-    t2 = t1 + 3600.0                                   # "rebuilt one hour later"
+    t2 = t1 + 3600.0
     res = {"seed": seed}
     with tempfile.TemporaryDirectory() as tmp:
         d = pathlib.Path(tmp)
@@ -111,7 +111,6 @@ def demo(seed: int = 7) -> dict:
                       "deterministic_sha256_prefix": sha(dz1)[:16]}
 
         payload = arrays["X"].tobytes()
-        # Model timestamped builds explicitly, regardless of the Python default.
         g1 = gzip.compress(payload, mtime=int(t1))
         g2 = gzip.compress(payload, mtime=int(t2))
         res["gzip"] = {"gzip.compress_same_bytes_one_hour_later": g1 == g2,

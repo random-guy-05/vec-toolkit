@@ -30,7 +30,7 @@ class TestD2(unittest.TestCase):
         a, b = tool.on_line(tool.HOMOMETRIC_A), tool.on_line(tool.HOMOMETRIC_B)
         np.testing.assert_array_equal(np.sort(tool.pair_distances(a)), np.sort(tool.pair_distances(b)))
         mirrored = np.sort(17 - tool.HOMOMETRIC_A)
-        self.assertFalse(np.array_equal(mirrored, tool.HOMOMETRIC_B))  # not a mirror copy either
+        self.assertFalse(np.array_equal(mirrored, tool.HOMOMETRIC_B))
 
     def test_floor_shrinks_with_n_and_elongation_detected(self):
         for seed in range(3):

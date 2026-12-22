@@ -70,7 +70,7 @@ def c2st(A, B, n_splits=5, l2=1.0, quad=False, n_perm=0, seed=0):
     adds squared features so that variance-only shifts become visible.
     """
     rng = np.random.default_rng(seed)
-    m = min(len(A), len(B))                  # balance classes so chance is 1/2
+    m = min(len(A), len(B))
     A = A[rng.permutation(len(A))[:m]]
     B = B[rng.permutation(len(B))[:m]]
     Z = np.vstack([A, B])
@@ -121,7 +121,6 @@ def run_demo(seed=7):
     A, B = simulate(rng, n, d, mean_shift=0.5)
     w = shift_directions(A, B)
     top = [int(i) for i in np.argsort(-np.abs(w))[:3]]
-    # calibration: how often is H0 rejected at 5% when there is no shift?
     rej0 = np.mean([c2st(*simulate(rng, n, d), seed=s)["p_normal"] < 0.05 for s in range(40)])
     rej1 = np.mean([c2st(*simulate(rng, n, d, mean_shift=0.5), seed=s)["p_normal"] < 0.05 for s in range(40)])
     return {"item": "181-classifier-two-sample-test", "seed": seed, "n_per_dataset": n, "n_genes": d,

@@ -18,8 +18,6 @@ class TestSeedSources(unittest.TestCase):
             t = res["across_hash_seeds"]
             for key in ("sorted_iteration", "ranked_with_tiebreak", "numpy_seeded"):
                 self.assertTrue(t[key]["reproducible"], (seed, key))
-            # 40 distinct strings: identical set order under 3 hash seeds is
-            # astronomically unlikely.
             self.assertFalse(t["set_iteration"]["reproducible"], seed)
             self.assertFalse(t["ranked_from_set"]["reproducible"], seed)
             self.assertFalse(t["numpy_unseeded"]["reproducible"], seed)

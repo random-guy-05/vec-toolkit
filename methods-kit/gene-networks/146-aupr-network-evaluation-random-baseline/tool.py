@@ -42,7 +42,7 @@ def precision_recall_curve(scores, labels):
     scores, labels = np.asarray(scores, float), np.asarray(labels, bool)
     order = np.argsort(-scores, kind="stable")
     s, y = scores[order], labels[order]
-    last = np.r_[np.nonzero(np.diff(s))[0], len(s) - 1]       # last index of each tie group
+    last = np.r_[np.nonzero(np.diff(s))[0], len(s) - 1]
     tp = np.cumsum(y)[last]
     n_sel = last + 1
     return tp / n_sel, tp / max(int(y.sum()), 1)

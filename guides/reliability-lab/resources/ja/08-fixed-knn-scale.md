@@ -6,8 +6,6 @@ k 近傍が固定するのは細胞数であり半径ではありません。同
 
 ## 実験を実行する
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 08 --seed 7
 ```

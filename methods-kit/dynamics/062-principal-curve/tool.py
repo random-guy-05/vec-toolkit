@@ -66,7 +66,6 @@ def principal_curve(X, bandwidth=0.08, n_knots=80, n_iter=60, tol=1e-4):
         grid = np.linspace(0, 1, n_knots)
         knots = local_linear(lam, X, grid, bandwidth)
         arc, d2, _ = project_to_polyline(X, knots)
-        # re-parameterise by arc length of the new curve, rescaled to 0..1
         seglen = np.sqrt((np.diff(knots, axis=0) ** 2).sum(1))
         length = float(seglen.sum())
         lam = arc / length
@@ -99,7 +98,6 @@ def run_demo(seed=7):
     fit = principal_curve(X)
     K = fit["knots"]
     radial_err = np.abs(np.hypot(K[:, 0], K[:, 1]) - 1.0)
-    # straight line (first principal component) for comparison
     mu = X.mean(0)
     vt = np.linalg.svd(X - mu, full_matrices=False)[2]
     line_res = ((X - mu) - ((X - mu) @ vt[0])[:, None] * vt[0]) ** 2

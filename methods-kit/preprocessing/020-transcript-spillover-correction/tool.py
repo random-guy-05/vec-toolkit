@@ -52,7 +52,7 @@ def apply_spillover(T, M, rng):
     O = np.zeros_like(T)
     for i in range(n):
         nbr = np.nonzero(M[i])[0]
-        nbr = np.r_[nbr[nbr != i], i]                   # neighbours first, the cell itself takes the rest
+        nbr = np.r_[nbr[nbr != i], i]
         rest = T[i].copy()
         p_rest = 1.0
         for j in nbr[:-1]:
@@ -100,8 +100,8 @@ def estimate_rate(O, W, labels, markers, n_rounds=3, n_iter=300):
         num = den = 0.0
         for t, genes in markers.items():
             own = (labels == t).astype(float)
-            src = T_hat[:, genes] * own[:, None]        # marker counts held by type-t cells
-            pred = W.T @ src                            # what would spill into each cell per unit rate
+            src = T_hat[:, genes] * own[:, None]
+            pred = W.T @ src
             out = labels != t
             num += O[out][:, genes].sum()
             den += pred[out].sum()

@@ -39,7 +39,6 @@ class TestGastrulation(unittest.TestCase):
     def test_long_run_absorption(self):
         P = tool.transition_matrix()
         E = tool.expected_composition(P, 400)[-1]
-        # fraction through the streak = a/(a+b); split meso:endo = 0.55:0.15
         a, b = 0.18, 0.10
         self.assertAlmostEqual(E[4], b / (a + b), places=6)
         self.assertAlmostEqual(E[2], a / (a + b) * 0.55 / 0.70, places=6)

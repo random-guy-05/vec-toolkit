@@ -18,7 +18,6 @@ class TestAbsorbing(unittest.TestCase):
             for i in range(1, N):
                 exact = i / N if abs(up - 0.5) < 1e-12 else (1 - q ** i) / (1 - q ** N)
                 self.assertAlmostEqual(B[i, 1], exact, places=10)
-                # expected duration (fair case): i (N - i)
                 if abs(up - 0.5) < 1e-12:
                     self.assertAlmostEqual(steps[i], i * (N - i), places=8)
 
@@ -59,7 +58,6 @@ class TestAbsorbing(unittest.TestCase):
             self.assertGreater(B[late1, 1].mean(), 0.85)
             early = (arm == 0) & (tau < 1.3)
             self.assertLessEqual(B[early, 0].mean(), B[late0, 0].mean() + 1e-9)
-        # one sample of a symmetric Y can lean to one side; the average over samples does not
         self.assertAlmostEqual(np.mean(stem_p), 0.5, delta=0.15)
         self.assertGreater(np.std(stem_p), 0.05)
 

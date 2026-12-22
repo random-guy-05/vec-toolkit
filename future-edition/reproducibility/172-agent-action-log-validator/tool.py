@@ -41,8 +41,8 @@ def validate(events: list[dict], locked_prompt_sha256: str | None = None,
     def E(i, code, msg=""): errs.append({"seq": i, "code": code, "detail": msg})
     def W(i, code, msg=""): warns.append({"seq": i, "code": code, "detail": msg})
 
-    written = dict()                     # path -> last sha written in run
-    known = dict(declared_inputs or {})  # path -> sha allowed for reads
+    written = dict()
+    known = dict(declared_inputs or {})
     open_calls, last_t, final = {}, None, None
     for idx, ev in enumerate(events):
         s = ev.get("seq", idx)

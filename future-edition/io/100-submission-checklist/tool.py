@@ -43,7 +43,7 @@ def run_checklist(X, genes, cells, coords, panel, *, max_cells=None, byte_budget
         errs = [f"{i['code']}({i['count']})" for i in r["issues"] if i["severity"] == "error"]
         warns = [f"{i['code']}({i['count']})" for i in r["issues"] if i["severity"] == "warn"]
         rows.append(_row("arrays", "fail" if errs else ("warn" if warns else "pass"), ", ".join(errs + warns) or "ok"))
-        if errs:   # later checks assume finite numeric arrays of matching shape
+        if errs:
             return rows + [_row("remaining", "skipped", "fix array errors first")]
     m = load_sibling("082", root)
     if m is None:

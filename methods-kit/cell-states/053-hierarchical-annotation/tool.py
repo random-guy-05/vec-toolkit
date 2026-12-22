@@ -28,7 +28,7 @@ PARENT = {"mesoderm": "root", "ectoderm": "root",
           "somite": "paraxial", "PSM": "paraxial",
           "neural": "ectoderm", "surface": "ectoderm"}
 KNOWN_LEAVES = ["atrial_CM", "ventricular_CM", "somite", "PSM", "neural", "surface"]
-NOVEL_LEAF = "pacemaker_CM"       # a real child of 'cardiac' that the reference does not contain
+NOVEL_LEAF = "pacemaker_CM"
 
 
 def children(tree):

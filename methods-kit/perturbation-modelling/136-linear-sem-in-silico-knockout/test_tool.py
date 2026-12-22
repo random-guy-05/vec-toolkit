@@ -47,7 +47,7 @@ class TestLinearSEM(unittest.TestCase):
             self.assertLess(e["descendants"]["sem"], 0.15)
 
     def test_feedback_loop_matches_clamped_iteration(self):
-        B = np.array([[0.0, 0.0, -0.5], [0.6, 0.0, 0.0], [0.0, 0.7, 0.0]])  # 0 -> 1 -> 2 -| 0
+        B = np.array([[0.0, 0.0, -0.5], [0.6, 0.0, 0.0], [0.0, 0.7, 0.0]])
         c = np.array([1.0, 0.5, 0.2])
         x = np.zeros(3)
         for _ in range(500):

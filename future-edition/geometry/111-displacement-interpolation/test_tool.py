@@ -36,7 +36,7 @@ class TestDisplacementInterpolation(unittest.TestCase):
         for seed in range(3):
             rng = np.random.default_rng(seed)
             X0 = tool.organ(rng, 400)
-            X0 -= X0.mean(0)  # rotation origin at the centroid: straight centroid path
+            X0 -= X0.mean(0)
             for t in (0.25, 0.5, 0.8):
                 A = tool.motion(X0, 0.0, bend=0.0)
                 C = tool.motion(X0, 1.0, bend=0.0)
@@ -46,7 +46,7 @@ class TestDisplacementInterpolation(unittest.TestCase):
     def test_straight_line_shrink_closed_form(self):
         rng = np.random.default_rng(0)
         k = np.array([0.0, 0.0, 1.0])
-        P = np.column_stack([rng.normal(size=(300, 2)) * 40, np.zeros(300)])  # plane normal to axis
+        P = np.column_stack([rng.normal(size=(300, 2)) * 40, np.zeros(300)])
         P -= P.mean(0)
         for th in (30.0, 70.0, 120.0):
             Q = P @ tool.rodrigues(k, np.radians(th)).T
@@ -71,8 +71,8 @@ class TestDisplacementInterpolation(unittest.TestCase):
             mix = tool.shape_errors(tool.mixture_interp(rng, A, C, 0.5), B)
             self.assertLess(pol["gyration_rel_err"], lin["gyration_rel_err"])
             self.assertLess(pol["gyration_rel_err"], mix["gyration_rel_err"])
-            self.assertLess(lin["rg_ratio"], 0.93)   # corner cutting shrinks
-            self.assertGreater(mix["rg_ratio"], 1.03)  # pooling two poses inflates
+            self.assertLess(lin["rg_ratio"], 0.93)
+            self.assertGreater(mix["rg_ratio"], 1.03)
 
 
 if __name__ == "__main__":

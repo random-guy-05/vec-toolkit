@@ -52,19 +52,19 @@ def effective_genes(shares):
 
 
 def simulate(rng, n=300, g=30):
-    mu = 10 ** np.linspace(-0.5, 2.5, g)  # 0.3 .. 316 counts
-    marker = np.arange(6)                 # low-expressed marker genes
-    high = np.arange(g - 3, g)            # three highest genes
+    mu = 10 ** np.linspace(-0.5, 2.5, g)
+    marker = np.arange(6)
+    high = np.arange(g - 3, g)
 
     def cells(marker_mode="types", high_scale=1.0):
         typ = rng.random(n) < 0.5
         m = np.tile(mu, (n, 1))
         if marker_mode == "types":
             m[:, marker] = np.where(typ[:, None], mu[marker] * 6, mu[marker] * 0.2)
-        else:  # marker type structure lost; average level kept
+        else:
             m[:, marker] = mu[marker] * 3.1
         m[:, high] *= high_scale
-        lam = rng.gamma(5.0, m / 5.0)     # negative-binomial-like counts
+        lam = rng.gamma(5.0, m / 5.0)
         return rng.poisson(lam)
 
     return {"truth": cells(), "A_marker_structure_lost": cells("flat"),

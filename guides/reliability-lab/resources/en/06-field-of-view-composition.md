@@ -6,8 +6,6 @@ Cell-type proportions depend on which tissue enters the observed field of view. 
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 06 --seed 7
 ```

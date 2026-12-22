@@ -60,11 +60,11 @@ def coord_report(C, dtype, nn_ref=None):
 
 def make_data(rng, n=1500, g=40):
     mu = rng.lognormal(0, 1.5, g)
-    mu[:2] = [3.0e4, 7.0e4]                         # two very high-count genes
+    mu[:2] = [3.0e4, 7.0e4]
     counts = rng.poisson(mu, size=(n, g)).astype(np.float64)
     lognorm = np.log1p(counts / counts.sum(1, keepdims=True) * 1e4)
     local = rng.normal(0, 1, (n, 3)) * np.array([120.0, 90.0, 60.0])
-    offset = np.array([12000.0, 8000.0, 3000.0])    # uncentred stage/slide coordinates (µm)
+    offset = np.array([12000.0, 8000.0, 3000.0])
     return counts, lognorm, local + offset
 
 

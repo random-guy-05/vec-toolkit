@@ -1,5 +1,7 @@
 # Contributing
 
+English is the source edition. The translations are machine-assisted and have not had a verified native-speaker review.
+
 Corrections from native speakers and Challenge participants are welcome.
 
 ## Translation rules

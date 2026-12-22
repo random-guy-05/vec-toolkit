@@ -31,7 +31,7 @@ class TestValidator(unittest.TestCase):
     def test_errors_vs_warnings(self):
         X, g, c, C = T.make_submission(np.random.default_rng(3))
         Xa = X.copy(); Xa[0] = 0
-        self.assertTrue(T.validate_arrays(Xa, g, c, C)["ok"])  # all-zero cell is a warning
+        self.assertTrue(T.validate_arrays(Xa, g, c, C)["ok"])
         Xa[0, 0] = np.inf
         self.assertFalse(T.validate_arrays(Xa, g, c, C)["ok"])
 

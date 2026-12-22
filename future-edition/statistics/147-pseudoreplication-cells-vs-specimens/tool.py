@@ -14,7 +14,6 @@ import math
 import numpy as np
 
 
-# ---- Student t distribution via the regularised incomplete beta function ----
 def _betacf(a, b, x, itmax=300, eps=3e-14):
     qab, qap, qam = a + b, a + 1.0, a - 1.0
     c, d = 1.0, 1.0 - qab * x / qap

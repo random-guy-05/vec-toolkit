@@ -20,7 +20,7 @@ class TestTrilateration(unittest.TestCase):
     def test_exact_for_concatenated_anchors(self):
         for seed in range(4):
             rng, T, A, r = _setup(seed)
-            C = np.vstack([A[0], A[2]])   # mean embedding = (mu0 + mu2) / 2 exactly
+            C = np.vstack([A[0], A[2]])
             out = tool.trilaterate(tool.inner_products([C] + A, 1.0), r)
             self.assertAlmostEqual(out["estimate"], tool.mmd2(C, T, 1.0), places=7)
             self.assertLess(out["remainder_sq"], 1e-9)

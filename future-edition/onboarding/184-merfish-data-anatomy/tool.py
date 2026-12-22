@@ -20,7 +20,6 @@ def generate_merfish_like(rng, n_cells=4000, n_genes=500, n_sections=12, dz=12.0
                           radii=(400.0, 250.0, 200.0), n_patterned=10,
                           median_counts=150.0):
     """Return X (int counts), xyz (toy micrometres), info dict."""
-    # z planes centred on 0, cells jitter slightly around their plane
     planes = (np.arange(n_sections) - (n_sections - 1) / 2.0) * dz
     pts = []
     while sum(len(p) for p in pts) < n_cells:
@@ -34,7 +33,7 @@ def generate_merfish_like(rng, n_cells=4000, n_genes=500, n_sections=12, dz=12.0
     gene_mu = gene_mu / gene_mu.sum()
     patterned = np.arange(n_patterned)
     logit = np.zeros((n_cells, n_genes))
-    axis_of = rng.integers(0, 2, n_patterned)  # x or y gradients
+    axis_of = rng.integers(0, 2, n_patterned)
     for gi, ax in zip(patterned, axis_of):
         logit[:, gi] = 2.0 * xyz[:, ax] / radii[ax]
     w = gene_mu[None, :] * np.exp(logit)
@@ -59,8 +58,6 @@ def find_sections(z, min_ratio=2.0, max_sections=500):
     order = np.argsort(-d)
     top = d[order[: max_sections + 1]]
     ratios = top[:-1] / np.maximum(top[1:], 1e-12)
-    # only gaps at least a quarter of the largest can be breaks; this stops
-    # ratios between tiny within-section gaps from winning
     ratios = np.where(top[:-1] >= 0.25 * top[0], ratios, 0.0)
     k = int(np.argmax(ratios)) if ratios.size else 0
     n_breaks = k + 1 if ratios.size and ratios[k] >= min_ratio else 0

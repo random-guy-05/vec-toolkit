@@ -14,9 +14,9 @@ class TestRipley(unittest.TestCase):
     def test_circle_fraction_known_values(self):
         f = tool.circle_fraction_inside
         self.assertAlmostEqual(float(f(5, 5, 1, 10, 10)), 1.0, places=12)
-        self.assertAlmostEqual(float(f(0, 5, 1, 10, 10)), 0.5, places=12)      # on an edge
-        self.assertAlmostEqual(float(f(0, 0, 1, 10, 10)), 0.25, places=12)     # in a corner
-        self.assertAlmostEqual(float(f(1, 5, 1, 10, 10)), 1.0, places=12)      # tangent to an edge
+        self.assertAlmostEqual(float(f(0, 5, 1, 10, 10)), 0.5, places=12)
+        self.assertAlmostEqual(float(f(0, 0, 1, 10, 10)), 0.25, places=12)
+        self.assertAlmostEqual(float(f(1, 5, 1, 10, 10)), 1.0, places=12)
 
     def test_circle_fraction_monte_carlo(self):
         rng = np.random.default_rng(0)
@@ -39,7 +39,7 @@ class TestRipley(unittest.TestCase):
             kc, kn = np.mean(kc, 0), np.mean(kn, 0)
             self.assertTrue(np.all(np.abs(kc - 1) < 0.04), kc)
             self.assertTrue(np.all(kn < kc - 0.05), (kn, kc))
-            self.assertTrue(kn[2] < kn[0])          # bias grows with r
+            self.assertTrue(kn[2] < kn[0])
 
     def test_matches_loop_reference(self):
         rng = np.random.default_rng(3)
@@ -85,7 +85,7 @@ class TestRipley(unittest.TestCase):
         rng = np.random.default_rng(5)
         ps = [tool.envelope_test(tool.csr(80, win, rng), win, r, 19, rng)["p"] for _ in range(60)]
         self.assertLessEqual(np.mean(np.array(ps) <= 0.05), 0.2)
-        self.assertGreaterEqual(min(ps), 1 / 20 - 1e-12)         # the +1 rule: p cannot be below 1/(m+1)
+        self.assertGreaterEqual(min(ps), 1 / 20 - 1e-12)
 
     def test_range_guard(self):
         with self.assertRaises(ValueError):

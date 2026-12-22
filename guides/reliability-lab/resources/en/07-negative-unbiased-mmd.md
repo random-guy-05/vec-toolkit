@@ -6,8 +6,6 @@ The population squared kernel distance is nonnegative. Its finite-sample unbiase
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 07 --seed 7
 ```

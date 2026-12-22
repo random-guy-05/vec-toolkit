@@ -9,7 +9,6 @@ tool = importlib.util.module_from_spec(_s)
 sys.modules["tool_179"] = tool
 _s.loader.exec_module(tool)
 
-# rule -> (snippet that must fire, safe counterpart that must not)
 CASES = {
     "network_import": ("import urllib.request\n", "import json\n"),
     "subprocess_or_shell": ("import os\nos.system('ls')\n", "import os\nos.path.join('a', 'b')\n"),

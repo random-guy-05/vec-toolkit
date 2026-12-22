@@ -24,7 +24,6 @@ def _r(x, d=4):
     return float(round(float(x), d))
 
 
-# kNN graph and neighbourhoods
 def sqdist(A, B):
     """Squared Euclidean distances between the rows of A and the rows of B."""
     d = (A * A).sum(1)[:, None] + (B * B).sum(1)[None, :] - 2.0 * A @ B.T
@@ -61,7 +60,6 @@ def neighbourhood_counts(nn, index_cells, sample_of_cell, n_samples):
     return C
 
 
-# per-neighbourhood test
 def _betacf(a, b, x, max_iter=300, eps=1e-15):
     """Continued fraction for the regularised incomplete beta (modified Lentz)."""
     tiny = 1e-300
@@ -141,12 +139,11 @@ def milo_like(X, sample_of_cell, condition_of_sample, k=20, prop=0.1, rng=None):
     C = neighbourhood_counts(nn, index, sample_of_cell, n_samples)
     totals = np.bincount(sample_of_cell, minlength=n_samples).astype(float)
     lfc, t, p = da_test(C, totals, condition_of_sample)
-    w = 1.0 / dist[index, -1]                 # weight = 1 / distance to the k-th neighbour
+    w = 1.0 / dist[index, -1]
     return {"index": index, "counts": C, "logFC": lfc, "t": t, "p": p, "fdr": weighted_bh(p, w),
             "nn": nn}
 
 
-# synthetic experiment
 def simulate(rng, n_per_sample=250, n_rep=4, effect=2.0, sample_sd=0.15):
     """2-D embedding with three cell states (one elongated), 2 x n_rep samples.
     In condition 1 the cells in one end of the elongated state (x > 2) are `effect` times
@@ -158,11 +155,10 @@ def simulate(rng, n_per_sample=250, n_rep=4, effect=2.0, sample_sd=0.15):
     cond = np.repeat([0, 1], n_rep)
     for s in range(2 * n_rep):
         base = np.array([1.0, 1.0, 1.0]) * np.exp(rng.normal(0, sample_sd, 3))
-        # draw candidate cells from each state, then thin to the sample's composition
         pts, st, wts = [], [], []
         for j, c in enumerate(centres):
             m = 3 * n_per_sample
-            if j == 0:      # elongated state along x from -3.5 to +3.5
+            if j == 0:
                 p = np.c_[rng.uniform(-3.5, 3.5, m), rng.normal(0, 0.6, m)] + c
             else:
                 p = c + rng.normal(0, 0.8, (m, 2))

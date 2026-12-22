@@ -24,7 +24,7 @@ class MetricSpec:
 @dataclass(frozen=True)
 class BoardSpec:
     task: str
-    anchors: dict[str, tuple[float, float]]  # metric -> (floor, ceiling)
+    anchors: dict[str, tuple[float, float]]
 
 
 TASK_SPECS: dict[str, dict[str, MetricSpec]] = {
@@ -53,7 +53,6 @@ TASK_SPECS: dict[str, dict[str, MetricSpec]] = {
     },
 }
 
-# Published validation-board anchors. Hidden test anchors are intentionally unavailable.
 BOARD_SPECS: dict[str, BoardSpec] = {
     "T1:val": BoardSpec(
         "T1",

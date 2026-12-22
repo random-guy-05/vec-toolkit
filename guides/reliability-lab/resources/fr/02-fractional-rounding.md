@@ -6,8 +6,6 @@ La troncature réduit systématiquement la moyenne des comptes fractionnaires. U
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 02 --seed 7
 ```

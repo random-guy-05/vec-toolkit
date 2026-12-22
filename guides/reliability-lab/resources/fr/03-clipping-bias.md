@@ -6,8 +6,6 @@ Décaler toutes les valeurs puis les borner à zéro ne décale pas exactement l
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 03 --seed 7
 ```

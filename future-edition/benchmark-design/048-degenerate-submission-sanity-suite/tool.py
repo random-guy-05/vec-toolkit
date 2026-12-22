@@ -26,7 +26,6 @@ def mean_corr_distance(x, y):
 
 SCORERS = {"mean_profile_correlation": mean_corr_distance, "energy_distance": energy_distance}
 
-# (name, lowest allowed skill, highest allowed skill)
 EXPECTATIONS = [
     ("truth_copy", 95.0, None),
     ("previous_stage_copy", 45.0, 55.0),

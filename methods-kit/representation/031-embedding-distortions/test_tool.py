@@ -16,7 +16,7 @@ class TestEmbeddingDistortions(unittest.TestCase):
     def test_pca_is_an_isometry_for_planar_data(self):
         for seed in SEEDS:
             rng = np.random.default_rng(seed)
-            B, _ = np.linalg.qr(rng.standard_normal((10, 2)))       # a random plane in 10 dimensions
+            B, _ = np.linalg.qr(rng.standard_normal((10, 2)))
             X = rng.standard_normal((80, 2)) * [5.0, 1.0] @ B.T + rng.standard_normal(10)
             Y = tool.pca(X)
             self.assertTrue(np.allclose(tool.sq_dists(X), tool.sq_dists(Y), atol=1e-8))
@@ -60,13 +60,11 @@ class TestEmbeddingDistortions(unittest.TestCase):
             X, lab = tool.count_config(np.random.default_rng(seed), counts=(30, 120))
             rd, rp, rt = (tool.rms_radius(Z, lab) for Z in (X, tool.pca(X), tool.tsne(X, 15, n_iter=300, seed=seed)))
             self.assertAlmostEqual(rd[1] / rd[0], 1.0, delta=0.15)
-            # PC2 is fitted to the larger cluster's noise, so PCA inflates it a little; t-SNE much more
             self.assertAlmostEqual(rp[1] / rp[0], 1.0, delta=0.4)
             self.assertGreater(rt[1] / rt[0], 2.0)
             self.assertGreater(rt[1] / rt[0], 1.5 * rp[1] / rp[0])
 
     def test_tsne_still_keeps_local_structure(self):
-        # the distortions are not a failure of t-SNE at its own task: clusters stay pure in the map
         for seed in SEEDS:
             X, lab = tool.spread_config(np.random.default_rng(seed), per=40)
             Y = tool.tsne(X, 20, n_iter=300, seed=seed)

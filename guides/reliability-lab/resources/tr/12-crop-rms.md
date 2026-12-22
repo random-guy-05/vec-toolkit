@@ -6,8 +6,6 @@ RMS yarıçapı gözlenen bulutu kendi merkezine göre özetler. Merkezi kırpma
 
 ## Örneği çalıştırın
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 12 --seed 7
 ```

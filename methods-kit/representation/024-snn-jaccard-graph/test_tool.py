@@ -28,15 +28,15 @@ class TestSNN(unittest.TestCase):
         idx = np.array([[j for j in range(n) if j != i] for i in range(n)])
         w_self = tool.snn_weights(idx, include_self=True)[2]
         w_noself = tool.snn_weights(idx, include_self=False)[2]
-        self.assertTrue(np.allclose(w_self, 1.0))                       # N_i + i is the whole clique
-        self.assertTrue(np.allclose(w_noself, (k - 1) / (k + 1)))       # |inter| = k-1, |union| = k+1
+        self.assertTrue(np.allclose(w_self, 1.0))
+        self.assertTrue(np.allclose(w_noself, (k - 1) / (k + 1)))
 
     def test_bounds_and_symmetry_of_edge_list(self):
         rng = np.random.default_rng(1)
         idx = tool.knn_indices(rng.standard_normal((100, 5)), 10)
         r, c, w = tool.snn_weights(idx)
         self.assertTrue(np.all(r < c))
-        self.assertTrue(np.all((w > 0) & (w <= 1)))                      # kNN edge partners always share themselves
+        self.assertTrue(np.all((w > 0) & (w <= 1)))
         self.assertEqual(len(set(zip(r.tolist(), c.tolist()))), len(r))
 
     def test_invariant_to_similarity_transform(self):

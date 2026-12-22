@@ -115,10 +115,10 @@ def simulate(seed, n_cells=2000, n_genes=800, n_rare=10, n_markers=4, marker_mea
     mu = np.tile(base, (4, 1))
     for t in range(3):
         mu[t, 100 + 100 * t:200 + 100 * t] *= 3
-    mu[3, 100:200] *= 3                                   # rare cells look like type 0 ...
+    mu[3, 100:200] *= 3
     markers = np.arange(n_markers)
     mu[:, markers] = 0.01
-    mu[3, markers] = marker_mean                          # ... plus a few marker genes
+    mu[3, markers] = marker_mean
     sf = np.exp(rng.normal(0, 0.3, n_cells))
     X = rng.poisson(sf[:, None] * mu[typ])
     lib = X.sum(1)
@@ -129,7 +129,7 @@ def simulate(seed, n_cells=2000, n_genes=800, n_rare=10, n_markers=4, marker_mea
 def compare(Y, is_rare, markers, k_pcs=10, clip=10.0):
     """PCA after four preparations; rare-cell visibility and marker weight for each."""
     out = {}
-    clip_big = float(np.sqrt(len(Y) - 1))                 # never clips anything (Samuelson's inequality)
+    clip_big = float(np.sqrt(len(Y) - 1))
     for name, mode, c in (("center_only", "center", None), ("scaled", "scale", None),
                           ("scaled_clip_10", "clip", clip), ("scaled_clip_sqrt_n", "clip", clip_big)):
         Z = prepare(Y, mode, c)

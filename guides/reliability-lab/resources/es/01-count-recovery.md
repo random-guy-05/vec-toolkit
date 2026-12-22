@@ -6,8 +6,6 @@ CP10K elimina el total de cada fila. Si todos los recuentos positivos comparten 
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 01 --seed 7
 ```

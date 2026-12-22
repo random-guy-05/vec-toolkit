@@ -6,8 +6,6 @@ Eine starke gepoolte Korrelation kann Unterschiede zwischen wenigen Familien wid
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 16 --seed 7
 ```

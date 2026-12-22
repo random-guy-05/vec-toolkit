@@ -6,8 +6,6 @@ La mediana tra tipi separa una componente comune e residui specifici. Chiamare t
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 13 --seed 7
 ```

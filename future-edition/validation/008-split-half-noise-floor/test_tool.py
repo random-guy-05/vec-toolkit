@@ -28,7 +28,6 @@ class TestSplitHalf(unittest.TestCase):
                                tool.closed_form_sd(c1, c2, pop.sigma, 400), 2.0, places=10)
 
     def test_delta_population_identity(self):
-        # E[Delta] equals the population-mean difference: the 1/N bias term cancels
         rng = np.random.default_rng(2)
         pop = tool.Population(rng)
         c1, c2 = pop.mean + rng.normal(0, .3, pop.mean.size), pop.mean + rng.normal(0, .3, pop.mean.size)

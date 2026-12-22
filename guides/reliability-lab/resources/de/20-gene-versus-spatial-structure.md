@@ -6,8 +6,6 @@ Die Permutation ganzer Zellzeilen erhält manche Gen-Gen-Zusammenfassungen. Bei 
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 20 --seed 7
 ```

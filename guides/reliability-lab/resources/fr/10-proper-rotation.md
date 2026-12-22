@@ -6,8 +6,6 @@ Un ajustement orthogonal libre peut utiliser une réflexion. Une rotation propre
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 10 --seed 7
 ```

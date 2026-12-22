@@ -43,7 +43,7 @@ def honest_cost(decimals, rng, n_teams=30, q=5, reps=50):
     taus, ties = [], []
     for _ in range(reps):
         t = rng.normal(size=q)
-        X = t + rng.normal(0, 0.3, (n_teams, q))                 # close honest teams
+        X = t + rng.normal(0, 0.3, (n_teams, q))
         exact = np.array([reported(x, t, 12) for x in X])
         shown = np.round(exact, decimals)
         taus.append(kendall_tau(shown, exact))

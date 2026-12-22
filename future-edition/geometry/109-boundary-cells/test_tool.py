@@ -52,7 +52,6 @@ class TestBoundaryCells(unittest.TestCase):
         self.assertAlmostEqual(d[1], 50.0, places=6)
         self.assertAlmostEqual(d[2], 40.0, places=6)
         self.assertAlmostEqual(d[3], 50.0, places=6)
-        # brute force on a dense surface sample for random interior points
         rng = np.random.default_rng(1)
         u = rng.normal(size=(200000, 3))
         surf = u / np.linalg.norm(u, axis=1, keepdims=True) * axes

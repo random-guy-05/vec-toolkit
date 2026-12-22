@@ -6,8 +6,6 @@ I k vicini fissano un numero di cellule, non un raggio. Aumentando la densità s
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 08 --seed 7
 ```

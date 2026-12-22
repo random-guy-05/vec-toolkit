@@ -39,7 +39,7 @@ class TestStability(unittest.TestCase):
     def test_ari_invariances(self):
         rng = np.random.default_rng(0)
         a = rng.integers(0, 4, 200)
-        self.assertEqual(tool.ari(a, (a + 1) % 4 + 10), 1.0)   # label names do not matter
+        self.assertEqual(tool.ari(a, (a + 1) % 4 + 10), 1.0)
         self.assertLess(abs(tool.ari(a, rng.integers(0, 4, 200))), 0.05)
 
     def test_demo_runs(self):

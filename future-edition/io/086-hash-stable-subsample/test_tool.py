@@ -34,7 +34,7 @@ class TestHashSubsample(unittest.TestCase):
         u = T.hash_uniform([f"x{i}" for i in range(4000)], "salt")
         hist = np.bincount((u * 10).astype(int), minlength=10)
         chi2 = ((hist - 400) ** 2 / 400).sum()
-        self.assertLess(chi2, 30)  # df=9, p << 0.001 threshold
+        self.assertLess(chi2, 30)
 
     def test_cli_properties(self):
         for s in SEEDS:

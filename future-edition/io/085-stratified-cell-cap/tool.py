@@ -29,7 +29,7 @@ def apportion(counts, total, min_per_group=0):
     if floor_m.sum() > total:
         raise ValueError("min_per_group infeasible for this total")
     alloc = np.maximum(alloc, floor_m)
-    while alloc.sum() > total:                     # minimums pushed us over: shave largest
+    while alloc.sum() > total:
         cand = np.flatnonzero(alloc > floor_m)
         alloc[cand[np.argmax(alloc[cand] - q[cand])]] -= 1
     rem = q - alloc
@@ -116,7 +116,6 @@ def run(seed=7, n=20000, cap=2500, reps=20):
     rng = np.random.default_rng(seed)
     labels, coords = make_embryo(rng, n)
     h = (np.prod(np.ptp(coords, 0)) / cap) ** (1 / 3) * 2.0
-    # density scored on the stratification grid (optimistic) and on a half-voxel-shifted grid
     vid_same = voxel_ids(coords, h)
     vid = voxel_ids(coords, h, shift=0.5)
     rare = labels == "type5"

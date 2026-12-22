@@ -84,15 +84,15 @@ def simulate(seed, n_truth=400, mc=300):
     rng = np.random.default_rng(seed)
     pop = Population(rng)
     g = pop.mean.size
-    c1 = pop.mean + rng.normal(0, 0.30, g)            # candidate 1
-    c2 = c1 + rng.normal(0, 0.10, g)                  # a small tweak of candidate 1
+    c1 = pop.mean + rng.normal(0, 0.30, g)
+    c2 = c1 + rng.normal(0, 0.10, g)
     truth = pop.sample(n_truth)
     d_obs = delta(c1, c2, truth)
     sh = split_half_sd(c1, c2, truth, rng)
     cf = closed_form_sd(c1, c2, pop.sigma, n_truth)
     mc_sd = float(np.std([delta(c1, c2, pop.sample(n_truth)) for _ in range(mc)], ddof=1))
     true_delta = float(np.mean((c1 - pop.mean) ** 2) - np.mean((c2 - pop.mean) ** 2)
-                       - (0.0))  # sampling-free difference (the bias terms cancel in Delta)
+                       - (0.0))
     return {"n_truth": n_truth, "delta_observed": d_obs, "delta_population": true_delta,
             "sd_split_half": sh, "sd_closed_form": cf, "sd_monte_carlo_fresh_truths": mc_sd,
             "z_observed": d_obs / sh, "truth_cells_needed_for_z2": required_n(d_obs, sh, n_truth)}

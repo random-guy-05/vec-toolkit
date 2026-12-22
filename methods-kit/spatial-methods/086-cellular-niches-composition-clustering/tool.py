@@ -152,7 +152,7 @@ def run_demo(seed=7):
     out["silhouette_choice"] = {"silhouette_by_k": {str(k): _r(v, 3) for k, v in auto["silhouette_by_k"].items()},
                                 "chosen_k": auto["n_niches"],
                                 "ARI_vs_planted": _r(adjusted_rand(auto["labels"], niche), 3)}
-    shuffled = rng.permutation(types)                      # same composition of types, no spatial niches
+    shuffled = rng.permutation(types)
     null = find_niches(xy, shuffled, T, 15, None, seed=seed)
     out["no_niche_control_max_silhouette"] = _r(max(null["silhouette_by_k"].values()), 3)
     out["planted_data_max_silhouette"] = _r(max(auto["silhouette_by_k"].values()), 3)

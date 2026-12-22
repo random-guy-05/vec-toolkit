@@ -31,7 +31,7 @@ class TestGradedReport(unittest.TestCase):
             for d in ("ref", "new"):
                 (t / d).mkdir()
             np.save(t / "ref/a.npy", a); np.save(t / "new/a.npy", a)
-            np.save(t / "ref/b.npy", a); np.save(t / "new/b.npy", a.astype(np.float32))   # dtype change
+            np.save(t / "ref/b.npy", a); np.save(t / "new/b.npy", a.astype(np.float32))
             (t / "ref/c.txt").write_text("x"); (t / "new/c.txt").write_text("y")
             np.save(t / "new/extra.npy", a)
             r = tool.compare_bundles(t / "ref", t / "new")
@@ -60,7 +60,7 @@ class TestGradedReport(unittest.TestCase):
             t = pathlib.Path(t)
             (t / "r").mkdir(); (t / "n").mkdir()
             np.save(t / "r/x.npy", np.array([np.nan, 0.0]))
-            np.save(t / "n/x.npy", np.array([1.0, 1e300]))   # NaN vs number; relative diff overflows
+            np.save(t / "n/x.npy", np.array([1.0, 1e300]))
             r = tool.compare_bundles(t / "r", t / "n")
             json.dumps(r, allow_nan=False)
             self.assertEqual(r["verdict"], "not_reproduced")

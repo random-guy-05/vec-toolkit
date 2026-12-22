@@ -24,7 +24,6 @@ def _r(x, d=3):
     return float(round(float(x), d))
 
 
-# network
 def correlation(X):
     """Pearson correlation between columns (genes) of a (cells, genes) array."""
     scale = X.std(0)
@@ -83,7 +82,6 @@ def topological_overlap(A):
     return T
 
 
-# clustering
 def average_linkage(D):
     """Agglomerative clustering with average linkage (UPGMA) on a distance matrix.
 
@@ -175,7 +173,6 @@ def find_modules(X, beta=None, height=0.9, min_size=10, signed=False):
     return {"beta": beta, "adjacency": A, "tom": T, "labels": labels, "eigengenes": eig, "hubs": hubs}
 
 
-# synthetic data
 def gene_names(n, rng):
     cons, vow = "bdfgklmnprstvz", "aeiou"
     names = set()
@@ -215,7 +212,6 @@ def run_demo(seed=7):
     automatic = find_modules(X, beta=beta)
     res = find_modules(X, beta=2)
     lab = res["labels"]
-    # baseline: same clustering on 1 - |r| (no soft threshold, no TOM)
     base = cut_tree(average_linkage(1.0 - np.abs(R)), len(R), 0.9, 10)
     shuffled = rng.permutation(truth)
     mods = {}

@@ -39,7 +39,7 @@ def build_network(rng, shared_strength=0.5):
     W[SHARED, REG_B] = shared_strength * np.abs(W[SHARED, REG_A]) * np.sign(W[SHARED, REG_A])
     W[A_ONLY, REG_A] = w(len(A_ONLY))
     W[B_ONLY, REG_B] = w(len(B_ONLY))
-    for mod in (SHARED, A_ONLY, B_ONLY):  # short feed-forward chains inside modules
+    for mod in (SHARED, A_ONLY, B_ONLY):
         for a, b in zip(mod[:-1], mod[1:]):
             W[b, a] = 0.3 * rng.choice([-1, 1])
     bg = np.array(BACKGROUND)
@@ -50,7 +50,7 @@ def build_network(rng, shared_strength=0.5):
     if rho > 0.5:
         Wbg *= 0.5 / rho
     W[np.ix_(bg, bg)] = Wbg
-    W[np.ix_(SHARED, bg[:5])] = rng.normal(0, 0.1, (len(SHARED), 5))  # background feeds in, not back
+    W[np.ix_(SHARED, bg[:5])] = rng.normal(0, 0.1, (len(SHARED), 5))
     b = rng.uniform(2.0, 4.0, N)
     return W, b
 
@@ -95,7 +95,7 @@ def cosine(u, v):
 def compare(W, b):
     dA, dB = knockout(W, b, REG_A), knockout(W, b, REG_B)
     keep = np.ones(N, bool)
-    keep[[REG_A, REG_B]] = False  # the knocked-out genes' own drop is trivial
+    keep[[REG_A, REG_B]] = False
     u, v = dA[keep], dB[keep]
     return {"cosine_A_vs_B": cosine(u, v),
             "naive_transfer_rel_error": float(np.linalg.norm(v - u) / np.linalg.norm(v)),

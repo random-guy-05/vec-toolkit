@@ -76,7 +76,7 @@ class QuadraticWorld:
             r /= np.linalg.norm(r)
             D.append((overlap * u + (1 - overlap) * r) * np.linalg.norm(self.e) * rng.uniform(0.15, 0.3))
         self.d = np.array(D)
-        self.c = 30.0 / (self.e @ self.e) if c is None else c   # base score 70
+        self.c = 30.0 / (self.e @ self.e) if c is None else c
         self.noise = noise
 
     def score(self, z):

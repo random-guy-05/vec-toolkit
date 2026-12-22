@@ -6,8 +6,6 @@ Un trasporto per quantili deve scegliere quali zeri attivare. La scelta casuale 
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 04 --seed 7
 ```

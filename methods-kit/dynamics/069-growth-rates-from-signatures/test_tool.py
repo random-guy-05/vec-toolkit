@@ -32,7 +32,6 @@ class TestGrowth(unittest.TestCase):
             self.assertLess(abs(ctrl), 0.08)
             raws.append(raw)
             ctrls.append(ctrl)
-        # one draw of controls is noisy; on average the offset is gone
         self.assertLess(abs(np.mean(ctrls)), 0.1)
         self.assertGreater(np.mean(raws), 1.0)
 
@@ -62,9 +61,7 @@ class TestGrowth(unittest.TestCase):
         self.assertAlmostEqual(tool.auc(s, np.array([1, 1, 0, 0], bool)), 0.0)
         self.assertAlmostEqual(tool.auc(s, np.array([1, 0, 0, 1], bool)), 0.5)
         self.assertAlmostEqual(tool.auc(s, np.array([1, 0, 1, 0], bool)), 0.25)
-        # ties count one half
         self.assertAlmostEqual(tool.auc(np.array([1.0, 1.0]), np.array([1, 0], bool)), 0.5)
-        # agrees with the brute-force pair count
         rng = np.random.default_rng(5)
         for _ in range(5):
             x = rng.integers(0, 6, 40).astype(float)

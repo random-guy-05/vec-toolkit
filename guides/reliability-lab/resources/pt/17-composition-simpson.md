@@ -6,8 +6,6 @@ A média agregada depende de expressão por tipo e composição. Uma mistura que
 
 ## Executar
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 17 --seed 7
 ```

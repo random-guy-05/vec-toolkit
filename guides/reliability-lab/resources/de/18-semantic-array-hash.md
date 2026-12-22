@@ -6,8 +6,6 @@ Gleiche Matrixwerte können unterschiedlich im Speicher angeordnet sein. Eine ka
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 18 --seed 7
 ```

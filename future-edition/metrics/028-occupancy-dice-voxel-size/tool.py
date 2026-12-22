@@ -42,7 +42,6 @@ def run(seed=7, n=1500, n_origins=8):
     sizes = [0.01, 0.03, 0.06, 0.12, 0.25, 0.5, 1.0, 20.0]
     sweep = []
     for v in sizes:
-        # average over random grid origins so the sweep is not a grid-phase artefact
         origins = rng.random((n_origins, 3)) * v
         ds = np.array([occupancy_dice(same, t, v, o) for o in origins])
         dw = np.array([occupancy_dice(wrong, t, v, o) for o in origins])

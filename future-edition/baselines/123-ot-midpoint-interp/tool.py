@@ -93,7 +93,7 @@ def typewise_midpoint(lab0, X0, lab1, X1, K, n_out, rng, eps_rel=0.02, s=0.5, re
             pool = sinkhorn_midpoint(X0[m0], X1[m1], eps_rel, s)
             if restore_spread and len(pool) > X0.shape[1] + 1:
                 pool = recolour(pool, (1 - s) * np.cov(X0[m0].T) + s * np.cov(X1[m1].T))
-        else:                                   # type missing at one end: keep the side we have
+        else:
             pool = X0[m0] if m0.any() else X1[m1]
         out[mo] = pool[rng.integers(0, len(pool), mo.sum())]
     return labels, out

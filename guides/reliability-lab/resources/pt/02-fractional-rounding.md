@@ -6,8 +6,6 @@ Truncar reduz a média sistematicamente. Acrescentar uma variável de Bernoulli 
 
 ## Executar
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 02 --seed 7
 ```

@@ -6,8 +6,6 @@ Les k plus proches voisins imposent un effectif, pas un rayon. Sur le même doma
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 08 --seed 7
 ```

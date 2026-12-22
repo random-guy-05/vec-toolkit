@@ -52,7 +52,7 @@ class TestNMF(unittest.TestCase):
             self.assertAlmostEqual(sims.sum(), brute)
         H = rng.uniform(size=(4, 12))
         perm = np.array([2, 0, 3, 1])
-        p, sims = tool.best_match(tool.cosine_matrix(H, H[perm] * 7.0))   # rescaling and reordering do not matter
+        p, sims = tool.best_match(tool.cosine_matrix(H, H[perm] * 7.0))
         self.assertTrue(np.allclose(sims, 1.0))
         self.assertTrue(np.array_equal(perm[p], np.arange(4)))
 
@@ -65,7 +65,6 @@ class TestNMF(unittest.TestCase):
             self.assertGreater(stab[4], stab[5] + 0.1)
 
     def test_objective_keeps_falling_past_planted_k(self):
-        # the fit always improves with k, so the objective alone cannot choose k
         X, _, _, _ = tool.make_programme_counts(np.random.default_rng(4), n_cells=120)
         kl = [tool.kl_divergence(X, np.dot(*tool.nmf_kl(X, k, 200, seed=0))) for k in (3, 4, 5, 6)]
         self.assertTrue(all(a > b for a, b in zip(kl, kl[1:])))

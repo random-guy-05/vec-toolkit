@@ -12,7 +12,6 @@ _SPEC.loader.exec_module(tool)
 
 class TestHarmony(unittest.TestCase):
     def test_single_cluster_ridge_matches_closed_form(self):
-        # K = 1: beta_b = N_b (m_b - a) / (N_b + lam), a = sum w_b m_b / sum w_b with w_b = N_b lam / (N_b + lam)
         for seed in range(4):
             rng = np.random.default_rng(seed)
             batch = rng.integers(0, 3, 90)

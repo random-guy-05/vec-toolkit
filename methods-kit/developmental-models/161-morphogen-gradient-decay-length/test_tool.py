@@ -39,7 +39,7 @@ class TestGradient(unittest.TestCase):
             _, c, _, dt = tool.explicit_simulation(D, k, 1.0, L, 100, 10.0 / k)
             _, cs = tool.steady_state_numeric(D, k, 1.0, L, 100)
             self.assertLess(np.max(np.abs(c - cs)), 2e-3)
-            self.assertGreaterEqual(c.min(), -1e-12)           # maximum principle
+            self.assertGreaterEqual(c.min(), -1e-12)
             self.assertLessEqual(c.max(), 1.0 + 1e-9)
 
     def test_stability_limit(self):
@@ -47,7 +47,6 @@ class TestGradient(unittest.TestCase):
         dx = L / n
         ok = tool.explicit_simulation(D, k, 1.0, L, n, 50.0, cfl=0.45)[1]
         self.assertTrue(np.all(np.isfinite(ok)) and np.max(np.abs(ok)) <= 1.0 + 1e-9)
-        # past the limit dt > 2 / (4 D / dx^2 + k) the highest mode grows without bound
         bad = tool.explicit_simulation(D, k, 1.0, L, n, 50.0, cfl=0.7)[1]
         self.assertTrue((not np.all(np.isfinite(bad))) or np.max(np.abs(bad)) > 10.0)
         self.assertLess(0.45 * dx ** 2 / D, 2.0 / (4 * D / dx ** 2 + k))

@@ -85,10 +85,10 @@ def spheroid_area(a, c):
     """Exact surface area of the spheroid with semi-axes (a, a, c)."""
     if abs(a - c) < 1e-12:
         return 4 * np.pi * a * a
-    if c > a:  # prolate
+    if c > a:
         e = math.sqrt(1 - a * a / (c * c))
         return 2 * np.pi * a * a * (1 + c / (a * e) * math.asin(e))
-    e = math.sqrt(1 - c * c / (a * a))  # oblate
+    e = math.sqrt(1 - c * c / (a * a))
     return 2 * np.pi * a * a * (1 + (1 - e * e) / e * math.atanh(e))
 
 

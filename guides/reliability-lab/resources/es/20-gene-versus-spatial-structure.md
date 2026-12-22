@@ -6,8 +6,6 @@ Permutar filas completas conserva ciertos resúmenes entre genes. Con las posici
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 20 --seed 7
 ```

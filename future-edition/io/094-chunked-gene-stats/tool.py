@@ -75,7 +75,7 @@ def naive_var_float32(X, chunk_rows=1000):
 
 def make_matrix(rng, n, g):
     X = rng.gamma(0.5, 2.0, (n, g)) * (rng.random((n, g)) < 0.4)
-    X[:, :10] = 1.0e4 + rng.normal(0, 1.0, (n, 10))   # large-offset columns (e.g. uncentred coords/intensity)
+    X[:, :10] = 1.0e4 + rng.normal(0, 1.0, (n, 10))
     return X.astype(np.float32)
 
 
@@ -96,12 +96,12 @@ def run(seed=7, n=20000, g=300, chunk_rows=1500):
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "X.f32")
         mm = np.memmap(path, dtype=np.float32, mode="w+", shape=(n, g))
-        for s in range(0, n, 5000):                    # write in pieces too
+        for s in range(0, n, 5000):
             mm[s:s + 5000] = make_matrix(rng, min(5000, n - s), g)
         mm.flush(); del mm
         X = np.memmap(path, dtype=np.float32, mode="r", shape=(n, g))
         st, totals = chunked_stats(X, chunk_rows)
-        full = np.asarray(X, dtype=np.float64)          # only for the check below
+        full = np.asarray(X, dtype=np.float64)
         ref_var, ref_mean = full.var(0), full.mean(0)
         naive = naive_var_float32(X, chunk_rows).astype(np.float64)
         res = {

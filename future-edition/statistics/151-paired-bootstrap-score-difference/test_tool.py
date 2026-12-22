@@ -38,7 +38,6 @@ class TestPairedBootstrap(unittest.TestCase):
         self.assertAlmostEqual(ci1[0], float(np.quantile(d, 0.025)))
 
     def test_kde_nll_closed_form(self):
-        # single reference point: NLL of a Gaussian with sd = bw
         p = np.array([[0.0, 0.0], [1.0, 0.0]])
         v = tool.kde_nll(p, np.array([[0.0, 0.0]]), bw=1.0)
         self.assertTrue(np.allclose(v, [np.log(2 * np.pi), np.log(2 * np.pi) + 0.5]))

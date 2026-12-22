@@ -34,8 +34,8 @@ def simulate_counts(rng, n_cells=600, n_genes=200, n_groups=3, n_batches=2, mark
     on_path = group == path_group
     t[on_path] = rng.random(on_path.sum())
 
-    base = rng.normal(np.log(0.8), 1.0, n_genes)                      # log mean of a typical cell
-    theta = np.exp(rng.normal(np.log(theta_median), 0.5, n_genes))   # per-gene size
+    base = rng.normal(np.log(0.8), 1.0, n_genes)
+    theta = np.exp(rng.normal(np.log(theta_median), 0.5, n_genes))
 
     group_eff = np.zeros((n_groups, n_genes))
     marker_of = np.full(n_genes, -1)
@@ -46,7 +46,7 @@ def simulate_counts(rng, n_cells=600, n_genes=200, n_groups=3, n_batches=2, mark
         marker_of[idx] = k
 
     path_genes = perm[n_groups * markers_per_group:n_groups * markers_per_group + n_path_genes]
-    kind = rng.integers(0, 2, len(path_genes))                           # 0 = sigmoid, 1 = bump
+    kind = rng.integers(0, 2, len(path_genes))
     sign = rng.choice([-1.0, 1.0], len(path_genes))
     center = rng.uniform(0.3, 0.7, len(path_genes))
     path_eff = np.zeros((n_cells, n_genes))
@@ -57,7 +57,7 @@ def simulate_counts(rng, n_cells=600, n_genes=200, n_groups=3, n_batches=2, mark
     path_eff[:, path_genes] = path_amp * sign[None, :] * resp * on_path[:, None]
 
     batch_eff = rng.normal(0.0, batch_sd, (n_batches, n_genes))
-    batch_depth = rng.normal(0.0, 0.3, n_batches)                         # whole-library batch effect
+    batch_depth = rng.normal(0.0, 0.3, n_batches)
     log_s = mean_log_depth + rng.normal(0.0, 0.3, n_cells) + batch_depth[batch]
     size = np.exp(log_s)
 
@@ -92,13 +92,11 @@ def run_demo(seed):
     x, g, b, t, size = sim["counts"], sim["group"], sim["batch"], sim["t"], sim["size"]
     mk = sim["marker_of"]
 
-    # markers: group 1 against the rest
     lfc = mean_lfc(x, size, g == 1, g != 1)
     is_m = mk == 1
     marker = {"planted_lfc": 1.5, "median_estimated_lfc_marker_genes": round(float(np.median(lfc[is_m])), 3),
               "median_estimated_lfc_other_genes": round(float(np.median(lfc[~is_m & (mk < 0)])), 3)}
 
-    # path: rank correlation of each path gene with pseudotime inside the path group
     p = (g == 0)
     rho = []
     for gene, sg in zip(sim["path_genes"], sim["path_sign"]):
@@ -106,13 +104,11 @@ def run_demo(seed):
     non_path = [j for j in range(x.shape[1]) if j not in set(sim["path_genes"]) and mk[j] < 0][:60]
     rho0 = [abs(spearman(t[p], x[p, j] / size[p])) for j in non_path]
 
-    # batch: shift of group-1 cells between batches
     s1 = g == 1
     lfc_b = mean_lfc(x, size, s1 & (b == 1), s1 & (b == 0))
     true_b = sim["batch_effect"][1] - sim["batch_effect"][0]
     batch = {"batch_sd_planted": 0.4, "corr_estimated_vs_planted_shift": round(float(np.corrcoef(lfc_b, true_b)[0, 1]), 3)}
 
-    # mean-variance: relative to the true mean, counts have variance mu + mu^2 / theta
     z = (x - sim["mu"]) ** 2 / (sim["mu"] + sim["mu"] ** 2 / sim["theta"][None, :])
     return {"item": "103-count-simulator-groups-paths-batches", "seed": seed,
             "shape": list(x.shape), "zero_fraction": round(float((x == 0).mean()), 3),

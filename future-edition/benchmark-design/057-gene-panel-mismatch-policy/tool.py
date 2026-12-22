@@ -21,7 +21,7 @@ def panel_score(pred, names, truth, truth_names, floor_err, ceil_err, policy, ma
     if match == "name":
         pos = {n: i for i, n in enumerate(names)}
         cols = [pos.get(n) for n in truth_names]
-    else:  # position
+    else:
         cols = [i if i < pred.shape[1] else None for i in range(G)]
     skills = []
     for g, c in enumerate(cols):
@@ -30,7 +30,7 @@ def panel_score(pred, names, truth, truth_names, floor_err, ceil_err, policy, ma
                 continue
             if policy == "floor_fill":
                 skills.append(50.0); continue
-            e = float((truth[:, g] ** 2).mean())             # zero_fill
+            e = float((truth[:, g] ** 2).mean())
         else:
             e = float(((pred[:, c] - truth[:, g]) ** 2).mean())
         skills.append(50.0 + 50.0 * (floor_err[g] - e) / (floor_err[g] - ceil_err[g]))
@@ -42,17 +42,17 @@ def make_world(rng, n=300, G=60):
     mean = rng.uniform(0.5, 8.0, G)
     truth = mean + rng.normal(size=(n, G))
     floor_bias = rng.uniform(1.5, 2.0, G) * rng.choice([-1, 1], G)
-    floor_pred = mean + floor_bias + rng.normal(size=(n, G))   # floor baseline: biased per gene
-    difficulty = rng.uniform(0.0, 2.2, G)                    # hard genes get large bias
+    floor_pred = mean + floor_bias + rng.normal(size=(n, G))
+    difficulty = rng.uniform(0.0, 2.2, G)
     pred = mean + difficulty * rng.choice([-1, 1], G) + rng.normal(size=(n, G))
-    rep = mean + rng.normal(size=(n, G))                     # independent replicate -> ceiling
+    rep = mean + rng.normal(size=(n, G))
     return names, truth, pred, per_gene_error(floor_pred, truth), per_gene_error(rep, truth)
 
 
 def run_demo(seed):
     rng = np.random.default_rng(seed)
     names, truth, pred, f, c = make_world(rng)
-    own = per_gene_error(pred, truth + rng.normal(0, 0.3, truth.shape))   # participant's noisy local view
+    own = per_gene_error(pred, truth + rng.normal(0, 0.3, truth.shape))
     own_skill = 50 + 50 * (f - own) / (f - c)
     out = {"policies": {}}
     strategies = {

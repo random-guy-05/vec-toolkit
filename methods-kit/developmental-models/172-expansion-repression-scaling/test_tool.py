@@ -16,7 +16,7 @@ class TestExpansionRepression(unittest.TestCase):
         p = dict(tool.DEFAULTS)
         for L in (4.0, 9.0):
             r = tool.simulate(L, p, expander=False, n=200, dt=0.2)
-            exact = p["M0"] * np.cosh(L - r["x"]) / np.cosh(L)       # lambda = sqrt(D/k) = 1
+            exact = p["M0"] * np.cosh(L - r["x"]) / np.cosh(L)
             self.assertTrue(r["converged"])
             self.assertLess(np.max(np.abs(r["M"] - exact)), 2e-4)
 

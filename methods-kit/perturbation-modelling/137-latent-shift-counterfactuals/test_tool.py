@@ -33,7 +33,7 @@ class TestLatentShift(unittest.TestCase):
     def test_response_orthogonal_to_latent_is_lost(self):
         rng = np.random.default_rng(1)
         X = rng.normal(size=(200, 10))
-        X[:, 8:] = 0.0  # last two genes never vary
+        X[:, 8:] = 0.0
         pca = tool.fit_pca(X, 5)
         pert = X[:100].copy()
         pert[:, 9] += 3.0

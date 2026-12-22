@@ -27,7 +27,6 @@ class TestAupr(unittest.TestCase):
         y = np.array([1, 0, 0, 1, 0, 0, 0, 0], bool)
         self.assertAlmostEqual(tool.average_precision(y.astype(float), y), 1.0)
         self.assertAlmostEqual(tool.auroc(y.astype(float), y), 1.0)
-        # positives ranked last in a strict ranking: precision at their ranks is 1/7 and 2/8
         self.assertAlmostEqual(tool.average_precision(-np.arange(8.0), np.arange(8) >= 6), (1 / 7 + 2 / 8) / 2, places=12)
 
     def test_matches_textbook_loop(self):
@@ -39,9 +38,8 @@ class TestAupr(unittest.TestCase):
 
     def test_ties_enter_together(self):
         y = np.array([1, 0, 1, 0, 0, 0], bool)
-        self.assertAlmostEqual(tool.average_precision(np.zeros(6), y), 2 / 6, places=12)   # density
+        self.assertAlmostEqual(tool.average_precision(np.zeros(6), y), 2 / 6, places=12)
         self.assertAlmostEqual(tool.auroc(np.zeros(6), y), 0.5, places=12)
-        # two tied scores, positive first or last in the input: same answer
         s = np.array([2.0, 1.0, 1.0, 0.0])
         a = tool.average_precision(s, np.array([0, 1, 0, 0], bool))
         b = tool.average_precision(s, np.array([0, 0, 1, 0], bool))
@@ -57,7 +55,7 @@ class TestAupr(unittest.TestCase):
     def test_expected_random_ap_by_exact_enumeration(self):
         N, P = 8, 3
         vals = []
-        for pos in itertools.combinations(range(N), P):          # every placement of positives in a ranking
+        for pos in itertools.combinations(range(N), P):
             y = np.zeros(N, bool)
             y[list(pos)] = True
             vals.append(tool.average_precision(-np.arange(N, dtype=float), y))

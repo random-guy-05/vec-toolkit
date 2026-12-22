@@ -96,7 +96,7 @@ def compare(seed, shots=(1, 3, 5, 10, 20), episodes=40, **kw):
     for k in shots:
         er = np.random.default_rng([seed, k])
         out["euclidean"].append(np.mean([episode(er, X, y, novel, k) for _ in range(episodes)]))
-        er = np.random.default_rng([seed, k])                     # same episodes for both spaces
+        er = np.random.default_rng([seed, k])
         out["base_type_whitening"].append(np.mean([episode(er, X, y, novel, k, metric=metric) for _ in range(episodes)]))
     return {m: np.array(v) for m, v in out.items()}
 

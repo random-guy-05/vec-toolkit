@@ -35,7 +35,7 @@ class TestKendall(unittest.TestCase):
     def test_correlated_boards_detected(self):
         for seed in (5, 6, 7):
             out = tool.run(seed, n_perm=199, n_boot=100)
-            first = out["pairs"][0]  # temporal vs heart, both load on the latent skill
+            first = out["pairs"][0]
             self.assertGreater(first["tau_b"], 0)
             self.assertLessEqual(first["boot_ci95"][0], first["tau_b"])
             self.assertGreaterEqual(first["boot_ci95"][1], first["tau_b"])

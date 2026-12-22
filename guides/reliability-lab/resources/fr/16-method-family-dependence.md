@@ -6,8 +6,6 @@ Une table peut contenir beaucoup de variantes issues de peu de familles. Une for
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 16 --seed 7
 ```

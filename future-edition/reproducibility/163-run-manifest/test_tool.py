@@ -16,7 +16,7 @@ class TestManifest(unittest.TestCase):
     def test_sha256_matches_hashlib_on_multichunk_file(self):
         with tempfile.TemporaryDirectory() as t:
             p = pathlib.Path(t) / "x.bin"
-            data = bytes(range(256)) * 9000  # > 1 chunk
+            data = bytes(range(256)) * 9000
             p.write_bytes(data)
             self.assertEqual(tool.sha256_file(p), hashlib.sha256(data).hexdigest())
 

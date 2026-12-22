@@ -39,7 +39,7 @@ def forces(pos, A, k):
     d = np.sqrt((diff ** 2).sum(2))
     np.fill_diagonal(d, 1.0)
     d = np.maximum(d, 1e-9)
-    mag = (k * k / d) - A * (d / k) * d                 # repulsive minus attractive, per pair, along diff / d
+    mag = (k * k / d) - A * (d / k) * d
     np.fill_diagonal(mag, 0.0)
     return ((mag / d)[:, :, None] * diff).sum(axis=1)
 
@@ -108,7 +108,6 @@ def run_demo(seed=7):
     rng = np.random.default_rng(seed)
     out = {"item": "029-force-directed-layout", "seed": seed}
 
-    # gradient check
     A0 = knn_graph(rng.standard_normal((25, 3)), 4)
     p0 = rng.standard_normal((25, 2))
     f = forces(p0, A0, 1.0)
@@ -121,7 +120,6 @@ def run_demo(seed=7):
             num[i, c] = -(energy(pp, A0, 1.0) - energy(pm, A0, 1.0)) / 2e-6
     out["force_equals_minus_energy_gradient_max_abs_error"] = float("%.3g" % np.abs(f[:3] - num).max())
 
-    # three populations
     centres = np.array([[0, 0, 0, 0, 0, 0, 0, 0], [6, 0, 0, 0, 0, 0, 0, 0], [3, 6, 0, 0, 0, 0, 0, 0]], float)
     lab = np.repeat(np.arange(3), 50)
     X = centres[lab] + rng.standard_normal((150, 8))
@@ -143,13 +141,11 @@ def run_demo(seed=7):
         "spearman_layout_distance_vs_graph_hops": _r(spearman(D[iu][reachable], hop[iu][reachable]), 3),
         "edge_length_over_mean_pair_distance": _r(D[A > 0].mean() / D[off].mean(), 3)}
 
-    # Radius variation measures how close the ring drawing is to circular.
     ring = cycle(60)
     pr, _ = layout(ring, 400, seed=seed)
     rad = np.linalg.norm(pr, axis=1)
     out["ring_graph_60_nodes"] = {"radius_coefficient_of_variation": _r(rad.std() / rad.mean(), 4)}
 
-    # effect of too few iterations
     short = {}
     for n_it in (10, 50, 400):
         p, _ = layout(A, n_it, seed=seed)

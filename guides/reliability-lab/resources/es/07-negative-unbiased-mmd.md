@@ -6,8 +6,6 @@ La distancia poblacional cuadrática del núcleo es no negativa, pero su estimad
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 07 --seed 7
 ```

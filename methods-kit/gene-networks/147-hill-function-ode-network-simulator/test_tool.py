@@ -45,7 +45,7 @@ class TestHillOde(unittest.TestCase):
             net = _one_gene(K=K, n=n)
             x, _ = tool.steady_state(net)
             level = x[0]
-            self.assertAlmostEqual(level, 1.5, places=6)               # input a/gamma
+            self.assertAlmostEqual(level, 1.5, places=6)
             expect = 2.0 / 0.5 * level ** n / (K ** n + level ** n)
             self.assertAlmostEqual(x[1], expect, places=6)
 
@@ -65,9 +65,9 @@ class TestHillOde(unittest.TestCase):
         ko_tb, _ = tool.steady_state(net.knockout("Tb"))
         ko_tc, _ = tool.steady_state(net.knockout("Tc"))
         ko_ta, _ = tool.steady_state(net.knockout("Ta"))
-        self.assertLess(ko_tb[i["Out"]], 0.1 * wt[i["Out"]])      # activator lost
-        self.assertGreater(ko_tc[i["Out"]], wt[i["Out"]])         # repressor lost
-        self.assertAlmostEqual(ko_ta[i["Tb"]], 0.02 * 2.0 / 0.5, places=3)   # only leak production is left
+        self.assertLess(ko_tb[i["Out"]], 0.1 * wt[i["Out"]])
+        self.assertGreater(ko_tc[i["Out"]], wt[i["Out"]])
+        self.assertAlmostEqual(ko_ta[i["Tb"]], 0.02 * 2.0 / 0.5, places=3)
         self.assertEqual(ko_ta[i["Ta"]], 0.0)
 
     def test_nonnegative_bounded_and_unique_attractor(self):

@@ -36,7 +36,7 @@ class TestCap(unittest.TestCase):
             got = np.bincount(inv.ravel()[idx], minlength=len(g))
             q = 500 * np.bincount(inv.ravel(), minlength=len(g)) / 4000
             self.assertTrue(np.all(np.abs(got - q) <= 1 + 1e-9))
-            self.assertTrue(np.array_equal(idx, T.stratified_cap(lab, 500, C, rng=s)))  # deterministic
+            self.assertTrue(np.array_equal(idx, T.stratified_cap(lab, 500, C, rng=s)))
 
     def test_beats_uniform(self):
         for s in (0, 7):

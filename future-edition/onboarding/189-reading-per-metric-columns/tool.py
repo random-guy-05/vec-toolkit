@@ -26,7 +26,7 @@ def _r(x, d=3):
 def make_world(seed):
     rng = np.random.default_rng(seed)
     base = rng.normal(0.0, 1.0, (N_TYPES, N_GENES)) + 1.0
-    for t in range(N_TYPES):  # strong markers keep cell types separable
+    for t in range(N_TYPES):
         base[t, t * 5:(t + 1) * 5] += 2.5
     change = rng.choice([-1.0, 1.0], N_GENES) * rng.uniform(0.6, 1.0, N_GENES)
     return {"base": base, "change": change}
@@ -44,7 +44,6 @@ def sample(rng, world, n=800, change_sign=1.0, comp=(0.4, 0.35, 0.25)):
     return {"X": X, "xyz": xyz, "labels": labels}
 
 
-# ---- toy metrics: all are distances (larger = worse) -----------------------
 
 def _assign(X, centroids):
     L = np.log1p(X)
@@ -77,7 +76,6 @@ def toy_metrics(pred, truth, ref, centroids):
     }
 
 
-# ---- defects ---------------------------------------------------------------
 
 def defect_prediction(rng, world, defect):
     if defect == "clean":
@@ -100,7 +98,6 @@ def defect_prediction(rng, world, defect):
 
 
 DEFECTS = ["shuffled_space", "wrong_composition", "mean_collapse", "de_flipped"]
-# columns we expect to move clearly (z above Z_MOVE clean-noise SDs)
 Z_MOVE = 8.0
 EXPECTED_PATTERN = {"shuffled_space": ["spatial"],
                     "wrong_composition": ["composition", "de_direction", "expression"],
@@ -117,7 +114,7 @@ def fingerprint(seed, n_clean=12):
     rng = np.random.default_rng(seed + 1)
     truth = sample(rng, world)
     ref = sample(rng, world, change_sign=0.0)
-    centroids = world["base"] + world["change"]  # toy: known type centroids (log scale)
+    centroids = world["base"] + world["change"]
     clean = [toy_metrics(defect_prediction(rng, world, "clean"), truth, ref, centroids)
              for _ in range(n_clean)]
     keys = list(clean[0])

@@ -6,8 +6,6 @@ Un sustituto local ayuda a seleccionar modelos cuando su ordenación se transfie
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 14 --seed 7
 ```

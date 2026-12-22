@@ -6,8 +6,6 @@ Zählwerte vor der Normalisierung zu mischen unterscheidet sich vom Mitteln norm
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 05 --seed 7
 ```

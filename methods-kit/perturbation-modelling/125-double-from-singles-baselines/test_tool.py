@@ -28,7 +28,7 @@ class TestDoubleBaselines(unittest.TestCase):
         self.assertTrue(np.allclose(tool.additive_prediction(S, pairs), D))
         W = np.eye(6)
         pg = tool.graph_prior_prediction(S, W, pairs[:2], D[:2], pairs[2:], shrink=1.0)
-        self.assertTrue(np.allclose(pg, D[2:]))     # zero interactions in, zero interaction out
+        self.assertTrue(np.allclose(pg, D[2:]))
 
     def test_graph_prior_recovers_smooth_interactions(self):
         self.assertLess(_mean_ratio("smooth", "correct"), 0.5)
@@ -42,7 +42,6 @@ class TestDoubleBaselines(unittest.TestCase):
         self.assertGreater(wrong, 5 * right)
 
     def test_interaction_smoothing_formula(self):
-        # one known pair with interaction vector delta, weight w, shrink s -> prediction delta * w / (w + s)
         S = np.zeros((4, 3))
         delta = np.array([2.0, -1.0, 0.5])
         W = np.eye(4)

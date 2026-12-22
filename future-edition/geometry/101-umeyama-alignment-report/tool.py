@@ -145,7 +145,6 @@ def run_demo(seed=7):
         "boot_scale_ci95": [_r(v, 5) for v in rep["boot_scale_ci95"]],
     }
 
-    # 6% of correspondences are wrong (e.g. mismatched landmarks)
     Yo = Y.copy()
     bad = rng.choice(n, int(0.06 * n), replace=False)
     Yo[bad] = rng.uniform(Y.min(0), Y.max(0), (len(bad), 3))
@@ -162,14 +161,13 @@ def run_demo(seed=7):
         "worst5_residuals_are_bad_frac": _r(np.mean(np.isin(rep_o["worst_indices"], bad)), 3),
     }
 
-    # noise in the SOURCE cloud biases the least-squares scale downward
     sigma_x = 40.0
     Xn = X + rng.normal(0, sigma_x, X.shape)
     Yc = apply(X, s_true, R_true, t_true)
     s_hat, _, _ = umeyama(Xn, Yc)
     Xc = Xn - Xn.mean(0)
     att = predicted_scale_attenuation(float((Xc ** 2).sum(1).mean()), sigma_x)
-    s_rev, _, _ = umeyama(Yc, Xn)  # fitting the other way
+    s_rev, _, _ = umeyama(Yc, Xn)
     scale_bias = {
         "sigma_x_um": sigma_x,
         "true_scale": s_true,

@@ -38,7 +38,7 @@ def knee_point(totals, window=None, min_total=30):
     the plateau, which is why the steepest drop is used here.)
     """
     totals = np.asarray(totals, float)
-    t = np.sort(totals[totals >= min_total])[::-1]       # integer-valued tails are too coarse for slopes
+    t = np.sort(totals[totals >= min_total])[::-1]
     n = len(t)
     w = int(window or max(10, n // 100))
     x = np.log10(np.arange(1, n + 1))
@@ -132,10 +132,10 @@ def simulate(seed, n_empty=2500, n_big=250, n_small=60, n_genes=300):
     base = np.exp(rng.normal(0, 1.0, n_genes))
     gl = rng.permutation(n_genes)
     pa, pb = base.copy(), base.copy()
-    pa[gl[:40]] *= 25.0                                # type A (common, large cells)
-    pb[gl[40:80]] *= 25.0                              # type B (rare, small cells)
+    pa[gl[:40]] *= 25.0
+    pb[gl[40:80]] *= 25.0
     pa, pb = pa / pa.sum(), pb / pb.sum()
-    soup = 0.9 * pa + 0.1 * pb                         # ambient RNA comes mostly from the common type
+    soup = 0.9 * pa + 0.1 * pb
     rows, kind = [], []
     for _ in range(n_empty):
         n = max(int(np.exp(rng.normal(np.log(15), 0.8))), 1)

@@ -148,7 +148,6 @@ def run_demo(seed=7):
     W = one_hot(lab, (1, 2, 3))
     ref = bootstrap_chirality(X, W, seed=seed)
 
-    # prediction: new cells, same anatomy, arbitrary proper frame
     Xp0, labp = asymmetric_organ(rng, n, STRONG)
     Xp = Xp0 @ random_rotation(rng).T * 1.07 + np.array([300.0, -80.0, 25.0])
     Xm = Xp @ MIRROR.T
@@ -172,7 +171,6 @@ def run_demo(seed=7):
         },
     }
 
-    # gene-weighted version: three graded genes instead of cell-type labels
     G, Gp = graded_genes(X, STRONG), graded_genes(Xp0, STRONG)
     gref = bootstrap_chirality(X, G, seed=seed)
     gs = bootstrap_chirality(Xp, Gp, seed=seed)
@@ -181,8 +179,6 @@ def run_demo(seed=7):
              "same_hand": {"chi": _r(gs[0]), "call": handedness_call(gref, gs)},
              "mirrored": {"chi": _r(gm[0]), "call": handedness_call(gref, gm)}}
 
-    # calls vs sample size for a weak (nearly planar) anatomy; half the
-    # predictions are mirrored
     rates = {}
     for m in (300, 1000, 3000, 10000):
         rrng = np.random.default_rng(seed * 1000 + m)

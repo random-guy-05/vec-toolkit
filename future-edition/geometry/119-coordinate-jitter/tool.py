@@ -32,7 +32,7 @@ def _r(x, d=4):
 
 
 AXES = np.array([250.0, 180.0, 150.0])
-WALL = 0.2          # wall occupies ellipsoidal radius 0.8 .. 1.0
+WALL = 0.2
 
 
 def hollow_organ(rng, n, axes=AXES, wall=WALL):
@@ -110,7 +110,7 @@ def run_demo(seed=7):
     rng = np.random.default_rng(seed)
     n = 6000
     truth = hollow_organ(rng, n)
-    rep = hollow_organ(rng, n)            # replicate: same organ, new cells
+    rep = hollow_organ(rng, n)
     nn_med = float(np.median(np.linalg.norm(rep[knn(rep, 1)[:, 0]] - rep, axis=1)))
     msd0 = mean_sq_pair_distance(rep)
     rows = {}
@@ -137,7 +137,6 @@ def run_demo(seed=7):
         "cavity_leak": max(float(s) for s, v in rows.items() if v["frac_cells_in_cavity"] <= tol["cavity_frac_max"]),
     }
 
-    # thin layer: thickness 20 um, jitter 6 um, deconvolution with known sigma
     T, sig = 20.0, 6.0
     L = np.column_stack([rng.uniform(0, 400, 20000), rng.uniform(0, 400, 20000), rng.uniform(0, T, 20000)])
     sd = float(jitter(L, sig, rng)[:, 2].std())

@@ -6,8 +6,6 @@ CP10K 去掉每行总量。若正计数存在共同整数因子，最小正表�
 
 ## 运行示例
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 01 --seed 7
 ```

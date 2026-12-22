@@ -27,8 +27,8 @@ class TestSkill(unittest.TestCase):
         self.assertAlmostEqual(float(tool.raw_from_skill(75, fl, ce)), 0.5)
 
     def test_direction_handled(self):
-        self.assertGreater(float(tool.skill(0.3, 0.8, 0.2)), 50)   # lower better
-        self.assertGreater(float(tool.skill(0.7, 0.4, 0.9)), 50)   # higher better
+        self.assertGreater(float(tool.skill(0.3, 0.8, 0.2)), 50)
+        self.assertGreater(float(tool.skill(0.7, 0.4, 0.9)), 50)
 
     def test_unbiased_large_prediction_often_beats_split_half(self):
         for s in range(4):

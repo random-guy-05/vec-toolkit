@@ -60,8 +60,8 @@ class TestArrows(unittest.TestCase):
             rms = np.sqrt((v ** 2).mean())
             a = tool.embedding_arrows(x, rng.normal(0, rms, v.shape), E, nn)
             al = tool.alignment(a, v @ W)[inner]
-            self.assertLess(abs(al.mean()), 0.12)       # no net direction
-            self.assertGreater(np.abs(al).mean(), 0.8)  # but arrows lie along the trajectory
+            self.assertLess(abs(al.mean()), 0.12)
+            self.assertGreater(np.abs(al).mean(), 0.8)
             self.assertGreater(np.linalg.norm(a, axis=1)[inner].mean(), 0.4)
 
     def test_smoothing_blurs_a_sink(self):

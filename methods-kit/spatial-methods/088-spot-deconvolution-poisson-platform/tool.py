@@ -47,21 +47,21 @@ def fit(Y, Mu, estimate_gamma=True, gamma=None, n_outer=60, n_em=5, ridge=0.5):
     Ytot = Y.sum(1)
     trace = []
     for _ in range(n_outer):
-        c = g @ Mu                                        # c_t = sum_g gamma_g mu_gt
-        nu = (g[:, None] * Mu) / c[None, :]               # component distributions over genes
+        c = g @ Mu
+        nu = (g[:, None] * Mu) / c[None, :]
         w = pi * c[None, :]
         w /= w.sum(1, keepdims=True)
-        for _ in range(n_em):                             # multiplicative EM for the mixture weights
+        for _ in range(n_em):
             mix = np.maximum(w @ nu.T, 1e-300)
             w = w * ((Y / mix) @ nu) / np.maximum(Ytot, 1e-300)[:, None]
         pi = w / c[None, :]
         pi /= pi.sum(1, keepdims=True)
-        m = pi @ Mu.T                                     # (n_s, n_g) mixed reference profile
+        m = pi @ Mu.T
         N = Ytot / np.maximum(m @ g, 1e-300)
         if estimate_gamma:
             g = (Y.sum(0) + ridge) / ((N[:, None] * m).sum(0) + ridge)
-            g /= np.exp(np.mean(np.log(g)))               # identifiable up to a global factor, which N absorbs
-            N = Ytot / np.maximum(m @ g, 1e-300)          # re-profile the depth after the gamma step
+            g /= np.exp(np.mean(np.log(g)))
+            N = Ytot / np.maximum(m @ g, 1e-300)
         lam = N[:, None] * g[None, :] * m
         trace.append(poisson_loglik(Y, lam))
     N = Ytot / np.maximum((pi @ Mu.T) @ g, 1e-300)

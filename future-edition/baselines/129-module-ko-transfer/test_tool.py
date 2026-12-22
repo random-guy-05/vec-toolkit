@@ -38,7 +38,6 @@ class TestModuleKOTransfer(unittest.TestCase):
                 self.assertAlmostEqual(r[case]["predicted_self_effect"], r[case]["true_self_effect"], delta=0.2)
 
     def test_noiseless_same_dose_is_exact(self):
-        # with the true effect of A, exact loadings and equal doses, the prediction is exact
         w = ds.make_world(11)
         A, Bs, Bd = tool.pick_genes(w)
         w.a[:, Bd] = w.a[:, A]; w.b[:, Bd] = w.b[:, A]; w.c[:, Bd] = w.c[:, A]

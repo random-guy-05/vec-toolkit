@@ -101,7 +101,6 @@ def run_demo(seed=7):
     out["path_graph_40_nodes"] = {"computed": [_r(v, 6) for v in w],
                                   "closed_form": [_r(v, 6) for v in path_normalised_eigenvalues(n)[:6]]}
 
-    # a closed trajectory (cell cycle) embedded in 8 dimensions with noise
     m = 300
     theta = np.sort(rng.uniform(0, 2 * np.pi, m))
     B, _ = np.linalg.qr(rng.standard_normal((8, 2)))
@@ -115,7 +114,6 @@ def run_demo(seed=7):
         "radius_coefficient_of_variation": _r(rad.std() / rad.mean(), 3),
         "angle_agreement_up_to_rotation_and_reflection": _r(max(abs(z.mean()), abs(np.exp(1j * (ang + theta)).mean())), 4)}
 
-    # two communities joined by few edges, and a disconnected graph
     a = rng.standard_normal((100, 6))
     b = rng.standard_normal((100, 6)) + 4.0 * np.eye(6)[0]
     X2 = np.vstack([a, b])

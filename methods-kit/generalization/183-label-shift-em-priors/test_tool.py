@@ -71,8 +71,6 @@ class TestLabelShift(unittest.TestCase):
             self.assertLess(np.max(np.abs(q - p_new)), 0.07)
 
     def test_first_step_is_mean_posterior(self):
-        # at q = source prior the E-step leaves posteriors unchanged, so one
-        # EM iteration returns their mean
         rng = np.random.default_rng(0)
         P = rng.dirichlet(np.ones(3), size=50)
         res = tool.em_priors(P, np.full(3, 1 / 3), iters=1)

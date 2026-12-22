@@ -6,8 +6,6 @@ Mezclar recuentos antes de normalizar difiere de promediar expresiones logarítm
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 05 --seed 7
 ```

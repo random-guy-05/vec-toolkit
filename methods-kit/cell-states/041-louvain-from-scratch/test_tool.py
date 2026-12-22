@@ -57,9 +57,9 @@ class TestLouvain(unittest.TestCase):
         R, cl = tool.ring_of_cliques(30, 5)
         self.assertGreater(tool.modularity(R, cl // 2), tool.modularity(R, cl))
         l1, _ = tool.louvain(R, 1.0, np.random.default_rng(0))
-        self.assertLess(l1.max() + 1, 30)                   # cliques merged
+        self.assertLess(l1.max() + 1, 30)
         l4, _ = tool.louvain(R, 4.0, np.random.default_rng(0))
-        self.assertEqual(tool.ari(l4, cl), 1.0)             # higher gamma resolves them
+        self.assertEqual(tool.ari(l4, cl), 1.0)
 
     def test_more_communities_at_higher_resolution(self):
         for seed in range(3):

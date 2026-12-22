@@ -111,7 +111,6 @@ def bh(p, q=0.05):
 def run_demo(seed=7):
     rng = np.random.default_rng(seed)
     ctrl, pert, lab = simulate(rng)
-    # library-size normalisation is unnecessary here (equal depth); log1p for the mean and BF tests
     lc, lp = np.log1p(ctrl), np.log1p(pert)
     calls = {
         "mean_test_welch_on_counts": bh(two_sided_p_normal(welch_t(pert.astype(float), ctrl.astype(float)))),

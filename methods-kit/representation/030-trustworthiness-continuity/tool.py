@@ -34,7 +34,7 @@ def rank_matrix(X):
     Ties are broken by index (stable sort)."""
     n = len(X)
     D = sq_dists(np.asarray(X, float))
-    np.fill_diagonal(D, -1.0)                                   # self sorts first, gets rank 0
+    np.fill_diagonal(D, -1.0)
     order = np.argsort(D, axis=1, kind="stable")
     R = np.empty((n, n), dtype=np.int64)
     R[np.arange(n)[:, None], order] = np.arange(n)[None, :]
@@ -75,7 +75,7 @@ def tc_from_coranking(Q, k):
     """Trustworthiness and continuity read off the co-ranking matrix: intruders sit below the
     top-left k x k block, extruders to its right."""
     n = len(Q) + 1
-    w = np.arange(1, n) - k                                     # rank - k for ranks 1..n-1
+    w = np.arange(1, n) - k
     t_pen = np.sum(w[k:, None] * Q[k:, :k])
     c_pen = np.sum(Q[:k, k:] * w[None, k:])
     g = _normaliser(n, k)
@@ -130,10 +130,10 @@ def embeddings_of_ring(X, theta, n_pieces=12, rng=None):
     Xc = X - X.mean(0)
     U, s, _ = np.linalg.svd(Xc, full_matrices=False)
     pca = U[:, :2] * s[:2]
-    fold = np.c_[pca[:, 0], np.zeros(len(X))]                   # circle squashed onto a line: angles +a and -a meet
+    fold = np.c_[pca[:, 0], np.zeros(len(X))]
     piece = np.minimum((theta / (2 * np.pi) * n_pieces).astype(int), n_pieces - 1)
     slot = rng.permutation(n_pieces)
-    local = theta - piece * (2 * np.pi / n_pieces)              # position within its arc
+    local = theta - piece * (2 * np.pi / n_pieces)
     tear = np.c_[slot[piece] * 4.0 * (2 * np.pi / n_pieces) + local, np.zeros(len(X))]
     tear[:, 1] = 0.01 * rng.standard_normal(len(X))
     rand = rng.standard_normal((len(X), 2))
@@ -162,7 +162,6 @@ def run_demo(seed=7):
     out["by_embedding"] = res
     out["expected_random_closed_form"] = {"k_%d" % k: _r(expected_random(n, k), 3) for k in (5, 20, 60)}
 
-    # agreement checks on a small subsample
     sub = np.random.default_rng(seed).choice(n, 60, replace=False)
     Xs, Ys = X[sub], maps["fold_projection_to_1d"][sub]
     RXs, RYs = rank_matrix(Xs), rank_matrix(Ys)

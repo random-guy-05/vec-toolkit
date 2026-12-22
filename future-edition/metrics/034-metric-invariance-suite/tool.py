@@ -137,7 +137,6 @@ def check_invariance(metrics, pred_expr, pred_xyz, truth_expr, truth_xyz, rng, r
 
 def synthetic_pair(rng, n=300, g=10):
     def one():
-        # off-origin cloud so that mirroring about x=0 cannot coincide with the original by symmetry
         xyz = rng.normal(size=(n, 3)) * np.array([1.5, 1.0, 0.8]) + np.array([0.6, -0.4, 0.3])
         w = rng.normal(size=(3, g))
         e = np.sin(xyz @ w) + 0.3 * rng.normal(size=(n, g)) + np.linspace(0, 2, g)

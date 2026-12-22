@@ -6,8 +6,6 @@ Les proportions observées dépendent du champ de vue. Retirer des cellules d'un
 
 ## Exécuter l'exemple
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 06 --seed 7
 ```

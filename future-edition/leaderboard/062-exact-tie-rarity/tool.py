@@ -22,7 +22,7 @@ WORDS = ("Aster", "Birch", "Cedar", "Dahlia", "Elm", "Fern", "Ginkgo", "Hazel",
          "Iris", "Juniper", "Kelp", "Larch", "Maple", "Nettle", "Olive", "Poppy",
          "Quince", "Rowan", "Sorrel", "Tansy", "Umber", "Vetch", "Willow", "Yarrow")
 METRICS = ("de", "dir", "mmd", "vario", "d2", "dice", "nbhd")
-RES = 1e-4  # the board prints 4 decimals
+RES = 1e-4
 
 
 def make_board(seed, n_teams=60, subs=5, plant=True):
@@ -41,10 +41,10 @@ def make_board(seed, n_teams=60, subs=5, plant=True):
     planted = []
     if plant:
         n = len(vals)
-        a, b = rng.choice(n, 2, replace=False)        # full-row copy across teams
+        a, b = rng.choice(n, 2, replace=False)
         vals[b] = vals[a]; teams[b] = "Copy-sim"; planted.append(sorted((int(a), int(b))))
         c, d = rng.choice(np.setdiff1d(np.arange(n), [a, b]), 2, replace=False)
-        vals[d, [1, 2, 3]] = vals[c, [1, 2, 3]]       # three continuous metrics shared
+        vals[d, [1, 2, 3]] = vals[c, [1, 2, 3]]
         teams[d] = "Partial-sim"; planted.append(sorted((int(c), int(d))))
     return teams, vals, planted
 

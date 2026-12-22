@@ -52,7 +52,7 @@ def eb_shrink(x, s):
 def one_round(rng, n, m, tau, s):
     theta = m + tau * rng.standard_normal(n)
     x = theta + s * rng.standard_normal(n)
-    x2 = theta + s * rng.standard_normal(n)        # independent second proxy
+    x2 = theta + s * rng.standard_normal(n)
     j = int(np.argmax(x))
     return {"naive": x[j], "eb": eb_shrink(x, s)[j], "holdout": x2[j], "true": theta[j],
             "picked_best": j == int(np.argmax(theta)), "regret": theta.max() - theta[j]}

@@ -29,7 +29,7 @@ def _unit(Z):
 def _onehot(batch, n_batches=None):
     batch = np.asarray(batch)
     B = n_batches or int(batch.max()) + 1
-    return (batch[None, :] == np.arange(B)[:, None]).astype(float)       # (B, N)
+    return (batch[None, :] == np.arange(B)[:, None]).astype(float)
 
 
 def kmeans_init(Zc, K, rng, n_iter=10):
@@ -66,8 +66,8 @@ def soft_cluster(Zc, Y, Phi, R=None, theta=2.0, sigma=0.1, n_iter=5, block=0.05,
     bsize = max(1, int(block * N))
     for _ in range(n_iter):
         Y = _unit(R @ Zc)
-        logd = -2.0 * (1.0 - Zc @ Y.T).T / sigma                            # (K, N)
-        O = R @ Phi.T                                                       # (K, B)
+        logd = -2.0 * (1.0 - Zc @ Y.T).T / sigma
+        O = R @ Phi.T
         E = R.sum(1, keepdims=True) * pr_b[None, :]
         order = rng.permutation(N)
         for s in range(0, N, bsize):
@@ -114,7 +114,7 @@ def harmony(Z, batch, K=None, theta=2.0, sigma=0.1, lam=1.0, n_rounds=10, seed=0
     R = None
     for _ in range(n_rounds):
         R, Y = soft_cluster(_unit(Zcorr), Y, Phi, R, theta, sigma, rng=rng)
-        new = moe_correct(Z, R, Phi, lam)                                  # always correct the ORIGINAL embedding
+        new = moe_correct(Z, R, Phi, lam)
         step = np.linalg.norm(new - Zcorr) / np.linalg.norm(Zcorr)
         Zcorr = new
         if step < tol:
@@ -169,7 +169,7 @@ def knn_stats(Z, batch, typ, k=15):
     ents = []
     for t in np.unique(typ):
         m = typ == t
-        expected = np.bincount(batch[m], minlength=B) / m.sum()           # the type's own batch mix
+        expected = np.bincount(batch[m], minlength=B) / m.sum()
         p = np.stack([(batch[nn[m]] == b).mean(1) for b in range(B)], 1)
         h = -(np.where(p > 0, p * np.log(np.where(p > 0, p, 1)), 0)).sum(1)
         hmax = -(expected[expected > 0] * np.log(expected[expected > 0])).sum()

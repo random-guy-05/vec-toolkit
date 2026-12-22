@@ -6,8 +6,6 @@ Mengacak baris sel utuh mempertahankan beberapa ringkasan antargen. Dengan posis
 
 ## Jalankan contoh
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 20 --seed 7
 ```

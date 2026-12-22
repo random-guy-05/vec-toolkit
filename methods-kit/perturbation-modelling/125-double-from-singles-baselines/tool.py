@@ -79,7 +79,7 @@ def evaluate(rng, interaction, prior="correct", frac_test=0.3, shrink=1.0):
     if prior == "correct":
         lab = module
     else:
-        lab = rng.permutation(module)       # a graph that does not match the biology
+        lab = rng.permutation(module)
     W = (lab[:, None] == lab[None, :]).astype(float)
     tp = [pairs[i] for i in te]
     kp = [pairs[i] for i in tr]

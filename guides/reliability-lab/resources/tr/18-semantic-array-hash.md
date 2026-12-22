@@ -6,8 +6,6 @@ Aynı değerleri içeren matrislerin bellek düzenleri farklı olabilir. Sabit v
 
 ## Örneği çalıştırın
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 18 --seed 7
 ```

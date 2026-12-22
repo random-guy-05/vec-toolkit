@@ -6,8 +6,6 @@ Dos matrices pueden contener los mismos valores en órdenes de memoria diferente
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 18 --seed 7
 ```

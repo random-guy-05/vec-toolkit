@@ -45,7 +45,7 @@ class TestMNN(unittest.TestCase):
             p1 = np.bincount(t1, minlength=4) / len(t1)
             p2 = np.bincount(t2, minlength=4) / len(t2)
             pred = (p1 - p2) @ centres
-            self.assertLess(np.linalg.norm(off - pred), 0.35)         # only sampling noise of the means remains
+            self.assertLess(np.linalg.norm(off - pred), 0.35)
             Bc, _, _ = tool.mnn_correct(A, B, sigma=5.0)
             self.assertLess(tool.rms_error(Bc, B_true), 0.3 * tool.rms_error(tool.mean_centre_correct(A, B), B_true))
 

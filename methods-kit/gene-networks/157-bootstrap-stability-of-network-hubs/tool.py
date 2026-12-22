@@ -15,8 +15,6 @@ def centralities(adjacency):
     if not np.any(graph):
         return degree, degree.copy()
     values, vectors = np.linalg.eigh(graph)
-    # Project the all-ones vector into the top eigenspace for a reproducible
-    # choice when multiple components have the same spectral radius.
     top = vectors[:, np.isclose(values, values[-1], rtol=1e-10, atol=1e-12)]
     eigen = np.maximum(top @ top.sum(axis=0), 0)
     return degree, eigen / np.linalg.norm(eigen)

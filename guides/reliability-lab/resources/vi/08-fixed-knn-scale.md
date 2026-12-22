@@ -6,8 +6,6 @@ k láng giềng gần nhất xác định số tế bào, không phải bán kí
 
 ## Chạy ví dụ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 08 --seed 7
 ```

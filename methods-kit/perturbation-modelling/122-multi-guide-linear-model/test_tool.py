@@ -19,7 +19,6 @@ class TestMultiGuide(unittest.TestCase):
             est = coef[1:7]
             self.assertLess(np.abs(est - B).mean(), 0.05)
             naive = tool.naive_contrast(Y, calls)
-            # guide 1 inherits about -0.65 of guide 0's effect on genes 0-4 under the naive contrast
             self.assertLess(naive[1, :5].mean(), -0.4)
             self.assertLess(abs(est[1, :5].mean()), 0.06)
 

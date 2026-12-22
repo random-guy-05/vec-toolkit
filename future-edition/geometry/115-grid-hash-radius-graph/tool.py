@@ -151,14 +151,12 @@ def ball_fraction_inside_halfspace(dist, r):
 
 def run_demo(seed=7):
     rng = np.random.default_rng(seed)
-    # density ~ 1 cell per 1000 um^3 (about 10 um spacing), r = 15 um
     r = 15.0
     L = 300.0
     n = 27000
     X = rng.uniform(0, L, (n, 3))
 
-    # exactness against brute force on a subset (brute force is the slow part)
-    sub = X[np.all(X < 150.0, axis=1)]          # same density, ~1/8 of the cells
+    sub = X[np.all(X < 150.0, axis=1)]
     hi, hj, hd, work_sub = radius_pairs(sub, r, return_work=True)
     bi, bj, bd = brute_pairs(sub, r)
     exact = {
@@ -171,7 +169,6 @@ def run_demo(seed=7):
         "brute_force_distances": int(len(sub) * (len(sub) - 1) // 2),
     }
 
-    # periodic box: mean degree has an exact closed form
     pi_, pj, _, work = radius_pairs(X, r, box=L, return_work=True)
     deg_p = degrees(n, pi_, pj)
     periodic = {
@@ -183,7 +180,6 @@ def run_demo(seed=7):
         "brute_force_pairs_per_cell": _r((n - 1) / 2, 1),
     }
 
-    # open box: degree deficit near the faces
     oi, oj, _ = radius_pairs(X, r)
     deg_o = degrees(n, oi, oj)
     dface = np.minimum(X, L - X)

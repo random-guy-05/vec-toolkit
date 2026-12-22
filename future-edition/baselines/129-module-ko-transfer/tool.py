@@ -102,7 +102,6 @@ def run(seed=7, n=1000, t=2.0, n_spec=24, thr=0.5):
             "predicted_self_effect": round(float(pred[:, B].mean()), 3),
             "true_self_effect": float(truth[:, B].mean()),
         }
-    # how many specimens does module discovery need? (fresh draws, same world)
     sens = {}
     for m in (4, 8, 24):
         acc, err = [], []

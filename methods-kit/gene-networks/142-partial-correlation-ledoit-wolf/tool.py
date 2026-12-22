@@ -37,7 +37,7 @@ def ledoit_wolf(X):
     S = Xc.T @ Xc / n
     mu = np.trace(S) / p
     d2 = ((S - mu * np.eye(p)) ** 2).sum() / p
-    sq = (Xc ** 2).sum(1)                       # |x_k|^2
+    sq = (Xc ** 2).sum(1)
     b2 = (np.sum(sq ** 2) - n * (S ** 2).sum()) / (n ** 2 * p)
     b2 = min(b2, d2)
     delta = 0.0 if d2 == 0 else b2 / d2

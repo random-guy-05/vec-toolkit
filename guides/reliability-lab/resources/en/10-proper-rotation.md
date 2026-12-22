@@ -6,8 +6,6 @@ An unconstrained orthogonal least-squares fit may choose a reflection. Proper ro
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 10 --seed 7
 ```

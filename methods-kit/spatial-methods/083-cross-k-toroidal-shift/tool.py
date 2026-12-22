@@ -89,10 +89,10 @@ def run_demo(seed=7):
             return thomas(20, 8, 0.04, window, rng)[1], thomas(20, 8, 0.04, window, rng)[1]
         if name == "independent_uniform":
             return rng.random((250, 2)) * window, rng.random((250, 2)) * window
-        par, off = thomas(25, 8, 0.03, window, rng)            # B clustered around A
+        par, off = thomas(25, 8, 0.03, window, rng)
         if name == "attraction":
             return par, off
-        far = rng.random((600, 2)) * window                      # avoidance: B kept away from A
+        far = rng.random((600, 2)) * window
         far = far[torus_dist(far, par, window).min(1) > 0.07]
         return par, far
 

@@ -13,8 +13,8 @@ class TestPlanning(unittest.TestCase):
             r = tool.run_demo(s)
             one = r["reliability_one_specimen_vs_cells"]
             fb = r["reliability_fixed_budget_vs_specimens"]
-            self.assertLess(one["16000"] - one["1000"], 0.06)               # cells saturate
-            self.assertGreater(fb["S=4,n=1000"] - fb["S=1,n=4000"], 0.08)   # specimens help
+            self.assertLess(one["16000"] - one["1000"], 0.06)
+            self.assertGreater(fb["S=4,n=1000"] - fb["S=1,n=4000"], 0.08)
             self.assertGreater(fb["S=8,n=500"], fb["S=2,n=2000"])
 
     def test_variance_closed_form(self):

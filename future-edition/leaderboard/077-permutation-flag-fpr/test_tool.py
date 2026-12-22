@@ -40,7 +40,6 @@ class TestPermutationFPR(unittest.TestCase):
         for seed in (2, 3, 7):
             out = tool.run(seed, n_perm=100)
             self.assertEqual(out["continuous_only"]["planted_flagged"], 3)
-            # lattice columns raise the bar, so partial copies can drop out; the full copy cannot
             self.assertGreaterEqual(out["all_metrics"]["planted_flagged"], 1)
             self.assertLessEqual(out["all_metrics"]["planted_flagged"], out["continuous_only"]["planted_flagged"])
 

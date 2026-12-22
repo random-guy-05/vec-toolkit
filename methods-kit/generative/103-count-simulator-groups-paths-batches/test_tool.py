@@ -40,7 +40,6 @@ class TestSimulator(unittest.TestCase):
         self.assertTrue(np.all(np.isnan(a["t"][a["group"] != 0])))
 
     def test_counts_match_nb_moments(self):
-        # with a huge number of cells the mean of x / mu is 1 and var matches mu + mu^2/theta
         sim = tool.simulate_counts(np.random.default_rng(0), n_cells=6000, n_genes=60, n_groups=2,
                                    markers_per_group=10, n_path_genes=10)
         r = sim["counts"] / sim["mu"]

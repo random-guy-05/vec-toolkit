@@ -10,7 +10,6 @@ from math import lgamma
 
 
 def log_evidence(counts, concentration):
-    # The multinomial coefficient is shared across all components.
     return (lgamma(sum(concentration)) - lgamma(sum(concentration) + sum(counts))
             + sum(lgamma(a + x) - lgamma(a) for a, x in zip(concentration, counts)))
 

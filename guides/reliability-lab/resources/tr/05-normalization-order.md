@@ -6,8 +6,6 @@ Sayımları karıştırıp normalize etmek, normalize log ifadeleri ortalamaktan
 
 ## Örneği çalıştırın
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 05 --seed 7
 ```

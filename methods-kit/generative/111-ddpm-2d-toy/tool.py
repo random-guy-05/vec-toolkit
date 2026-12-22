@@ -74,7 +74,6 @@ class Adam:
             p -= self.lr * mh / (np.sqrt(vh) + self.eps)
 
 
-# toy cell population
 def branching_cells(rng, n, noise=0.12):
     """A 2D bifurcation: a progenitor stem (40%) splitting into two branches (30% each)."""
     u = rng.random(n)
@@ -90,17 +89,16 @@ def branch_fractions(x):
     return np.array([stem.mean(), (~stem & (x[:, 0] >= 0)).mean(), (~stem & (x[:, 0] < 0)).mean()])
 
 
-# diffusion
 class Schedule:
     """Linear beta schedule and the derived quantities used by DDPM."""
 
     def __init__(self, T=100, beta_1=1e-3, beta_T=0.1):
         self.T = T
-        self.beta = np.linspace(beta_1, beta_T, T)          # beta[t-1] is beta_t, t = 1..T
+        self.beta = np.linspace(beta_1, beta_T, T)
         self.alpha = 1.0 - self.beta
         self.abar = np.cumprod(self.alpha)
         abar_prev = np.concatenate([[1.0], self.abar[:-1]])
-        self.beta_tilde = self.beta * (1 - abar_prev) / (1 - self.abar)   # posterior variance
+        self.beta_tilde = self.beta * (1 - abar_prev) / (1 - self.abar)
 
 
 def q_sample(sched, x0, t, eps):
@@ -171,7 +169,6 @@ def gaussian_oracle_eps(mu, s, sched):
     return f
 
 
-# evaluation
 def energy_distance(a, b):
     """Energy distance 2E|A-B| - E|A-A'| - E|B-B'| (V-statistic), >= 0, 0 iff same distribution."""
     def md(p, q):

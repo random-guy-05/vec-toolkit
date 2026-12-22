@@ -16,7 +16,7 @@ class TestFineTuning(unittest.TestCase):
         rho = tool.spearman_scores(x, y)[0, 0]
         d = tool.rankdata(x[0]) - tool.rankdata(y[0])
         self.assertAlmostEqual(rho, 1 - 6 * (d ** 2).sum() / (30 * (30 ** 2 - 1)), places=10)
-        self.assertAlmostEqual(tool.spearman_scores(np.exp(x), y)[0, 0], rho, places=10)   # monotone transform
+        self.assertAlmostEqual(tool.spearman_scores(np.exp(x), y)[0, 0], rho, places=10)
         self.assertAlmostEqual(tool.spearman_scores(x, x)[0, 0], 1.0, places=10)
         self.assertAlmostEqual(tool.spearman_scores(-x, x)[0, 0], -1.0, places=10)
 
@@ -41,7 +41,7 @@ class TestFineTuning(unittest.TestCase):
             lab, rounds, first = tool.annotate(Q, R)
             gains.append((lab == y).mean() - (first == y).mean())
             self.assertGreater(rounds.mean(), 0.5)
-            self.assertEqual((lab // 3 == y // 3).mean(), 1.0)       # family is never lost
+            self.assertEqual((lab // 3 == y // 3).mean(), 1.0)
         self.assertGreater(np.mean(gains), 0.05)
         self.assertGreater(min(gains), 0.0)
 

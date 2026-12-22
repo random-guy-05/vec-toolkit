@@ -76,7 +76,6 @@ def experiment(lesson,seed=7):
         biased=float(ka.mean()+kb.mean()-2*kab.mean());assert unbiased<0<=biased
         return dict(unbiased_mmd_squared=unbiased,biased_mmd_squared=biased,population_distance_nonnegative=True)
     if lesson==8:
-        # Same unit segment, different sample sizes: a fixed neighbour count spans a different scale.
         extents={str(n):float(np.arange(n)[min(15,n-1)]/(n-1)) for n in [100,1000,10000]}
         assert extents['100']>extents['1000']>extents['10000']
         return dict(domain_length=1,fixed_neighbor_count=15,physical_span=extents)
@@ -140,7 +139,6 @@ def experiment(lesson,seed=7):
     if lesson==20:
         a=r.normal(size=(300,3));p=r.permutation(len(a));v=lambda x:np.mean(np.abs(x[:,0]-x[:,1])**.5)
         before=v(a);shuffled=a[p];after=v(shuffled)
-        # Same gene-gene functional, but attaching these rows to fixed positions changes spatial neighbours.
         spatial=lambda x:np.mean(np.linalg.norm(x[1:]-x[:-1],axis=1))
         assert np.isclose(before,after)
         return dict(gene_pair_functional_before=float(before),gene_pair_functional_after=float(after),

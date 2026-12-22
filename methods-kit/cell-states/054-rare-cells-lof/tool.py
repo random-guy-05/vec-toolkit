@@ -40,8 +40,8 @@ def lof(X, k):
     idx = np.argsort(D, axis=1, kind="stable")[:, :k]
     kdist = np.take_along_axis(D, idx[:, -1:], 1)[:, 0]
     dk = np.take_along_axis(D, idx, 1)
-    reach = np.maximum(kdist[idx], dk)               # reach-dist_k(p, o) = max(kdist(o), d(p, o))
-    lrd = 1.0 / np.maximum(reach.mean(1), 1e-12)     # local reachability density
+    reach = np.maximum(kdist[idx], dk)
+    lrd = 1.0 / np.maximum(reach.mean(1), 1e-12)
     return lrd[idx].mean(1) / lrd
 
 

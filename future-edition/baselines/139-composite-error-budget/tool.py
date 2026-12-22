@@ -33,7 +33,7 @@ def copy_last_means(train, K):
 def linear_trend_means(train, K, t_star):
     """Per-type, per-gene least-squares line through the stage type means."""
     stages = np.array(sorted(train), float)
-    M = np.array([ds.type_mean_table(*train[s], K) for s in sorted(train)])  # S x K x G
+    M = np.array([ds.type_mean_table(*train[s], K) for s in sorted(train)])
     out = np.zeros(M.shape[1:])
     for k in range(K):
         ok = ~np.isnan(M[:, k, 0])
@@ -74,7 +74,6 @@ def run(seed=7, n=800, stages=(0, 1, 2, 3), t_ko=2, horizons=(1, 2, 3, 4)):
             row[name]["dominant"] = "control" if d["control"] > d["effect"] else "effect"
             row[name]["cos_e1_e2"] = round(d["cross"] / 2 / np.sqrt(max(d["control"] * d["effect"], 1e-30)), 3)
         out["by_horizon"][f"h={h}"] = row
-    # effect error split: estimation noise (vs truth at training stage) vs stage drift of the effect
     t_far = float(max(stages) + max(horizons))
     out["effect_error_parts_at_max_h"] = {
         "estimation_noise_rms": round(float(np.sqrt(((d_hat - ds.ko_delta(w, gene, float(t_ko))) ** 2).mean())), 4),

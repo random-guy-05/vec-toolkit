@@ -9,7 +9,7 @@ _SPEC = importlib.util.spec_from_file_location("representation_%s_tool" % os.pat
 tool = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(tool)
 
-SPIKES = (4.0, 3.0, 2.0, 1.5, 1.2, 0.3)      # the last is below the sqrt(p/n) = 0.632 threshold
+SPIKES = (4.0, 3.0, 2.0, 1.5, 1.2, 0.3)
 
 
 class TestDimension(unittest.TestCase):
@@ -20,7 +20,6 @@ class TestDimension(unittest.TestCase):
             edge = tool.mp_edge(600, 150, 9.0)
             self.assertLess(ev[0], 1.04 * edge)
             self.assertGreater(ev[0], 0.93 * edge)
-            # mean eigenvalue equals the noise variance
             self.assertAlmostEqual(ev.mean() / 9.0, 1.0, delta=0.02)
 
     def test_sigma2_estimate_and_k(self):
@@ -30,17 +29,15 @@ class TestDimension(unittest.TestCase):
             k, s2, ev = tool.n_components_mp(X)
             self.assertEqual(k, 5)
             self.assertAlmostEqual(s2, 6.25, delta=0.4)
-            self.assertGreater(int(np.sum(ev > tool.mp_edge(500, 200, 1.0))), 100)   # wrong sigma2 over-counts badly
+            self.assertGreater(int(np.sum(ev > tool.mp_edge(500, 200, 1.0))), 100)
 
     def test_spike_threshold_behaviour(self):
-        # a spike far below sqrt(p/n) is not separated from the bulk; one far above is
         rng = np.random.default_rng(1)
         n, p = 800, 200
         ev_weak = tool.covariance_eigenvalues(tool.make_data(rng, n, p, (0.15,)))
         ev_strong = tool.covariance_eigenvalues(tool.make_data(rng, n, p, (1.5,)))
         self.assertLess(ev_weak[0], 1.05 * tool.mp_edge(n, p))
         self.assertGreater(ev_strong[0], 1.2 * tool.mp_edge(n, p))
-        # BBP: a strong spike l gives eigenvalue (1 + l)(1 + gamma / l)
         self.assertAlmostEqual(ev_strong[0], (1 + 1.5) * (1 + 0.25 / 1.5), delta=0.15)
 
     def test_parallel_analysis_pure_noise_and_planted(self):
@@ -49,7 +46,7 @@ class TestDimension(unittest.TestCase):
             self.assertEqual(tool.parallel_analysis(rng.standard_normal((300, 100)), n_perm=20, seed=seed)[0], 0)
             X = tool.make_data(rng, 500, 200, SPIKES)
             k_pa = tool.parallel_analysis(X, n_perm=20, seed=seed)[0]
-            self.assertIn(k_pa, (5, 6, 7))                 # slightly liberal, never misses a real one
+            self.assertIn(k_pa, (5, 6, 7))
 
     def test_permutation_keeps_marginals(self):
         rng = np.random.default_rng(0)

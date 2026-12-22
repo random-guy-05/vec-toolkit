@@ -6,8 +6,6 @@ Splitting cells randomly does not necessarily hold out biological specimens. If 
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 15 --seed 7
 ```

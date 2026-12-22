@@ -75,9 +75,9 @@ def null_moments(x, i, j, w=None):
     n = len(x)
     w = np.ones(len(i)) if w is None else np.asarray(w, float)
     S0 = 2.0 * w.sum()
-    S1 = 4.0 * (w ** 2).sum()                 # 1/2 sum_ij (w_ij + w_ji)^2
+    S1 = 4.0 * (w ** 2).sum()
     deg = np.bincount(i, w, n) + np.bincount(j, w, n)
-    S2 = ((2.0 * deg) ** 2).sum()             # sum_i (w_i. + w_.i)^2
+    S2 = ((2.0 * deg) ** 2).sum()
     z = x - x.mean()
     b2 = n * (z ** 4).sum() / (z ** 2).sum() ** 2
     E = -1.0 / (n - 1)
@@ -133,7 +133,7 @@ def run_demo(seed=7):
     fields_t, fields_p = [], []
     for name, ell in scales.items():
         for _ in range(6):
-            fs = int(rng.integers(1 << 32))   # same random function on both clouds
+            fs = int(rng.integers(1 << 32))
             fields_t.append(smooth_field(X, ell, np.random.default_rng(fs)))
             fields_p.append(smooth_field(Xrep, ell, np.random.default_rng(fs)))
             groups.append(name)
@@ -164,7 +164,6 @@ def run_demo(seed=7):
             "max_abs_diff_vs_truth": _r(np.max(np.abs(Ip - I_t))),
         }
 
-    # null calibration for one noise gene and one patterned gene
     k_noise = int(np.nonzero(groups == "noise")[0][0])
     k_pat = int(np.nonzero(groups == "l80")[0][0])
     E, V = null_moments(T[:, k_noise], i, j)
@@ -179,7 +178,6 @@ def run_demo(seed=7):
             "analytic_null_sd": _r(np.sqrt(Vk), 5),
         }
 
-    # correlogram: I in distance bands for the l40 genes
     k40 = groups == "l40"
     corr = {}
     for lo, hi in ((0, 15), (15, 30), (30, 60), (60, 120), (120, 240)):

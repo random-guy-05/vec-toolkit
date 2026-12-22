@@ -6,8 +6,6 @@ Jarak kuadrat populasi tidak negatif. Estimator tak bias membuang suku diagonal 
 
 ## Jalankan contoh
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 07 --seed 7
 ```

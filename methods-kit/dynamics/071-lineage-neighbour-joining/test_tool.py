@@ -21,7 +21,6 @@ class TestLineageNJ(unittest.TestCase):
             self.assertEqual(est, tool.splits_from_nested(t, n))
 
     def test_nj_branch_lengths_on_four_taxa(self):
-        # tree ((0,1),(2,3)) with leaf branches 1,2,3,4 and internal edge 5
         L = [1.0, 2.0, 3.0, 4.0]
         D = np.zeros((4, 4))
         for i in range(4):

@@ -6,8 +6,6 @@ Die quadratische Populationsdistanz ist nichtnegativ. Der unverzerrte Schätzer 
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 07 --seed 7
 ```

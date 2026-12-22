@@ -6,8 +6,6 @@ k tetangga terdekat menetapkan jumlah sel, bukan radius. Kerapatan lebih tinggi 
 
 ## Jalankan contoh
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 08 --seed 7
 ```

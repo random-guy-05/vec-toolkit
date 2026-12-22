@@ -106,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
                 if args.board:
                     row["score"], _ = official_score(row, args.board)
                 rows.append(row)
-            except Exception as exc:  # keep long batch jobs useful
+            except Exception as exc:
                 err = {"candidate": labels[candidate], "path": str(candidate), "seed": seed, "error": f"{type(exc).__name__}: {exc}"}
                 errors.append(err)
                 console.print(f"[red]ERROR[/red] {err['error']}")

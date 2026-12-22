@@ -29,7 +29,6 @@ def feature_screen(train, batch_train, validation, batch_validation, cutoff=0.7)
         raise ValueError("cutoff must be above chance and at most one")
     classes, centers = _class_means(train, batch_train)
     deltas = centers[1] - centers[0]
-    # The second batch is predicted on its side of the midpoint.
     positive = (validation - centers.mean(axis=0)) * deltas > 0
     accuracy = _balanced_accuracy(positive, batch_validation, classes)
     return accuracy, accuracy >= cutoff

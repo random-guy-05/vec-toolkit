@@ -6,8 +6,6 @@ RMS 半径は観測した点群の中心から測ります。中心部を切り�
 
 ## 実験を実行する
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 12 --seed 7
 ```

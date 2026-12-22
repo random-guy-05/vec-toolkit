@@ -94,11 +94,11 @@ def simulate(seed, k=6, reps=300, noise=1.0):
     rng = np.random.default_rng(seed)
     P, y_clean = make_pool(rng)
     s = P[:, 0] + P[:, 1]
-    targets = np.argsort(-s)[:3]                       # intended finals: the 3 best files
+    targets = np.argsort(-s)[:3]
     pool = np.setdiff1d(np.arange(len(P)), targets)
     F = features(P)
     sel_greedy = list(pool[greedy_i_optimal(F[pool], F[targets], k)])
-    sel_top = list(pool[np.argsort(-s[pool])[:k]])    # habit: anchor on your next-best files
+    sel_top = list(pool[np.argsort(-s[pool])[:k]])
     crit = {"greedy_i_optimal": avg_pred_var(F[sel_greedy], F[targets]),
             "top_k_by_proxy": avg_pred_var(F[sel_top], F[targets])}
     rand_crit = [avg_pred_var(F[rng.choice(pool, k, replace=False)], F[targets]) for _ in range(200)]

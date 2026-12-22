@@ -40,7 +40,7 @@ def randomized_svd(A, k, oversample=10, n_iter=2, seed=0):
     A = np.asarray(A, float)
     size = min(k + oversample, min(A.shape))
     Q = randomized_range_finder(A, size, n_iter, seed)
-    B = Q.T @ A                                   # small (size x n)
+    B = Q.T @ A
     Ub, s, Vt = np.linalg.svd(B, full_matrices=False)
     return (Q @ Ub)[:, :k], s[:k], Vt[:k]
 

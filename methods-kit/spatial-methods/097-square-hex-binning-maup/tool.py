@@ -18,7 +18,6 @@ def grid_ids(points, spacing, shape, origin=(0., 0.)):
     if shape != "hex":
         raise ValueError("shape must be square or hex")
 
-    # A pointy-top hex of area spacing**2 has this circumradius in scaled units.
     radius = np.sqrt(2 / (3 * np.sqrt(3)))
     q = (np.sqrt(3) / 3 * x - y / 3) / radius
     r = (2 * y / 3) / radius

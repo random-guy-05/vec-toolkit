@@ -6,8 +6,6 @@ Un adattamento ortogonale libero può includere una riflessione. Le rotazioni pr
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 10 --seed 7
 ```

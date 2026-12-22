@@ -6,8 +6,6 @@ A k-nearest-neighbour summary uses a fixed number of cells, not a fixed physical
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 08 --seed 7
 ```

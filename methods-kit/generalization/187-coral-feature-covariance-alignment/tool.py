@@ -76,8 +76,8 @@ def make_domains(rng, n=600, d=10, K=3, strength=1.0):
         y = rng.integers(0, K, n)
         return (mu[y] + rng.normal(size=(n, d))) @ M, y
     U, _ = np.linalg.qr(rng.normal(size=(d, d)))
-    sv = np.exp(rng.uniform(-strength, strength, d))               # stretch some directions, squeeze others
-    Mt = (U * sv) @ U.T                                            # symmetric positive definite mixing
+    sv = np.exp(rng.uniform(-strength, strength, d))
+    Mt = (U * sv) @ U.T
     return draw(np.eye(d)), draw(Mt)
 
 

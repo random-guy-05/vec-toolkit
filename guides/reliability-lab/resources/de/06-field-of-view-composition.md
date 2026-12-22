@@ -6,8 +6,6 @@ Beobachtete Anteile hängen vom Sichtfeld ab. Werden Zellen eines Typs entfernt,
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 06 --seed 7
 ```

@@ -26,7 +26,7 @@ class TestCopy(unittest.TestCase):
         for s in SEEDS:
             rng = np.random.default_rng(s)
             A, B = T.make_sources(rng, 1000, 1000, 30)
-            r = T.copy_check(A[:600], B)           # independent draw from the same biology
+            r = T.copy_check(A[:600], B)
             self.assertEqual(r["exact_copy_frac"], 0.0)
             self.assertLess(r["near_copy_frac"], 0.01)
             self.assertLess(abs(r["near_copy_excess"]), 0.01)

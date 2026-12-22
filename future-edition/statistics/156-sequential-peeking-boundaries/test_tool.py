@@ -14,7 +14,6 @@ class TestSequential(unittest.TestCase):
         self.assertAlmostEqual(tool.calibrate([20], "pocock", n_sims=200000), 1.96, delta=0.03)
 
     def test_known_pocock_constant_two_looks(self):
-        # Pocock (1977): two equally spaced looks, alpha 0.05 two-sided -> 2.178
         self.assertAlmostEqual(tool.calibrate([10, 20], "pocock", n_sims=200000), 2.178, delta=0.03)
 
     def test_peeking_inflates_and_boundaries_control(self):

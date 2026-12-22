@@ -27,7 +27,7 @@ class TestDiffusionMap(unittest.TestCase):
         rng = np.random.default_rng(1)
         X = rng.standard_normal((60, 2))
         P = tool.transition_matrix(X, 0.8, 1.0)
-        coords, w = tool.diffusion_map(X, 0.8, 1.0, 3, t=0.0)    # t = 0: pure psi_j
+        coords, w = tool.diffusion_map(X, 0.8, 1.0, 3, t=0.0)
         for j in range(3):
             self.assertTrue(np.allclose(P @ coords[:, j], w[j + 1] * coords[:, j], atol=1e-8))
 

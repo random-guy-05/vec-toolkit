@@ -24,7 +24,6 @@ import json
 
 import numpy as np
 
-# invented gene names
 GENES = ["Qhub1", "Kzx2", "Mvq3", "Pqx4", "Sjr5", "Tvz6", "Vxq7", "Wzl8", "Yqp9", "Zxn10", "Bqj11", "Cvf12"]
 
 
@@ -138,7 +137,7 @@ def run_demo(seed=7):
         return _r(np.mean(np.abs(pred[mask] - true_change[mask])))
 
     sib = others.copy()
-    sib[0] = False  # show a sibling of the knocked-out gene, not the hub itself
+    sib[0] = False
     worst = int(np.argmax(np.abs(corr_change - true_change) * sib))
     return {"item": "136-linear-sem-in-silico-knockout", "seed": seed,
             "setting": {"genes": G, "knocked_out": GENES[k], "edges": int((B != 0).sum()),

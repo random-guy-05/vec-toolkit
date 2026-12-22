@@ -11,8 +11,8 @@ import json
 import numpy as np
 
 TYPE_NAMES = ["typeA", "typeB", "typeC"]
-COMP0 = np.array([0.6, 0.3, 0.1])        # toy composition at stage 1
-COMP_SLOPE = np.array([-0.12, 0.04, 0.08])  # per stage unit
+COMP0 = np.array([0.6, 0.3, 0.1])
+COMP_SLOPE = np.array([-0.12, 0.04, 0.08])
 
 
 def _r(x, d=4):
@@ -44,7 +44,7 @@ def make_toy_challenge(seed, n_cells=1000, n_genes=40):
         "train_stages": [1.0, 2.0],
         "target_stage": 3.0,
         "train": train,
-        "truth": truth,  # hidden in a real challenge; used only for the toy score
+        "truth": truth,
         "gene_names": [f"g{i:03d}" for i in range(n_genes)],
         "cell_limit": 1500,
     }
@@ -83,7 +83,7 @@ def baseline_trend(ch, rng, n_cells=None):
         pool = np.flatnonzero(l2 == t)
         pick = rng.choice(pool, size=counts[t], replace=True)
         lib = X2[pick].sum(1, keepdims=True)
-        size = lib / max(X2[pool].sum(1).mean(), 1.0)  # keep each donor cell's depth
+        size = lib / max(X2[pool].sum(1).mean(), 1.0)
         out_X.append(rng.poisson(m3 * size))
         out_l.append(np.full(counts[t], t))
     return np.vstack(out_X).astype(np.int64), np.concatenate(out_l)

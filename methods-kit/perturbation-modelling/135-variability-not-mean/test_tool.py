@@ -48,11 +48,10 @@ class TestVariability(unittest.TestCase):
         for seed in range(4):
             f = tool.run_demo(seed)["fraction_called_by_gene_type"]
             self.assertGreater(f["mean_test_welch_on_counts"]["mean"], 0.95)
-            self.assertLess(f["mean_test_welch_on_counts"]["disp"], 0.1)  # raw means do not move
+            self.assertLess(f["mean_test_welch_on_counts"]["disp"], 0.1)
             self.assertGreater(f["nb_dispersion_test"]["disp"], 0.85)
             self.assertLess(f["nb_dispersion_test"]["mean"], 0.07)
             self.assertLess(f["nb_dispersion_test"]["null"], 0.05)
-            # log1p ties spread to mean: Brown-Forsythe on log calls more mean-only genes
             self.assertGreater(f["brown_forsythe_on_log"]["mean"], f["nb_dispersion_test"]["mean"])
 
     def test_bh(self):

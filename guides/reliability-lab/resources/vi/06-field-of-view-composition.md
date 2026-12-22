@@ -6,8 +6,6 @@ Tỷ lệ quan sát phụ thuộc trường nhìn. Bỏ bớt tế bào một lo
 
 ## Chạy ví dụ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 06 --seed 7
 ```

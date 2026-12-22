@@ -6,8 +6,6 @@ Das Gesamtmittel hängt von Expression je Typ und Mischung ab. Mehr niedrig expr
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 17 --seed 7
 ```

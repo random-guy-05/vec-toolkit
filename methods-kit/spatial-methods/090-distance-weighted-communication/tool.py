@@ -139,13 +139,11 @@ def run_demo(seed=7):
                          "exp_kernel_best_length": best_exp, "exp_kernel_best_R2": _r(r2_exp.max(), 3),
                          "step_kernel_best_radius": best_step, "step_kernel_best_R2": _r(r2_step.max(), 3),
                          "exp_kernel_R2_at_length_0.01": _r(r2_exp[0], 3)}}
-    # received Lig1 signal by distance band from the nearest sender
     dmin = D[:, senders].min(1)
     S = received_signal(decay_weights(D, true_length), L[:, :1], senders)[:, 0]
     bands = [(0.0, 0.03), (0.03, 0.06), (0.06, 0.12), (0.12, 0.24), (0.24, 1.5)]
     out["mean_received_Lig1_by_distance_to_nearest_sender"] = {
         "%.2f-%.2f" % b: _r(S[(~senders) & (dmin >= b[0]) & (dmin < b[1])].mean(), 3) for b in bands}
-    # scores and permutation tests with the fitted range
     W = decay_weights(D, best_exp)
     obs, p = permutation_pvalues(W, L, R, types, 3, 199, rng)
     names = ["Lig1-Rec1 (planted, type 0 -> type 1)", "Lig2-Rec2", "Lig3-Rec3", "Lig4-Rec4"]

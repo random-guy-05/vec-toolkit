@@ -6,8 +6,6 @@
 
 ## Запустить пример
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 17 --seed 7
 ```

@@ -6,8 +6,6 @@ Lineare Interpolation des Radius und seines Logarithmus trifft dieselben Endpunk
 
 ## Beispiel ausführen
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 11 --seed 7
 ```

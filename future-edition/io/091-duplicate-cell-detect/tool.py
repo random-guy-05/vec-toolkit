@@ -35,8 +35,8 @@ def close_pairs(A, tol, chunk=512):
     P = np.concatenate(out) if out else np.zeros((0, 2), dtype=np.int64)
     if len(P):
         diff = np.abs(A[P[:, 0]] - A[P[:, 1]]).max(1)
-        P = P[diff > 0]                       # exact duplicates are counted separately
-        if len(P):                            # confirm with direct differences (cancellation-safe)
+        P = P[diff > 0]
+        if len(P):
             d = np.sqrt(((A[P[:, 0]] - A[P[:, 1]]) ** 2).sum(1))
             P = P[d <= tol]
     return P
@@ -48,7 +48,7 @@ def duplicate_report(X, coords=None, *, expr_tol=None, coord_tol=1e-6):
     gx, cx = exact_groups(X)
     rep = {"n_cells": n, "distinct_expression_rows": int(len(cx)),
            "extra_rows_same_expression": int(n - len(cx)), "largest_expression_group": int(cx.max())}
-    if expr_tol is None:   # 1% of the median distance to a random other cell
+    if expr_tol is None:
         rng = np.random.default_rng(0)
         i = rng.integers(0, n, 500); j = rng.integers(0, n, 500)
         expr_tol = 0.01 * float(np.median(np.sqrt(((X[i] - X[j]) ** 2).sum(1))))
@@ -64,7 +64,6 @@ def duplicate_report(X, coords=None, *, expr_tol=None, coord_tol=1e-6):
         rep["extra_rows_coordinate_collision"] = rep["extra_rows_same_coordinates"] - rep["extra_rows_full_duplicate"]
         rep["near_coordinate_pairs"] = int(len(close_pairs(C, coord_tol)))
         rep["distinct_cells"] = int(len(cj))
-    # effective number of distinct expression states (inverse Simpson over exact groups)
     p = cx / n
     rep["effective_distinct_expression"] = float(1.0 / (p * p).sum())
     return rep
@@ -80,10 +79,10 @@ def make_prediction(rng, n=3000, g=50, k_copy=150, k_jit=60, k_coord=40, k_full=
         nonlocal a
         s = src[a:a + k]; t = tgt[a:a + k]; a += k
         return s, t
-    s, t = take(k_copy); X[t] = X[s]                     # copy expression, keep own coords
+    s, t = take(k_copy); X[t] = X[s]
     s, t = take(k_jit); X[t] = X[s] + rng.normal(0, 1e-4, (k_jit, g))
-    s, t = take(k_coord); C[t] = C[s]                    # coordinate collision
-    s, t = take(k_full); X[t] = X[s]; C[t] = C[s]        # full duplicate
+    s, t = take(k_coord); C[t] = C[s]
+    s, t = take(k_full); X[t] = X[s]; C[t] = C[s]
     return X, C, {"expression_only_copy": k_copy, "near": k_jit, "coordinate_collision": k_coord, "full": k_full}
 
 

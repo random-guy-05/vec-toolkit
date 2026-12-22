@@ -23,9 +23,9 @@ class TestMondrian(unittest.TestCase):
         reps = [tool.one_run(s, alpha) for s in range(25)]
         cov = np.mean([r["marginal"][0] for r in reps], 0)
         overall = np.mean([r["marginal"][1] for r in reps])
-        self.assertGreaterEqual(overall, 1 - alpha - 0.01)      # the average looks fine ...
-        self.assertLess(cov[3], 1 - alpha - 0.15)               # ... the rare type is not
-        self.assertGreater(cov[0], 1 - alpha + 0.02)            # a common type is over-covered
+        self.assertGreaterEqual(overall, 1 - alpha - 0.01)
+        self.assertLess(cov[3], 1 - alpha - 0.15)
+        self.assertGreater(cov[0], 1 - alpha + 0.02)
 
     def test_mondrian_pays_with_larger_sets_for_rare_type(self):
         r = tool.one_run(3, 0.1)
@@ -38,7 +38,6 @@ class TestMondrian(unittest.TestCase):
         self.assertTrue(np.all(tool.prediction_sets(P, th)[:, 1]))
 
     def test_minimum_class_size_boundary(self):
-        # finite threshold needs ceil((n + 1)(1 - alpha)) <= n, i.e. n >= 9 when alpha = 0.1
         for n, finite in ((8, False), (9, True), (19, True)):
             P = np.tile([[0.7, 0.3]], (n, 1))
             th = tool.mondrian_thresholds(P, np.zeros(n, int), 0.1)
@@ -48,8 +47,8 @@ class TestMondrian(unittest.TestCase):
         P = np.array([[0.9, 0.1], [0.8, 0.2], [0.3, 0.7], [0.4, 0.6]] * 10)
         y = np.array([0, 0, 1, 1] * 10)
         th = tool.mondrian_thresholds(P, y, 0.2)
-        self.assertAlmostEqual(th[0], 0.2, places=9)       # scores 0.1 / 0.2 in class 0
-        self.assertAlmostEqual(th[1], 0.4, places=9)       # scores 0.3 / 0.4 in class 1
+        self.assertAlmostEqual(th[0], 0.2, places=9)
+        self.assertAlmostEqual(th[1], 0.4, places=9)
 
 
 if __name__ == "__main__":

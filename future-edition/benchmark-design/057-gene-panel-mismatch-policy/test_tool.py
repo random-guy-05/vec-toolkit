@@ -16,7 +16,6 @@ class TestPanel(unittest.TestCase):
             self.assertGreater(p["drop"]["gain_from_median_pruning"], 2.0)
             self.assertLess(p["floor_fill"]["gain_from_median_pruning"], p["drop"]["gain_from_median_pruning"])
             self.assertLess(p["zero_fill"]["gain_from_median_pruning"], 0)
-            # under floor_fill, dropping only genes worse than the floor equals submitting the floor baseline
             self.assertGreaterEqual(p["floor_fill"]["drop_below_own_floor"], p["floor_fill"]["full_panel"] - 1.0)
 
     def test_policies_agree_on_full_panel(self):

@@ -29,7 +29,7 @@ def make_scores(seed, n_teams=14, p_missing=0.2):
     centre = np.array([75.0, 65.0, 70.0, 60.0])
     s = centre + spread * (skill[:, None] * 2.0 + rng.normal(0, 2.0, (n_teams, len(BOARDS))))
     miss = rng.random(s.shape) < p_missing
-    miss[np.arange(n_teams), rng.integers(0, len(BOARDS), n_teams)] = False  # >= 1 board each
+    miss[np.arange(n_teams), rng.integers(0, len(BOARDS), n_teams)] = False
     s[miss] = np.nan
     return [WORDS[i] for i in range(n_teams)], np.round(s, 4)
 

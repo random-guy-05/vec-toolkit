@@ -27,7 +27,7 @@ class TestSpectral(unittest.TestCase):
         A = np.ones((n, n)) - np.eye(n)
         vals, _ = tool.laplacian_spectrum(A)
         self.assertAlmostEqual(vals[0], 0.0, places=10)
-        np.testing.assert_allclose(vals[1:], n / (n - 1.0), atol=1e-10)   # K_n: 0 and n/(n-1)
+        np.testing.assert_allclose(vals[1:], n / (n - 1.0), atol=1e-10)
         X = np.random.default_rng(0).normal(size=(80, 5))
         v, _ = tool.laplacian_spectrum(tool.knn_graph(X, 6))
         self.assertGreaterEqual(v.min(), -1e-10)
@@ -51,8 +51,6 @@ class TestSpectral(unittest.TestCase):
             self.assertLess(tool.ari(tool.kmeans(R, 2, rng)[0], rt), 0.3)
 
     def test_disconnected_graph_embeds_each_component_to_one_orthogonal_point(self):
-        # NJW mechanism: with k components the first k eigenvectors span the component
-        # indicators, so after row normalisation each component collapses to one unit vector.
         for seed, sizes in enumerate(([10, 15, 12], [8, 8, 20, 9])):
             rng = np.random.default_rng(seed)
             n, k = sum(sizes), len(sizes)
@@ -60,7 +58,7 @@ class TestSpectral(unittest.TestCase):
             A = np.where(truth[:, None] == truth[None, :], (rng.random((n, n)) < 0.6) * 1.0, 0.0)
             A = np.triu(A, 1)
             A = A + A.T
-            for c in range(k):                      # chain inside each block keeps it connected
+            for c in range(k):
                 idx = np.nonzero(truth == c)[0]
                 A[idx[:-1], idx[1:]] = A[idx[1:], idx[:-1]] = 1.0
             _, V = tool.laplacian_spectrum(A, k)

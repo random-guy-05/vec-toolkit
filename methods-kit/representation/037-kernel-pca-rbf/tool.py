@@ -76,7 +76,7 @@ class KernelPCA:
         w, V = np.linalg.eigh(centre_kernel(K))
         order = np.argsort(w)[::-1]
         w, V = np.clip(w[order], 0, None), V[:, order]
-        V = V * np.where(V[np.abs(V).argmax(0), np.arange(len(w))] < 0, -1.0, 1.0)   # fix signs
+        V = V * np.where(V[np.abs(V).argmax(0), np.arange(len(w))] < 0, -1.0, 1.0)
         self.eigenvalues_ = w
         self.alphas_ = V[:, :self.k]
         self.explained_variance_ = w[:self.k] / len(X)
@@ -131,9 +131,9 @@ def fit_threshold(s, lab):
     order = np.argsort(s)
     ss, y = s[order], lab[order]
     n1 = y.sum()
-    left1 = np.r_[0, np.cumsum(y)]                   # class-1 count among the m lowest scores
+    left1 = np.r_[0, np.cumsum(y)]
     m = np.arange(len(y) + 1)
-    acc_above1 = (m - left1 + (n1 - left1)) / len(y)  # predict class 1 above the cut
+    acc_above1 = (m - left1 + (n1 - left1)) / len(y)
     acc = np.maximum(acc_above1, 1 - acc_above1)
     j = int(np.argmax(acc))
     edges = np.r_[ss[0] - 1.0, 0.5 * (ss[1:] + ss[:-1]), ss[-1] + 1.0]
@@ -149,10 +149,8 @@ def run_demo(seed=7):
     rng = np.random.default_rng(seed)
     out = {"item": "037-kernel-pca-rbf", "seed": seed}
 
-    # reference 1: linear kernel = PCA
     Xl = rng.standard_normal((80, 5)) @ rng.standard_normal((5, 5))
     kp = KernelPCA(3, "linear").fit(Xl)
-    # reference 2: explicit feature map of the degree-2 polynomial kernel
     Xp = rng.standard_normal((80, 4))
     kpp = KernelPCA(3, "poly", degree=2, coef0=1.0).fit(Xp)
     Fp = poly2_features(Xp)
@@ -165,7 +163,6 @@ def run_demo(seed=7):
         "out_of_sample_transform_of_training_cells_max_abs_error": float("%.2g" % np.abs(
             kpp.transform(Xp) - kpp.scores_).max())}
 
-    # nested populations
     X, lab = make_nested_populations(rng)
     g0 = median_gamma(X)
     lin = pca_scores(X, 2)
@@ -182,7 +179,6 @@ def run_demo(seed=7):
             "top5_share_of_feature_space_variance": _r(ev[:5].sum() / ev.sum(), 3)}
     nested["rbf_by_gamma_multiple_of_median"] = by_g
 
-    # out-of-sample: fit on half (gamma = 10 x median heuristic), project the other half
     idx = rng.permutation(len(X))
     tr, te = idx[: len(X) // 2], idx[len(X) // 2:]
     m = KernelPCA(1, "rbf", gamma=10 * g0).fit(X[tr])

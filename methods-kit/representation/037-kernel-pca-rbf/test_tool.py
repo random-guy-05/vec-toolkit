@@ -47,7 +47,6 @@ class TestKernelPCA(unittest.TestCase):
             self.assertTrue(np.allclose(m.transform(X), m.scores_, atol=1e-9))
 
     def test_rbf_trace_closed_form(self):
-        # trace(H K H) = n - sum(K) / n for a kernel with k(x, x) = 1
         for seed in range(3):
             X = np.random.default_rng(seed).standard_normal((50, 4))
             m = tool.KernelPCA(2, "rbf", gamma=0.3).fit(X)
@@ -73,7 +72,6 @@ class TestKernelPCA(unittest.TestCase):
             self.assertLess(max(tool.best_threshold_accuracy(P[:, j], lab) for j in range(3)), 0.8)
 
     def test_large_bandwidth_tends_to_quadratic_features(self):
-        # small gamma: exp(-g d^2) ~ 1 - g d^2 + g^2 d^4 / 2, so a radius-squared component appears
         for seed in range(3):
             rng = np.random.default_rng(seed)
             X, lab = tool.make_nested_populations(rng)

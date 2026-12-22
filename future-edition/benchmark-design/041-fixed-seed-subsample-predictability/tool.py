@@ -51,10 +51,10 @@ def run_demo(seed, n_rows=2000, m=400, n_truth=600):
     truth = sample_cells(rng, n_truth)
     honest = sample_cells(rng, n_rows)
     fixed_seed = 0
-    known = scored_indices(n_rows, m, fixed_seed)          # what anyone can compute
-    attack = np.zeros_like(honest)                          # junk everywhere ...
-    attack[known] = honest[known]                           # ... except predicted scored rows
-    secret = rng.bytes(32)                                  # organiser secret, never published
+    known = scored_indices(n_rows, m, fixed_seed)
+    attack = np.zeros_like(honest)
+    attack[known] = honest[known]
+    secret = rng.bytes(32)
 
     def salted(sub):
         return subsample_score(sub, truth, m, salted_seed(secret, sub))

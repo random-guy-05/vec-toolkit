@@ -45,7 +45,6 @@ class TestNBVAE(unittest.TestCase):
                 self.assertLess(max_rel_grad_err(f, vae.params, grads, n_check=80, seed=seed), 1e-4)
 
     def test_kl_closed_form(self):
-        # KL(N(m, v) || N(0, 1)) = 0.5 (m^2 + v - 1 - log v): zero iff m = 0, v = 1
         rng = np.random.default_rng(0)
         x, cl, size = tool.make_counts(rng, n=10, g=5, k=2)
         vae = tool.NBVAE(5, 2, 4, rng)

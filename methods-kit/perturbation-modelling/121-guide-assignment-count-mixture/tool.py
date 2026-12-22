@@ -49,7 +49,7 @@ def fit_poisson_mixture(counts, size=None, n_iter=500, tol=1e-10):
         lam0 = max(float(((1 - post) * y).sum() / max(((1 - post) * s).sum(), 1e-12)), 1e-6)
         if len(trace) > 1 and abs(trace[-1] - trace[-2]) < tol * abs(trace[-1]):
             break
-    if lam0 > lam1:   # keep the components ordered
+    if lam0 > lam1:
         lam0, lam1, pi, post = lam1, lam0, 1 - pi, 1 - post
     return {"lam_bg": lam0, "lam_sig": lam1, "pi": pi, "post": post, "loglik": trace}
 

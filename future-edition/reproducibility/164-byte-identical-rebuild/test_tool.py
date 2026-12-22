@@ -34,7 +34,6 @@ class TestRebuild(unittest.TestCase):
             self.assertIn("pred.npy", r["timestamp_and_order"]["matching_files"])
             self.assertEqual(set(r["timestamp_and_order"]["differing_files"]), {"genes.txt", "report.json"})
             self.assertEqual(set(r["forgotten_seed"]["differing_files"]), {"pred.npy"})
-            # .npy header is 128 bytes in format 1.0, so a data change starts after it
             self.assertGreaterEqual(r["forgotten_seed"]["differing_files"]["pred.npy"]["first_offset"], 128)
 
     def test_missing_and_extra(self):

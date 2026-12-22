@@ -56,8 +56,6 @@ def _node_summary(node: h5py.Group | h5py.Dataset) -> dict[str, Any]:
         "shape": _shape(node),
         "keys": sorted(str(key) for key in node.keys()),
     }
-    # AnnData CSR/CSC encodings keep matrix values in a data dataset and shape
-    # on the group. Reporting its length reveals nnz, not the values themselves.
     data = node.get("data")
     if isinstance(data, h5py.Dataset):
         summary["data_dtype"] = str(data.dtype)

@@ -6,8 +6,6 @@ CP10K는 행의 총합을 제거합니다. 양의 계수에 공통 정수 인수
 
 ## 예제 실행
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 01 --seed 7
 ```

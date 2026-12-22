@@ -6,8 +6,6 @@ Với trị riêng lặp, từng trục không duy nhất trong không gian con.
 
 ## Chạy ví dụ
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 09 --seed 7
 ```

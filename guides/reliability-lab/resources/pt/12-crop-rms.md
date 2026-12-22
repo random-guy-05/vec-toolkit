@@ -6,8 +6,6 @@ O raio RMS descreve a nuvem observada em relação ao próprio centro. Um recort
 
 ## Executar
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 12 --seed 7
 ```

@@ -54,7 +54,7 @@ class TestVolumeNormalisation(unittest.TestCase):
             rng = np.random.default_rng(seed)
             s = np.exp(rng.normal(0, 0.5, 300))
             conc = np.exp(rng.normal(0, 1, 40))
-            X = np.outer(s, conc)                          # noiseless, one type, counts proportional to volume
+            X = np.outer(s, conc)
             lab = np.zeros(300, int)
             for f in (tool.library_size_factors(X), tool.volume_factors(s), tool.volume_factors(1000.0 * s),
                       tool.hybrid_factors(X, 3.7 * s, lab)):

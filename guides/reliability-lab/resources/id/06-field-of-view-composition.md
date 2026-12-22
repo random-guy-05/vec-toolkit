@@ -6,8 +6,6 @@ Proporsi pengamatan bergantung pada bidang pandang. Menghilangkan sel satu tipe 
 
 ## Jalankan contoh
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 06 --seed 7
 ```

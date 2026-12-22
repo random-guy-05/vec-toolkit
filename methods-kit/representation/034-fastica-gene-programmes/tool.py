@@ -66,7 +66,7 @@ def ica_programmes(X, k, seed=0):
     Z, K = whiten(X, k)
     W, _ = fastica(Z, seed=seed)
     S = Z @ W.T
-    S *= np.sign(np.sum(S ** 3, axis=0))                       # orient: the heavy tail points up
+    S *= np.sign(np.sum(S ** 3, axis=0))
     Xc = X - X.mean(0)
     A = np.linalg.lstsq(S, Xc, rcond=None)[0]
     return S, A
@@ -159,7 +159,6 @@ def run_demo(seed=7):
     S_hat, A_hat = ica_programmes(X, 4, seed=seed)
     out["cell_activity_matched_abs_correlation"] = [_r(v, 3) for v in matched_corr(A_hat.T, A.T)]
 
-    # Gaussian programmes are not identifiable: any rotation is equally independent
     Xg, Sg, _, _ = make_programmes(np.random.default_rng(seed + 1), gaussian=True)
     Zg, _ = whiten(Xg, 4)
     am = [amari_index(abs_corr(Zg @ fastica(Zg, seed=s)[0].T, Sg)) for s in range(5)]

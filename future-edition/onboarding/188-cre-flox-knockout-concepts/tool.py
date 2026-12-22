@@ -39,7 +39,7 @@ def simulate(rng, p=PARAMS):
     t_since = rng.uniform(0, p["window_days"], (n, 2))
     remaining = np.where(exc, np.exp(-math.log(2) * t_since / p["half_life_days"]), 1.0)
     protein = 0.5 * remaining.sum(1)
-    downstream = 1.0 + p["response_gain"] * (protein - 1.0)  # 1 = wild-type level
+    downstream = 1.0 + p["response_gain"] * (protein - 1.0)
     return {"lineage": lineage, "alleles_excised": exc.sum(1), "reporter": reporter,
             "protein": protein, "downstream": downstream}
 

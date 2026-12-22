@@ -26,13 +26,12 @@ class TestScalingClipping(unittest.TestCase):
                 self.assertEqual(bool(zc.max() < z.max()), p < tool.clip_fraction_threshold(c))
 
     def test_clip_at_sqrt_n_minus_1_never_bites(self):
-        # Samuelson's inequality: |x_i - mean| <= sd * sqrt(n - 1) with the ddof=0 sd.
         for seed in range(5):
             rng = np.random.default_rng(seed)
             n = int(rng.integers(20, 300))
             Y = rng.standard_exponential((n, 30)) ** 3
             Y[:, 0] = 0
-            Y[0, 0] = 1.0                                   # extreme on/off gene: one cell
+            Y[0, 0] = 1.0
             Z = tool.scale_genes(Y)
             self.assertTrue(np.allclose(tool.scale_genes(Y, clip=np.sqrt(n - 1) + 1e-12), Z))
             self.assertAlmostEqual(Z[0, 0], np.sqrt(n - 1), places=9)

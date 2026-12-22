@@ -12,13 +12,13 @@ _SPEC.loader.exec_module(tool)
 
 class TestSplitConformal(unittest.TestCase):
     def test_quantile_rank(self):
-        s = np.arange(1, 20.0)                                   # n = 19
-        self.assertEqual(tool.conformal_quantile(s, 0.1), 18.0)  # ceil(20 * .9) = 18
+        s = np.arange(1, 20.0)
+        self.assertEqual(tool.conformal_quantile(s, 0.1), 18.0)
         self.assertEqual(tool.conformal_quantile(s, 0.05), 19.0)
         self.assertEqual(tool.conformal_quantile(s, 0.01), float("inf"))
 
     def test_marginal_coverage_exact_in_expectation(self):
-        n_cal, alpha = 99, 0.1                                   # expected coverage k/(n+1) = 0.90
+        n_cal, alpha = 99, 0.1
         covs = []
         for r in range(150):
             rng = np.random.default_rng(r)
@@ -33,7 +33,6 @@ class TestSplitConformal(unittest.TestCase):
             self.assertLessEqual(np.mean(covs), 1 - alpha + 1 / 200 + 0.01)
 
     def test_holds_even_with_a_bad_model(self):
-        # a constant predictor is a terrible model, coverage must still hold
         covs = []
         for r in range(80):
             rng = np.random.default_rng(r)

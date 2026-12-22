@@ -81,7 +81,6 @@ class ResourceTests(unittest.TestCase):
         for record in catalog:
             path = ROOT / record["path"]
             text = path.read_text()
-            # Character counts penalize non-Latin scripts; check UTF-8 content plus structure.
             self.assertGreater(len(text.encode("utf-8")), 1200, record["id"])
             self.assertIn("```json", text)
             self.assertIn(record["command"], text)

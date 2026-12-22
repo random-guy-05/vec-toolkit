@@ -15,7 +15,6 @@ class TestVarianceComponents(unittest.TestCase):
             rng = np.random.default_rng(seed)
             est = [tool.variance_components(tool.simulate_grid(rng, 10, 5, 1.0, 0.7)) for _ in range(400)]
             self.assertAlmostEqual(np.mean([e["msw"] for e in est]), 0.49, delta=0.02)
-            # untruncated estimator is unbiased; truncation only adds a little upward bias here
             raw = np.mean([(e["msb"] - e["msw"]) / 5 for e in est])
             self.assertAlmostEqual(raw, 1.0, delta=0.08)
 

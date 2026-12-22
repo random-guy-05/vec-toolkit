@@ -14,8 +14,6 @@ _s.loader.exec_module(tool)
 
 class TestBudget(unittest.TestCase):
     def test_constant_cost_closed_form(self):
-        # with constant cost c (after the prior phase), iteration n+1 starts iff
-        # setup + n*c + safety*c + save <= B
         for c, B in ((10.0, 1000.0), (7.0, 500.0), (33.0, 2000.0)):
             costs = np.full(1000, c)
             r = tool.simulate("predictive", costs, B, 50.0, 20.0)

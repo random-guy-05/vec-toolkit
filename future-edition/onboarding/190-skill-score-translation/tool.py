@@ -50,14 +50,14 @@ def toy_above_ceiling(rng, n_truth=400, n_pred=1600, g=20):
     a, b = truth[idx[: n_truth // 2]], truth[idx[n_truth // 2:]]
     dist = lambda x, y: float(np.sqrt(np.mean((x.mean(0) - y.mean(0)) ** 2)))
     ceiling = dist(a, b)
-    floor = dist(rng.normal(pop_mu + 0.5, 1.0, (n_pred, g)), truth)  # biased baseline
+    floor = dist(rng.normal(pop_mu + 0.5, 1.0, (n_pred, g)), truth)
     pred = rng.normal(pop_mu, 1.0, (n_pred, g))
     d_pred = dist(pred, truth)
     return {"floor_raw": _r(floor), "ceiling_raw": _r(ceiling), "unbiased_pred_raw": _r(d_pred),
             "unbiased_pred_skill": _r(skill(d_pred, floor, ceiling), 2)}
 
 
-METRICS = {  # invented floors/ceilings for three toy metrics
+METRICS = {
     "toy_distance_A (lower better)": (0.80, 0.20),
     "toy_distance_B (lower better)": (0.30, 0.25),
     "toy_similarity_C (higher better)": (0.40, 0.90),

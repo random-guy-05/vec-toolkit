@@ -31,7 +31,7 @@ class TestIndices(unittest.TestCase):
 
     def test_emi_degenerate_cases(self):
         T = np.array([[5, 3], [2, 6]])
-        self.assertGreater(tool.expected_mutual_info(T), 0)           # positive for finite n
+        self.assertGreater(tool.expected_mutual_info(T), 0)
         self.assertAlmostEqual(tool.expected_mutual_info(np.array([[10], [10]])), 0.0, places=12)
 
     def test_chance_correction_and_unadjusted_bias(self):

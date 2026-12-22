@@ -52,7 +52,7 @@ def _logsumexp(a, axis):
 
 def component_loglik(Y, params, family):
     """(cells, K) matrix of log p(y_i | component k), genes independent within a component."""
-    mu = params["mu"]                                          # (K, G)
+    mu = params["mu"]
     if family == "poisson":
         lp = poisson_logpmf(Y[:, None, :], mu[None])
     else:
@@ -90,9 +90,9 @@ def fit_mixture(Y, K, family, rng, iters=150, restarts=3, tol=1e-7):
             lp = component_loglik(Y, p, family) + np.log(p["pi"])[None]
             ll = _logsumexp(lp, 1)
             hist.append(float(ll.sum()))
-            R = np.exp(lp - ll[:, None])                        # E-step: responsibilities
+            R = np.exp(lp - ll[:, None])
             Nk = R.sum(0) + 1e-10
-            p["pi"] = Nk / n                                    # M-step
+            p["pi"] = Nk / n
             p["mu"] = np.maximum((R.T @ Y) / Nk[:, None], 1e-3)
             if family == "nb":
                 pooled_var = (R[:, :, None] * (Y[:, None, :] - p["mu"][None]) ** 2).sum((0, 1)) / n

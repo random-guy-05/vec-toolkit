@@ -40,7 +40,7 @@ def fit_theta(X, s):
     ex2 = (X.astype(float) ** 2).mean(0) - X.mean(0)
     s2 = np.mean(s ** 2)
     keep = m > 0.05
-    ratio = ex2[keep].sum() / (s2 * (m[keep] ** 2).sum())  # = 1 + 1/theta
+    ratio = ex2[keep].sum() / (s2 * (m[keep] ** 2).sum())
     return float(1.0 / max(ratio - 1.0, 1e-6))
 
 

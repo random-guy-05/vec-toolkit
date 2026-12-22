@@ -6,8 +6,6 @@ Los k vecinos más cercanos fijan una cantidad de células, no un radio físico.
 
 ## Ejecutar el ejemplo
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 08 --seed 7
 ```

@@ -14,7 +14,7 @@ class TestTSNE(unittest.TestCase):
     def test_perplexity_calibration(self):
         for seed in range(3):
             rng = np.random.default_rng(seed)
-            X = rng.standard_normal((100, 8)) * rng.uniform(0.5, 3, (100, 1))   # rows with very different local scales
+            X = rng.standard_normal((100, 8)) * rng.uniform(0.5, 3, (100, 1))
             for perp in (5.0, 20.0, 40.0):
                 P, _ = tool.conditional_p(tool.sq_dists(X), perp)
                 H = -np.sum(np.where(P > 0, P * np.log(np.where(P > 0, P, 1)), 0.0), axis=1)

@@ -6,8 +6,6 @@ PCA directions are not uniquely determined within a repeated-eigenvalue subspace
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 09 --seed 7
 ```

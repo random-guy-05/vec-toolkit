@@ -101,19 +101,17 @@ def run(seed=7, s=0.35, t_target=5.0):
     labels, t_true, M = make_specimens(w, rng, s=s)
     t_cal, hist = calibrate(M, labels)
 
-    # noiseless check: projections are an exact affine function of true time
     _, tt0, M0 = make_specimens(w, np.random.default_rng(seed + 1000), noiseless=True)
     A0, B0 = fit_trajectory(M0, labels)
     p0 = project_times(M0, A0, B0)
     resid = p0 - np.polyval(np.polyfit(tt0, p0, 1), tt0)
 
-    # prediction of the target type means
     def trajectory_pred(times):
         A, B = fit_trajectory(M, times)
         return (A + B * t_target).reshape(w.K, w.G)
 
     def latest_copy(times):
-        i = int(np.argmax(times))  # argmax breaks label ties by first index
+        i = int(np.argmax(times))
         prof = M[i].reshape(w.K, w.G)
         return np.where(np.isnan(prof), np.nanmean(prof, 0)[None, :], prof), float(t_true[i])
 

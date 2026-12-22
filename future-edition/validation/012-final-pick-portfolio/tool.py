@@ -69,7 +69,6 @@ def build_candidates():
     """Six invented candidates: means and a covariance from shared method components."""
     names = ["A_v3", "A_v3_tweak", "A_v2", "B_v1", "C_v1", "A_B_blend"]
     mu = np.array([74.0, 73.9, 73.0, 72.8, 71.5, 73.3])
-    # loadings on three shared components (A family, B family, C family) + idiosyncratic sd
     Lf = np.array([[2.0, 0.0, 0.0], [2.0, 0.0, 0.0], [1.8, 0.0, 0.0],
                    [0.0, 2.2, 0.0], [0.0, 0.0, 2.5], [1.2, 1.2, 0.0]])
     idio = np.array([0.4, 0.4, 0.6, 0.6, 0.6, 0.5])

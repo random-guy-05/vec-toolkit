@@ -66,7 +66,6 @@ class TestKbetLisi(unittest.TestCase):
         self.assertAlmostEqual(tool.inverse_simpson(w, np.array([0] * 5 + [1] * 3 + [2] * 2), 3), 1 / 0.38)
 
     def test_lisi_random_labels_approach_inverse_simpson_of_frequencies(self):
-        # with labels independent of position, E[LISI] is just below 1 / sum f^2 = 2.63 for f = (.5, .3, .2)
         for seed in range(3):
             rng = np.random.default_rng(seed)
             Z = rng.normal(size=(1500, 5))

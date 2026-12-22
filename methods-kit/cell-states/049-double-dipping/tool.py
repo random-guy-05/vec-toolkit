@@ -89,7 +89,7 @@ def false_positive_rates(setting, reps=20, n=200, g=100, seed=0, alpha=0.05):
         elif setting == "cluster_then_test_same_genes":
             lab = two_means_labels(X, rng)
             p = welch_z_pvalues(X, lab)
-        else:   # cluster on the first half of the genes, test the second half
+        else:
             lab = two_means_labels(X[:, :half], rng)
             p = welch_z_pvalues(X[:, half:], lab)
         rates.append(np.mean(p < alpha))

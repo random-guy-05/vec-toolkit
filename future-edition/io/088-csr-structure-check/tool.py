@@ -128,7 +128,7 @@ def corruptions(rng, A):
     d, i, p = csr_from_dense(A)
     n, m = A.shape
     out = []
-    row = int(np.argmax(np.diff(p)))                   # a row with >= 2 entries
+    row = int(np.argmax(np.diff(p)))
     a, b = int(p[row]), int(p[row]) + 1
     i2 = i.copy(); i2[[a, b]] = i2[[b, a]]; d2 = d.copy(); d2[[a, b]] = d2[[b, a]]
     out.append(("unsorted", d2, i2, p, "unsorted_indices"))
@@ -143,7 +143,7 @@ def corruptions(rng, A):
     out.append(("truncated_data", d[:-1], i[:-1], p, "nnz_mismatch"))
     d7 = d.copy(); d7[0] = np.nan
     out.append(("nan_value", d7, i, p, "nonfinite_data"))
-    dc, ic, pc = csr_from_dense(A.T)                   # CSC of A == CSR of A.T
+    dc, ic, pc = csr_from_dense(A.T)
     out.append(("csc_read_as_csr", dc, ic, pc, "indptr_length"))
     return out
 

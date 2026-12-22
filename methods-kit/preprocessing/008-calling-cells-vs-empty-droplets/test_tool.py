@@ -13,7 +13,6 @@ class TestCallCells(unittest.TestCase):
     def test_dm_loglik_closed_forms(self):
         ap = np.array([1.0, 1.0])
         ll = tool.dm_loglik(np.array([[2.0, 0.0], [1.0, 1.0], [0.0, 2.0]]), ap)
-        # pmf = coefficient * exp(ll): (2,0) -> 1 * 1/3, (1,1) -> 2 * 1/6, (0,2) -> 1/3; they sum to 1
         self.assertTrue(np.allclose(np.exp(ll) * np.array([1, 2, 1]), [1 / 3, 1 / 3, 1 / 3]))
         p = np.array([0.5, 0.3, 0.2])
         X = np.array([[3.0, 1.0, 0.0], [0.0, 2.0, 2.0]])

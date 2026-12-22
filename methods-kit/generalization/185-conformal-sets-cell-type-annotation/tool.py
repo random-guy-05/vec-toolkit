@@ -39,19 +39,19 @@ def lda_proba(X, model):
 
 def conformal_quantile(scores, alpha):
     s = np.sort(np.asarray(scores, float))
-    k = math.ceil((len(s) + 1) * (1 - alpha) - 1e-9)        # tolerance guards against float round-up
+    k = math.ceil((len(s) + 1) * (1 - alpha) - 1e-9)
     return float("inf") if k > len(s) else float(s[k - 1])
 
 
 def _lac_scores(P):
-    return 1.0 - P                                        # (n, K): score if class k were true
+    return 1.0 - P
 
 
 def _aps_scores(P):
     order = np.argsort(-P, axis=1)
     cum = np.cumsum(np.take_along_axis(P, order, 1), axis=1)
     S = np.empty_like(P)
-    np.put_along_axis(S, order, cum, 1)                   # inclusive cumulative mass up to class k
+    np.put_along_axis(S, order, cum, 1)
     return S
 
 
@@ -81,7 +81,7 @@ def make_data(rng, n, mu, noise=1.0):
     return mu[y] + rng.normal(0, noise, (n, mu.shape[1])), y
 
 
-MU = np.array([[0, 0], [4.0, 0], [0, 4.0], [4.0, 4.0], [5.0, 4.8]])   # types 3 and 4 are close neighbours
+MU = np.array([[0, 0], [4.0, 0], [0, 4.0], [4.0, 4.0], [5.0, 4.8]])
 
 
 def run_demo(seed=7, alpha=0.1):
@@ -101,7 +101,6 @@ def run_demo(seed=7, alpha=0.1):
         res = {k: _r(v) for k, v in res.items()}
         res["mean_set_size_by_true_type"] = [_r(sets[yte == k].sum(1).mean(), 3) for k in range(len(MU))]
         out[method] = res
-    # a useless classifier: random probabilities. Coverage still holds; sets get large.
     Prand = np.random.default_rng(seed + 1).dirichlet(np.ones(len(MU)), size=len(yca) + len(yte))
     q = calibrate(Prand[:len(yca)], yca, alpha)
     res = summarise(prediction_sets(Prand[len(yca):], q), yte)

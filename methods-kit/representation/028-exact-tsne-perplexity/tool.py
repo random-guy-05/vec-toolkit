@@ -34,8 +34,7 @@ def conditional_p(D2, perplexity, n_steps=80):
     target = np.log(perplexity)
     lo = np.full(n, -30.0)
     hi = np.full(n, 30.0)
-    D = D2 + np.where(np.eye(n, dtype=bool), np.inf, 0.0)         # self excluded
-    # shift each row by its nearest squared distance for numerical stability
+    D = D2 + np.where(np.eye(n, dtype=bool), np.inf, 0.0)
     shift = np.min(np.where(np.isinf(D), np.inf, D), axis=1, keepdims=True)
     for _ in range(n_steps):
         mid = 0.5 * (lo + hi)
@@ -45,7 +44,7 @@ def conditional_p(D2, perplexity, n_steps=80):
         P = E / S
         with np.errstate(divide="ignore", invalid="ignore"):
             H = np.log(S[:, 0]) + beta[:, 0] * np.sum(np.where(P > 0, P * (D - shift), 0.0), axis=1)
-        too_wide = H > target                                      # entropy too high: increase precision
+        too_wide = H > target
         lo = np.where(too_wide, mid, lo)
         hi = np.where(too_wide, hi, mid)
     return P, np.exp(0.5 * (lo + hi))
@@ -81,7 +80,7 @@ def tsne(X, perplexity=30.0, n_iter=500, seed=0, lr=None, exaggeration=12.0, exa
          return_history=False):
     """Exact t-SNE. lr=None uses max(n / exaggeration, 50). PCA initialisation (scaled to sd 1e-2), momentum 0.5 then 0.8, Jacobs gains."""
     n = len(X)
-    lr = max(n / exaggeration, 50.0) if lr is None else lr      # n / alpha rule of thumb (Belkina et al. 2019)
+    lr = max(n / exaggeration, 50.0) if lr is None else lr
     P = joint_p(X, perplexity)
     Xc = X - X.mean(0)
     U, s, _ = np.linalg.svd(Xc, full_matrices=False)
@@ -156,12 +155,10 @@ def run_demo(seed=7):
     out = {"item": "028-exact-tsne-perplexity", "seed": seed, "n_cells": len(X),
            "layout": "four clusters of 60 cells: two close pairs (centres 5 apart) 25 apart from each other"}
 
-    # perplexity calibration check
     P, beta = conditional_p(sq_dists(X), 30.0)
     H = -np.sum(np.where(P > 0, P * np.log(np.where(P > 0, P, 1)), 0.0), axis=1)
     out["perplexity_calibration_target_30"] = {"min": _r(np.exp(H).min(), 5), "max": _r(np.exp(H).max(), 5)}
 
-    # gradient check
     Pj = joint_p(X[:40], 10.0)
     Y0 = np.random.default_rng(seed).standard_normal((40, 2))
     g = gradient(Pj, Y0)

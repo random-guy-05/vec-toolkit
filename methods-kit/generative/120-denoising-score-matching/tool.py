@@ -76,7 +76,6 @@ class Adam:
             p -= self.lr * mh / (np.sqrt(vh) + self.eps)
 
 
-# toy density with a known score
 MEANS = np.array([[-2.0, -1.0], [2.0, -1.0], [0.0, 2.0]])
 WEIGHTS = np.array([0.6, 0.3, 0.1])
 SDS = np.array([0.4, 0.3, 0.5])
@@ -89,11 +88,11 @@ def mixture_sample(rng, n, means=MEANS, weights=WEIGHTS, sds=SDS):
 
 def mixture_score(x, sigma, means=MEANS, weights=WEIGHTS, sds=SDS):
     """Exact grad log p_sigma(x) for an isotropic Gaussian mixture blurred by N(0, sigma^2 I)."""
-    var = sds ** 2 + sigma ** 2                                    # (K,)
-    d = x[:, None, :] - means[None]                                # (n, K, D)
+    var = sds ** 2 + sigma ** 2
+    d = x[:, None, :] - means[None]
     logw = np.log(weights) - 0.5 * x.shape[1] * np.log(var) - 0.5 * (d ** 2).sum(2) / var
     r = np.exp(logw - logw.max(1, keepdims=True))
-    r /= r.sum(1, keepdims=True)                                   # responsibilities
+    r /= r.sum(1, keepdims=True)
     return -(r[:, :, None] * d / var[None, :, None]).sum(1)
 
 
@@ -102,7 +101,6 @@ def nearest_mode_fractions(x, means=MEANS):
     return np.bincount(k, minlength=len(means)) / len(x)
 
 
-# score model
 def noise_levels(sigma_max=3.0, sigma_min=0.05, L=10):
     """Geometric ladder of noise scales, largest first."""
     return np.geomspace(sigma_max, sigma_min, L)
@@ -180,7 +178,6 @@ def relative_score_error(score_fn, x_clean, sigma, rng):
     return float(np.sum((score_fn(xt, sigma) - true) ** 2) / np.sum(true ** 2))
 
 
-# evaluation
 def energy_distance(a, b):
     """Energy distance 2E|A-B| - E|A-A'| - E|B-B'| (V-statistic), >= 0, 0 iff same distribution."""
     def md(p, q):

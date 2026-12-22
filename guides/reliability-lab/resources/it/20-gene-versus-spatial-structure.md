@@ -6,8 +6,6 @@ Permutare righe intere conserva alcuni riassunti tra geni. Con posizioni fisse c
 
 ## Eseguire l'esempio
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 20 --seed 7
 ```

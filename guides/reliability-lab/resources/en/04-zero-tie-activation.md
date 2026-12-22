@@ -6,8 +6,6 @@ Many cells have the same zero expression value. A quantile transform that activa
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 04 --seed 7
 ```

@@ -41,7 +41,6 @@ def run_demo(seed=7):
     full = impute(ref_panel, ref_genes, spatial_panel)
     small = impute(ref_panel[:, :1], ref_genes, spatial_panel[:, :1])
     baseline = ref_genes.mean(0)
-    # Treat each measured gene as if absent and predict from the rest.
     held_out = []
     for gene in range(ref_panel.shape[1]):
         other = np.arange(ref_panel.shape[1]) != gene

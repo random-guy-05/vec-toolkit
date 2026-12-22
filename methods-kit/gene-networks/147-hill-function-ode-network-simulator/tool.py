@@ -129,13 +129,10 @@ def run_demo(seed=7):
     for g in net.names[:4]:
         x, _ = steady_state(net.knockout(g))
         table["knockout_" + g] = {h: _r(v, 4) for h, v in zip(net.names, x)}
-    # trajectories from random initial states all reach the same steady state (single attractor here)
     ends = [steady_state(net, rng.uniform(0, 3, len(net.names)))[0] for _ in range(20)]
-    # rise time of Ta in the wild type after switching on from zero
     ts, xs = rk4(net, np.zeros(len(net.names)), 20.0, dt=0.01)
     ta = xs[:, 1]
     t_half = ts[np.argmax(ta >= 0.5 * ta[-1])]
-    # accuracy: RK4 against the closed form for a constitutive gene
     one = HillNetwork(["g"], np.zeros((1, 1), bool), np.zeros((1, 1), bool), a=[2.0], gamma=[0.5])
     t1, x1 = rk4(one, [0.0], 5.0, dt=0.1)
     exact = 4.0 * (1 - np.exp(-0.5 * t1))

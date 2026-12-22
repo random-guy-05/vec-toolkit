@@ -31,14 +31,13 @@ def sq_dists(X):
     return np.maximum(s[:, None] + s[None, :] - 2 * X @ X.T, 0.0)
 
 
-# operator
 
 def alpha_decay_kernel(X, knn=5, alpha=10.0):
     """K(x, y) = 0.5 exp(-(d/eps_k(x))^alpha) + 0.5 exp(-(d/eps_k(y))^alpha), eps_k(x) = distance from x to its
     knn-th nearest neighbour. Large alpha makes it close to a kNN indicator; the heavy-ish tail at small alpha
     keeps the graph connected across sparse regions."""
     D = np.sqrt(sq_dists(X))
-    eps = np.sort(D, axis=1)[:, knn]                            # column 0 is the cell itself
+    eps = np.sort(D, axis=1)[:, knn]
     A = np.exp(-(D / eps[:, None]) ** alpha)
     return 0.5 * (A + A.T)
 
@@ -86,7 +85,6 @@ def diffusion_distance(P, t):
     return np.sqrt(sq_dists(np.linalg.matrix_power(P, t)))
 
 
-# MDS
 
 def classical_mds(D, k=2):
     n = len(D)
@@ -125,7 +123,6 @@ def phate(X, knn=5, alpha=10.0, t=None, n_mds_iter=100):
     return Y, {"t": t, "potential_distance": Dp}
 
 
-# simulated tree
 
 def make_tree(rng, n_per=100, d=50, noise=1.0, branch_len=1.0):
     """A root branch that splits into two daughter branches. Each branch is a random walk direction in gene space
@@ -136,14 +133,13 @@ def make_tree(rng, n_per=100, d=50, noise=1.0, branch_len=1.0):
         b *= 4 / np.linalg.norm(b)
         s = np.sort(rng.uniform(0, 1, n_per))
         path = start + np.outer(s, a) + np.outer(np.sin(np.pi * s), b)
-        return path, s, start + a                             # end point at s = 1
+        return path, s, start + a
     root, s0, end0 = branch(np.zeros(d))
     b1, s1, _ = branch(end0)
     b2, s2, _ = branch(end0)
     X = np.vstack([root, b1, b2]) + noise * rng.standard_normal((3 * n_per, d))
     lab = np.repeat(np.arange(3), n_per)
     s = np.concatenate([s0, s1, s2])
-    # tree distance with each branch of length branch_len: depth from the root tip
     depth = np.where(lab == 0, s, 1 + s)
     same_or_ancestor = (lab[:, None] == lab[None, :]) | (lab[:, None] == 0) | (lab[None, :] == 0)
     G = np.where(same_or_ancestor, np.abs(depth[:, None] - depth[None, :]), (s[:, None] + s[None, :]))
@@ -173,7 +169,6 @@ def run_demo(seed=7):
     rng = np.random.default_rng(seed)
     out = {"item": "032-phate-potential-distance", "seed": seed}
 
-    # 1. why the log: a chain of 80 cells, distances from the middle cell
     Xc = chain(80)
     Pc = diffusion_operator(alpha_decay_kernel(Xc, knn=4, alpha=2.0))
     seps = (5, 10, 15, 20, 30)
@@ -193,7 +188,6 @@ def run_demo(seed=7):
             "pearson_with_separation_potential_without_floor": _r(np.corrcoef(Dfree[mid, sel], np.abs(sel - mid))[0, 1], 4)}
     out["1_chain_80_cells_from_middle_cell"] = ch
 
-    # 2. a branching tree
     X, lab, s, G = make_tree(rng)
     out["2_tree"] = {"data": "root branch splitting into two daughters, 100 cells each, 50 genes, noise sd 1"}
     K = alpha_decay_kernel(X, knn=5, alpha=10)
@@ -220,7 +214,7 @@ def run_demo(seed=7):
     Dp = potential_distance(P, t)
     Y0 = classical_mds(Dp)
     Y = smacof(Dp, Y0, 100)
-    Ypca = classical_mds(De)                                    # classical MDS on Euclidean distances = PCA
+    Ypca = classical_mds(De)
     emb = {}
     for name, Z in (("pca_2d", Ypca), ("phate_2d", Y)):
         Dz = np.sqrt(sq_dists(Z))

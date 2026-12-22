@@ -6,8 +6,6 @@ Zero expression and absence from a measurement panel carry different information
 
 ## Run the exercise
 
-[Setup and editions](../../README.md)
-
 ```sh
 python3 tools/experiments.py --lesson 19 --seed 7
 ```
