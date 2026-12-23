@@ -338,7 +338,7 @@
     "path": "methods-kit/representation/031-embedding-distortions",
     "run": "python3 methods-kit/representation/031-embedding-distortions/tool.py --seed 7",
     "test": "python3 -m unittest discover -s methods-kit/representation/031-embedding-distortions -p 'test_*.py'",
-    "sha256": "5c510bdf65b5c87e5bd2f7a33763f55c8ae39c9df16d5dd1ceb7e0534af8e3d1"
+    "sha256": "036bf99b4289b51a534104b4189829819804a046f38d40f017dfdba866b937ba"
   },
   {
     "id": "032",

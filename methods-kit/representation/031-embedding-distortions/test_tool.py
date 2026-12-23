@@ -54,7 +54,7 @@ class TestEmbeddingDistortions(unittest.TestCase):
     def test_tsne_area_tracks_cell_number(self):
         for seed in SEEDS:
             X, lab = tool.count_config(np.random.default_rng(seed), counts=(30, 120))
-            rd, rp, rt = (tool.rms_radius(Z, lab) for Z in (X, tool.pca(X), tool.tsne(X, 15, n_iter=300, seed=seed)))
+            rd, rp, rt = (tool.rms_radius(Z, lab) for Z in (X, tool.pca(X), tool.tsne(X, 15, seed=seed)))
             self.assertAlmostEqual(rd[1] / rd[0], 1.0, delta=0.15)
             self.assertAlmostEqual(rp[1] / rp[0], 1.0, delta=0.4)
             self.assertGreater(rt[1] / rt[0], 2.0)
