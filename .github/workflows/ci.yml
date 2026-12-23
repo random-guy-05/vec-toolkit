@@ -26,7 +26,7 @@ jobs:
              || git diff --name-only "$BASE" HEAD | grep -q '^\.github/'; then
             changed="$all"
           else
-            changed=$(git diff --name-only "$BASE" HEAD | awk -F/ 'NF>2{print $1"/"$2}' | sort -u)
+            changed=$(git diff --name-only "$BASE" HEAD | awk -F/ 'NF>=2{print $1"/"$2}' | sort -u)
           fi
           python=$(for d in $changed; do if [ -f "$d/pyproject.toml" ]; then echo "$d"; fi; done)
           echo "changed=$(printf '%s\n' $changed | jq -Rcs 'split("\n")|map(select(length>0))')" >> "$GITHUB_OUTPUT"
@@ -57,31 +57,16 @@ jobs:
 
   guide-assets:
     needs: detect
+    if: contains(join(fromJSON(needs.detect.outputs.changed), ','), 'guides/')
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - dir: guides/failure-gallery
-            cmd: python scripts/verify_assets.py
-          - dir: guides/metric-cards
-            cmd: python scripts/verify_assets.py
-          - dir: guides/p3-survival-guide
-            cmd: python scripts/verify_assets.py
-          - dir: guides/visual-cheatsheets
-            cmd: python scripts/verify_assets.py
-          - dir: guides/multilingual-starter
-            cmd: python scripts/check_sync.py
     steps:
       - uses: actions/checkout@v4
-        if: contains(fromJSON(needs.detect.outputs.changed), matrix.dir)
       - uses: actions/setup-python@v5
-        if: contains(fromJSON(needs.detect.outputs.changed), matrix.dir)
         with:
           python-version: "3.12"
-      - if: contains(fromJSON(needs.detect.outputs.changed), matrix.dir)
-        working-directory: ${{ matrix.dir }}
-        run: ${{ matrix.cmd }}
+      - run: python guides/verify_assets.py
+      - run: python scripts/check_sync.py
+        working-directory: guides/multilingual-starter
 
   reliability-lab:
     needs: detect
