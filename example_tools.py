@@ -64,8 +64,12 @@ def item_directories(root, areas, selected=()):
             yield directory
 
 
-def timeout(item):
-    return 300 if item.is_relative_to(REPO / "future-edition") else 60
+def run_python(item, *args):
+    timeout = 300 if item.is_relative_to(REPO / "future-edition") else 60
+    return subprocess.run(
+        [sys.executable, *args], cwd=REPO, env=EXAMPLE_ENV,
+        capture_output=True, text=True, timeout=timeout,
+    )
 
 
 def parse_output(text):
@@ -79,15 +83,7 @@ def parse_output(text):
 
 
 def run(item):
-    out = subprocess.run(
-        [sys.executable, str(item / "tool.py"), "--seed", "7"],
-        check=False,
-        capture_output=True,
-        text=True,
-        timeout=timeout(item),
-        cwd=REPO,
-        env=EXAMPLE_ENV,
-    )
+    out = run_python(item, str(item / "tool.py"), "--seed", "7")
     if out.returncode:
         raise RuntimeError(f"{item}: CLI failed\n{out.stderr[-2000:]}")
     return out.stdout.rstrip("\n")
@@ -108,24 +104,7 @@ def check(directory, references):
     output = parse_output(run(directory))
     if references is not None and output != references[directory.name]:
         raise ValueError("seed 7 output differs from seed7.json")
-    tests = subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "unittest",
-            "discover",
-            "-s",
-            str(directory),
-            "-p",
-            "test_*.py",
-        ],
-        check=False,
-        capture_output=True,
-        text=True,
-        timeout=timeout(directory),
-        cwd=REPO,
-        env=EXAMPLE_ENV,
-    )
+    tests = run_python(directory, "-m", "unittest", "discover", "-s", str(directory), "-p", "test_*.py")
     if tests.returncode or not re.search(r"^Ran [1-9]\d* tests? in ", tests.stderr, re.MULTILINE):
         raise RuntimeError(f"Tests failed or found no test cases\n{tests.stdout}{tests.stderr}")
 
