@@ -132,10 +132,6 @@ The [Task Metric Lab](docs/metric-lab/index.html) adds small browser-local calcu
 | Canonicalized Occupancy Dice Explorer | Spatial Occupancy Grid Comparator uses a shared supplied frame. | Demonstrate PCA canonicalization, proper sign flips, and the fixed occupancy grid used by the public shape metric. |
 | Neighborhood Fidelity Profile Comparator | Spatial Cell-Contact Explorer counts categorical label contacts. | Build each cell's 15-neighbor expression profile and compare the resulting profile distributions without assuming cell matching. |
 
-## Language access
-
-The 29 original analysis pages share a client-side language selector for English, Spanish, and Simplified Chinese. The workbench index translates cards for the 21 core analysis tools; the eight additional audit cards are labeled in English and link to pages with translated tool descriptions, labels, and input guidance. The eight paired prediction diagnostics, eight spatial graph diagnostics, and Task Metric Lab are currently English-only. Calculation summaries, validation messages, table columns, and data values remain in English so machine-readable identifiers stay stable. Language selection is kept in the URL only; pasted inputs are not stored or transmitted.
-
 ## Data and study design
 
 | Tool | Related resource | When to use it |

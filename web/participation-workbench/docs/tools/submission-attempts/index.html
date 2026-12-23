@@ -6,7 +6,7 @@
   <meta name="description" content="Track scored submission limits separately from free format checks in the Virtual Embryo Challenge.">
   <title>VEC Scored Submission Budget Tracker · VEC</title>
   <link rel="stylesheet" href="../../assets/style.css">
-  <link rel="stylesheet" href="../../assets/analysis-labs-l10n.css">
+  
   <style>
     .status-card{border:1px solid var(--line,#ddd);border-radius:.7rem;padding:1rem;margin:.8rem 0}
     .status-card strong{font-size:1.35rem}
@@ -17,7 +17,7 @@
 <main class="wrap">
   <header class="tool-head">
     <nav><a href="../../">← Participation Workbench</a> · <a href="https://virtualembryo.ai/challenge/rules">Official rules</a> · <a href="https://virtualembryo.ai/challenge/timeline">Official timeline</a></nav>
-    <div id="language-control"></div>
+    
     <p id="eyebrow" class="eyebrow">Submission planning · browser-local</p>
     <h1 id="title">VEC Scored Submission Budget Tracker</h1>
     <p id="description" class="lede">Keep a local count of scored attempts by phase and scope. Format checks are unlimited and do not spend scored attempts; rejected uploads also do not consume a scored attempt.</p>
@@ -54,21 +54,34 @@
   </section>
   <footer class="foot"><a href="https://virtualembryo.ai/challenge/rules">Official rules</a> · <a href="https://virtualembryo.ai/challenge/community">Community resources</a> · <a href="../../">Participation Workbench</a></footer>
 </main>
-<script src="locales.js"></script>
+
 <script>
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
   const STORAGE_KEY = "vec-submission-attempt-log-v1";
   const LIMITS = {P1: 20, P2: 8, P3: 2};
-  const locales = window.submissionAttemptLocales || {};
-  let language = "en";
+  const labels = {
+    language: "Interface language", pageTitle: "VEC Scored Submission Budget Tracker", title: "VEC Scored Submission Budget Tracker", eyebrow: "Submission planning · browser-local", back: "← Participation Workbench", rulesLink: "Official rules", timelineLink: "Official timeline", resourcesLink: "Community resources",
+    description: "Keep a local count of scored attempts by phase and scope. Format checks are unlimited and do not spend scored attempts; rejected uploads also do not consume a scored attempt.",
+    setupHeading: "Current tracking scope", setupHelp: "Choose the phase shown in the current official rules. P1 and P2 limits are per team, task, and UTC day; P3 limits are per team and board for the whole phase. Use a consistent team alias and board label.",
+    phaseLabel: "Challenge phase", taskLabel: "Task", teamLabel: "Local team alias (optional)", myTeam: "My team", boardLabel: "Board label (required for P3)", boardPlaceholder: "For example: T2 · heart interpolation", dateLabel: "Submission date (UTC)", typeLabel: "Entry type",
+    phaseP1: "P1 · Development", phaseP2: "P2 · Baselines released", phaseP3: "P3 · Final test", taskT1: "Task 1 · Temporal", taskT2: "Task 2 · Spatial-temporal", taskT3: "Task 3 · Perturbation",
+    typeScored: "Scored submission", typeFormat: "Format check", typeRejected: "Rejected submission", notesLabel: "Optional local note", notesPlaceholder: "For example: run label or local file name. Do not include credentials or private data.", logEntry: "Record entry locally",
+    historyHeading: "Local attempt log", historyHelp: "Entries stay in this browser's local storage. Export a backup before clearing browser data; import it later to restore or merge records. This tracker does not submit files, contact the Challenge, or monitor your account.", export: "Export local backup", importBackup: "Import local backup", clearLog: "Clear local log",
+    scopeHeading: "Scope and limits", scopeOne: "The caps here reflect Official Rules checked on 14 October 2026: P1 allows 20 scored submissions per team/task/UTC day; P2 allows 8; P3 allows 2 official submissions per board across the phase. The phase selector is manual. Recheck the official rules before relying on a cap because organizers may update them.",
+    scopeTwo: "Format checks are unlimited. A rejected submission does not use a scored attempt, but uploads have a separate daily limit that this tracker does not count. P3 submissions are scored and published when made and cannot be withdrawn. This is a private planning aid, not an official portal counter.",
+    privacy: "Records stay in this browser unless you export them. Use a short alias, and avoid credentials or sensitive notes.",
+    scoredUsed: "scored attempts used", remaining: "remaining", boardNeeded: "Enter the board label used in the portal to track the P3 limit correctly.", boardUnset: "board not set", budgetScopeDaily: "Per team and {task} on {date} UTC.", budgetScopeP3: "Per team and board: {board} · whole P3 phase.", phaseMismatch: "Selected phase {selected} does not match the published calendar for this UTC date ({expected}). Confirm the phase or date.", freeTypes: "Format checks are unlimited. Rejected submissions do not use a scored attempt; the separate upload limit is not tracked here.", overLimit: "The logged count exceeds this rule cap. Check the official rules and your portal history.",
+    colDate: "Date (UTC)", colPhase: "Phase", colTask: "Task", colBoard: "Board", colType: "Entry type", colTeam: "Team alias", colAction: "Action", noEntries: "No entries recorded yet.", remove: "Remove", notePrefix: "Note: ", historyLimit: "Showing {shown} of {total} entries. The backup includes all entries.", storageWarning: "Browser storage is unavailable; entries will be lost when this tab closes. Export a backup to keep them.",
+    dateError: "Enter a valid submission date that is not in the future.", saved: "Entry saved in this browser only.", confirmRemove: "Remove this local log entry? This does not affect any Challenge submission.", confirmClear: "Clear every local log entry? Export a backup first if you may need these records. This does not affect any Challenge submission.", importTooLarge: "Backup exceeds the 2 MB limit.", importInvalid: "That file is not a valid backup from this tracker.", nothingNew: "This backup contains no new entries.", confirmImport: "Merge {count} new local log entries? This does not change any Challenge submission.", imported: "Imported {count} entries into this browser."
+  };
   let entries = [];
   let storageAvailable = true;
 
-  const copy = () => locales[language] || locales.en;
+
   const t = (key, values = {}) => Object.entries(values).reduce(
-    (text, [name, value]) => text.replaceAll("{" + name + "}", String(value)), copy()[key] || key
+    (text, [name, value]) => text.replaceAll("{" + name + "}", String(value)), labels[key] || key
   );
   const escHtml = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   const todayUTC = () => new Date().toISOString().slice(0, 10);
@@ -100,8 +113,8 @@
   }
 
   function updateLanguage() {
-    const c = copy();
-    document.documentElement.lang = language === "zh-CN" ? "zh-Hans" : language;
+    const c = labels;
+
     document.title = c.pageTitle + " · VEC";
     $("eyebrow").textContent = c.eyebrow;
     $("title").textContent = c.title;
@@ -146,42 +159,11 @@
     $("entry-type").querySelector('option[value="scored"]').textContent = c.typeScored;
     $("entry-type").querySelector('option[value="format"]').textContent = c.typeFormat;
     $("entry-type").querySelector('option[value="rejected"]').textContent = c.typeRejected;
-    const langSelect = $("interface-language");
-    if (langSelect) langSelect.value = language;
-    const langLabel = document.querySelector('label[for="interface-language"]');
-    if (langLabel) langLabel.textContent = c.language;
     renderBudget();
     renderHistory();
   }
 
-  function initLanguage() {
-    const wrap = document.createElement("div");
-    wrap.className = "language-control";
-    const label = document.createElement("label");
-    label.htmlFor = "interface-language";
-    const select = document.createElement("select");
-    select.id = "interface-language";
-    select.setAttribute("aria-label", "Interface language / Idioma de la interfaz / 界面语言");
-    [["en", "English"], ["es", "Español"], ["zh-CN", "简体中文"]].forEach(([value, text]) => {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = text;
-      select.append(option);
-    });
-    wrap.append(label, select);
-    $("language-control").append(wrap);
-    const requested = new URLSearchParams(location.search).get("lang");
-    language = locales[requested] ? requested : "en";
-    select.addEventListener("change", () => {
-      language = locales[select.value] ? select.value : "en";
-      const url = new URL(location.href);
-      if (language === "en") url.searchParams.delete("lang");
-      else url.searchParams.set("lang", language);
-      history.replaceState(null, "", url);
-      updateLanguage();
-    });
-    updateLanguage();
-  }
+
 
   function currentScope() {
     const phase = $("phase").value;
@@ -201,7 +183,7 @@
   }
 
   function renderBudget() {
-    const c = copy();
+    const c = labels;
     $("budget").removeAttribute("role");
     const scope = currentScope();
     const matching = matchingEntries(scope);
@@ -226,12 +208,12 @@
   }
 
   function statusLabel(type) {
-    return ({scored: copy().typeScored, format: copy().typeFormat, rejected: copy().typeRejected})[type] || type;
+    return ({scored: labels.typeScored, format: labels.typeFormat, rejected: labels.typeRejected})[type] || type;
   }
 
   function renderHistory() {
     const out = $("history");
-    const c = copy();
+    const c = labels;
     if (!entries.length) {
       out.textContent = c.noEntries;
       if (!storageAvailable) {
@@ -297,7 +279,7 @@
 
   function recordEntry(event) {
     event.preventDefault();
-    const c = copy();
+    const c = labels;
     const scope = currentScope();
     const type = $("entry-type").value;
     const boardText = $("board").value.trim();
@@ -371,7 +353,7 @@
   $("backup-file").addEventListener("change", () => {
     const file = $("backup-file").files && $("backup-file").files[0];
     if (!file) return;
-    const c = copy();
+    const c = labels;
     if (file.size > 2_000_000) {
       showHistoryMessage(c.importTooLarge, "alert");
       $("backup-file").value = "";
@@ -436,7 +418,7 @@
   loadEntries();
   $("date").value = todayUTC();
   $("phase").value = inferredPhase();
-  initLanguage();
+  updateLanguage();
 })();
 </script>
 </body>

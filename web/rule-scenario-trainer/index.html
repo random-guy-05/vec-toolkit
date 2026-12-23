@@ -63,7 +63,6 @@
     .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 22px; border-bottom: 1px solid var(--line); }
     .topic { display: grid; gap: 5px; min-width: min(100%, 300px); }
     .topic > label { font-size: .82rem; font-weight: 700; }
-    .language-help { color: var(--muted); font-size: .76rem; }
     select { max-width: 100%; padding: 10px 36px 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); font: inherit; }
     .progress { min-width: 130px; color: var(--muted); font-size: .92rem; text-align: right; }
     .progress strong { color: var(--ink); }
@@ -111,37 +110,28 @@
 <body>
   <main class="shell">
     <header>
-      <div class="eyebrow" data-i18n="eyebrow">Virtual Embryo Challenge · Practice</div>
-      <h1 id="page-title" data-i18n="title">Rule Scenario Trainer</h1>
-      <p data-i18n="lede">Try concrete cases about data eligibility, Agent Team runs, final-phase submissions, and the Generality Award. Each answer points back to the official rule.</p>
+      <div class="eyebrow">Virtual Embryo Challenge · Practice</div>
+      <h1 id="page-title">Rule Scenario Trainer</h1>
+      <p>Try concrete cases about data eligibility, Agent Team runs, final-phase submissions, and the Generality Award. Each answer points back to the official rule.</p>
     </header>
 
     <aside class="notice" aria-label="Important note">
-      <strong data-i18n="noticeTitle">Learning aid, not an organiser ruling.</strong>
-      <span data-i18n="noticeBody">Rules can change. This set was checked against the official pages on 14 October 2026; open the cited source before acting on an edge case. Your answers stay in this browser and are not sent anywhere.</span>
+      <strong>Learning aid, not an organiser ruling.</strong>
+      <span>Rules can change. This set was checked against the official pages on 14 October 2026; open the cited source before acting on an edge case. Your answers stay in this browser and are not sent anywhere.</span>
     </aside>
 
     <section class="card" aria-labelledby="quiz-title">
       <div class="toolbar">
         <div class="topic">
-          <label for="topic-filter" data-i18n="topic">Practice topic</label>
+          <label for="topic-filter">Practice topic</label>
           <select id="topic-filter">
-            <option value="all" data-i18n="allTopics">All topics · 33 scenarios</option>
-            <option value="external" data-i18n="externalTopic">Data eligibility · 12</option>
-            <option value="agent" data-i18n="agentTopic">Agent Team · 8</option>
-            <option value="phase" data-i18n="phaseTopic">Phases and submissions · 6</option>
-            <option value="scores" data-i18n="scoresTopic">Score use and evaluation · 3</option>
-            <option value="generality" data-i18n="generalityTopic">Generality Award · 4</option>
+            <option value="all">All topics · 33 scenarios</option>
+            <option value="external">Data eligibility · 12</option>
+            <option value="agent">Agent Team · 8</option>
+            <option value="phase">Phases and submissions · 6</option>
+            <option value="scores">Score use and evaluation · 3</option>
+            <option value="generality">Generality Award · 4</option>
           </select>
-        </div>
-        <div class="topic language-picker">
-          <label for="language" data-i18n="language">Language</label>
-          <select id="language" aria-describedby="language-help">
-            <option value="en">English</option>
-            <option value="es">Español</option>
-            <option value="zh-CN">简体中文</option>
-          </select>
-          <span class="language-help" id="language-help" data-i18n="languageHelp">Changing language restarts this practice round.</span>
         </div>
         <div class="progress" id="progress" aria-live="polite"></div>
       </div>
@@ -152,33 +142,32 @@
         <h2 id="quiz-title"></h2>
         <p class="prompt" id="prompt"></p>
         <fieldset id="choices">
-          <legend data-i18n="chooseAnswer">Choose the best answer</legend>
+          <legend>Choose the best answer</legend>
         </fieldset>
         <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
         <div class="controls">
-          <button id="restart" type="button" data-i18n="restart">Restart topic</button>
-          <button id="action" class="primary" type="button" disabled data-i18n="check">Check answer</button>
+          <button id="restart" type="button">Restart topic</button>
+          <button id="action" class="primary" type="button" disabled>Check answer</button>
         </div>
       </div>
 
       <div class="summary" id="summary" aria-live="polite">
-        <div class="eyebrow" data-i18n="complete">Practice complete</div>
+        <div class="eyebrow">Practice complete</div>
         <div class="score" id="final-score"></div>
         <p id="summary-copy"></p>
-        <button id="again" class="primary" type="button" data-i18n="again">Practice again</button>
+        <button id="again" class="primary" type="button">Practice again</button>
       </div>
 
       <div class="source-list">
-        <strong data-i18n="sourceHeading">Official sources</strong>
-        <span><a href="https://virtualembryo.ai/challenge/rules" target="_blank" rel="noopener noreferrer" data-i18n="rulesSource">Challenge Rules</a> <span data-i18n="rulesDetails">· §§9–14</span></span>
-        <span><a href="https://virtualembryo.ai/challenge/data" target="_blank" rel="noopener noreferrer" data-i18n="dataSource">Challenge Data</a> <span data-i18n="dataDetails">· released stages and Task 3 replicates</span></span>
-        <span><a href="https://virtualembryo.ai/challenge/tasks" target="_blank" rel="noopener noreferrer" data-i18n="tasksSource">Challenge Tasks</a> <span data-i18n="tasksDetails">· task and split overview</span></span>
+        <strong>Official sources</strong>
+        <span><a href="https://virtualembryo.ai/challenge/rules" target="_blank" rel="noopener noreferrer">Challenge Rules</a> <span>· §§9–14</span></span>
+        <span><a href="https://virtualembryo.ai/challenge/data" target="_blank" rel="noopener noreferrer">Challenge Data</a> <span>· released stages and Task 3 replicates</span></span>
+        <span><a href="https://virtualembryo.ai/challenge/tasks" target="_blank" rel="noopener noreferrer">Challenge Tasks</a> <span>· task and split overview</span></span>
       </div>
     </section>
-    <footer data-i18n="footer">Offline-first · no account · no analytics · no dependency · MIT licensed</footer>
+    <footer>Offline-first · no account · no analytics · no dependency · MIT licensed</footer>
   </main>
 
-  <script src="./translations.js?version=2026-10-14-2"></script>
   <script>
     "use strict";
     const RULES = "https://virtualembryo.ai/challenge/rules";
@@ -462,7 +451,6 @@
     const choices = document.getElementById("choices");
     const feedback = document.getElementById("feedback");
     const action = document.getElementById("action");
-    const language = document.getElementById("language");
     const englishUI = {
       documentTitle: "VEC Rule Scenario Trainer",
       description: "An offline scenario quiz for Virtual Embryo Challenge rules about external data, Agent Team runs, P3 submissions and the Generality Award.",
@@ -472,8 +460,6 @@
       noticeLabel: "Important note",
       noticeTitle: "Learning aid, not an organiser ruling.",
       noticeBody: "Rules can change. This set was checked against the official pages on 14 October 2026; open the cited source before acting on an edge case. Your answers stay in this browser and are not sent anywhere. The Spanish and Simplified Chinese editions are community first editions and have not had independent native-speaker review; the linked official pages remain authoritative.",
-      language: "Language",
-      languageHelp: "Changing language restarts this practice round.",
       topic: "Practice topic",
       allTopics: "All topics · 33 scenarios",
       externalTopic: "Data eligibility · 12",
@@ -506,41 +492,18 @@
       review: "Review the explanations and sources for the scenarios you missed. This practice score is not an official eligibility decision.",
       topicLabel: { external: "Data eligibility", agent: "Agent Team", phase: "Phases and submissions", scores: "Score use and evaluation", generality: "Generality Award" }
     };
-    const requestedLocale = new URLSearchParams(window.location.search).get("lang");
-    let locale = ["en", "es", "zh-CN"].includes(requestedLocale) ? requestedLocale : "en";
-    language.value = locale;
     let deck = [];
     let cursor = 0;
     let score = 0;
     let checked = false;
 
-    function ui() {
-      return locale === "en" ? englishUI : (window.VEC_RULE_TRAINER_TRANSLATIONS?.[locale]?.ui || englishUI);
-    }
 
     function tr(key, values = {}) {
-      let message = ui()[key] ?? englishUI[key] ?? key;
+      let message = englishUI[key] ?? key;
       for (const [name, value] of Object.entries(values)) {
         message = message.replaceAll(`{${name}}`, String(value));
       }
       return message;
-    }
-
-    function translatedScenario(item) {
-      if (locale === "en") return item;
-      const translation = window.VEC_RULE_TRAINER_TRANSLATIONS?.[locale]?.scenarios?.[scenarios.indexOf(item)];
-      return translation ? { ...item, ...translation } : item;
-    }
-
-    function applyLocale() {
-      document.documentElement.lang = locale;
-      document.title = tr("documentTitle");
-      document.querySelector('meta[name="description"]').content = tr("description");
-      document.querySelectorAll("[data-i18n]").forEach(element => {
-        element.textContent = tr(element.dataset.i18n);
-      });
-      document.querySelector(".notice").setAttribute("aria-label", tr("noticeLabel"));
-      document.querySelector("#choices legend").textContent = tr("chooseAnswer");
     }
 
     function shuffle(items) {
@@ -565,8 +528,8 @@
 
     function render() {
       const item = deck[cursor];
-      const content = translatedScenario(item);
-      category.textContent = (ui().topicLabel || englishUI.topicLabel)[item.topic] || item.label;
+      const content = item;
+      category.textContent = englishUI.topicLabel[item.topic] || item.label;
       title.textContent = `${tr("scenario")} ${cursor + 1}`;
       prompt.textContent = content.title + " " + content.prompt;
       progress.innerHTML = tr("progress", { current: `<strong>${cursor + 1}</strong>`, total: deck.length, percent: Math.round((cursor / deck.length) * 100) });
@@ -597,7 +560,7 @@
 
     function showAnswer() {
       const item = deck[cursor];
-      const content = translatedScenario(item);
+      const content = item;
       const selected = choices.querySelector("input[name='answer']:checked");
       if (!checked && !selected) return;
       if (!checked) {
@@ -647,12 +610,6 @@
     document.getElementById("restart").addEventListener("click", start);
     document.getElementById("again").addEventListener("click", start);
     filter.addEventListener("change", start);
-    language.addEventListener("change", () => {
-      locale = language.value;
-      applyLocale();
-      start();
-    });
-    applyLocale();
     start();
   </script>
 </body>

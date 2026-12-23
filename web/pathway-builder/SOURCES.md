@@ -18,8 +18,8 @@ The task note in the app follows the data and evaluation pages: T1 predicts sing
 
 These links provide optional next steps. Their descriptions are not re-created here, and this index does not imply that the organizers reviewed or endorsed them.
 
-- [VEC workshop series](https://github.com/random-guy-05/vec-toolkit/tree/main/guides/workshop-series): first-workflow, Task 1, Task 2, and Task 3 editions in 14 languages.
-- [VEC Rule Scenario Trainer](../rule-scenario-trainer/index.html): 33 rule scenarios in English, Spanish, and Simplified Chinese. The translations are community first editions; the linked official pages remain authoritative.
+- [VEC workshop series](https://github.com/random-guy-05/vec-toolkit/tree/main/guides/workshop-series): Task 1, Task 2, and Task 3 editions.
+- [VEC Rule Scenario Trainer](../rule-scenario-trainer/index.html): 33 rule scenarios.
 - [VEC MetricLens](https://github.com/random-guy-05/vec-toolkit/tree/main/tools/metriclens)
 - [VEC SpatialQC](https://github.com/random-guy-05/vec-toolkit/tree/main/tools/spatialqc)
 - [VEC Perturbation Specificity Lab](https://github.com/ShaoliZhao/-VE-Perturbation-Specificity)

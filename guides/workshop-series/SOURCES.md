@@ -1,7 +1,5 @@
 # Source notes
 
-English is the source edition. The translations are machine-assisted and have not had a verified native-speaker review.
-
 Official, live pages are the authority for challenge requirements. Checked 14 October 2026; re-check before use.
 
 - [Challenge tasks](https://virtualembryo.ai/challenge/tasks): T2's embryo setting tests interpolation; T2's heart setting tests interpolation and extrapolation; expression, cell-state, shape/scale, and local spatial organization each contribute one quarter of the T2 score. T3 validation is Gata4 at E8.75; β-catenin at E8.75 is hidden test; Mab21l2 knockout at E9.5 is released training data. T3 scores perturbation response, not the matched wild-type background.

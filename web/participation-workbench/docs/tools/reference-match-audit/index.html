@@ -6,7 +6,7 @@
   <meta name="description" content="Audit exact sample-level matching-key coverage between a target group and its reference group.">
   <title>Reference Match-Set Auditor · VEC</title>
   <link rel="stylesheet" href="../../assets/style.css">
-  <link rel="stylesheet" href="../../assets/analysis-labs-l10n.css">
+  
   <style>
     .match-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.45rem;margin:.5rem 0 1rem}
     .match-fields label{display:flex;gap:.45rem;align-items:flex-start}
@@ -16,7 +16,7 @@
 <main class="wrap">
   <header class="tool-head">
     <nav><a href="../../">← Participation Workbench</a> · <a href="https://virtualembryo.ai/challenge/data">Official data page</a> · <a href="https://virtualembryo.ai/challenge/tasks">Task definitions</a></nav>
-    <div id="language-control"></div>
+    
     <p id="eyebrow" class="eyebrow">Reference design · browser-local</p>
     <h1 id="title">Reference Match-Set Auditor</h1>
     <p id="description" class="lede">Check whether target and reference samples share exact user-selected metadata keys before building contrasts. The audit reports coverage; it does not decide that a reference is scientifically appropriate.</p>
@@ -46,7 +46,7 @@
   </section>
   <footer class="foot"><a href="../../tools/reference-coverage/">Matched Reference Coverage Auditor</a> · <a href="../../tools/contrast-reporter/">Replicate-Aware Contrast Reporter</a> · <a href="https://virtualembryo.ai/challenge/rules">Current rules</a></footer>
 </main>
-<script src="locales.js"></script>
+
 <script>
 (() => {
   "use strict";
@@ -54,25 +54,46 @@
   const $ = id => document.getElementById(id);
   const MAX_CHARS = 5_000_000;
   const MAX_ROWS = 100_000;
-  const locales = window.referenceMatchAuditLocales || {};
-  let language = "en";
+  const labels = {
+    language: "Interface language", pageTitle: "Reference Match-Set Auditor", back: "← Participation Workbench", data: "Official data page", tasks: "Task definitions",
+    eyebrow: "Reference design · browser-local", description: "Check whether target and reference samples share exact user-selected metadata keys before building contrasts. The audit reports coverage; it does not decide that a reference is scientifically appropriate.",
+    inputHeading: "Paste one row per independent sample", inputHelp: "Use one row per independent sample. Read the headers, choose sample and group columns, then select only scientifically justified matching fields.",
+    csvLabel: "Sample metadata CSV", placeholder: "sample_id,stage,genotype,batch,condition\nctrl_1,E8.5,WT,A,control\npert_1,E8.5,WT,A,perturbed\nctrl_2,E9.0,WT,B,control",
+    read: "Read column headers", example: "Load synthetic example", clear: "Clear", sampleColumn: "Sample ID", groupColumn: "Comparison group", chooseColumn: "Choose a column",
+    referenceLabel: "Reference group value", targetLabel: "Target group value", matchAria: "Matching key columns",
+    matchHelp: "Choose the columns that define a comparable set (for example, stage, genotype, or batch). Sample ID and group columns cannot be matching keys.",
+    audit: "Audit reference coverage", download: "Download match-set summary", initial: "Paste the manifest and read column headers.", ready: "Choose a sample ID, comparison group, matching fields, and two group values.",
+    scopeHeading: "Interpret the match sets", scopeOne: "Exact key agreement reveals which target samples have at least one reference sample under the selected columns. Multiple samples sharing a key are reported as a set; this tool never pairs them arbitrarily. Unmatched samples and incomplete keys need review before analysis.",
+    scopeTwo: "Exact metadata agreement does not establish biological matching, exchangeability, independent replication, or correct control selection. Include only scientifically justified matching fields, and check current task rules.",
+    privacy: "Limits: 5 MB of text and 100,000 sample rows.", footerCoverage: "Matched Reference Coverage Auditor", footerContrast: "Replicate-Aware Contrast Reporter", rules: "Current rules",
+    inputTooLarge: "Input exceeds the 5 MB text limit.", pasteHeader: "Paste a header row first.", emptyCsv: "The CSV is empty.", quoteStart: "A quote may only start an empty CSV field.", quoteEnd: "The CSV has an unclosed quoted field.", quoteAfter: "A quoted field must be followed by a comma or new line.",
+    badHeaders: "Column names must be nonempty and unique, including case differences.", chooseSetup: "Choose a sample ID, comparison group, matching fields, and two group values.", addRows: "Add at least one sample row.", headerChanged: "The header changed. Read the column headers again.",
+    distinctFields: "Choose distinct sample and group columns, plus at least one distinct matching field.", groupValues: "Enter two distinct, nonempty reference and target values.",
+    rowFields: "Sample record {row} has {actual} fields; expected {expected}.", blankIdentity: "Sample record {row} has a blank sample ID or comparison group.", duplicateId: "Sample ID “{id}” appears more than once; provide one row per sample.", tooManyRows: "Input exceeds the 100,000 sample-row limit.", noRows: "No sample rows were found.", noMatchingGroups: "No samples match either configured group value.",
+    complete: "complete keys", both: "keys with both groups", targetOnly: "target-only", referenceOnly: "reference-only", multiple: "keys with multiple samples in at least one group",
+    incomplete: "{n} target/reference samples had an incomplete key and were not matched.", otherGroups: "{n} samples in other groups were ignored.", showSome: "Showing 200 of {n} matching keys; the download includes every key.",
+    statusReferenceOnly: "reference only", statusTargetOnly: "target only", statusOneToOne: "one-to-one key", statusMultiple: "shared key; multiple samples",
+    tableKey: "values", tableTarget: "Target samples", tableReference: "Reference samples", tableStatus: "Coverage",
+    caveat: "A shared key is not proof that the samples are biologically paired or exchangeable. No arbitrary sample pairing is performed.",
+    noUpload: "The interface, instructions, and results are translated. Your pasted data stays in this browser tab and is not uploaded or stored. The downloaded CSV keeps its headers and status labels in English for interoperability.", clearResult: "Inputs cleared. This page does not store your data."
+  };
   let headers = [];
   let reportRows = null;
   let selectedKeys = new Set();
   let hasAttempted = false;
 
-  const copy = () => locales[language] || locales.en;
+
   const t = (key, values = {}) => Object.entries(values).reduce(
     (text, [name, value]) => text.replaceAll("{" + name + "}", String(value)),
-    copy()[key] || key
+    labels[key] || key
   );
   const esc = value => String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[char]));
 
   function updateLanguage() {
-    const c = copy();
-    document.documentElement.lang = language === "zh-CN" ? "zh-Hans" : language;
+    const c = labels;
+
     document.title = c.pageTitle + " · VEC";
     $("title").textContent = c.pageTitle;
     $("eyebrow").textContent = c.eyebrow;
@@ -105,10 +126,6 @@
     if (footerLinks[1]) footerLinks[1].textContent = c.footerContrast;
     if (footerLinks[2]) footerLinks[2].textContent = c.rules;
 
-    const languageSelect = $("interface-language");
-    if (languageSelect) languageSelect.value = language;
-    const languageLabel = document.querySelector('label[for="interface-language"]');
-    if (languageLabel) languageLabel.textContent = c.language;
 
     for (const [id, key] of [["sample-col", "sampleColumn"], ["group-col", "groupColumn"]]) {
       const label = document.querySelector('label[for="' + id + '"]');
@@ -121,36 +138,7 @@
     else $("result").textContent = headers.length ? c.ready : c.initial;
   }
 
-  function initLanguage() {
-    const host = $("language-control");
-    const wrap = document.createElement("div");
-    wrap.className = "language-control";
-    const label = document.createElement("label");
-    label.htmlFor = "interface-language";
-    const select = document.createElement("select");
-    select.id = "interface-language";
-    select.setAttribute("aria-label", "Interface language / Idioma de la interfaz / 界面语言");
-    [["en", "English"], ["es", "Español"], ["zh-CN", "简体中文"]].forEach(([value, name]) => {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = name;
-      select.append(option);
-    });
-    wrap.append(label, select);
-    host.append(wrap);
 
-    const requested = new URLSearchParams(location.search).get("lang");
-    language = locales[requested] ? requested : "en";
-    select.addEventListener("change", () => {
-      language = locales[select.value] ? select.value : "en";
-      const url = new URL(location.href);
-      if (language === "en") url.searchParams.delete("lang");
-      else url.searchParams.set("lang", language);
-      history.replaceState(null, "", url);
-      updateLanguage();
-    });
-    updateLanguage();
-  }
 
   function parseCsv(text, firstOnly = false) {
     const rows = [];
@@ -435,7 +423,7 @@
     $("result").textContent = t("initial");
   });
 
-  initLanguage();
+  updateLanguage();
 })();
 </script>
 </body>

@@ -23,12 +23,7 @@
     <p class="lede" data-i18n="description">Compare a balanced-cluster approximation with an unequal-size design effect using one observation count per independent sample and an assumed within-sample correlation.</p>
   </header>
   <section class="panel">
-    <div class="language-row">
-      <label for="language" data-i18n="languageLabel">Interface language</label>
-      <select id="language" aria-label="Interface language">
-        <option value="en">English</option><option value="es">Español</option><option value="zh-CN">简体中文</option>
-      </select>
-    </div>
+    
     <label for="counts" data-i18n="countsLabel">Independent sample counts</label>
     <textarea id="counts" rows="8" spellcheck="false">sample_id,observations
 embryo-01,180
@@ -57,8 +52,7 @@ embryo-06,1000</textarea>
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
-  const copy = {
-    en: {
+  const copy = {en: {
       back:"← Workbench",community:"Community resources",official:"Official data page",eyebrow:"Replicate structure · browser-local",
       title:"Unequal Cluster Design Effect Explorer",description:"Compare a balanced-cluster approximation with an unequal-size design effect using one observation count per independent sample and an assumed within-sample correlation.",
       languageLabel:"Interface language",countsLabel:"Independent sample counts",
@@ -75,55 +69,15 @@ embryo-06,1000</textarea>
       avg:"Mean cluster size",cv:"Cluster-size CV",balanced:"Balanced-cluster design effect",unequal:"Unequal-size design effect",
       effectiveBalanced:"Effective observations, balanced approximation",effectiveUnequal:"Effective observations, unequal-size approximation",
       difference:"Change in effective observations",note:"These effective counts summarize correlation-adjusted information under the stated approximation. They are not counts of biological replicates and do not validate a study design."
-    },
-    es: {
-      back:"← Herramientas",community:"Recursos comunitarios",official:"Datos oficiales",eyebrow:"Estructura de réplicas · local en el navegador",
-      title:"Explorador del efecto de diseño con grupos desiguales",description:"Compara una aproximación con grupos equilibrados con un efecto de diseño para tamaños desiguales, usando el conteo por muestra independiente y una correlación intramuestra supuesta.",
-      languageLabel:"Idioma de la interfaz",countsLabel:"Conteos por muestra independiente",
-      countsHint:"Pega una fila por muestra independiente, como sample_id,count, o un entero positivo por línea. Usa muestras biológicas, no células individuales, como grupos. Los conteos pueden representar células, puntos o mediciones repetidas.",
-      iccLabel:"ICC intramuestra supuesto",calculate:"Comparar efectos de diseño",example:"Cargar ejemplo",
-      ready:"Revisa el ejemplo, elige un ICC supuesto y compara.",formulaTitle:"Aproximación utilizada",
-      formulaText:"La comparación equilibrada fija el CV en cero y mantiene el tamaño medio observado del grupo. Cada conteo efectivo es el total de observaciones dividido por su efecto de diseño. El CV se calcula entre los conteos de muestra usando la desviación estándar poblacional.",
-      limits:"Es una aproximación educativa, no un modelo ajustado, análisis de potencia, intervalo de confianza ni sustituto de la replicación biológica. El ICC es un escenario de entrada, no se estima con estos conteos. El conteo efectivo no cambia cuántas muestras independientes tienes. Si el tamaño del grupo se relaciona con el resultado, o importan las estructuras reales de correlación, covariables, varianzas desiguales o pocos grupos, esta aproximación puede no ser válida y se necesita un análisis específico.",
-      privacy:"Los valores permanecen en esta pestaña. No se suben, guardan ni obtienen datos.",
-      related:"Comparar con la simulación de pseudorreplicación con grupos iguales",checkResources:"Consultar recursos comunitarios existentes",
-      invalidCounts:"Introduce al menos dos conteos positivos enteros. Si incluyes IDs, deben ser únicos y cada fila debe tener un conteo válido.",
-      invalidICC:"El ICC debe ser un número entre 0 y 1.",tooLarge:"El conteo total supera la aritmética entera exacta de este navegador.",
-      summary:"{clusters} muestras independientes · {total} observaciones · ICC supuesto {icc}.",
-      avg:"Tamaño medio del grupo",cv:"CV del tamaño de grupo",balanced:"Efecto de diseño con grupos iguales",unequal:"Efecto de diseño con tamaños desiguales",
-      effectiveBalanced:"Observaciones efectivas, aproximación equilibrada",effectiveUnequal:"Observaciones efectivas, tamaños desiguales",
-      difference:"Cambio en observaciones efectivas",note:"Estos conteos efectivos resumen la información ajustada por correlación bajo la aproximación indicada. No son conteos de réplicas biológicas ni validan el diseño."
-    },
-    "zh-CN": {
-      back:"← 工具箱",community:"社区资源",official:"官方数据页",eyebrow:"重复样本结构 · 浏览器本地处理",
-      title:"不等簇设计效应探索器",description:"根据每个独立样本的观测数量和假设的样本内相关性，对比平衡簇近似与不等簇大小的设计效应。",
-      languageLabel:"界面语言",countsLabel:"独立样本的观测数量",
-      countsHint:"每个独立样本粘贴一行，格式为 sample_id,count；也可每行粘贴一个正整数。簇应是生物样本，而不是单个细胞。计数可代表细胞、空间点或重复测量。",
-      iccLabel:"假设的样本内 ICC",calculate:"比较设计效应",example:"载入示例",
-      ready:"查看示例，选择假设的 ICC，然后比较。",
-      formulaTitle:"使用的近似公式",
-      formulaText:"平衡簇比较将 CV 设为零，同时保留观测到的平均簇大小。有效观测数为总观测数除以设计效应。CV 使用所提供样本计数的总体标准差计算。",
-      limits:"这是教学近似，不是拟合模型、功效分析、置信区间，也不能替代生物学重复。ICC 是输入情景，并非由这些计数估计。有效观测数不会改变独立样本的数量。若簇大小与结果相关，或真实相关结构、协变量、方差不齐及簇数量较少很重要，本近似可能不适用，需要更具体的分析。",
-      privacy:"输入仅保留在此浏览器标签页中，不会上传、存储或获取。",
-      related:"与等大小簇伪重复模拟对比",checkResources:"查看已有社区资源",
-      invalidCounts:"请输入至少两个正整数样本计数。若提供 ID，ID 必须唯一，且每行都要有有效计数。",
-      invalidICC:"ICC 必须是 0 到 1 之间的数值。",tooLarge:"总计数超出此浏览器可精确表示的整数范围。",
-      summary:"{clusters} 个独立样本 · {total} 个观测 · 假设 ICC 为 {icc}。",
-      avg:"平均簇大小",cv:"簇大小 CV",balanced:"平衡簇设计效应",unequal:"不等簇设计效应",
-      effectiveBalanced:"有效观测数，平衡簇近似",effectiveUnequal:"有效观测数，不等簇近似",
-      difference:"有效观测数变化",note:"这些有效计数是在所述近似下对相关性调整后信息量的总结。它们不是生物学重复数量，也不能验证研究设计。"
-    }
-  };
-  const language = $("language");
+    }};
   let lastSummary = null;
-  function t(key) { const selected = copy[language.value] || copy.en; return selected[key] === undefined ? copy.en[key] : selected[key]; }
+  function t(key) { const selected = copy.en; return selected[key] === undefined ? copy.en[key] : selected[key]; }
   function msg(key, values) { let result = t(key); for (const [name, value] of Object.entries(values || {})) result = result.split("{" + name + "}").join(String(value)); return result; }
   function format(value, digits) { return Number(value).toLocaleString(undefined, { maximumFractionDigits: digits === undefined ? 3 : digits }); }
   function applyLanguage() {
-    const lang = language.value;
+    const lang = "en";
     document.documentElement.lang = lang === "zh-CN" ? "zh-Hans" : lang;
     document.querySelectorAll("[data-i18n]").forEach((node) => { node.textContent = t(node.dataset.i18n); });
-    language.setAttribute("aria-label", t("languageLabel"));
     const url = new URL(location.href);
     if (lang === "en") url.searchParams.delete("lang"); else url.searchParams.set("lang", lang);
     try { history.replaceState(null, "", url); } catch (_) {}
@@ -199,9 +153,6 @@ embryo-06,1000</textarea>
     $("icc").value = "0.1";
     calculate();
   });
-  language.value = new URLSearchParams(location.search).get("lang") || "en";
-  if (!["en", "es", "zh-CN"].includes(language.value)) language.value = "en";
-  language.addEventListener("change", applyLanguage);
   applyLanguage();
 })();
 </script>

@@ -2,7 +2,7 @@
 
 Last verified: **2026-10-01**
 
-The official Challenge website is authoritative. Translations in this repository should be updated when these sources change.
+The official Challenge website is authoritative.
 
 ## Core official sources
 
@@ -26,7 +26,7 @@ The official Challenge website is authoritative. Translations in this repository
 
 Source: Challenge Data page, read 2026-09-30.
 
-## Submission facts used throughout the translations
+## Submission facts used in the guide
 
 - Format: AnnData `.h5ad`.
 - `.X` must be a 2D cells × genes matrix, finite and non-negative.

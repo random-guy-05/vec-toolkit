@@ -3,9 +3,7 @@
   const byId = (id) => document.getElementById(id);
   const commonNote =
     "This is an exploratory analysis aid, not an official VEC score or biological conclusion. Use public or synthetic data, retain biological replicates, and check assumptions before interpreting results.";
-  const locales = window.VEC_ANALYSIS_LOCALES || {};
   const englishUI = {
-    language: "Interface language",
     back: "← Participation Workbench",
     community: "Community resources",
     official: "Official data page",
@@ -18,8 +16,6 @@
       "Inputs are processed in this browser tab. The page does not upload, store, or fetch pasted data. Summarize large AnnData files locally before using these small-table tools.",
     initial:
       "Choose “Load synthetic example” to see the expected input shape, then replace it with a small public or synthetic data extract.",
-    outputLanguage:
-      "Interface labels and instructions are translated. Result summaries, validation messages, table column names, and category values remain in English to preserve technical identifiers and interoperability. Pasted data is processed only in your browser.",
     clearResult: "Inputs cleared. Your data is not saved by this page.",
     unknown: "Unknown analysis page.",
     note: "Note:",
@@ -28,10 +24,6 @@
     communityFooter: "Check existing community resources",
     sourceFooter: "Source code and issue tracker",
   };
-  let currentLanguage = "en",
-    currentUI = englishUI,
-    currentLabLocale = null,
-    hasAnalysisResult = false;
   const labs = {
     pseudobulk: {
       title: "Pseudobulk Aggregator",
@@ -1208,7 +1200,7 @@
             "Centered " +
             pts.length +
             " points and rotated them onto descending principal axes. Variance fractions: " +
-            eig.values[order].map((x) => pct(x / variance)).join(", ") +
+            (variance > 0 ? order.map((i) => pct(eig.values[i] / variance)).join(", ") : "undefined for identical points") +
             ".",
           tables: [{ title: "Aligned coordinates", columns: ["id", "x_pca", "y_pca", "z_pca"], rows: out }],
           warnings: [
@@ -2581,9 +2573,10 @@
         "Create a compact, privacy-conscious incident report for an apparent Challenge sign-in, upload, scoring, or service outage. Keep observed facts separate from inference so other participants can reproduce the issue.",
       inputs: [
         { id: "action", label: "Affected action or page", type: "text", value: "Sign-in or submission" },
-        { id: "time", label: "When it happened (include timezone)", type: "text", value: "" },
+        { id: "time", label: "When it happened (include timezone)", type: "text", value: "", example: "2026-01-01 12:00 UTC (example)" },
         {
           id: "symptom",
+          example: "Example: the status page returned HTTP 503.",
           label: "Exact visible symptom or status code",
           type: "textarea",
           rows: 3,
@@ -2591,6 +2584,7 @@
         },
         {
           id: "checks",
+          example: "Refreshed once after five minutes.",
           label: "Checks you actually performed",
           type: "textarea",
           rows: 4,
@@ -2599,6 +2593,7 @@
         },
         {
           id: "observed",
+          example: "The page remained unavailable. The cause is unknown.",
           label: "What is observed vs what is inferred?",
           type: "textarea",
           rows: 3,
@@ -2606,6 +2601,7 @@
         },
         {
           id: "impact",
+          example: "One person could not view submission status.",
           label: "Who or what is affected?",
           type: "textarea",
           rows: 3,
@@ -2947,12 +2943,12 @@
     (result.warnings || []).forEach((w) => {
       const n = document.createElement("p");
       n.className = "hint";
-      n.textContent = currentUI.note + " " + w;
+      n.textContent = englishUI.note + " " + w;
       out.append(n);
     });
     (result.tables || []).forEach((t, index) => {
       const displayTitle =
-        (currentLabLocale && currentLabLocale.tables && currentLabLocale.tables[index]) || t.title;
+        t.title;
       const section = document.createElement("section"),
         h = document.createElement("h3");
       h.textContent = displayTitle;
@@ -2986,12 +2982,12 @@
       if (t.rows.length > 200) {
         const note = document.createElement("p");
         note.className = "hint";
-        note.textContent = currentUI.showRows;
+        note.textContent = englishUI.showRows;
         section.append(note);
       }
       const btn = document.createElement("button");
       btn.className = "secondary";
-      btn.textContent = currentUI.download + " " + displayTitle + " CSV";
+      btn.textContent = englishUI.download + " " + displayTitle + " CSV";
       btn.addEventListener("click", () => downloadCSV(t));
       section.append(btn);
       out.append(section);
@@ -3058,113 +3054,20 @@
       } else wrap.append(label, el);
       form.append(wrap);
     });
-    const selectorWrap = document.createElement("div");
-    selectorWrap.className = "language-control";
-    const selectorLabel = document.createElement("label");
-    selectorLabel.htmlFor = "interface-language";
-    const selector = document.createElement("select");
-    selector.id = "interface-language";
-    selector.setAttribute("aria-label", "Interface language / Idioma de la interfaz / 界面语言");
-    const languageOptions = [
-      ["en", "English"],
-      ["es", locales.es.label],
-      ["zh-CN", locales["zh-CN"].label],
-    ];
-    languageOptions.forEach(([value, label]) => {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = label;
-      selector.append(option);
-    });
-    selectorWrap.append(selectorLabel, selector);
-    const header = document.querySelector(".tool-head"),
-      nav = header.querySelector("nav");
-    nav.after(selectorWrap);
-    const result = byId("result"),
-      resultNote = document.createElement("p");
-    resultNote.id = "result-language-note";
-    resultNote.className = "hint";
-    result.parentNode.insertBefore(resultNote, result);
-    const requested = new URLSearchParams(location.search).get("lang");
-    currentLanguage = requested && locales[requested] ? requested : "en";
-    selector.value = currentLanguage;
-    function applyLanguage(code) {
-      currentLanguage = code;
-      currentUI = code === "en" ? englishUI : locales[code].ui;
-      currentLabLocale = code === "en" ? null : locales[code].labs[name] || null;
-      const copy = currentLabLocale || lab;
-      document.documentElement.lang = code === "zh-CN" ? "zh-Hans" : code;
-      document.title = copy.title + " · VEC";
-      byId("eyebrow").textContent = copy.eyebrow;
-      byId("title").textContent = copy.title;
-      byId("description").textContent = copy.description;
-      selectorLabel.textContent = currentUI.language;
-      const anchors = nav.querySelectorAll("a");
-      if (anchors[0]) {
-        anchors[0].textContent = currentUI.back;
-        anchors[0].href =
-          code === "en" ? "../../" : "../../?lang=" + encodeURIComponent(code) + "#analysis-tools";
-      }
-      if (anchors[1]) anchors[1].textContent = currentUI.community;
-      if (anchors[2]) anchors[2].textContent = currentUI.official;
-      byId("analyze").textContent = currentUI.analyze;
-      byId("example").textContent = currentUI.example;
-      byId("clear").textContent = currentUI.clear;
-      byId("privacy-note").textContent = currentUI.privacy;
-      const panels = document.querySelectorAll(".panel");
-      if (panels[1]) {
-        const heading = panels[1].querySelector("h2"),
-          paragraphs = panels[1].querySelectorAll("p");
-        if (heading) heading.textContent = currentUI.scope;
-        if (paragraphs[paragraphs.length - 1])
-          paragraphs[paragraphs.length - 1].textContent = currentUI.localData;
-      }
-      const labels = form.querySelectorAll("label");
-      lab.inputs.forEach((f) => {
-        const fieldCopy =
-          (currentLabLocale && currentLabLocale.fields && currentLabLocale.fields[f.id]) || {};
-        const fieldLabel = Array.from(labels).find((x) => x.htmlFor === f.id);
-        if (fieldLabel) fieldLabel.textContent = fieldCopy.label || f.label;
-        const input = byId(f.id);
-        if (input && input.tagName !== "SELECT")
-          input.placeholder =
-            fieldCopy.placeholder !== undefined ? fieldCopy.placeholder : f.placeholder || "";
-        if (input && input.tagName === "SELECT")
-          Array.from(input.options).forEach((option) => {
-            const optionLabel = fieldCopy.options && fieldCopy.options[option.value];
-            if (optionLabel) option.textContent = optionLabel;
-            else if (code === "en") {
-              const original = f.options.find((x) => x[0] === option.value);
-              if (original) option.textContent = original[1];
-            }
-          });
-      });
-      const footerLinks = document.querySelectorAll(".foot a");
-      if (footerLinks[0]) footerLinks[0].textContent = currentUI.communityFooter;
-      if (footerLinks[1]) footerLinks[1].textContent = currentUI.sourceFooter;
-      resultNote.textContent = currentUI.outputLanguage;
-      if (!hasAnalysisResult) {
-        result.className = "output";
-        result.textContent = currentUI.initial;
-      }
-      const url = new URL(location.href);
-      if (code === "en") url.searchParams.delete("lang");
-      else url.searchParams.set("lang", code);
-      history.replaceState(null, "", url);
-    }
-    selector.addEventListener("change", () => applyLanguage(selector.value));
-    applyLanguage(currentLanguage);
+    document.title = lab.title + " · VEC";
+    byId("eyebrow").textContent = lab.eyebrow;
+    byId("title").textContent = lab.title;
+    byId("description").textContent = lab.description;
+    byId("privacy-note").textContent = commonNote;
     byId("analyze").addEventListener("click", () => {
       try {
         const values = {};
         lab.inputs.forEach((f) => (values[f.id] = byId(f.id).value));
         render(lab.run(values));
-        hasAnalysisResult = true;
       } catch (e) {
         const out = byId("result");
         out.className = "output error";
         out.textContent = e.message || String(e);
-        hasAnalysisResult = true;
       }
     });
     byId("example").addEventListener("click", () => {
@@ -3180,10 +3083,9 @@
         const el = byId(f.id);
         el.value = f.type === "select" ? f.options[0][0] : "";
       });
-      hasAnalysisResult = false;
       const out = byId("result");
       out.className = "output";
-      out.textContent = currentUI.clearResult;
+      out.textContent = englishUI.clearResult;
     });
   }
   init();
