@@ -7,14 +7,14 @@ teach	Start here	T1	Task-1 Baseline → Real Submission Walkthrough	https://gith
 build	Data & eligibility	General	VEC Read-Only .h5ad Data Inspector	https://github.com/cadentann/virtual-embryo-community-kit/tree/main/modules/data_inspector
 build	Scoring & learning	General	VecBench	https://github.com/AJK0921/vecbench
 teach	Start here	T1	Task 1 first-submission tutorial (temporal scRNA-seq extrapolation)	https://scigantic.com/sample/virtual-embryo-challenge-t1
-teach	Start here	T1,T2,T3,Agent	从零到第一次提交 - Virtual Embryo Challenge 双语入门教程（中文 / English）	https://github.com/xxx12e/vec-community-kit/blob/main/docs/tutorial_zh.md
+teach	Start here	T1,T2,T3,Agent	First submission tutorial (Chinese and English)	https://github.com/xxx12e/vec-community-kit/blob/main/docs/tutorial_zh.md
 build	Agents & reproducibility	Agent	Agent-Track Evidence Skeleton - configuration lock, guard and audit hooks, evidence collection and upload packaging for the Claude Code CLI	https://github.com/xxx12e/vec-community-kit/tree/main/vec_agent_evidence
 build	Scoring & learning	General	Local Scoring Wrapper for veckit - the scorer's protocol on pseudo splits of released stages, with multi-seed summaries	https://github.com/xxx12e/vec-community-kit/tree/main/vec_local_score
 build	Modeling & baselines	T1,T2,T3	VEC Baseline Generators and Submission Writer - the published baseline recipes as contract-checked files, with an explicit cell count	https://github.com/xxx12e/vec-community-kit/tree/main/vec_baselines
 build	Submission & files	T1,T2,T3	VEC Submission Validator - local format checks against the published board contracts, each rule labelled by source	https://github.com/xxx12e/vec-community-kit/tree/main/vec_submit_check
 build	Submission & files	T1,T2,T3	vec-submit-check: local submission format validator, plus a Chinese getting-started guide	https://github.com/gh-dv-openclaw/vec-submit-check
 build	Data & eligibility	General	EmbryoMatch: A Literature-Backed Public Dataset Registry for the Virtual Embryo Challenge	https://github.com/ShaoliZhao/virtual-embryo-EmbryoMatch
-teach	Methods & planning	General	记录我们从第一天开始尝试过的全部方法	https://github.com/wqty123/virtual-embryo-challenge-methods.git
+teach	Methods & planning	General	Methods tried since day one	https://github.com/wqty123/virtual-embryo-challenge-methods.git
 build	Submission & files	T1,T2,T3	Virtual Embryo Submission Viewer: 3D explorer and pre-upload coverage check	https://github.com/Shashwat-srivastav/Virtual-Embryo-Submission-Viewer
 build	Scoring & learning	T1,T2,T3	VEC ScoreLens — Multi-Task Prediction Diagnostics	https://github.com/cadentann/vec-scorelens
 build	Rules & operations	General	VEC Rules and Contract Watch (zh/en) - a daily changelog of the challenge pages, board contract, phase and scorer	https://github.com/xxx12e/vec-community-kit/tree/main/vec_rules_watch
