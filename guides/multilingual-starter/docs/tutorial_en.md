@@ -1,4 +1,4 @@
-# From zero to a first VEC submission — English
+# First VEC submission
 
 **Last technical verification: 2026-09-30.**  
 Official rules and board contracts always win if this guide and the website disagree.

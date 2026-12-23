@@ -1,3 +1,5 @@
+import hashlib
+import re
 import json
 from pathlib import Path
 import sys
@@ -73,28 +75,34 @@ class MechanismTests(unittest.TestCase):
 
 
 class ResourceTests(unittest.TestCase):
-    def test_catalog_pages_have_actual_content_and_working_local_links(self):
-        catalog = json.loads((ROOT / "catalog.json").read_text())
-        self.assertEqual(len(catalog), len({r["id"] for r in catalog}))
-        import re
+    def test_guide(self):
+        path = ROOT / "resources/en.md"
+        self.assertEqual(list(path.parent.rglob("*.md")), [path])
+        data = path.read_bytes()
+        text = data.decode()
+        self.assertGreater(len(data), 1200)
+        self.assertEqual(text.count("```json"), 20)
+        for target in re.findall(r"\]\(([^)]+)\)", text):
+            if not target.startswith(("http:", "https:", "#")):
+                self.assertTrue((path.parent / target).exists(), target)
 
-        for record in catalog:
-            path = ROOT / record["path"]
-            text = path.read_text()
-            self.assertGreater(len(text.encode("utf-8")), 1200, record["id"])
-            self.assertIn("```json", text)
-            self.assertIn(record["command"], text)
-            for target in re.findall(r"\]\(([^)]+)\)", text):
-                if target.startswith(("http:", "https:", "#")):
-                    continue
-                self.assertTrue((path.parent / target).resolve().exists(), (record["id"], target))
-
-    def test_every_edition_covers_all_twenty_topics(self):
-        catalog = json.loads((ROOT / "catalog.json").read_text())
-        for language in {r["language"] for r in catalog}:
-            self.assertEqual(
-                {r["topic"] for r in catalog if r["language"] == language}, set(range(1, 21))
-            )
+    def test_catalog(self):
+        items = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+        self.assertEqual(sorted(row["topic"] for row in items), list(range(1, 21)))
+        self.assertEqual(len({row["id"] for row in items}), 20)
+        data = (ROOT / "resources/en.md").read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        text = data.decode()
+        for row in items:
+            with self.subTest(lesson=row["id"]):
+                anchor = f"lesson-{row['topic']:02d}"
+                self.assertEqual(row["language"], "en")
+                self.assertEqual(row["path"], "resources/en.md")
+                self.assertEqual(row["sha256"], digest)
+                self.assertTrue(row["url"].endswith(f"/{row['path']}#{anchor}"))
+                self.assertEqual(text.count(f'<a id="{anchor}"></a>'), 1)
+                self.assertIn(row["title"], text)
+                self.assertIn(row["command"], text)
 
 
 if __name__ == "__main__":

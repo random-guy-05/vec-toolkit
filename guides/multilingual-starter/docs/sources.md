@@ -61,4 +61,4 @@ See: https://virtualembryo.ai/atlas/challenge-data
 
 Pinned revision consulted: `13ad9baae8f85a8dd121e972c3a87cda8678ec90`.
 
-This multilingual repo is an original adaptation/expansion. For executable helper code, validators, baseline writers and evidence tooling, use the upstream repository directly.
+This guide adapts the community tutorial. The upstream repository provides the validators, baselines and evidence tools.
